@@ -1,0 +1,32 @@
+[
+{"id":"d-cc-01","text":"The project settings in .claude/settings.json contain a deny rule for Bash(git push *). A developer adds an allow rule for the same command in .claude/settings.local.json. What happens when Claude wants to push?","options":[
+{"text":"The push runs, because local settings take precedence over project settings","why":"Precedence applies to single values. Permission lists from all levels are combined, and deny is evaluated first."},
+{"text":"Claude asks the developer, because the two rules contradict each other","why":"A contradiction does not lead to a question. A matching deny rule decides at once."},
+{"text":"The push runs the first time and is blocked after that","why":"Rules do not depend on how often a command has been used."},
+{"text":"The push is blocked, because a deny rule at any level wins","correct":true,"why":"Rules are evaluated in the order deny, ask, allow. An allow rule elsewhere cannot lift a deny."}]},
+{"id":"d-cc-02","text":"A script runs Claude Code in a pipeline. It must process events as they happen, for example to show progress. Which call fits?","options":[
+{"text":"claude -p \"...\" --output-format json","why":"This returns one JSON object at the end. There are no events during the run."},
+{"text":"claude -p \"...\" --output-format stream-json --verbose","correct":true,"why":"Print mode runs without interaction, and stream-json delivers events as separate JSON objects while the run is in progress. In print mode, stream-json also needs --verbose."},
+{"text":"claude --continue and a second script that reads the terminal","why":"This opens an interactive session. Reading a terminal is fragile and not made for automation."},
+{"text":"claude -p \"Report your progress as JSON after each step\"","why":"This asks for JSON as text. The script would not receive structured events."}]},
+{"id":"d-cc-03","text":"You want Claude Code to study a codebase and propose a plan. It must not change any file until you agree. Which permission mode is made for this?","options":[
+{"text":"acceptEdits","why":"This mode approves file edits automatically, which is the opposite of what you want."},
+{"text":"bypassPermissions","why":"This mode skips permission prompts and is only meant for isolated environments."},
+{"text":"plan","correct":true,"why":"In plan mode Claude explores and proposes a plan, and makes no edits before you approve."},
+{"text":"dontAsk","why":"This mode denies whatever would need a prompt. It does not create a plan for approval."}]},
+{"id":"d-cc-04","text":"Three teams should use the same set of extensions: two skills, one hook and the configuration of an MCP server. The set needs versions and easy installation. What should you build?","options":[
+{"text":"A plugin that bundles them, distributed through a marketplace","correct":true,"why":"Plugins package skills, hooks, agents and MCP servers as one unit that can be installed and updated."},
+{"text":"A long CLAUDE.md that describes how to set up each part","why":"CLAUDE.md gives instructions. It does not install a hook or an MCP server."},
+{"text":"A skill that contains the text of the other parts","why":"A skill is one of the parts. It is not a package for hooks and servers."},
+{"text":"A shared folder from which each team copies the files","why":"Copies have no versions and no update path, so the teams would drift apart."}]},
+{"id":"d-cc-05","text":"Before Claude Code runs a shell command, a script must check it and stop it if it touches the production database. Which mechanism fits?","options":[
+{"text":"A PostToolUse hook that checks the command and prints a warning","why":"The command has already run at this point. The hook cannot prevent it."},
+{"text":"A SessionStart hook that explains the rule at the beginning","why":"This runs once at the start and does not see the later commands."},
+{"text":"A skill with a checklist for commands that touch databases","why":"A skill guides the model. It does not enforce anything."},
+{"text":"A PreToolUse hook that ends with exit code 2 for such commands","correct":true,"why":"PreToolUse runs before the tool. Exit code 2 blocks the call and gives Claude the reason."}]},
+{"id":"d-cc-06","text":"You want to try two different approaches from the same point in a long Claude Code session, without the attempts influencing each other. What should you use?","options":[
+{"text":"Resume the session twice in two terminals and work in both","why":"Both would continue the same session, so the attempts could mix."},
+{"text":"Resume the session with --fork-session for each approach","correct":true,"why":"A fork takes over the history but gets its own session, so each approach develops separately."},
+{"text":"Run /clear between the two approaches in the same session","why":"This removes the shared history that both approaches should start from."},
+{"text":"Describe both approaches in one prompt and let Claude mix them","why":"Mixing is what you want to avoid. The result would not show how each approach performs."}]}
+]

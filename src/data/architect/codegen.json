@@ -1,0 +1,77 @@
+[
+{"id":"a-gen-01","domain":"claude-code","text":"Claude Code follows the team's naming rules on your machine, but not for a colleague who joined this week. Both of you use the same repository and the same version. You wrote the rules in ~/.claude/CLAUDE.md. What should you do?","options":[
+{"text":"Move the rules to the CLAUDE.md file in the project and commit it.","correct":true,"why":"~/.claude/CLAUDE.md is user-level and exists only on your machine. A project-level file reaches everyone through version control."},
+{"text":"Ask the colleague to restart Claude Code so that it reads the rules again.","why":"There is nothing to read. The file with the rules does not exist on the colleague's machine."},
+{"text":"Send the colleague your file and ask each new team member to copy it.","why":"The copies would drift apart, and every newcomer would hit the same problem until somebody remembers to send the file."},
+{"text":"Put the rules in CLAUDE.local.md at the root of the project.","why":"CLAUDE.local.md is meant for personal, uncommitted notes, so it would not reach colleagues either."}]},
+{"id":"a-gen-02","domain":"claude-code","text":"In a monorepo, each package follows a different subset of eight company standards documents. The package maintainers know which ones apply. You want no copied text and no single huge file. What fits best?","options":[
+{"text":"Copy the relevant standards into the CLAUDE.md of each package.","why":"Copies drift apart as soon as one standard changes, and duplication is what you wanted to avoid."},
+{"text":"Import all eight documents in the root CLAUDE.md.","why":"Every session would then load all eight, including those that do not apply to the package."},
+{"text":"Import the relevant documents with @path in each package's CLAUDE.md.","correct":true,"why":"@import keeps one source for each standard and lets each maintainer select only what applies to that package."},
+{"text":"List the document names in the root file and let Claude decide which to open.","why":"This depends on Claude guessing correctly each time, although the maintainers already know the answer."}]},
+{"id":"a-gen-03","domain":"claude-code","text":"Your CLAUDE.md has grown to 900 lines. 300 of them concern Terraform, which only a few files under terraform/ use. Every session loads all of it. How do you reduce the load without losing the rules?","options":[
+{"text":"Shorten the Terraform section to ten lines and drop the rest.","why":"This reduces the load by losing rules, which the task excludes."},
+{"text":"Move that section to a file in .claude/rules/ with paths set to terraform/**/*.","correct":true,"why":"A path-scoped rule loads only when Claude works with matching files, so other sessions do not pay for it."},
+{"text":"Move that section to a second file and import it with @path in CLAUDE.md.","why":"Imports help with organisation, but imported content is still loaded at the start of every session."},
+{"text":"Place the Terraform section at the end of the file so that it has less influence.","why":"The whole file is still loaded, whatever the order of its sections."}]},
+{"id":"a-gen-04","domain":"claude-code","text":"You wrote a skill that analyses the architecture of the codebase. It works, but it produces thousands of lines, and afterwards Claude loses track of the task you were doing. What should you change?","options":[
+{"text":"Run /clear after each use of the skill.","why":"This removes the noise together with the context of your actual task."},
+{"text":"Move the skill's instructions into CLAUDE.md so that they are always available.","why":"The analysis would still flood the conversation, and its instructions would now load in every session too."},
+{"text":"Ask Claude in the skill to write in a smaller number of longer lines.","why":"The number of tokens stays about the same, so the main conversation fills up just as fast."},
+{"text":"Add context: fork to the frontmatter of the skill.","correct":true,"why":"context: fork runs the skill in an isolated subagent context. The main conversation gets the result without the verbose intermediate output."}]},
+{"id":"a-gen-05","domain":"claude-code","text":"A stack trace shows a null reference in one function of one file. The cause is obvious: a missing check for an empty list. Which way of working fits?","options":[
+{"text":"Fix it by direct execution.","correct":true,"why":"The change is small, clear and limited to one place. Planning would add steps without reducing any real risk."},
+{"text":"Use plan mode, because every change to production code should start with a plan.","why":"Plan mode pays off for large or ambiguous changes. Here there is nothing to decide."},
+{"text":"Start an Explore subagent to map the module before the change.","why":"The stack trace already gives the exact location, so exploration would add cost and no information."},
+{"text":"Write a design document and have it reviewed first.","why":"There is no design choice to review in a single missing check."}]},
+{"id":"a-gen-06","domain":"claude-code","text":"You have two sets of instructions. Set A: code style that applies to every change. Set B: a 12-step release procedure that is used every two weeks. Where should they go?","options":[
+{"text":"Both in CLAUDE.md, so that nothing is ever missed.","why":"The release procedure would take up context in every session although it is needed only twice a month."},
+{"text":"Both as skills, so that CLAUDE.md stays empty.","why":"Code style must apply to every change. A skill loads on demand, so the style could be missed."},
+{"text":"A in CLAUDE.md, B as a skill.","correct":true,"why":"CLAUDE.md is for universal standards that are always loaded. A skill is for a specific workflow that you invoke when you need it."},
+{"text":"A as a skill, B in CLAUDE.md.","why":"This is the wrong way round: the constant rules load only on demand, and the rare procedure loads always."}]},
+{"id":"a-gen-07","domain":"claude-code","text":"You have three requirements: (1) prefer small functions, (2) Claude must never read files in secrets/, (3) the formatter must run after every edit. Which mapping is right?","options":[
+{"text":"All three in CLAUDE.md, with the word IMPORTANT before the second and third.","why":"CLAUDE.md is guidance. It guarantees neither the prohibition nor the automatic action."},
+{"text":"(1) CLAUDE.md, (2) a deny permission rule, (3) a PostToolUse hook.","correct":true,"why":"A preference belongs in instructions, a prohibition in an enforced permission rule, and an action that must run every time in a hook."},
+{"text":"(1) a hook, (2) CLAUDE.md, (3) a deny permission rule.","why":"A preference is hard to express as a hook, instructions do not enforce a prohibition, and a deny rule cannot run a formatter."},
+{"text":"(1) a deny permission rule, (2) a hook that runs after each read, (3) CLAUDE.md.","why":"A hook that runs after a read is too late to protect secrets, and instructions do not guarantee that the formatter runs."}]},
+{"id":"a-gen-08","domain":"claude-code","text":"You ask Claude to convert old log lines into a new format. You described the rule in three paragraphs, but each run interprets it a little differently. What is the most effective next step?","options":[
+{"text":"Rewrite the description in more formal language.","why":"Prose has already been read in several ways. More prose leaves the same room for interpretation."},
+{"text":"Convert one file at a time so that errors are easier to see.","why":"Smaller steps make errors visible but do not make the rule clearer."},
+{"text":"Ask Claude to explain its interpretation after each run and correct it.","why":"This repeats the same discussion in every run instead of removing the ambiguity once."},
+{"text":"Give two or three concrete pairs of input and expected output.","correct":true,"why":"When prose is interpreted inconsistently, concrete examples show the exact transformation, including details that are hard to describe."}]},
+{"id":"a-gen-09","domain":"claude-code","text":"You need to add caching to a payment service, and you have never built a cache before. You worry about problems that you do not know to ask about. How should you start with Claude Code?","options":[
+{"text":"Ask Claude to interview you about the requirements before it writes any code.","correct":true,"why":"The interview pattern brings up points you may not expect, such as invalidation and failure behaviour, while changes are still cheap."},
+{"text":"Ask Claude to implement the simplest cache now and improve it after the first incident.","why":"In a payment service, an incident is an expensive way to discover a missing requirement."},
+{"text":"Ask Claude for a list of the most popular caching libraries.","why":"Choosing a library does not reveal requirements such as how stale a balance may be."},
+{"text":"Write a detailed specification alone and ask Claude to follow it exactly.","why":"Your specification would lack exactly the points that you do not know about."}]},
+{"id":"a-gen-10","domain":"context","text":"After two hours of exploring a large codebase, Claude's answers become vague. It mentions \"typical repository patterns\" instead of the PaymentLedger class it found earlier. How can you prevent this in long sessions?","options":[
+{"text":"Ask Claude to be more specific each time an answer is vague.","why":"The details have lost their place in a crowded context. Asking for them does not bring them back reliably."},
+{"text":"Have Claude write key findings to a scratchpad file and consult it for later questions.","correct":true,"why":"A scratchpad keeps concrete findings outside the conversation, so they survive a growing or compacted context."},
+{"text":"Read all important files again before every question.","why":"This fills the context even faster and speeds up the degradation."},
+{"text":"Switch to plan mode for the rest of the session.","why":"Plan mode limits edits. It does not restore details that have been lost from the context."}]},
+{"id":"a-gen-11","domain":"context","text":"Before a refactoring you need to know how 200 files use an old logging module. Reading them in the main session would take up most of the context. What is the best approach?","options":[
+{"text":"Read the files in the main session, but only the first 50 lines of each.","why":"This still uses a lot of context and may miss usages further down in the files."},
+{"text":"Skip the investigation and fix problems as they appear during the refactoring.","why":"Unknown usages would then appear as breakage, which makes the work slower and riskier."},
+{"text":"Delegate the search to an Explore subagent and work from its summary.","correct":true,"why":"The subagent keeps the verbose reading in its own context and returns only the findings, so the main session stays free for the refactoring."},
+{"text":"Paste the 200 files into one message so that they are read only once.","why":"The full content would still occupy the main context, or not fit at all."}]},
+{"id":"a-gen-12","domain":"context","text":"You are in the middle of a long debugging session. The context is almost full of old search results and file listings, but the current line of reasoning is still useful. What should you do?","options":[
+{"text":"Run /clear and describe the problem again from memory.","why":"/clear drops everything, including the reasoning that you want to keep."},
+{"text":"Continue until the limit is reached, because Claude ignores old results anyway.","why":"Old results still take up space and distract. Quality tends to drop before the limit is reached."},
+{"text":"Close the session and ask a colleague to continue with a new one.","why":"The colleague would start without the findings, so the work so far would be lost."},
+{"text":"Run /compact, and name what must be kept.","correct":true,"why":"/compact condenses the conversation and frees space. Naming the important points helps to keep the reasoning that you need."}]},
+{"id":"a-gen-13","domain":"context","text":"Four agents migrate a large codebase in a job that runs for hours. When the process crashes, all progress is lost and the work starts again from zero. Which design allows recovery?","options":[
+{"text":"Each agent regularly saves its state to a known location, and the coordinator loads a manifest on restart.","correct":true,"why":"Structured state on disk survives the crash. The manifest tells the coordinator what is done and what to give each agent again."},
+{"text":"Each agent keeps its progress in its own conversation, and the coordinator asks for it after a restart.","why":"The conversations end with the process, so there is nothing left to ask."},
+{"text":"The coordinator restarts all agents and tells them to skip files that look migrated.","why":"Judging by appearance is unreliable. Files that are only partly migrated could be skipped."},
+{"text":"One agent does the whole job so that there is less state to manage.","why":"A single agent can crash as well, and without saved state it would also start from zero."}]},
+{"id":"a-gen-14","domain":"context","text":"Phase 1 explored the authentication code and found three entry points and one hidden dependency. Phase 2 will use new subagents to plan the changes. How should you move from phase 1 to phase 2?","options":[
+{"text":"Start the new subagents with only the task, so that they are not biased by phase 1.","why":"They would repeat the exploration and might miss the hidden dependency that was already found."},
+{"text":"Summarise the key findings of phase 1 and put them into the first prompt of each subagent.","correct":true,"why":"Subagents start without the earlier conversation. A short summary gives them the relevant facts and leaves out the noise."},
+{"text":"Copy the full transcript of phase 1 into the prompt of each subagent.","why":"The facts are included, but buried in exploration output that fills each subagent's context from the start."},
+{"text":"Rely on the subagents to inherit the findings from the main session.","why":"Subagents have isolated context. They do not inherit the conversation automatically."}]},
+{"id":"a-gen-15","domain":"context","text":"Every test run in your session prints 4,000 lines, of which about 15 describe failures. After several runs, Claude overlooks instructions that you gave earlier. What is the best fix?","options":[
+{"text":"Repeat your instructions after every test run.","why":"This treats the symptom, and the context continues to fill with passing test output."},
+{"text":"Stop running the tests until all the code has been written.","why":"You would lose early feedback, and errors would pile up until the end."},
+{"text":"Filter the output so that only the failures and their messages enter the context.","correct":true,"why":"Tool output uses context out of proportion to its value. Trimming it to the relevant lines keeps the instructions and the signal visible."},
+{"text":"Ask Claude to ignore the lines about tests that passed.","why":"The lines are still in the context and still take up space, whether or not Claude is told to ignore them."}]}
+]

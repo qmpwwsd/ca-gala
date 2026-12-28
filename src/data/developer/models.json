@@ -1,0 +1,43 @@
+[
+{"id":"d-mod-01","text":"100 requests are sent within a few minutes. All start with the same 10,000 tokens of instructions. The first response starts before the others are sent, and the cache stays active. Assume a cache write costs 1.25 times and a cache read 0.1 times the normal input price. By how much does caching reduce the cost of these 10,000 tokens per request, in total?","options":[
+{"text":"By about 10%, because a cache read costs 0.1 times the normal price","why":"0.1 is the price that remains for a read, not the saving."},
+{"text":"By about 50%, because half of the requests write and half read","why":"Only the first request writes. The other 99 read, as long as the cache stays active."},
+{"text":"By about 89%, because there is one write and 99 reads","correct":true,"why":"Without a cache you pay for 1,000,000 tokens. With a cache you pay 12,500 for the write plus 99 × 1,000 for the reads, which is 111,500."},
+{"text":"By 100% from the second request on, because cached tokens are free","why":"Reads are much cheaper, but they are not free."}]},
+{"id":"d-mod-02","text":"Your system prompt has 8,000 tokens and is marked for caching. Its first line is \"Current time: 14:03:27\". The usage data shows cache writes on each request but no reads. What is the fix?","options":[
+{"text":"Move the time behind the cached part, for example into the user message","correct":true,"why":"A cache hit needs an identical prefix. The changing first line makes each prefix new."},
+{"text":"Extend the lifetime of the cache from five minutes to one hour","why":"The entry would live longer but still never match, because the text changes every second."},
+{"text":"Set more cache breakpoints within the system prompt","why":"Each breakpoint covers everything before it, including the time, so none of them would match."},
+{"text":"Make the system prompt longer so that it reaches the minimum length","why":"The writes show that the prompt is long enough to be cached."}]},
+{"id":"d-mod-03","text":"In a chat, the system prompt and the tools stay the same and the conversation grows with each turn. Caching covers only the system prompt. In long chats, input costs still rise sharply. What should you add?","options":[
+{"text":"A breakpoint on each message since the beginning of the chat","why":"The number of breakpoints is limited to four, so this fails in any long chat."},
+{"text":"A breakpoint that moves along with the end of the conversation","correct":true,"why":"A rolling breakpoint lets each turn read the earlier history from the cache and pay the full price only for what is new."},
+{"text":"A new system prompt at each turn that contains the chat so far","why":"The prefix would change at every turn, so even the current cache hits would be lost."},
+{"text":"A second copy of the system prompt at the end of the conversation","why":"This adds tokens and does not cache the history."}]},
+{"id":"d-mod-04","text":"A request uses 1,000 input tokens and 4,000 output tokens, most of them for thinking. Output costs five times as much per token as input. The task is a simple classification. Which measure saves the most?","options":[
+{"text":"Cache the 1,000 input tokens","why":"Input is about 5% of the cost here. Even free input would hardly matter."},
+{"text":"Shorten the instructions from 1,000 to 500 tokens","why":"This saves about 2% of the cost and could reduce the quality."},
+{"text":"Send the request without streaming","why":"Streaming changes how the answer is delivered, not its price."},
+{"text":"Lower the effort level and check the quality with an evaluation","correct":true,"why":"Output causes about 95% of the cost. Lower effort reduces thinking, and simple tasks often need little of it. The evaluation confirms the quality."}]},
+{"id":"d-mod-05","text":"A feature sorts short messages into eight categories. It receives millions of messages a day and must answer in under a second. In your evaluation, the small model reaches 96% in 0.4 seconds and the largest 97% in 1.8 seconds. The goal is 95%. What should you choose?","options":[
+{"text":"The largest model, because one percentage point means many messages","why":"The goal is already met, and this model misses the time limit."},
+{"text":"The small model","correct":true,"why":"It meets the quality goal, and cost and latency are the binding constraints at this volume."},
+{"text":"Both models for each message, and the largest decides if they differ","why":"This increases cost and latency for every message, although the small model is good enough."},
+{"text":"The largest model with a shorter prompt to make it faster","why":"A shorter prompt does not remove the difference in price and speed, and the measured quality might change."}]},
+{"id":"d-mod-06","text":"A new model generation has been released. Your application runs well on the current one. How should you plan the change?","options":[
+{"text":"Change the model ID in production and watch for complaints from users","why":"Users would find the problems. A comparison beforehand finds them more cheaply."},
+{"text":"Stay on the current model for good, because it works well","why":"Models are retired at some point, and you would give up improvements without looking at them."},
+{"text":"Run your evaluations on both, adapt the prompts, then switch step by step","correct":true,"why":"New models can react differently to the same prompt. Regression evaluations show this before users are affected."},
+{"text":"Rewrite all prompts from scratch, because old prompts no longer work","why":"Most prompts keep working. The evaluation shows which ones really need a change."}]},
+{"id":"d-mod-07","text":"The same request gives slightly different wording each time. A tester reports this as a defect, because the test compares the answers character by character. What is the best response?","options":[
+{"text":"Generation is not deterministic, so test the required content instead","correct":true,"why":"Different wording is normal. Tests should check facts, structure or behaviour, not identical text."},
+{"text":"Repeat the request until the answer is the same as the expected one","why":"The test would pass by chance and say nothing about quality."},
+{"text":"Pin the model ID, which makes every answer identical","why":"A fixed version keeps the model stable, but individual answers can still vary."},
+{"text":"Switch on prompt caching so that the first answer is reused","why":"Prompt caching reuses processed input. It does not store answers."}]},
+{"id":"d-mod-08","text":"You use adaptive thinking at high effort with max_tokens set to 2,000. Difficult questions often end with stop_reason \"max_tokens\" and very little visible text. Which TWO changes address the cause?","options":[
+{"text":"Raise max_tokens to leave room for both thinking and the answer","correct":true,"why":"Thinking counts towards max_tokens. With a small limit, it can use up nearly all the room."},
+{"text":"Ask in the prompt for the answer to begin with the word \"Answer\"","why":"The first word does not change how many tokens are available."},
+{"text":"Lower the effort level if the evaluation still shows good quality","correct":true,"why":"Lower effort usually means less thinking, so more of the limit is left for the visible answer."},
+{"text":"Shorten the system prompt, because it uses part of max_tokens","why":"max_tokens limits the output. The system prompt is input."},
+{"text":"Send the same request again until an answer fits","why":"The cause remains, and each cut-off attempt costs money."}]}
+]

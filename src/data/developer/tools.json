@@ -1,0 +1,38 @@
+[
+{"id":"d-tl-01","text":"A tool returns the complete customer record with 180 fields. The agent needs only the name, status and open orders. What should you change?","options":[
+{"text":"Tell the agent in the prompt to ignore the other fields","why":"The fields would still fill the context and cost tokens in every later turn."},
+{"text":"Split the record over 180 tools with one field each","why":"Many tiny tools make the choice harder and require many calls."},
+{"text":"Return only the needed fields, with an option for more detail","correct":true,"why":"A small, useful result keeps the context clear. More detail stays available if a case needs it."},
+{"text":"Compress the record and return it as a Base64 string","why":"The model cannot use encoded data sensibly, and it still takes up tokens."}]},
+{"id":"d-tl-02","text":"A tool create_booking often receives dates such as \"next Friday\" although the backend expects 2026-05-08. Which TWO changes to the tool help most?","options":[
+{"text":"Describe the expected format in the parameter, with an example","correct":true,"why":"The model fills in parameters from their descriptions. An example removes doubt about the format."},
+{"text":"Rename the tool to create_booking_with_correct_date","why":"The name does not say which format is correct."},
+{"text":"Accept any text and book today's date if it cannot be read","why":"This creates wrong bookings without anyone noticing."},
+{"text":"Return a clear error that names the expected format","correct":true,"why":"If a wrong value still arrives, the model can use the message to correct its call."},
+{"text":"Remove the date parameter and ask for the date afterwards by e-mail","why":"This makes the tool useless for its real purpose."}]},
+{"id":"d-tl-03","text":"Your MCP server offers a tool that queries a warehouse system. The system replies that the article number does not exist. How should the server report this?","options":[
+{"text":"As a JSON-RPC protocol error, because the query was not successful","why":"Protocol errors are for problems such as an unknown tool or an invalid message. The model may not get to see them in a useful form."},
+{"text":"As a normal result with an empty text, so that the agent can continue","why":"The agent could not tell a missing article from an empty result."},
+{"text":"By ending the server process so that the client notices the problem","why":"This would also stop all other tools of the server."},
+{"text":"As a tool result with isError set to true and a helpful message","correct":true,"why":"Errors from running the tool belong in the result. The model sees them and can, for example, check the number."}]},
+{"id":"d-tl-04","text":"You are testing an MCP server that uses the stdio transport. As soon as you add print statements for debugging, the connection breaks. Why?","options":[
+{"text":"stdout carries the protocol messages; log output belongs on stderr","correct":true,"why":"With stdio, stdout may contain only valid MCP messages. Any other text disturbs the communication."},
+{"text":"print statements make the server too slow for the client","why":"A few lines of text take hardly any time. The problem is where they go."},
+{"text":"MCP servers must not write any logs for security reasons","why":"Logs are allowed. They must just not go to stdout."},
+{"text":"The client reads print statements as calls to new tools","why":"The client does not register tools from free text. It fails because the text is not a valid message."}]},
+{"id":"d-tl-05","text":"A central MCP server should be used by many employees over the network, with a login for each person. Which transport fits?","options":[
+{"text":"stdio, with a copy of the server on each computer","why":"stdio is for local processes. There would be no central server and no login over the network."},
+{"text":"Streamable HTTP with OAuth","correct":true,"why":"This is the transport for remote servers with many clients, and OAuth provides access for each user."},
+{"text":"stdio, with a password in the description of each tool","why":"Descriptions are visible to the model and are no place for secrets. stdio is also not a network transport."},
+{"text":"A shared folder in which clients and the server exchange files","why":"This is not an MCP transport and offers no suitable login."}]},
+{"id":"d-tl-06","text":"Your MCP server should offer the company handbook so that the host application can decide when to include it as context. It performs no action. Which MCP primitive fits?","options":[
+{"text":"Tool","why":"Tools are called by the model and are meant for actions or queries. Here the application should decide."},
+{"text":"Prompt","why":"Prompts are templates that a user selects on purpose, for example as a command."},
+{"text":"Resource","correct":true,"why":"Resources provide data as context, and the application controls when they are used."},
+{"text":"Sampling","why":"With sampling, a server asks the client for a model response. It does not provide documents."}]},
+{"id":"d-tl-07","text":"An agent has 60 tools, among them list_users, list_events and create_event. To plan a meeting it always needs all three in the same order, and often picks a wrong tool on the way. Which redesign helps most?","options":[
+{"text":"Add a tool that explains the order in which the others must be called","why":"This adds a 61st tool and one more step, and the agent must still make each choice correctly."},
+{"text":"Give all the tools shorter descriptions so that the list looks simpler","why":"Shorter descriptions remove the information that the model needs to choose."},
+{"text":"Sort the tools alphabetically so that the agent finds them faster","why":"The model chooses by meaning and description, not by position in the alphabet."},
+{"text":"Offer one schedule_event tool that does the steps internally","correct":true,"why":"Tools should match real tasks. Merging a fixed sequence reduces the number of choices and intermediate results."}]}
+]

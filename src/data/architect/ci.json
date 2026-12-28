@@ -1,0 +1,77 @@
+[
+{"id":"a-ci-01","domain":"claude-code","text":"A pipeline step must turn Claude Code's findings into inline comments on a pull request. Today a script searches the text output with regular expressions and often breaks. What is the best replacement?","options":[
+{"text":"Run it with -p, --output-format json and a --json-schema for the findings.","correct":true,"why":"The schema fixes the shape of the findings, so the script can read fields such as file, line and message without guessing."},
+{"text":"Run it with -p and ask in the prompt for \"clean, consistent text\".","why":"The output is still free text. Small differences in wording would continue to break the script."},
+{"text":"Write more regular expressions to cover the variants seen so far.","why":"The next unexpected wording would break the script again."},
+{"text":"Send the text output to a second Claude run that writes the comments by itself.","why":"This adds cost and a second source of variation, and the output still has no guaranteed structure."}]},
+{"id":"a-ci-02","domain":"claude-code","text":"Last night an automated run went in circles for hours and produced a high bill. You want Claude Code itself to stop such a run. What should you add to the command?","options":[
+{"text":"An instruction in the prompt: \"Do not take more steps than necessary.\"","why":"This is a request, not a limit. A run that goes in circles does not notice that it does."},
+{"text":"--output-format json, so that you can check the cost afterwards.","why":"This makes the cost visible after the run but does not stop it."},
+{"text":"--max-turns and --max-budget-usd","correct":true,"why":"These flags limit the number of agentic turns and the spend of a non-interactive run, so Claude Code ends the run itself."},
+{"text":"--append-system-prompt with the monthly budget of the team","why":"Claude would know the budget, but nothing would enforce it."}]},
+{"id":"a-ci-03","domain":"claude-code","text":"Claude Code generates tests in CI. Many are trivial, ignore your shared fixtures, or repeat cases that already exist. Which context helps most?","options":[
+{"text":"The full git history and the list of contributors.","why":"Neither tells Claude which tests are valuable or which fixtures exist."},
+{"text":"A higher coverage target and a larger number of tests per file.","why":"This rewards quantity and would probably produce more trivial tests."},
+{"text":"The source code of the test framework and its changelog.","why":"Claude already knows common frameworks. What it lacks is knowledge of your project."},
+{"text":"CLAUDE.md with testing standards and fixtures, and the existing tests.","correct":true,"why":"CLAUDE.md tells Claude what a good test is here and which fixtures to use. The existing tests show what is already covered."}]},
+{"id":"a-ci-04","domain":"claude-code","text":"The review runs again after every push. Developers complain that the same comments appear three or four times on one pull request. What should you change?","options":[
+{"text":"Run the review only once, when the pull request is opened.","why":"Problems introduced by later commits would never be reviewed."},
+{"text":"Include the earlier findings and ask only for new or open issues.","correct":true,"why":"Each run starts without memory of earlier ones. With the previous findings in context, Claude can leave out what was already reported."},
+{"text":"Delete all earlier comments before each run.","why":"Developers would lose their discussions, and the same findings would simply be posted again."},
+{"text":"Limit each run to three comments.","why":"The limit may cut off new and important findings, while old ones can still be repeated."}]},
+{"id":"a-ci-05","domain":"claude-code","text":"One pipeline job generates code and then, in the same session, asks Claude to review it. The review almost never finds anything, although human reviewers do. What is the best change?","options":[
+{"text":"Ask for the review twice in the same session.","why":"The second review has the same context and the same assumptions as the first."},
+{"text":"Tell Claude in the same session to act as a very critical reviewer.","why":"The reasoning behind the code is still in the context, so Claude remains inclined to accept its own decisions."},
+{"text":"Review in a separate session with only the code and the criteria.","correct":true,"why":"An independent instance does not carry the author's reasoning, so it is more likely to question decisions."},
+{"text":"Generate the code more slowly, in smaller steps.","why":"Smaller steps may improve the code, but the review would still be a self-review in the same context."}]},
+{"id":"a-ci-06","domain":"claude-code","text":"In CI you want to keep Claude Code's standard behaviour and add one instruction: \"Report results in German.\" Which flag is right?","options":[
+{"text":"--append-system-prompt","correct":true,"why":"This adds your text to the default system prompt, so the standard behaviour is kept."},
+{"text":"--system-prompt","why":"This replaces the default system prompt, so the standard instructions would be lost."},
+{"text":"--json-schema","why":"This defines the structure of the output. It does not add an instruction."},
+{"text":"--resume","why":"This continues an earlier session. It has nothing to do with instructions."}]},
+{"id":"a-ci-07","domain":"claude-code","text":"Your repository uses Claude Code's Code Review feature. It comments on generated files and on small style details. You want to change what the review flags and skips, without affecting how developers use Claude Code for other work. Where do these instructions belong?","options":[
+{"text":"In CLAUDE.md at the root of the repository.","why":"CLAUDE.md applies to all work in the repository, so these instructions would also reach normal development sessions."},
+{"text":"In each developer's ~/.claude/CLAUDE.md.","why":"Personal files are not part of the repository, so the review in CI would not see them."},
+{"text":"In a comment at the top of every generated file.","why":"This spreads the rule over many files, and it does not cover the style details."},
+{"text":"In REVIEW.md in the repository.","correct":true,"why":"REVIEW.md holds repository instructions that are used only for code review, so other work is not affected."}]},
+{"id":"a-ci-08","domain":"prompts","text":"The review prompt says: \"Check that comments are accurate. Be conservative and report only high-confidence problems.\" There are still many false positives. Which wording is better?","options":[
+{"text":"\"Report only problems that you are at least 95% sure about.\"","why":"This is still a filter by confidence. The model's own certainty is not a reliable measure, and the criterion stays vague."},
+{"text":"\"Flag a comment only when the code contradicts it.\"","correct":true,"why":"This is an explicit, checkable criterion. It defines the problem itself instead of asking for general caution."},
+{"text":"\"Be extremely conservative. When in doubt, say nothing.\"","why":"Stronger general caution does not define what counts as a problem, so precision hardly improves."},
+{"text":"\"Report every comment that could be improved in any way.\"","why":"This widens the scope and would produce even more unwanted findings."}]},
+{"id":"a-ci-09","domain":"prompts","text":"Security findings are right 95% of the time. Naming findings are wrong 60% of the time. Developers have started to ignore all comments, including the security ones. What should you do first?","options":[
+{"text":"Tell developers that security comments are reliable and must be read.","why":"The noise remains, so people would still have to sort the comments and would keep losing trust."},
+{"text":"Stop the whole review until every category is accurate.","why":"You would also lose the security findings, which work well."},
+{"text":"Turn off naming findings until their prompt has been improved.","correct":true,"why":"One noisy category damages trust in all of them. Removing it restores trust at once, and you can fix the prompt without pressure."},
+{"text":"Move naming findings to the end of each comment list.","why":"The wrong findings would still be there and would continue to waste the developers' time."}]},
+{"id":"a-ci-10","domain":"prompts","text":"The review assigns a severity to each finding: critical, major or minor. Similar problems receive different levels from one run to the next. What makes the ratings consistent?","options":[
+{"text":"Define each level clearly and add a code example for each one.","correct":true,"why":"Explicit criteria with concrete examples give the model the same reference in every run."},
+{"text":"Add a fourth level between major and minor.","why":"More levels without definitions create more borders to disagree about."},
+{"text":"Run the review three times and use the highest severity found.","why":"This triples the cost, inflates the ratings and leaves the levels undefined."},
+{"text":"Ask the model to think carefully before it chooses a level.","why":"Careful thinking does not help when the meaning of the levels is not defined."}]},
+{"id":"a-ci-11","domain":"prompts","text":"Findings arrive in many styles. Some name the line, some suggest a fix, and some do neither. The prompt already describes the format in detail: location, issue, severity, suggested fix. What should you add?","options":[
+{"text":"A warning that findings in the wrong format will be thrown away.","why":"A warning does not show what the right format looks like."},
+{"text":"A longer description of each of the four parts.","why":"A detailed description is already there and has not produced consistent output."},
+{"text":"A request to keep each finding below 50 words.","why":"Length is not the problem. A short finding can still lack the line or the fix."},
+{"text":"Two to four examples of complete findings in the desired format.","correct":true,"why":"When detailed instructions give inconsistent output, few-shot examples are the most effective way to show the exact format."}]},
+{"id":"a-ci-12","domain":"prompts","text":"Developers dismiss about 30% of the findings. You want to find out systematically which kinds of code trigger the unwanted ones. What should you add to the structured output?","options":[
+{"text":"A field with the time at which each finding was created.","why":"Time does not show what in the code caused the finding."},
+{"text":"A detected_pattern field that names the code construct behind each finding.","correct":true,"why":"You can then group dismissed findings by pattern and see which constructs cause false positives."},
+{"text":"A field in which the model apologises if the finding may be wrong.","why":"This gives no data that you can group or analyse."},
+{"text":"The full source file, attached to each finding.","why":"The information is in there somewhere, but it would have to be analysed again for each finding."}]},
+{"id":"a-ci-13","domain":"prompts","text":"A second pass checks each finding from the first review before anything is posted. Clear findings should be posted automatically and doubtful ones should go to a human. What should this pass produce?","options":[
+{"text":"A shorter version of each finding.","why":"Shorter text does not show which findings are doubtful."},
+{"text":"A single yes or no for the whole pull request.","why":"One result for everything does not allow each finding to be routed separately."},
+{"text":"A confidence value per finding, checked against past results.","correct":true,"why":"Confidence for each finding makes routing possible. Checking it against real outcomes is needed because raw self-reported confidence is poorly calibrated."},
+{"text":"A new, independent list of findings that replaces the first one.","why":"This is another review, not a check. The findings would again be unverified."}]},
+{"id":"a-ci-14","domain":"prompts","text":"A nightly job sends one request for each module to the Message Batches API. You want Claude to call your own tool run_linter during the analysis and use the result within the same request. Why does this not work as planned?","options":[
+{"text":"A batch request cannot pause while your tool runs.","correct":true,"why":"Batches are asynchronous. A call to a tool that you run ends that request, and your code would have to send the result in a new one. Tools that Anthropic runs on its servers are different and do work in a batch."},
+{"text":"Batch requests must not contain tool definitions.","why":"Tool definitions are allowed. What is missing is the exchange with your code in the middle of a request."},
+{"text":"Batches are limited to a single module per night.","why":"There is no such limit. A batch can hold many thousands of requests."},
+{"text":"Linters are too slow for the 24-hour processing window.","why":"The speed of the linter is not the point. The request never waits for it at all."}]},
+{"id":"a-ci-15","domain":"prompts","text":"The review keeps flagging your project's deliberate use of a global registry as a problem. It should learn to accept this and similar deliberate patterns, but still report real misuse. What is the best approach?","options":[
+{"text":"Add an instruction to never mention global variables.","why":"This also hides real misuse of global state."},
+{"text":"Add the registry's file name to a list of ignored files.","why":"This hides real problems in that file and does not help with similar patterns elsewhere."},
+{"text":"Ask developers to add a comment next to every use of the registry.","why":"This creates work for the developers and does not teach the review to tell the two cases apart."},
+{"text":"Show examples of acceptable patterns next to real issues, with reasons.","correct":true,"why":"Contrasting examples with reasons teach the distinction, so the model can apply it to similar cases that it has not seen."}]}
+]

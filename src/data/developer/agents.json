@@ -1,0 +1,64 @@
+[
+{"id":"d-agt-01","text":"A company processes insurance forms in five fixed steps. The steps never change, and auditors want to see the same path for every form. Which architecture fits?","options":[
+{"text":"An autonomous agent that chooses its own steps, with a detailed log for the auditors","why":"A log documents the path but does not make it the same each time. Freedom brings variation without a benefit here."},
+{"text":"A coded workflow that calls Claude in the steps that need language understanding","correct":true,"why":"The steps are known and must be repeatable. Code controls the order, and Claude is used only where it adds value."},
+{"text":"Five autonomous agents that negotiate with each other about who handles which step","why":"This adds coordination and unpredictability to a process that is already fully defined."},
+{"text":"A single prompt that describes all five steps and returns the final decision only","why":"The intermediate steps would be hidden, so neither code nor auditors could check them."}]},
+{"id":"d-agt-02","text":"Which task benefits most from an agent rather than a fixed workflow?","options":[
+{"text":"Translating each new product description into the same three languages","why":"The steps are identical for each item. A simple loop in code is enough."},
+{"text":"Extracting the invoice number and the total from a standard supplier form","why":"This is one well-defined call with a schema. No decisions about next steps are needed."},
+{"text":"Sending a fixed reminder text to customers whose invoice is seven days overdue","why":"This is a rule with a fixed action. It does not even need a model."},
+{"text":"Finding the cause of varied production errors by reading logs and code","correct":true,"why":"The next step depends on what each step reveals, so the path cannot be fixed in advance. That is where an agent helps."}]},
+{"id":"d-agt-03","text":"A small team needs an agent that runs for hours, uses a sandbox with files, and keeps its session state. They do not want to build or operate an agent loop or infrastructure. Their data policy allows storage on the provider's side. What should they choose?","options":[
+{"text":"Claude Managed Agents with a cloud environment","correct":true,"why":"It provides the harness, the sandbox and stateful sessions as a managed service, which matches all the stated needs."},
+{"text":"The Messages API with a loop, sandbox and session store that they write themselves","why":"This gives the most control, but the team would have to build and operate exactly what it wants to avoid."},
+{"text":"The Message Batches API with one large request for each task","why":"Batches process independent requests. They offer no sandbox, no session and no loop with tools that you run."},
+{"text":"The Claude Agent SDK on servers that they set up and maintain","why":"The SDK supplies the loop, but the team would still have to host and operate the runtime."}]},
+{"id":"d-agt-04","text":"A bank requires that every step of an agent run in its own process, with its own custom approval logic between tool calls and no session data stored by a provider's agent service. Which choice fits best?","options":[
+{"text":"Managed agents in a cloud sandbox, because less code means less risk for the bank","why":"Sessions and their history would be stored in the provider's cloud service, which the requirement excludes."},
+{"text":"A chat application for employees, with the approval rules in the project instructions","why":"Instructions do not enforce approvals, and the runtime is not under the bank's control."},
+{"text":"A harness hosted by the bank, built on the Agent SDK or the Messages API","correct":true,"why":"Self-hosting keeps the loop, the state and the approval logic under the bank's control."},
+{"text":"A scheduled batch job that sends all steps at once and checks approvals at the end","why":"Approvals must happen between tool calls. A check at the end comes too late."}]},
+{"id":"d-agt-05","text":"In the Claude Agent SDK, every file that the agent changes must be formatted. The system prompt asks for it, but the agent sometimes forgets. What is the right construction?","options":[
+{"text":"Repeat the formatting rule at the beginning and at the end of the system prompt","why":"This makes it more likely but does not guarantee it. The model still decides."},
+{"text":"A PostToolUse hook that matches the editing tools and runs the formatter","correct":true,"why":"The hook runs in code after each matching tool call, so formatting no longer depends on the model."},
+{"text":"A formatting tool with a description that says it must be called after each edit","why":"The model can forget to call a tool just as it forgets an instruction."},
+{"text":"A second agent that reads the whole project at the end and looks for unformatted files","why":"This is slow and costly, and it still relies on a model for a mechanical task."}]},
+{"id":"d-agt-06","text":"An audit agent built with the Agent SDK must never change files. It runs with permission mode bypassPermissions, and its system prompt says \"You are read-only.\" In a test it still edits a file. What is the most reliable correction?","options":[
+{"text":"Write the read-only rule in capital letters and repeat it at the end of the prompt","why":"This makes a mistake less likely, but the model still decides. The tools remain available."},
+{"text":"Restore the changed files from version control after each run","why":"This repairs the damage afterwards. The agent can still change files, and the audit may already have read them."},
+{"text":"Disallow the editing and shell tools and use a stricter permission mode","correct":true,"why":"Removed tools cannot be called, whatever the model decides. According to the current SDK docs, allowed_tools alone would not be enough here: it approves tools in advance but does not remove the others."},
+{"text":"Use a larger model, which follows a read-only instruction more exactly","why":"Better instruction following is still not enforcement. The permission mode would let any edit through."}]},
+{"id":"d-agt-07","text":"An SDK application must react correctly when an agent run stops early. Which TWO checks are reliable? The application reads the final result message.","options":[
+{"text":"Check whether the subtype is error_max_turns","correct":true,"why":"This subtype reports that the turn limit was reached before the task was complete."},
+{"text":"Search the last text for words such as \"finished\" or \"done\"","why":"The model may use these words at any time. They do not reflect the state of the run."},
+{"text":"Check whether the subtype is error_max_budget_usd","correct":true,"why":"This subtype reports that the run stopped because the cost limit was reached."},
+{"text":"Check whether the final text is shorter than in earlier runs","why":"Length says nothing about the reason for the stop."},
+{"text":"Check whether the agent used at least one tool","why":"A successful run may need no tool, and a failed one may have used many."}]},
+{"id":"d-agt-08","text":"A trace shows: the agent calls search, gets the result, calls search with the same arguments, gets the same result, and so on, 40 times. Your code sends only the original question in each new request, without the earlier tool calls and results. What is wrong?","options":[
+{"text":"The search tool returns too few results, so the agent keeps hoping for more","why":"The result is the same each time and the agent does not vary the query. It does not know that it has searched already."},
+{"text":"The model is too small to understand that it repeats itself","why":"A larger model would see the same incomplete history and have the same problem."},
+{"text":"The code does not send the conversation history, so each step starts from nothing","correct":true,"why":"The Messages API is stateless. Each request must contain the earlier messages, including each tool_use block and its tool_result."},
+{"text":"The loop needs a limit of ten calls, after which it returns the last result","why":"A limit would contain the damage but would not fix the missing history."}]},
+{"id":"d-agt-09","text":"A research agent reads 60 long pages in one conversation. After about 30 pages, its answers mix up sources. Each page can be analysed on its own. Which pattern is missing?","options":[
+{"text":"Subagent isolation: each page is read in its own context and returns a short result","correct":true,"why":"The pages are independent. Isolated contexts keep the raw text out of the main conversation, which then holds only compact findings."},
+{"text":"Forced tool use: the agent must call the read tool at every step","why":"The agent already reads the pages. The problem is how much of them stays in the context."},
+{"text":"A longer system prompt with a detailed description of how to cite sources","why":"The instruction would compete with the same crowded context and would not reduce it."},
+{"text":"A retry pattern: each wrong answer is generated again until it is right","why":"Each retry sees the same overloaded context, so the cause remains."}]},
+{"id":"d-agt-10","text":"A personal assistant agent forgets a user's preferences whenever a new session starts. Within a session it works well. What should you add?","options":[
+{"text":"A larger context window, so that the preferences are not pushed out","why":"The information is lost between sessions, not within one. A larger window does not carry over."},
+{"text":"Persistent memory that is saved outside the conversation and loaded at the start","correct":true,"why":"Conversation state ends with the session. Facts that must last need a store that the agent can read again."},
+{"text":"A higher effort level, so that the model thinks harder about the user","why":"The model cannot reason its way to information that it was not given."},
+{"text":"One session for each user that is never closed and contains everything","why":"The context would fill up with irrelevant history, and quality and cost would get worse."}]},
+{"id":"d-agt-11","text":"An orchestrator delegates to a subagent with the text \"Check the thing we discussed\". The subagent returns something unrelated. What is the best correction?","options":[
+{"text":"Give the subagent a stronger model so that it can work out what is meant","why":"No model can recover a conversation that it has never seen."},
+{"text":"Let the subagent ask the end user directly what was discussed","why":"The orchestrator already has the information. Asking the user again is unnecessary."},
+{"text":"Run the subagent three times and choose the most suitable result","why":"All three runs lack the same information."},
+{"text":"Write a self-contained task with the goal, the relevant facts and the output format","correct":true,"why":"A subagent works in an isolated context and does not see the earlier conversation. Its prompt must contain all it needs."}]},
+{"id":"d-agt-12","text":"You write your own agent loop on the Messages API. It uses only tools that your code runs. Which TWO rules belong in the loop?","options":[
+{"text":"Continue while stop_reason is tool_use, and return a result for each tool call","correct":true,"why":"tool_use means that Claude is waiting for results. Each call needs a matching tool_result."},
+{"text":"Stop as soon as a response contains a text block","why":"Text can appear next to a tool call, so the loop would stop before the work is done."},
+{"text":"Leave out failed tool calls so that Claude is not confused by errors","why":"A missing result makes the history invalid, and Claude cannot react to an error it never sees."},
+{"text":"Start a new conversation after each tool call to save tokens","why":"Claude would lose the task and all earlier results."},
+{"text":"Set an upper limit on turns or cost as protection against endless loops","correct":true,"why":"A limit is not the normal way to finish, but it contains the damage if the agent gets stuck."}]}
+]

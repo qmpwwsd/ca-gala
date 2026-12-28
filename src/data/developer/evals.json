@@ -1,0 +1,38 @@
+[
+{"id":"d-evl-01","text":"You use Claude as a judge for the quality of support answers. Before you trust its scores, what is the most important step?","options":[
+{"text":"Let the judge score the same answer twice and check that it repeats itself","why":"Repeating a score shows consistency. A judge can be consistently wrong."},
+{"text":"Compare its scores with labels from human experts on a sample","correct":true,"why":"Calibration against human-labelled data shows whether the judge measures what you mean by quality."},
+{"text":"Ask the judge to state how confident it is in its scores","why":"Self-reported confidence is not evidence that the scores are right."},
+{"text":"Choose the judge that gives the highest average score","why":"A high average may simply mean that the judge is too generous."}]},
+{"id":"d-evl-02","text":"A classifier must find fraud. Only 1% of the cases are fraud. The team reports 99% accuracy and is satisfied. What is the problem?","options":[
+{"text":"The result is too good, so the test set must contain errors","why":"Nothing suggests an error. The number is simply not informative here."},
+{"text":"Accuracy should be measured with more decimal places for rare events","why":"More digits do not turn an unsuitable metric into a suitable one."},
+{"text":"A system that never reports fraud also reaches 99%; use precision and recall","correct":true,"why":"With rare classes, accuracy hides total failure. Recall shows how much fraud is found, and precision how many alarms are right."},
+{"text":"The threshold for success should be 99.9% accuracy","why":"A higher target for the wrong metric still does not show whether fraud is found."}]},
+{"id":"d-evl-03","text":"You are creating a golden set for an assistant that answers questions about contracts. Which TWO choices make it more useful?","options":[
+{"text":"Take real questions from users, including unusual and difficult ones","correct":true,"why":"The set should reflect real use. Edge cases show weaknesses that easy examples hide."},
+{"text":"Use only questions that the assistant already answers correctly","why":"Such a set can only confirm success. It does not reveal weak points."},
+{"text":"Replace questions that fail with easier ones to keep the score stable","why":"This hides problems and makes scores impossible to compare."},
+{"text":"Include questions whose answer is not in the contracts","correct":true,"why":"The assistant must also recognise when there is no answer. Without such cases, invented answers stay unnoticed."},
+{"text":"Copy the test questions into the prompt as examples","why":"You would then test on the examples themselves, and the score would be too high."}]},
+{"id":"d-evl-04","text":"The parser reports \"invalid JSON\" for some answers. The raw responses in the log are valid and complete. They are read from the stream, and characters are missing only in the parsed version. Where should you look?","options":[
+{"text":"In the integration code that puts the stream together","correct":true,"why":"The raw output is right, so the error appears after the model: in the code that collects the fragments."},
+{"text":"In the prompt, which should ask for valid JSON more clearly","why":"The model already delivers valid JSON. A different prompt would not repair the reading code."},
+{"text":"In the choice of model, because a larger one makes fewer mistakes","why":"The model made no mistake here."},
+{"text":"In the evaluation set, which should contain fewer long answers","why":"This would hide the failure instead of finding its cause."}]},
+{"id":"d-evl-05","text":"An assistant answers a question about an internal policy fluently and in detail. The trace shows that the search tool returned an empty list. The policy quoted does not exist. What is the failure, and which fix addresses its cause?","options":[
+{"text":"Refusal: rephrase the question so that the assistant is willing to answer","why":"The assistant did not refuse. It gave an answer without any basis."},
+{"text":"Format drift: define a stricter structure for the answer","why":"The form is not the problem. A well-structured answer can also be invented."},
+{"text":"Context loss: shorten the conversation before the search","why":"Nothing was lost. The search found nothing in the first place."},
+{"text":"Hallucination: require \"not found\" when the search returns nothing","correct":true,"why":"The model filled a gap with an invented policy. Instructions and tests for the empty case address exactly this."}]},
+{"id":"d-evl-06","text":"An agent has the tools to change a delivery address. Users write \"Please change my address to ...\", and it replies with instructions on how they could do it. The tool is never called. What should you do first?","options":[
+{"text":"Increase max_tokens so that there is room for a tool call","why":"The answers are complete. The agent is not being cut off."},
+{"text":"State in the prompt that it should act on such requests, and test this behaviour","correct":true,"why":"This is under-acting: the agent advises instead of acting. A clear expectation plus a behavioural test closes the gap and keeps it closed."},
+{"text":"Add a second tool that also changes the address","why":"The existing tool is not used. Another similar one makes the choice harder."},
+{"text":"Add a retry that sends the same message again until a tool is used","why":"This repeats the symptom and does not tell the agent what is expected."}]},
+{"id":"d-evl-07","text":"You fixed a prompt because it handled refunds in foreign currency incorrectly. Which step makes sure that the error does not return unnoticed?","options":[
+{"text":"Add a comment to the prompt that explains the earlier error","why":"A comment informs readers but does not detect a new failure."},
+{"text":"Test the case by hand once more before the release","why":"This checks only the current version. Later changes would not be covered."},
+{"text":"Add the case to the regression set that runs on each change","correct":true,"why":"An automated regression test reports the error as soon as any later change brings it back."},
+{"text":"Ask the support team to report similar complaints in future","why":"Users would then find the error before you do."}]}
+]

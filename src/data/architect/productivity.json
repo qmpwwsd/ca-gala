@@ -1,0 +1,77 @@
+[
+{"id":"a-dev-01","domain":"agents","text":"Yesterday an engineer used a named session to analyse a service. Today two of its 30 files were changed by a colleague. The rest of the analysis is still valid. What is the most efficient way to continue?","options":[
+{"text":"Start a new session and analyse all 30 files again.","why":"This is safe, but it repeats work on 28 files that did not change."},
+{"text":"Resume the session by name and say which two files changed.","correct":true,"why":"Most of the context is still valid, so resuming is efficient. Naming the changed files leads to a targeted new analysis of just those."},
+{"text":"Resume the session and carry on without mentioning the changes.","why":"The agent would rely on outdated content for the two files."},
+{"text":"Fork the session twice, once for each changed file.","why":"Each fork would still hold the outdated content, and the findings would then have to be merged."}]},
+{"id":"a-dev-02","domain":"agents","text":"The request is: \"Add useful tests to this legacy system.\" Nobody knows the structure of the code or where the risk is. How should the agent organise the work?","options":[
+{"text":"Go through the files in alphabetical order and write tests for each one.","why":"This treats trivial and critical code the same and ignores how the parts depend on each other."},
+{"text":"Create a complete list of all tests at the start and follow it without changes.","why":"The structure is unknown, so a fixed list would be based on guesses and could not react to discoveries."},
+{"text":"Ask the engineer to name every function that needs a test.","why":"Nobody knows the system well enough, which is why the agent was asked."},
+{"text":"Map the structure, find high-impact areas, and adapt the plan as dependencies appear.","correct":true,"why":"Open-ended work suits adaptive decomposition. Each step produces knowledge that shapes and reorders the next ones."}]},
+{"id":"a-dev-03","domain":"agents","text":"Every generated module must be checked in the same three ways: security, naming and documentation. The checks are known in advance and never change. Which pattern fits best?","options":[
+{"text":"A fixed chain with one focused prompt for each check.","correct":true,"why":"The steps are known and never change. Prompt chaining gives each aspect full attention and keeps the process predictable."},
+{"text":"A coordinator that decides for each module which checks it might need.","why":"All three checks are always required, so a dynamic decision adds cost and the risk of skipping one."},
+{"text":"One prompt that asks for all three checks and an overall grade.","why":"Attention is divided among the aspects, and a single grade hides which check failed."},
+{"text":"An open-ended agent that looks for anything unusual in the module.","why":"An open search does not guarantee that the three required checks are done each time."}]},
+{"id":"a-dev-04","domain":"agents","text":"A subagent finds facts in internal documents, and another writes a guide from them. The guide is good but has no references, because the first agent returns plain paragraphs. How should the handover change?","options":[
+{"text":"Ask the writing agent to search for a suitable source for each statement.","why":"The writer would have to guess after the fact and might cite a document that is not the real origin."},
+{"text":"Ask the first agent to write longer paragraphs with more detail.","why":"More text does not include the document names and locations that a reference needs."},
+{"text":"Pass each finding as structured data with its document name and location.","correct":true,"why":"Keeping content and metadata in separate fields preserves attribution when context moves from one agent to the next."},
+{"text":"Add a list of all documents to the end of the guide.","why":"A general list does not show which document supports which statement."}]},
+{"id":"a-dev-05","domain":"agents","text":"The assistant may use Bash. Company policy forbids any command that deletes a database, without exception. What enforces this?","options":[
+{"text":"A system prompt that explains the policy and the consequences of breaking it.","why":"Prompts lower the probability but cannot guarantee \"without exception\"."},
+{"text":"A hook after each command that reports deletions to the security team.","why":"A hook that runs after the command reports the damage. It does not prevent it."},
+{"text":"Examples in the prompt that show the assistant refusing to delete databases.","why":"Examples improve typical behaviour but are still probabilistic."},
+{"text":"A hook that checks each command before it runs and blocks the forbidden ones.","correct":true,"why":"Intercepting the call before execution is deterministic. The decision is made in code, not by the model."}]},
+{"id":"a-dev-06","domain":"agents","text":"Your agent loop is written as \"run 10 times, then return the last text\". Small questions waste calls, and large investigations stop in the middle. What is the right role for the number 10?","options":[
+{"text":"It should be raised to 50 so that large investigations can finish.","why":"The count would still decide when to stop. Small tasks would waste even more calls."},
+{"text":"It should be a safety limit, while stop_reason decides when the work is finished.","correct":true,"why":"Claude signals completion with \"end_turn\". A cap is useful protection against runaway loops, but not as the main stop condition."},
+{"text":"It should be calculated from the length of the question.","why":"The length of a question does not predict how many tool calls the work needs."},
+{"text":"It should be removed, and the loop should stop at the first response that contains text.","why":"Text often appears together with a tool call, so the loop would stop too early."}]},
+{"id":"a-dev-07","domain":"tools","text":"The assistant must find every place in the codebase that calls calculateTax(). Which built-in tool should it start with?","options":[
+{"text":"Glob with the pattern **/calculateTax*","why":"Glob matches file names and paths. It would miss calls inside files with other names."},
+{"text":"Read on every source file, one after another","why":"This finds the calls but uses an enormous amount of context and time."},
+{"text":"Grep for calculateTax","correct":true,"why":"Grep searches file contents, which is where the calls are, and returns only the matching places."},
+{"text":"Edit with calculateTax as the text to replace","why":"Edit changes a specific file. It is not a search tool and could cause unwanted changes."}]},
+{"id":"a-dev-08","domain":"tools","text":"The assistant needs a list of all React test files. They all end in .test.tsx but are spread over many folders. Which tool fits best?","options":[
+{"text":"Glob with **/*.test.tsx","correct":true,"why":"The files are defined by a name pattern, and Glob is made for matching paths and names at any depth."},
+{"text":"Grep for the word \"test\"","why":"This searches contents, so it would return many unrelated files and could miss some test files."},
+{"text":"Read on the project root folder","why":"Read loads the content of a file. It does not find files by pattern."},
+{"text":"Write a new index file that lists the tests","why":"The assistant would first have to know the files, which is the open question."}]},
+{"id":"a-dev-09","domain":"tools","text":"An Edit call fails because the text to replace occurs several times. The file consists of identical repeated blocks, so no unique surrounding text exists. Only the third block must change. What should the assistant do?","options":[
+{"text":"Repeat the same Edit call until it succeeds.","why":"The call fails for a fixed reason. Repeating it cannot give a different result."},
+{"text":"Delete the file and ask the engineer to restore the correct version.","why":"This is destructive and gives the task back to the engineer."},
+{"text":"Skip this file and continue with the others.","why":"The required change would be missing, although a reliable way to make it exists."},
+{"text":"Read the full file, then write it back with the change included.","correct":true,"why":"When Edit has no unique anchor, Read followed by Write is the reliable fallback, because the complete content is under control. Replacing all matches would change the other blocks too."}]},
+{"id":"a-dev-10","domain":"tools","text":"The whole team should use the same GitHub MCP server in this project. Each engineer has a personal token, and tokens must not be committed. How should you configure this?","options":[
+{"text":"In .mcp.json with a shared team token, in a private repository.","why":"The secret would still be committed. Anyone with access to the repository, now or later, could read it."},
+{"text":"In .mcp.json with ${GITHUB_TOKEN}, which each engineer sets locally.","correct":true,"why":"Project scope shares the configuration, and environment variable expansion keeps the tokens out of version control."},
+{"text":"In each engineer's ~/.claude.json, following a setup guide on the wiki.","why":"The configuration would not be shared through the project, so the copies could differ and newcomers would need manual steps."},
+{"text":"In CLAUDE.md, as instructions for how to connect to the server.","why":"CLAUDE.md holds instructions for Claude. It does not configure MCP servers."}]},
+{"id":"a-dev-11","domain":"tools","text":"You are trying out an experimental MCP server and want to use it in all your projects. It should not affect your colleagues. Where should you configure it?","options":[
+{"text":"In .mcp.json in each of the projects.","why":"This file is shared through version control, so your colleagues would receive the experimental server."},
+{"text":"In .mcp.json in one project, with a comment that others should ignore it.","why":"It would still be offered to colleagues, and it would not be available in your other projects."},
+{"text":"In your user configuration, ~/.claude.json.","correct":true,"why":"User scope makes the server available in all your projects and only to you, which suits personal experiments."},
+{"text":"In the project's .claude/settings.json.","why":"This is a shared project file and not the place where MCP servers for personal use are defined."}]},
+{"id":"a-dev-12","domain":"tools","text":"You connected an MCP server with a semantic code search that finds related code even when the names differ. The assistant keeps using Grep instead. The tool's description is \"Searches code.\" What should you do first?","options":[
+{"text":"Describe in detail what the tool finds, what it returns, and when it is better than Grep.","correct":true,"why":"The model chooses by description. With only two words, it has no reason to prefer the MCP tool over a familiar built-in one."},
+{"text":"Remove Grep from the assistant's tools.","why":"Grep is still the best choice for exact text. Removing it solves one problem and creates another."},
+{"text":"Force the MCP tool with tool_choice on every request.","why":"The assistant could then use no other tool, even when it needs to read or edit a file."},
+{"text":"Rename the tool to \"best_search\" so that it is preferred.","why":"The name praises the tool but does not explain what it does or when it fits."}]},
+{"id":"a-dev-13","domain":"tools","text":"The assistant needs access to Jira for standard tasks: read, create and update tickets. It also needs access to your in-house deployment approval process. What is a sensible plan for MCP servers?","options":[
+{"text":"Build both servers yourself so that the team controls all of the code.","why":"Building a standard Jira integration again costs time and maintenance and brings little benefit."},
+{"text":"Build one server that combines Jira and the approval process.","why":"This mixes a standard integration with a special one, and you would have to maintain both."},
+{"text":"Look for community servers for both and drop whatever is not available.","why":"No public server can know your in-house process, so an important requirement would be dropped."},
+{"text":"Use an existing server for Jira and build one for the approval process.","correct":true,"why":"Standard integrations already exist and are maintained by others. Custom work is worth it only for workflows that are specific to your team."}]},
+{"id":"a-dev-14","domain":"claude-code","text":"An engineer says that Claude Code follows the project conventions in some sessions but not in others. You suspect that different instruction files are being loaded. According to the exam guide, how do you check this?","options":[
+{"text":"Ask Claude to repeat all the conventions it knows and compare the lists.","why":"The answer is generated text and may be incomplete. It does not show which files were loaded."},
+{"text":"Run /memory in a session to see which memory files are loaded.","correct":true,"why":"/memory shows the instruction files that are in use, which makes a missing or unexpected file easy to spot. The current docs recommend /context for this check, but the exam guide uses /memory."},
+{"text":"Reinstall Claude Code on the engineer's machine.","why":"This does not show which files are loaded, and it would not change the project's configuration."},
+{"text":"Copy all the conventions into the first message of each session.","why":"This avoids the problem without finding the cause, and it depends on people remembering to do it."}]},
+{"id":"a-dev-15","domain":"claude-code","text":"The team shares a skill named review in the project. You want a stricter version for yourself, without changing it for the others and while keeping the team version available. What should you do?","options":[
+{"text":"Edit the skill in the project and do not commit the change.","why":"The uncommitted change causes conflicts with updates, can be committed by accident, and hides the team version from you."},
+{"text":"Add your stricter rules to the project's CLAUDE.md.","why":"The file is shared, so your personal preference would apply to everyone."},
+{"text":"Create a skill with a different name in ~/.claude/skills/.","correct":true,"why":"A personal skill is visible only to you, and a different name keeps it from clashing with the team's skill."},
+{"text":"Create a branch that contains your version and work only there.","why":"Your personal version would have to be carried through every branch and could be merged by accident."}]}
+]

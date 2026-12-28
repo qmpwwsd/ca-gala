@@ -1,0 +1,54 @@
+[
+{"id":"d-prm-01","text":"An agent has been working for hours. Its context is mainly filled with old tool outputs that have already been used. The decisions made along the way are still important. Which measure fits best?","options":[
+{"text":"Start a new session with only the original task","why":"This would lose the decisions that are still needed."},
+{"text":"Remove or shorten the old tool outputs and keep the decisions","correct":true,"why":"Pruning targets what fills the context without having further value, and leaves the important history."},
+{"text":"Repeat the system prompt after each tool call","why":"This adds more tokens to a context that is already too full."},
+{"text":"Raise max_tokens so that more fits into the context","why":"max_tokens limits the output of one response. It does not enlarge the context window."}]},
+{"id":"d-prm-02","text":"When is a fresh session a better choice than compacting the current one?","options":[
+{"text":"When the current task is half finished and depends on earlier decisions","why":"Here the history matters, so compacting is the better choice."},
+{"text":"When the last answer was a little shorter than usual","why":"The length of a single answer is not a sign of a damaged context."},
+{"text":"When a tool call failed once and was repeated successfully","why":"This is a normal event and no reason to give up the context."},
+{"text":"When the next task is unrelated to what has been discussed","correct":true,"why":"The old context has no value for the new task and only distracts. A summary of it would be unnecessary weight too."}]},
+{"id":"d-prm-03","text":"A prompt says \"Keep it short.\" The answers have between one sentence and three paragraphs. The interface has room for two sentences. Which change is best?","options":[
+{"text":"Write \"Answer in at most two sentences\" and test it on typical questions","correct":true,"why":"A measurable instruction removes the room for interpretation. The test shows whether it holds for real questions."},
+{"text":"Write \"Keep it VERY short!!!\" to make the instruction stronger","why":"Emphasis does not define what \"short\" means."},
+{"text":"Set max_tokens to 40 so that longer answers are impossible","why":"This cuts answers off in the middle of a sentence. It does not make the model plan a short answer."},
+{"text":"Cut the answer off after two sentences in the interface","why":"Important information may come later in the text and would be lost."}]},
+{"id":"d-prm-04","text":"Your application has permanent rules (role, tone, limits) and changing content (the question and a customer e-mail). How should you divide them?","options":[
+{"text":"Everything in the system prompt, so that Claude takes it all seriously","why":"Untrusted e-mail text would then stand in the place for your instructions, and the cached prefix would change with each request."},
+{"text":"Everything in one user message, with the rules at the end","why":"The rules would be mixed with untrusted content and would be harder to tell apart."},
+{"text":"Rules in the system prompt, changing content in the messages, clearly marked","correct":true,"why":"This separates your instructions from data, and the stable part can be cached."},
+{"text":"The e-mail in the system prompt and the rules in the user message","why":"This is the wrong way round. Foreign content would get the place meant for your instructions."}]},
+{"id":"d-prm-05","text":"A classifier works with instructions alone, except for messages that contain both a complaint and an order. There the results vary. What is the most targeted improvement?","options":[
+{"text":"Add 50 examples of simple complaints and simple orders","why":"The simple cases already work. The examples would add cost without touching the problem."},
+{"text":"Add a few examples of mixed messages with the desired label","correct":true,"why":"Examples help most where the instruction leaves room. Here that is exactly the mixed case."},
+{"text":"Remove the instructions and let the model decide freely","why":"This would put the cases that work at risk as well."},
+{"text":"Ask the model to be more consistent with mixed messages","why":"The model does not know which of the two labels you want."}]},
+{"id":"d-prm-06","text":"Your application needs an object with the fields category and priority. Later code uses them directly. Which TWO measures protect that code best?","options":[
+{"text":"Use structured outputs with a schema that lists the allowed values","correct":true,"why":"The schema constrains the structure and the values, so the code does not have to guess."},
+{"text":"Ask in the prompt for \"JSON only, please\"","why":"A request improves the odds but guarantees neither valid JSON nor allowed values."},
+{"text":"Search the answer for the first word that looks like a category","why":"This may match the wrong word and hides problems instead of reporting them."},
+{"text":"Validate the parsed object and handle failures before you use it","correct":true,"why":"A refusal or a cut-off response can still occur, and valid structure does not mean sensible content."},
+{"text":"Replace every unreadable answer with the category \"other\" without a log entry","why":"Errors would become invisible and would distort your data."}]},
+{"id":"d-prm-07","text":"An older service gets free text that usually contains a JSON object, sometimes with a sentence before it. You cannot change the prompt at the moment. How should the code read the object?","options":[
+{"text":"Delete the first line of each answer and parse the rest","why":"This breaks answers that begin directly with the JSON object."},
+{"text":"Run the text as program code so that the object is created automatically","why":"Executing model output is a serious security risk."},
+{"text":"Extract the object, parse it with error handling, and validate the result","correct":true,"why":"Defensive parsing accepts small variations but passes only checked data on. Failures are handled deliberately."},
+{"text":"Assume valid JSON, because the model usually follows the format","why":"\"Usually\" means that the exception will reach the later code at some point."}]},
+{"id":"d-prm-08","text":"An assistant answers questions about 12 short policy documents, about 15,000 tokens in total. They rarely change. How should you provide them?","options":[
+{"text":"Put all of them in the context and cache them","correct":true,"why":"The set is small and stable. The model sees everything, no retrieval step can miss a passage, and caching keeps the cost low."},
+{"text":"Build a search system that passes three passages per question","why":"This adds a system to maintain and a source of errors, without any need at this size."},
+{"text":"Summarise the documents in 500 tokens and use only the summary","why":"The exact wording is lost, but policies depend on it."},
+{"text":"Leave them out, because the model knows typical company policies","why":"The model does not know your policies and would guess."}]},
+{"id":"d-prm-09","text":"Which TWO instructions help most to keep an assistant's answers grounded in the documents supplied?","options":[
+{"text":"\"You are the world's best expert on this topic.\"","why":"This encourages answers from general knowledge rather than from the documents."},
+{"text":"\"If the documents do not contain the answer, reply: not found.\"","correct":true,"why":"The model gets a permitted way out and does not need to fill the gap with an invention."},
+{"text":"\"Always give a complete answer, even if information is missing.\"","why":"This practically asks for invented content."},
+{"text":"\"Answer in a friendly and confident tone.\"","why":"Tone has no influence on whether a statement is supported."},
+{"text":"\"Support each statement with a quote from the documents.\"","correct":true,"why":"Quotes tie each statement to a passage and make it possible to check it."}]},
+{"id":"d-prm-10","text":"You want each statement in an answer to point to the exact place in a PDF. You also want the whole answer as an object that follows a JSON schema through structured outputs. The request returns a 400 error. Why?","options":[
+{"text":"PDF files can only be cited after they have been converted to images","why":"It is the reverse: scanned images have no text that could be cited."},
+{"text":"Citations and structured outputs cannot be used in the same request","correct":true,"why":"The two features are incompatible. You could use two steps: first an answer with citations, then a conversion into the schema."},
+{"text":"Citations work only if the answer has fewer than 100 words","why":"There is no such limit on the length of the answer."},
+{"text":"The schema needs a field named citations with the page numbers","why":"An additional field does not remove the conflict between the two features."}]}
+]

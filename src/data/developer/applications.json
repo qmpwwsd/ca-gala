@@ -1,0 +1,73 @@
+[
+{"id":"d-app-01","text":"Your code receives a response with stop_reason \"max_tokens\". The answer ends in the middle of a sentence, but the application shows it as complete. What should the code do?","options":[
+{"text":"Treat it as an API error and send the identical request again","why":"This is a normal response, not an error. The same request would probably be cut off at the same point."},
+{"text":"Add a full stop and show the text, because the model decided to stop there","why":"The model did not finish. It was cut off by your limit."},
+{"text":"Recognise the cut-off and continue the answer or raise the limit","correct":true,"why":"max_tokens means that the output limit was reached. The application must handle this case instead of presenting the text as complete."},
+{"text":"Reduce the input, because the prompt was too long for the model","why":"The value refers to the limit for output tokens, not to the length of the input."}]},
+{"id":"d-app-02","text":"A response contains two tool_use blocks. Your code runs both tools. How must it return the results?","options":[
+{"text":"Two user messages, one for each result, in the order in which the tools finished","why":"The results belong together. Separate messages also teach Claude to avoid parallel calls."},
+{"text":"One user message with two tool_result blocks, each with its tool_use_id","correct":true,"why":"All results go into the next user message, and the ID connects each result to its call."},
+{"text":"One assistant message with a text that summarises both results","why":"Tool results are sent in a user message as tool_result blocks. An assistant text does not answer the calls."},
+{"text":"Only the more important result, because Claude can ask again for the other one","why":"Each tool_use block needs a result. The request is invalid if one is missing."}]},
+{"id":"d-app-03","text":"You stream a response that contains a tool call. The code runs JSON.parse on each input_json_delta and crashes. What is the correct approach?","options":[
+{"text":"Collect the fragments and parse them after content_block_stop","correct":true,"why":"Each delta holds only a piece of the JSON text. It is complete when the content block ends."},
+{"text":"Catch the exception and ignore the fragments that cannot be parsed","why":"Nearly all fragments are incomplete on their own, so the tool input would be lost."},
+{"text":"Parse only the first fragment, because it contains the required fields","why":"The first fragment is just the beginning of the text and usually not valid JSON."},
+{"text":"Switch off tools when streaming, because the two cannot be combined","why":"Streaming and tools work together. Only the parsing is wrong."}]},
+{"id":"d-app-04","text":"A stream starts with HTTP 200. After some text, an event of type error with overloaded_error arrives. Your monitoring counts the request as successful. What is the right conclusion?","options":[
+{"text":"The answer is complete, because the HTTP status is decided at the end","why":"The status is sent at the beginning, before the answer has been generated."},
+{"text":"The event can be ignored, because unknown events must be tolerated","why":"Unknown event types should be tolerated, but error is a known type with a clear meaning."},
+{"text":"The API key is wrong, so the stream was closed early","why":"An authentication problem gives a 401 before any stream starts."},
+{"text":"Errors can occur after a 200, so the code must handle error events in the stream","correct":true,"why":"The status only says that the stream started. The answer is complete when the stream ends normally with message_stop."}]},
+{"id":"d-app-05","text":"Which TWO API errors should a client retry with increasing waiting times?","options":[
+{"text":"400 invalid_request_error","why":"The request itself is wrong. It will fail again until it is changed."},
+{"text":"429 rate_limit_error (too many requests per minute)","correct":true,"why":"The limit is temporary. Wait, and respect the retry-after header if it is present."},
+{"text":"401 authentication_error","why":"The key is missing or invalid. Waiting does not repair it."},
+{"text":"529 overloaded_error","correct":true,"why":"The API is temporarily overloaded. A later attempt can succeed."},
+{"text":"413 request_too_large","why":"The request is still too large at the next attempt. It must be made smaller."}]},
+{"id":"d-app-06","text":"A service wraps the Anthropic SDK in its own retry loop with five attempts. During an overload, the logs show about three times as many calls as expected. Why?","options":[
+{"text":"The API repeats failed requests by itself and bills each repetition","why":"The API does not repeat requests on its own. The additional calls come from the client."},
+{"text":"The SDK already retries by itself, so the two retry layers multiply","correct":true,"why":"By default the SDK retries such errors twice, so each of your attempts can cause up to three calls. Use one layer and switch the other off."},
+{"text":"Each streaming event is counted as a separate call in the logs","why":"Events belong to one call. They do not multiply the number of requests."},
+{"text":"An overload error makes the SDK switch to three different models","why":"The SDK does not change the model on its own."}]},
+{"id":"d-app-07","text":"A user may upload text files, PDF files and Word files (.docx). The code sends each one with a document block through the Files API. Word files fail with a 400 error. What is the right fix?","options":[
+{"text":"Retry the request with a longer timeout, because Word files need more time","why":"A 400 means that the request is invalid. Time does not change that."},
+{"text":"Send the Word file in an image block, because it contains a layout","why":"An image block accepts image formats. A .docx file is not an image."},
+{"text":"Rename the file to .pdf before the upload so that it is accepted","why":"The content is still a Word file. A new name does not convert it."},
+{"text":"Convert Word files to plain text or PDF before you send them","correct":true,"why":"Document blocks support PDF and plain text. Plain text is usually enough; PDF is better when the file contains images."}]},
+{"id":"d-app-08","text":"Each night you classify 40,000 archived tickets. Each ticket is independent, and the results are needed within 36 hours. What is the most suitable way to do this?","options":[
+{"text":"Send them through the Message Batches API with a custom_id for each ticket","correct":true,"why":"The work can wait, the requests are independent, and batches cost half as much. The custom_id matches results that come back in any order."},
+{"text":"Send them as streaming requests so that the first words arrive faster","why":"Nobody is waiting for the first words at night. Streaming does not lower the price."},
+{"text":"Put all the tickets into one request so that only one call is needed","why":"The input and output would exceed any reasonable limit, and one error would affect all tickets."},
+{"text":"Send them through the Batches API and rely on the order of the results","why":"The batch is right, but the order of results is not guaranteed. Without the ID, they could be assigned to the wrong ticket."}]},
+{"id":"d-app-09","text":"You use structured outputs with a JSON schema. The code parses each response directly. Occasionally the parser fails. What should the code check first?","options":[
+{"text":"Whether the schema contains a description for each field","why":"Descriptions can improve the content but do not explain invalid JSON."},
+{"text":"Whether stop_reason is refusal or max_tokens","correct":true,"why":"In these cases the output may not match the schema: a refusal replaces the content, and a limit can cut the JSON short."},
+{"text":"Whether the response contains comments that must be removed with a regular expression","why":"Structured outputs do not add comments. A repair by pattern would only hide the real reason."},
+{"text":"Whether the same request succeeds on a different day","why":"This may give another result but does not show why the response was unusable."}]},
+{"id":"d-app-10","text":"You moved a prompt from the Claude chat application to the Messages API. In the chat application, Claude knew today's date and could search the web. Through the API it does neither. Why?","options":[
+{"text":"The API uses older versions of the models than the chat application","why":"The difference is not the version of the model but what surrounds it."},
+{"text":"The API key lacks a permission for dates and searches","why":"There is no such permission. The information was simply not sent."},
+{"text":"The application adds its own system prompt and tools; the API only has what you send","correct":true,"why":"Each surface has its own context. In your own application you must provide the date, the instructions and the tools yourself."},
+{"text":"The API needs a few requests before it learns how you work","why":"The Messages API is stateless and does not learn from earlier requests."}]},
+{"id":"d-app-11","text":"A clinic builds a chat for patients. The backend sends Claude the complete patient record with every question, although most questions concern opening hours. What should you change first?","options":[
+{"text":"Ask Claude in the system prompt not to mention medical data","why":"The data would still leave the backend for no reason, and an instruction is not a guarantee."},
+{"text":"Encrypt the record before it goes into the prompt","why":"Claude could not use encrypted content. The transport is already encrypted anyway."},
+{"text":"Move the record from the user message to the system prompt","why":"The same data would cross the boundary, only in a different place."},
+{"text":"Send only the fields that the question needs, and nothing by default","correct":true,"why":"What crosses the application boundary should be decided by need. Data that is not sent cannot be disclosed."}]},
+{"id":"d-app-12","text":"A model change must first be tested in staging. Production must stay unchanged until the tests have passed. Which configuration supports this?","options":[
+{"text":"An explicit model ID in the configuration of each environment","correct":true,"why":"A model ID is a fixed version. Separate settings let staging move first while production stays on the tested version."},
+{"text":"One shared constant in the code that both environments read","why":"Both environments would change at the same moment, so nothing could be tested first."},
+{"text":"A setting that always selects the newest model available","why":"Production would change its behaviour without any test."},
+{"text":"A sentence in the prompt that tells Claude which version to be","why":"The model is chosen by the model field of the request. The prompt has no influence on it."}]},
+{"id":"d-app-13","text":"After a small change to a prompt in production, the quality drops. Nobody can say what the prompt looked like before. Which practice would have prevented this?","options":[
+{"text":"Let only the most experienced developer edit prompts in production","why":"This reduces the number of changes, but the earlier version would still be unknown."},
+{"text":"Write prompts in a neutral style so that small changes have no effect","why":"Small changes can always have an effect. Style does not replace a history."},
+{"text":"Keep prompts in version control and run evaluations before each release","correct":true,"why":"Versioning makes changes visible and reversible. Evaluations show a drop before users notice it."},
+{"text":"Ask Claude to remember the previous prompt and restore it on request","why":"The API keeps no memory of earlier prompts."}]},
+{"id":"d-app-14","text":"With thinking enabled, your tool loop works for the first call. The second request returns a 400 error, because the code shortens the text inside the thinking blocks to save tokens. What is the correct handling?","options":[
+{"text":"Switch thinking off, because it cannot be used together with tools","why":"Thinking and tools can be combined. The history just has to stay intact."},
+{"text":"Pass the assistant message back unmodified, including its thinking blocks","correct":true,"why":"During tool use, the thinking blocks belong to the assistant turn and must be returned exactly as received."},
+{"text":"Replace each thinking block with a short summary in your own words","why":"Modified blocks are not valid. They must not be edited."},
+{"text":"Move the thinking blocks into the next user message","why":"They are part of the assistant turn and do not belong in a user message."}]}
+]
