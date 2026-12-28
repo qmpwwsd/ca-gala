@@ -1,0 +1,615 @@
+[
+  {
+    "id": "s-wfl-01",
+    "text": "A director writes to an analyst: \"Please find out if we should open an office in Leeds. Use Claude to be quick.\" The analyst knows the budget but not what would make the director say yes or no. What should the first step of the workflow be?",
+    "options": [
+      {
+        "text": "Agree with the director on the criteria for the decision, and then plan the research.",
+        "correct": true,
+        "why": "Requirements come before research. Clear criteria tell the analyst and Claude which facts are needed for the decision."
+      },
+      {
+        "text": "Collect all internal data on the existing offices.",
+        "why": "Internal data may be useful later. Without criteria, nobody knows which part of it matters."
+      },
+      {
+        "text": "Start a broad research task on Leeds, because the results will show which questions are important.",
+        "why": "Research without criteria brings back a lot of general material. It cannot show what matters to this director."
+      },
+      {
+        "text": "Ask Claude to write the final recommendation first, and then collect the facts that support it.",
+        "why": "This looks for support for a guess. Facts against the idea could be ignored."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-02",
+    "text": "A marketing team used Claude for two studies. Published reports say that customers prefer online advice. The team's own sales data show that customers who get advice in the shop buy more. Claude's draft plan mentions only the published reports. How should the synthesis handle this?",
+    "options": [
+      {
+        "text": "Show both findings, explain why they may differ, and suggest a small test.",
+        "correct": true,
+        "why": "A good synthesis makes conflicts visible. \"Prefer\" and \"buy more\" are different things, and a test can clarify what to do."
+      },
+      {
+        "text": "Ask Claude to find a middle position between both findings and to present it as the result.",
+        "why": "A middle position has no evidence of its own. It hides the conflict from the people who decide."
+      },
+      {
+        "text": "Keep the draft, because published reports cover more people than the data of a single company.",
+        "why": "Size is not the only point. The company's own data are directly relevant and must not disappear."
+      },
+      {
+        "text": "Use only the company's data about its real customers.",
+        "why": "This makes the opposite mistake. The reports could show a trend that the shops do not see yet."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-03",
+    "text": "A health and safety officer asked Claude to turn an analysis of accidents into an action plan. The draft says: \"Improve awareness. Strengthen communication. Review processes regularly.\" The analysis itself is good: most accidents happen at one loading door in the evening. What should the next request to Claude ask for?",
+    "options": [
+      {
+        "text": "More actions on awareness and communication, so that all possible causes of accidents are covered.",
+        "why": "More general points do not help. The analysis already shows where and when the problem happens."
+      },
+      {
+        "text": "Actions based on the findings, each with an owner, a date and a measure of success.",
+        "correct": true,
+        "why": "A plan can be carried out only when it is specific. The link to the finding leads to action at the loading door."
+      },
+      {
+        "text": "A new analysis of accidents in other companies, so that the plan is based on more data.",
+        "why": "The existing analysis is good and points to a clear cause. The gap is between the finding and the action."
+      },
+      {
+        "text": "A shorter version of the three actions that is easy to remember.",
+        "why": "The actions are already short. They are weak because nobody knows who does what and when."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-04",
+    "text": "A consultant uses Claude in three stages: research with sources, a summary of the findings, and a final report. In the final report, nobody can say which source a statement comes from. The research stage had listed them all. How should the workflow be changed?",
+    "options": [
+      {
+        "text": "Add a list of all sources at the end of the final report, in alphabetical order.",
+        "why": "A list shows what was read. It does not show which source supports which statement."
+      },
+      {
+        "text": "Ask Claude to add suitable sources to each statement after the final report has been written.",
+        "why": "Sources added later may fit the topic but not the claim. This invites wrong or invented references."
+      },
+      {
+        "text": "Give the final report to a colleague who knows the topic, so that she can guess the sources.",
+        "why": "Guessing takes expert time and leaves doubts. The information already existed in stage one."
+      },
+      {
+        "text": "Keep each finding together with its source in every stage, including the summary.",
+        "correct": true,
+        "why": "The link was lost in the middle stage. If source and finding travel together, each statement stays checkable."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-05",
+    "text": "An HR analyst wants Claude to analyse absence data for the last year. The export comes from two systems that were joined in June. She has not looked at the file yet. She plans to ask at once: \"Which department has the most absences?\" What should the workflow do first?",
+    "options": [
+      {
+        "text": "Ask Claude to delete all rows that look unusual, so that the analysis starts with clean data.",
+        "why": "Unusual rows can be real and important. They should be examined before anyone removes them."
+      },
+      {
+        "text": "Ask Claude to check the file for duplicates, missing months and different department names.",
+        "correct": true,
+        "why": "Two joined systems often record the same thing in different ways. Data checks come before conclusions."
+      },
+      {
+        "text": "Ask the question at once, because calculation with code always gives the correct result.",
+        "why": "Code calculates exactly what is in the file. If the file contains duplicates, the exact result is still wrong."
+      },
+      {
+        "text": "Use only the data since June, because the newer system is probably the better one.",
+        "why": "This removes half of the year on the basis of a guess. The question is about the last year."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-06",
+    "text": "A consultancy is halfway through a market study with Claude. The requirements are agreed, the research is done, and the analysis has started. Now the client changes the target group from families to students. The country and the product stay the same. What is the best way to continue?",
+    "options": [
+      {
+        "text": "Update the requirements, and repeat only the work that depends on the target group.",
+        "correct": true,
+        "why": "Research on the country and the product is still valid. The change should go through each stage that it affects."
+      },
+      {
+        "text": "Start the whole study again, because results from before the change of target group cannot be used any more.",
+        "why": "Much of the work is still correct. A full restart wastes time that the client has paid for."
+      },
+      {
+        "text": "Ask Claude to replace the word \"families\" with \"students\" in the research and the analysis.",
+        "why": "The findings were made for families. New words on old findings would create false statements about students."
+      },
+      {
+        "text": "Finish the study for families, and add a paragraph on students.",
+        "why": "The client now needs a decision about students. One extra paragraph does not answer the new question."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-07",
+    "text": "A planning officer has a draft plan for a new bus route. Claude helped with the research, the passenger analysis and the text. Before she passes it to the city council, she wants to be sure that the plan rests on solid ground. Which final checks serve this goal?",
+    "options": [
+      {
+        "text": "Remove all numbers that are uncertain, so that the council does not ask about them.",
+        "why": "Hiding uncertainty takes away information the council needs. It should be shown and explained."
+      },
+      {
+        "text": "Compare the length of the plan with that of earlier plans that the council accepted.",
+        "why": "Length says nothing about the quality of the evidence. A plan of the usual length can still be wrong."
+      },
+      {
+        "text": "Follow each recommendation back to the finding and the source behind it.",
+        "correct": true,
+        "why": "This shows whether the plan follows from evidence. Recommendations without support become visible."
+      },
+      {
+        "text": "Ask Claude to make the language more confident, so that the council trusts the plan.",
+        "why": "Confident language can hide weak points. It adds no support to the plan."
+      },
+      {
+        "text": "List the assumptions in the plan, and name those that would change the result if they were wrong.",
+        "correct": true,
+        "why": "Each plan contains assumptions. The council can judge the risk only if it knows the important ones."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-08",
+    "text": "A funeral company wants to use Claude to save time. Its workflow includes booking rooms, preparing standard forms, ordering flowers, and the first conversation with a family after a death. Staff ask which step should stay fully with people. Which one is it, and why?",
+    "options": [
+      {
+        "text": "Preparing the forms, because official documents should never be drafted with the help of AI.",
+        "why": "Claude can prepare standard forms from given data. A person can then check and sign them."
+      },
+      {
+        "text": "Booking the rooms, because two bookings at the same time would be difficult to explain.",
+        "why": "This is a clear rule-based task. A calendar check can prevent double bookings."
+      },
+      {
+        "text": "The first conversation with the family, because it needs empathy and cannot be repeated if it goes wrong.",
+        "correct": true,
+        "why": "People in grief need human care and judgment. The step has high stakes and no second chance."
+      },
+      {
+        "text": "Ordering flowers, because a wrong order would cost money and the supplier may not take it back.",
+        "why": "A person can check an order before it goes out. The step itself needs little empathy."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-09",
+    "text": "A charity collects ideas from staff in an online form. An assistant spends two hours each week giving every idea a topic label. The labels are used only to sort an internal list, and anyone can change a label at any time. How should this step be assigned?",
+    "options": [
+      {
+        "text": "Human-reviewed, with a check of every single label.",
+        "why": "Checking every label would take nearly as long as labelling. The small risk does not justify this."
+      },
+      {
+        "text": "Human-retained, until a test over a full year shows that Claude makes no mistakes at all.",
+        "why": "This asks for perfection where a wrong label does almost no harm. The time saving would be lost for a year."
+      },
+      {
+        "text": "Human-retained, because only an employee can really understand what a colleague wants to say.",
+        "why": "The ideas are written in plain text, and topics are easy to recognise. Human judgment adds little here."
+      },
+      {
+        "text": "AI-executed with a look at a few labels, because errors are easy to correct.",
+        "correct": true,
+        "why": "The stakes are low, and every label can be changed. This is a good step to hand over completely."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-10",
+    "text": "A buyer answers about 40 supplier e-mails each day. Most are routine, but the replies can contain promises about orders and prices. Claude writes good drafts from the order data. A wrong promise could cost money, but it is easy to see when one reads the draft. Which setup fits best?",
+    "options": [
+      {
+        "text": "Claude writes and sends all replies, and the buyer reads a sample at the end of the week.",
+        "why": "Promises to suppliers bind the company once they are sent. A weekly sample comes too late."
+      },
+      {
+        "text": "The buyer writes all replies himself, because prices are involved.",
+        "why": "This gives up a clear time saving. The risk can be controlled by reading each draft."
+      },
+      {
+        "text": "Claude writes the drafts, and the buyer approves each one before it is sent.",
+        "correct": true,
+        "why": "The drafts save time, and mistakes are easy to spot. Approval keeps the promise and the accountability with the buyer."
+      },
+      {
+        "text": "Claude writes the drafts, and a second chat with Claude approves them before they are sent.",
+        "why": "A second chat is not an accountable person. The company would make promises that nobody has seen."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-11",
+    "text": "A housing office uses Claude to propose decisions on repair requests. An employee must approve each one. A review shows that she approves 200 proposals in ten minutes and has never changed one. Some urgent repairs were delayed. What does this show?",
+    "options": [
+      {
+        "text": "Under-delegation: the approval step should be removed.",
+        "why": "Without the step, the errors would reach tenants even faster. The review has to become real."
+      },
+      {
+        "text": "Over-delegation: approval exists on paper, but nobody really judges the cases.",
+        "correct": true,
+        "why": "Three seconds per case is not a review. The decision has moved to the AI without anyone deciding so."
+      },
+      {
+        "text": "High quality: the proposals must be very good if none of them needs to be changed.",
+        "why": "Urgent repairs were delayed, so some proposals were wrong. No changes means that errors were not noticed."
+      },
+      {
+        "text": "A lack of speed: a faster model would give the employee more time to approve the proposals.",
+        "why": "The employee does not use the time she has. The speed of the model is not the cause."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-12",
+    "text": "A communications team now drafts press texts with Claude in one hour, not in two days. Even so, texts still take a week to appear. Every text waits for approval by three managers, even short event notices that contain only date and place. What should the team redesign?",
+    "options": [
+      {
+        "text": "The approval step, by letting Claude approve all texts in place of the three managers.",
+        "why": "Press statements on sensitive topics need an accountable person. This goes from too much control to none."
+      },
+      {
+        "text": "The number of texts, by writing fewer notices so that the three managers have less to read each week.",
+        "why": "This reduces useful communication. It does not question why simple notices need three approvals."
+      },
+      {
+        "text": "The drafting step, with a better prompt that reduces the time from one hour to half an hour.",
+        "why": "Drafting is no longer the slow part. Another half hour makes no difference in a week."
+      },
+      {
+        "text": "The approval step, with one approver for simple notices and three for sensitive texts.",
+        "correct": true,
+        "why": "The waiting time is in the approvals. Control that follows the risk removes the delay where it brings no benefit."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-13",
+    "text": "A company plans to use Claude when it ends the contracts of employees. The workflow has these steps: collect dates from the files, format the letter, decide whether the contract ends, inform the employee, and sort the documents. Which steps must a person keep?",
+    "options": [
+      {
+        "text": "Deciding whether the contract ends.",
+        "correct": true,
+        "why": "The decision has a serious effect on a person's life. A responsible manager must make it and answer for it."
+      },
+      {
+        "text": "Formatting the letter in the company layout.",
+        "why": "Layout follows fixed rules and is easy to correct. It needs no special human judgment."
+      },
+      {
+        "text": "Sorting the documents by type and date.",
+        "why": "Sorting is routine and reversible. A mistake can be found and corrected."
+      },
+      {
+        "text": "Collecting the dates from the files.",
+        "why": "Claude can collect dates, and a person can compare them with the files. This is easy to check."
+      },
+      {
+        "text": "Informing the employee.",
+        "correct": true,
+        "why": "This conversation needs empathy and respect. The employee may also ask questions that only a person should answer."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-14",
+    "text": "Each Friday, a coordinator writes a status report. She opens a new chat, explains the project again, pastes the same template and types this week's numbers. The result looks different each time. Which setup would make this a repeatable workflow?",
+    "options": [
+      {
+        "text": "A Project with instructions, the template and background files, to which she adds the new numbers.",
+        "correct": true,
+        "why": "The stable parts are stored once. Only the new data change, so each report starts from the same basis."
+      },
+      {
+        "text": "A document with her best prompt, which she improves a little each week before she uses it.",
+        "why": "A saved prompt helps, but weekly changes bring weekly differences. The background would still be pasted by hand."
+      },
+      {
+        "text": "A more capable model, which will recognise that the reports should look the same.",
+        "why": "Claude starts each new chat without the earlier layout. A stronger model does not know what was used last week."
+      },
+      {
+        "text": "One chat that she continues each Friday, so that Claude can see all earlier reports.",
+        "why": "The chat grows every week, and old numbers mix with new ones. It is not a clean starting point."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-15",
+    "text": "Five coordinators prepare welcome packs for new customers with Claude. Each one has a private prompt. Customers notice that the packs differ in content and tone. The manager wants the same quality from everyone, including people who join later. What should she do?",
+    "options": [
+      {
+        "text": "Send the best prompt to everyone by e-mail, and ask them to save it.",
+        "why": "Copies soon change in five different ways. New people may never get the e-mail."
+      },
+      {
+        "text": "Ask all five to compare their packs once a month and to discuss the differences.",
+        "why": "Discussion can help, but it finds differences after customers have seen them. The setups stay different."
+      },
+      {
+        "text": "Choose the best coordinator, and let her prepare all of the packs from now on.",
+        "why": "This gives one style but creates a bottleneck. The process still depends on one person and one private prompt."
+      },
+      {
+        "text": "Create one shared Project with agreed instructions and files, and let everyone work in it.",
+        "correct": true,
+        "why": "All users work from the same configuration. New colleagues get the same starting point on their first day."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-16",
+    "text": "An analyst built a monthly reporting workflow in a shared Project. He is moving to another department, and a colleague with little Claude experience will own the workflow. The Project works well today. What does she need most from the handover?",
+    "options": [
+      {
+        "text": "A list of all chats that he has had in the Project, so that she can read how it was developed.",
+        "why": "Old chats show the history, not the current process. She would have to work out the rules by herself."
+      },
+      {
+        "text": "A short guide on the purpose, the sources to update, the checks to make and the limits.",
+        "correct": true,
+        "why": "An owner must be able to run, check and maintain the workflow. The guide passes on what the setup alone does not show."
+      },
+      {
+        "text": "The promise that he will answer questions, because the Project already contains everything she needs.",
+        "why": "She would depend on a person who has other work. Knowledge about checks and updates would stay in his head."
+      },
+      {
+        "text": "A general course on prompting, to build a better workflow.",
+        "why": "Training can help later. Now she needs to run this workflow, which already works."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-17",
+    "text": "An office team has time to turn one task into a repeatable Claude workflow this month. The candidates are: a farewell speech for a director, a weekly summary of customer feedback in a fixed form, a yearly report whose rules change each time, and a crisis message that nobody has ever needed. Which task should they choose?",
+    "options": [
+      {
+        "text": "The summary of customer feedback, because it is frequent and has the same steps each time.",
+        "correct": true,
+        "why": "A setup pays off when a task returns often in a stable form. Each week then saves time and gives a similar result."
+      },
+      {
+        "text": "The crisis message, because a mistake in a crisis would have the most serious effects.",
+        "why": "High stakes call for human judgment. Nobody knows the steps yet, so there is no stable process to repeat."
+      },
+      {
+        "text": "The farewell speech, because it needs the best writing and will be heard by many people.",
+        "why": "It happens once and is very personal. A single good chat is enough, and a setup would never be used again."
+      },
+      {
+        "text": "The yearly report, because it takes the most hours each time that it is written.",
+        "why": "It is a long task, but its rules change every year. The team would have to rebuild the setup before each use."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-18",
+    "text": "Every Monday, a support lead downloads the new tickets from the ticket system, removes columns, uploads the file and asks for a summary of the main problems. An approved connector for the ticket system exists, and she has the right to read these tickets. How can she improve the workflow?",
+    "options": [
+      {
+        "text": "Use the connector, so that Claude reads the tickets at the source.",
+        "correct": true,
+        "why": "The approved connection removes the manual steps. It also gives current data with fewer chances for mistakes."
+      },
+      {
+        "text": "Copy the most important tickets into the chat by hand, because this avoids the file.",
+        "why": "She would choose the tickets before the analysis. Patterns in the other tickets would be lost."
+      },
+      {
+        "text": "Ask a colleague to do the download, so that she can start with the analysis at once.",
+        "why": "The same manual work remains. It only moves to another person."
+      },
+      {
+        "text": "Upload the tickets only once a month.",
+        "why": "The team needs the weekly picture. Doing a manual step less often does not improve the process."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-19",
+    "text": "A museum has built a Skill that turns curator notes into labels for visitors. It worked well for the one example that was used to create it. From Monday, 12 curators will use it. What should happen before the launch?",
+    "options": [
+      {
+        "text": "A test with past notes, including unusual ones, against the approved labels.",
+        "correct": true,
+        "why": "One example shows very little. Real and unusual cases reveal weak points before 12 people depend on the Skill."
+      },
+      {
+        "text": "A second run of the Skill with the first example.",
+        "why": "This tests the same easy case. It says nothing about other types of notes."
+      },
+      {
+        "text": "A longer description in the Skill, because 12 users need more explanation than one.",
+        "why": "More text may not solve anything. Nobody knows yet where the Skill has problems."
+      },
+      {
+        "text": "An e-mail that asks the curators to report problems after they have printed the labels.",
+        "why": "Feedback is useful, but printed labels are expensive to replace. Known cases can be tested earlier."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-20",
+    "text": "An office manager built a workflow for travel requests. It works only when she runs it. The rules are explained in one of her private chats, and the form is created by a Skill that only she has. Next month, a colleague will take over. Which changes make the workflow independent of her?",
+    "options": [
+      {
+        "text": "Ask the colleague to describe the rules to Claude in her own words.",
+        "why": "She does not know all of the rules yet. A new version would probably differ from the old one."
+      },
+      {
+        "text": "Keep the Skill private, and create the forms for the colleague on request.",
+        "why": "The workflow would still depend on her. This is the problem that the handover should solve."
+      },
+      {
+        "text": "Move the rules from her private chat into the instructions of a shared Project.",
+        "correct": true,
+        "why": "The colleague cannot see the private chat. Shared instructions apply to everyone who works in the Project."
+      },
+      {
+        "text": "Share the Skill with the colleague, or have it provided to the team in the approved way.",
+        "correct": true,
+        "why": "The form step needs the same Skill. When it is shared, the colleague gets the same procedure."
+      },
+      {
+        "text": "Send the colleague a few finished travel forms as examples of good results.",
+        "why": "Examples show the result but not the rules. The colleague could not run the process with them."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-21",
+    "text": "A managing director has read about AI. She tells the project lead: \"With Claude, our customer reports will be free of errors, so we can cancel the review step.\" The pilot showed faster drafts and a few factual mistakes. What should the project lead say?",
+    "options": [
+      {
+        "text": "\"The pilot gave us faster drafts with some errors. We save time and keep the review.\"",
+        "correct": true,
+        "why": "It gives a true picture of benefit and limit. The review is the reason that the faster drafts can be used safely."
+      },
+      {
+        "text": "\"Claude is not reliable, so we should stop the project before it harms our customers.\"",
+        "why": "This understates what it can do. The pilot also showed a real benefit when people check the drafts."
+      },
+      {
+        "text": "\"That is right. After the pilot, we know the typical mistakes, so the reviews can end this month.\"",
+        "why": "Known mistakes can return, and new ones can appear. The pilot does not support a report without review."
+      },
+      {
+        "text": "\"Claude will be free of errors soon, so we can plan to cancel the review next year.\"",
+        "why": "Nobody can promise this. A plan should be based on results, not on hope."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-22",
+    "text": "A head of finance tried an AI tool once. It invented a source. Now he says: \"It is useless for our department.\" The team would like to use Claude to draft comments on monthly figures that they supply and check. Which answer is most honest and helpful?",
+    "options": [
+      {
+        "text": "\"You are right about figures. We should use Claude only for texts that contain no numbers.\"",
+        "why": "This gives up a use that can be controlled well. The team supplies the figures and checks each comment."
+      },
+      {
+        "text": "\"It was probably a bad prompt. With good prompts, Claude always tells the truth.\"",
+        "why": "Good prompts reduce errors but do not remove them. The claim would cost trust when the first error appears."
+      },
+      {
+        "text": "\"Newer tools no longer invent sources, so this problem will not happen to us.\"",
+        "why": "This promises too much. Invented details are still possible, so checks remain necessary."
+      },
+      {
+        "text": "\"Invented facts can happen. In our case, Claude works from our own figures, and we check each comment.\"",
+        "correct": true,
+        "why": "It takes his experience seriously and shows why this use is different. It also names the control that remains."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-23",
+    "text": "A shop owner wants Claude to answer the staff question \"How many blue jackets do we have in stock now?\" He thinks that Claude knows this, because it \"knows everything\". The stock system is not connected to Claude, and no file is supplied. What should a consultant explain?",
+    "options": [
+      {
+        "text": "Claude can estimate the number from typical sales of jackets, which is close enough for a small shop.",
+        "why": "Staff would tell customers an invented number. A guess is worse than a look at the stock system."
+      },
+      {
+        "text": "Claude does not see the stock system. It can answer only if it gets current data from it.",
+        "correct": true,
+        "why": "General ability is not access to private, current data. The owner can now decide about a connection or an export."
+      },
+      {
+        "text": "Claude will learn the number over time if staff ask the question often enough.",
+        "why": "Questions do not contain the stock level. Asking often does not give Claude access to the system."
+      },
+      {
+        "text": "Claude can find the number with a web search, because the shop has products on its website.",
+        "why": "Nothing says that the website shows the current stock. The reliable number is in the stock system."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-24",
+    "text": "In a pilot, a team used Claude to draft 12 project updates. Writing time fell by about 60%, but checking took longer than before. The board asks what the whole company of 900 people can expect. How should the team present the result?",
+    "options": [
+      {
+        "text": "As a saving of 60% for all 900 employees, because the drafts showed a clear reduction in time.",
+        "why": "One type of text from one team does not represent all work. The extra checking time is also missing."
+      },
+      {
+        "text": "As a failure, because the checking time went up.",
+        "why": "The total effect may still be positive. A small sample is a reason for care, not proof of failure."
+      },
+      {
+        "text": "As a clear success, but without any numbers, because the board could misunderstand figures from a small pilot.",
+        "why": "The board needs numbers to decide. The team should explain their limits and not hide them."
+      },
+      {
+        "text": "As a promising small sample, with the checking time and a plan for a larger test.",
+        "correct": true,
+        "why": "Twelve updates from one team are a start. The board needs the net effect, the limits and the next step."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-25",
+    "text": "A care home wants to use Claude to draft weekly letters to families from staff notes. The head nurse, who has never used AI, asks: \"And who is responsible if a letter is wrong?\" Which answer explains the oversight best?",
+    "options": [
+      {
+        "text": "\"The software company is responsible, because its product writes the letters.\"",
+        "why": "The care home sends the letters to families. It cannot pass this duty to a software product."
+      },
+      {
+        "text": "\"Nobody can be fully responsible, because AI can always make mistakes.\"",
+        "why": "Possible mistakes are the reason for a clear owner. This answer would leave families without a responsible person."
+      },
+      {
+        "text": "\"A nurse who knows the resident reads and approves each letter. We stay responsible for what we send.\"",
+        "correct": true,
+        "why": "It names the person, the moment of control and the accountability. No technical knowledge is needed to understand it."
+      },
+      {
+        "text": "\"Claude checks each letter twice, so wrong letters are very unlikely.\"",
+        "why": "This describes a tool that checks itself. It does not say who is responsible."
+      }
+    ]
+  },
+  {
+    "id": "s-wfl-26",
+    "text": "A department head wants Claude to create the weekly safety message. She expects exactly the same wording for the fixed safety rules each week, with a new short introduction. In tests, the wording of the rules changed slightly each time. What should the team tell her?",
+    "options": [
+      {
+        "text": "\"Claude cannot help with the safety message, because it never gives the same text twice.\"",
+        "why": "The introduction is new each week and suits Claude well. Only the fixed part needs another solution."
+      },
+      {
+        "text": "\"Small changes do not matter, because the meaning of the rules is always the same.\"",
+        "why": "She asked for exact wording, and safety rules can depend on single words. Her requirement should be respected."
+      },
+      {
+        "text": "\"Claude may vary its wording, so the rules stay as fixed text, and Claude writes only the introduction.\"",
+        "correct": true,
+        "why": "It explains the limit in simple words and designs around it. Text that must not change should not be written anew."
+      },
+      {
+        "text": "\"Claude will use the same words after a few weeks, when it has seen the rules often enough.\"",
+        "why": "Repetition in separate chats does not guarantee identical wording. The promise has no basis."
+      }
+    ]
+  }
+]

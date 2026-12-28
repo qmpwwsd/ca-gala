@@ -1,16 +1,11 @@
-import s1 from './architect/support.json'
-import s2 from './architect/codegen.json'
-import s3 from './architect/research.json'
-import s4 from './architect/productivity.json'
-import s5 from './architect/ci.json'
-import s6 from './architect/extraction.json'
-
-const inScenario = (scenario, questions) => questions.map((question) => ({ ...question, scenario }))
+import { loadQuestions } from './load.js'
 
 export default {
   id: 'architect',
   code: 'CCAR-F',
   title: 'Architect Foundations',
+  guide:
+    'https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+(v1.2).pdf',
   minutes: 120,
   mockSize: 60,
   scenariosPerMock: 4,
@@ -47,12 +42,5 @@ export default {
       text: 'You are building a system that extracts data from unstructured documents with Claude, validates it against JSON schemas and passes it to downstream systems. Accuracy and safe handling of edge cases matter most.',
     },
   },
-  questions: [
-    ...inScenario('support', s1),
-    ...inScenario('codegen', s2),
-    ...inScenario('research', s3),
-    ...inScenario('productivity', s4),
-    ...inScenario('ci', s5),
-    ...inScenario('extraction', s6),
-  ],
+  questions: loadQuestions(import.meta.glob('./architect/*.json', { eager: true, import: 'default' }), 'scenario'),
 }

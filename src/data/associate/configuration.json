@@ -1,0 +1,472 @@
+[
+  {
+    "id": "s-cfg-01",
+    "text": "A software company sets up a Project for customer quotes. It has three requirements: every answer must use formal English; answers must rely on an 80-page product manual; and each quote must be built with the same tested ten-step procedure, which other Projects also need. Where does each requirement belong?",
+    "options": [
+      {
+        "text": "All three in the knowledge, as separate files with clear names.",
+        "why": "Knowledge is good for reference material. A rule for every answer works better as an instruction."
+      },
+      {
+        "text": "All three in the Project instructions, because Claude reads them in every chat and cannot miss anything.",
+        "why": "An 80-page manual would bury the rules, and the procedure would have to be copied into every other Project."
+      },
+      {
+        "text": "Formal English in the instructions, the manual in the knowledge, the procedure in a Skill.",
+        "correct": true,
+        "why": "Lasting behaviour, reference material and a reusable procedure each have a suitable place. The Skill also serves the other Projects."
+      },
+      {
+        "text": "Formal English in a Skill, the manual in the instructions, the procedure in the memory.",
+        "why": "Tone applies to every answer, so it belongs in the instructions. Memory is not a controlled place for a company procedure."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-02",
+    "text": "An agency works for two hotel chains that compete with each other. One Project contains the files, instructions and chats for both. Sometimes a draft for one client uses offers from the other. The team wants to prevent this. What is the most reliable step?",
+    "options": [
+      {
+        "text": "Add the instruction \"Never mix the two clients\" at the top of the Project instructions.",
+        "why": "This helps a little, but both sets of files are still searched together. A clear separation removes the source of the mix-up."
+      },
+      {
+        "text": "Create one Project for each client, with only that client's files and instructions.",
+        "correct": true,
+        "why": "Separate Projects keep knowledge, instructions and Project memory apart. A draft can then use only the right client's context."
+      },
+      {
+        "text": "Put the client's name at the start of each file name, and leave the files in one Project.",
+        "why": "Good names help Claude to choose files. They do not keep instructions, chats and memory apart."
+      },
+      {
+        "text": "Delete the older files of both clients, so that the Project contains less text.",
+        "why": "Fewer files may reduce noise, but current offers from both clients would still be side by side."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-03",
+    "text": "A consultant has one Project for each client. Even so, a report for a bank mentions details of a food company. The files and instructions of the bank Project are clean. The details come from what Claude remembers from her general chats outside the Projects. What should she change?",
+    "options": [
+      {
+        "text": "Upload the bank's files again, so that they are newer than the details of the food company.",
+        "why": "The files are not the source of the problem. New copies would leave the general memory in use."
+      },
+      {
+        "text": "Move the food company's Project to an archive, because its chats influence the bank Project.",
+        "why": "The details come from general chats, not from another Project. Moving that Project would change nothing."
+      },
+      {
+        "text": "Rewrite the bank's instructions and describe the bank and its services in more detail.",
+        "why": "More detail about the bank does not remove the other client's facts from the context."
+      },
+      {
+        "text": "Set the bank Project so that it does not use her general account memory.",
+        "correct": true,
+        "why": "The files and instructions are clean, so memory is the responsible layer. A Project's memory can be kept separate from the memory of other chats."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-04",
+    "text": "A returns team has a Project. The instructions say that customers have 30 days to return a product. The policy file in the knowledge says 14 days, which is correct since January. Claude's answers change between the two. What is the best lasting solution?",
+    "options": [
+      {
+        "text": "Remove the number from the instructions, and tell Claude to take return rules from the policy file.",
+        "correct": true,
+        "why": "The rule then has one source that can be kept current. The instructions describe behaviour, and the file holds the fact."
+      },
+      {
+        "text": "Write \"14 days\" in the instructions as well, so that both places now say the same.",
+        "why": "This works today. At the next change, somebody must again remember to update two places."
+      },
+      {
+        "text": "Ask staff to check the return period on the intranet each time they use the Project.",
+        "why": "This gives a configuration error to the users. The Project would stay unreliable."
+      },
+      {
+        "text": "Tell Claude to use the longer period when two sources do not agree.",
+        "why": "Customers would get a promise that is no longer valid. The conflict should be removed and not decided by a fixed guess."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-05",
+    "text": "An HR team builds a Project that answers questions from new employees. The answers must follow the current employee handbook. Questions about a person's own salary must go to the payroll team. Which configuration steps meet these two requirements?",
+    "options": [
+      {
+        "text": "Write in the instructions that questions about personal pay must be referred to the payroll team.",
+        "correct": true,
+        "why": "This is a lasting rule about behaviour. In the instructions, it applies to every chat in the Project."
+      },
+      {
+        "text": "Upload the salary list, so that Claude can also answer questions about pay.",
+        "why": "The requirement is to send these questions to payroll. The list would expose sensitive data for no reason."
+      },
+      {
+        "text": "Paste the most common questions and answers from last year into the instructions.",
+        "why": "Old answers may differ from the current handbook. They would also make the instructions long and hard to maintain."
+      },
+      {
+        "text": "Add the current handbook to the Project knowledge, and replace it when a new version appears.",
+        "correct": true,
+        "why": "The handbook is reference material. When it is stored as knowledge and kept current, Claude can base its answers on it."
+      },
+      {
+        "text": "Ask new employees to say in each question that Claude should use the handbook and not its general knowledge.",
+        "why": "New employees would forget this. A rule that always applies belongs in the setup."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-06",
+    "text": "A planner has a private Project for a festival. The programme is a Google Doc that three people change every day. She uploads a new copy each morning, and on busy days she forgets it. Claude then answers with old times. The Google Drive connection is approved for her Project. What should she do?",
+    "options": [
+      {
+        "text": "Write the date into the name of each copy, and keep all copies in the Project.",
+        "why": "Many versions side by side make wrong answers more likely. Claude could read an old programme."
+      },
+      {
+        "text": "Add the document through the Google Drive connection, so that the Project follows the changes.",
+        "correct": true,
+        "why": "A connected source suits a document that changes often. She no longer depends on a daily manual step."
+      },
+      {
+        "text": "Ask the three people to send their changes to her by e-mail, so that she can type them into the Project.",
+        "why": "This adds work and delay. The current version already exists in the Google Doc."
+      },
+      {
+        "text": "Upload the copy in the evening and not in the morning, because most changes are made during the day.",
+        "why": "Another time does not solve the problem. She can still forget it, and the copy is still a copy."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-07",
+    "text": "An auditor uses a Project to review a contract that was signed on 3 March. The legal team keeps working on the same document in Google Drive to prepare a future version. The review must refer only to the signed text. How should she provide the contract?",
+    "options": [
+      {
+        "text": "Connect the Google Drive document, because connected sources are always better than uploads.",
+        "why": "Here the changes are the problem. The review could suddenly refer to text that nobody has signed."
+      },
+      {
+        "text": "Paste the most important parts of the document into each chat, so that the Project stays small.",
+        "why": "She could miss a relevant part, and the parts may come from the newer version."
+      },
+      {
+        "text": "Upload the signed version as a file, because the review needs a text that does not change.",
+        "correct": true,
+        "why": "A fixed copy is right when the exact version matters. Later edits by the legal team cannot affect the review."
+      },
+      {
+        "text": "Connect the Google Drive document, and ask Claude to ignore all changes after 3 March.",
+        "why": "Claude would have to work out which parts are new. A fixed copy avoids this risk completely."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-08",
+    "text": "A Project for customer service contains 140 files: current guides, drafts, meeting notes and three old versions of most guides. Claude often answers with rules from old versions. The team lead has one afternoon to improve it. What should she do?",
+    "options": [
+      {
+        "text": "Add a file that lists all 140 files and explains which of them are current.",
+        "why": "The old rules would still be there to be found. The list would also have to be maintained."
+      },
+      {
+        "text": "Upload the current guides a second time, so that they appear more often than the old versions.",
+        "why": "Copies add even more noise. The old rules remain, and the next update must be made twice."
+      },
+      {
+        "text": "Add the instruction \"Always use the newest information\" and leave the files as they are.",
+        "why": "Claude cannot always see which file is valid. The old texts still compete with the current ones."
+      },
+      {
+        "text": "Keep only the current, approved guides, and remove drafts, notes and old versions.",
+        "correct": true,
+        "why": "Knowledge should be current and relevant. When the noise is gone, Claude finds the valid rule more easily."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-09",
+    "text": "Two colleagues use the same approved Google Drive connector. Maria gets answers from the file \"Budget 2027\". When Tom asks the same question, Claude says that it cannot find the file. Both write similar prompts. What is the most likely reason, and what should Tom do?",
+    "options": [
+      {
+        "text": "His prompt is not detailed enough, so he should copy Maria's prompt word by word.",
+        "why": "The prompts are similar already. The same words cannot open a file that he has no right to see."
+      },
+      {
+        "text": "He has no access to the file in Google Drive, so he should ask its owner for access.",
+        "correct": true,
+        "why": "A connector uses each person's own rights in the source system. Claude can reach only what Tom may open."
+      },
+      {
+        "text": "The file is too large, so he should ask Maria to split it into smaller parts and share them.",
+        "why": "Maria gets answers from the same file, so its size is not the barrier. The difference lies between the two people."
+      },
+      {
+        "text": "The connector is broken, so the company should remove it and connect it again for everyone.",
+        "why": "It works for Maria. A new setup for all would not change Tom's rights in Google Drive."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-10",
+    "text": "A Project for a property company has 60 valid files with names such as \"scan_003.pdf\", \"final2.pdf\" and \"rules_new.pdf\". The house rules differ for each region. Claude sometimes uses the rules of the wrong region, although the right file is there. All files are needed. What is a good first step?",
+    "options": [
+      {
+        "text": "Ask users to upload the house rules of their region in each chat.",
+        "why": "The files are already in the Project. This moves the work to every user and every chat."
+      },
+      {
+        "text": "Rename the files clearly, for example with region, topic and date.",
+        "correct": true,
+        "why": "Descriptive names help Claude to find the right source in a large collection. Users can also ask for a document by its name."
+      },
+      {
+        "text": "Put the text of all house rules into the Project instructions, so that Claude always sees them.",
+        "why": "This would make the instructions very long and hide the real rules for behaviour. The regions could still be confused."
+      },
+      {
+        "text": "Delete the house rules of the smaller regions, so that Claude has fewer files to choose from.",
+        "why": "All files are needed. Tenants in the smaller regions would no longer get a correct answer."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-11",
+    "text": "A Project creates product descriptions. The brand voice, the forbidden words and the structure are the same each time. The product, its price and the target customer change with each request. At the moment, users write everything into each prompt and often forget the forbidden words. How should the work be divided?",
+    "options": [
+      {
+        "text": "Everything stays in the prompts, but users get a checklist so that they do not forget anything.",
+        "why": "Users would still repeat the same rules by hand. Stable rules can be stored once."
+      },
+      {
+        "text": "Voice, forbidden words and structure go into the instructions; product, price and customer into the prompt.",
+        "correct": true,
+        "why": "Persistent instructions hold what is always true. The prompt brings what is new, so nothing important depends on memory."
+      },
+      {
+        "text": "The product and the price go into the instructions, and the voice and the forbidden words go into the prompt.",
+        "why": "This is the wrong way round. The parts that change would be fixed, and the fixed parts would still be forgotten."
+      },
+      {
+        "text": "Everything goes into the Project instructions, including a list of all products and prices.",
+        "why": "Prices and customers change with each request. The instructions would soon be out of date."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-12",
+    "text": "The instructions of a Project for member letters say: \"Be professional and friendly. Keep it reasonably short.\" Six employees get very different letters, from 60 to 400 words, some with first names and some with \"Dear Sir or Madam\". What change will make the letters most uniform?",
+    "options": [
+      {
+        "text": "\"Be very professional, very friendly and really short in every letter.\"",
+        "why": "Stronger words are still open to interpretation. Nobody knows how short \"really short\" is."
+      },
+      {
+        "text": "\"Write each letter in the way that our members would like best.\"",
+        "why": "Claude would have to guess what members like. The result would still differ from letter to letter."
+      },
+      {
+        "text": "\"Use the same style as in the last letter that you wrote for us.\"",
+        "why": "Each new chat may have no view of the last letter. If that letter was poor, the style would be repeated."
+      },
+      {
+        "text": "\"Write 120 to 150 words. Use the member's first name. End with the name of the contact person.\"",
+        "correct": true,
+        "why": "Concrete rules can be followed and checked. They remove the points on which the letters differ."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-13",
+    "text": "A city office creates a Project that answers questions about parking permits. In tests, employees also ask about building permits and fines. Claude then gives general answers that sound official but have no source in the Project. How should the instructions be improved?",
+    "options": [
+      {
+        "text": "Add all rules on building permits and fines, so that Claude can answer every possible question.",
+        "why": "The Project was made for parking permits. Other topics can always come up, so a rule for unknown cases is still needed."
+      },
+      {
+        "text": "Tell Claude to answer all questions in a less official tone.",
+        "why": "The tone is not the main problem. An answer without a source stays wrong in a relaxed tone too."
+      },
+      {
+        "text": "Ask employees not to use the Project for other topics.",
+        "why": "People will not always know where the limits are. The setup should handle such questions safely."
+      },
+      {
+        "text": "State what Claude should do when the files do not cover a question, for example name the right office.",
+        "correct": true,
+        "why": "Good instructions plan for cases outside the scope. A clear fallback prevents answers without a source."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-14",
+    "text": "Over two years, several people have added lines to the instructions of a team Project. Now they are four pages long. One line asks for bullet points, another forbids them. Some lines mention products that are no longer sold. Claude follows the rules unevenly. What should the owner do?",
+    "options": [
+      {
+        "text": "Add a line at the end which says that all of the rules above are equally important.",
+        "why": "Two opposite rules cannot both be followed. This line would keep the conflict and add more text."
+      },
+      {
+        "text": "Move all four pages into a file in the Project knowledge.",
+        "why": "The conflicts and old rules would only change their place. Rules for every answer also belong in the instructions."
+      },
+      {
+        "text": "Move the newest lines to the top, because Claude will then follow them and ignore the older ones.",
+        "why": "A new order leaves the conflicts and the old products in the text. Claude would still have to guess which rule counts."
+      },
+      {
+        "text": "Rewrite them as one short set without conflicts, and test it on typical requests.",
+        "correct": true,
+        "why": "Conflicting and outdated rules cannot be followed evenly. A clean set with a test restores clear guidance."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-15",
+    "text": "A support Project has the instruction: \"Always answer with exactly five bullet points.\" This works for product comparisons. For yes-or-no questions the answers are padded, and for complaints they sound cold. The team wants uniform results but also suitable ones. How should the instruction be changed?",
+    "options": [
+      {
+        "text": "Remove the rule, and let every employee ask for the format that he or she prefers.",
+        "why": "The results would then differ from person to person. The team wants to keep them uniform."
+      },
+      {
+        "text": "Create a separate Project for every type of question, each with its own rule, so that every format stays the same.",
+        "why": "Employees would have to choose a Project for each message. A few clear cases fit well in one set of instructions."
+      },
+      {
+        "text": "Give a format for each type: a table for comparisons, one sentence for yes or no, a short letter for complaints.",
+        "correct": true,
+        "why": "Instructions should foresee the main cases. A rule for each type keeps results uniform without forcing one form on all."
+      },
+      {
+        "text": "Keep the rule but change it to three bullet points, so that short answers need less padding.",
+        "why": "The number is not the real problem. A complaint in three bullet points still sounds cold."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-16",
+    "text": "A Project creates offers with a Skill. Since Tuesday, the totals appear at the top and not at the end. The instructions, the files and the model have not changed. The Skill was updated on Tuesday. What should the team do first?",
+    "options": [
+      {
+        "text": "Delete the memory of the Project, because old chats often change the layout of documents.",
+        "why": "Nothing points to memory. The change started on the day of the Skill update."
+      },
+      {
+        "text": "Add an instruction to the Project that totals must appear at the end of an offer.",
+        "why": "This may cover the symptom, but it creates a conflict with the Skill. The cause would stay unknown."
+      },
+      {
+        "text": "Compare the new version of the Skill with the old one, and correct or restore the part on totals.",
+        "correct": true,
+        "why": "The time and the type of the change both point to the Skill. The team should repair the layer that caused the problem."
+      },
+      {
+        "text": "Upload the product files again, because damaged files can change the order of the content.",
+        "why": "The files have not changed, and they supply facts and not the layout. This step does not fit the evidence."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-17",
+    "text": "A manager uses Claude for monthly comments on sales. Recently, the comments have become sarcastic. He does not know if the cause is the Project instructions or something that Claude remembers about him. How can he find out with the least effort?",
+    "options": [
+      {
+        "text": "Rewrite the instructions, clear the memory and change the model, and then look at the next comment.",
+        "why": "The comment may improve, but he would not know why. Useful settings could be lost at the same time."
+      },
+      {
+        "text": "Wait for the next three months, to see if the tone returns to normal by itself.",
+        "why": "Waiting gives no information about the cause. Three more comments could be unsuitable."
+      },
+      {
+        "text": "Ask Claude why it has become sarcastic, and follow the explanation that it gives.",
+        "why": "Claude may give a reason that sounds good but is wrong. A direct comparison is better evidence."
+      },
+      {
+        "text": "Run the same request in a new Project chat with memory turned off, and compare the tone.",
+        "correct": true,
+        "why": "Only one layer changes in this test. If the sarcasm disappears, memory is the likely cause."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-18",
+    "text": "In spring, a copywriter worked on a campaign for children. She told Claude to use a playful tone with many jokes. Claude saved this to memory. It is autumn, and her texts for a law firm now contain jokes, even in new chats without any instructions. What is the right repair?",
+    "options": [
+      {
+        "text": "Delete or limit the entry about the playful tone, because it was meant for one campaign only.",
+        "correct": true,
+        "why": "A temporary rule became a permanent preference. Correcting this entry repairs the layer that causes the problem."
+      },
+      {
+        "text": "Upload examples of legal texts in each chat, so that Claude forgets the playful tone.",
+        "why": "Examples may help in one chat, but they do not remove the entry. It would return in the next chat."
+      },
+      {
+        "text": "Ask a colleague to write the texts for the law firm with his own account.",
+        "why": "This avoids the problem and does not solve it. Her other clients would still get jokes."
+      },
+      {
+        "text": "Write \"no jokes\" at the end of each prompt for the law firm.",
+        "why": "This works for one prompt at a time. The old entry stays active and affects other serious texts."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-19",
+    "text": "For a year, a Project has produced helpful answers of about one page. Since last week, the answers have only two sentences, and staff complain. The history shows that a colleague added this line to the instructions: \"Be brief, because managers have little time.\" He had meant only the weekly summary for managers. What is the best correction?",
+    "options": [
+      {
+        "text": "Ask staff to write \"please answer in detail\" in each question.",
+        "why": "This fights against the setup in every prompt. The unwanted rule should be corrected in one place."
+      },
+      {
+        "text": "Switch to a higher effort level, so that the answers become longer and more detailed.",
+        "why": "Effort does not remove the instruction. Claude was told to be brief, and it follows this rule."
+      },
+      {
+        "text": "Change the line so that it applies only to the weekly summary for managers.",
+        "correct": true,
+        "why": "The line caused the change, but its purpose is valid. A clear scope restores the answers and keeps the short summary."
+      },
+      {
+        "text": "Replace the knowledge files with longer ones, so that Claude has more material for its answers.",
+        "why": "The files gave good answers for a year. They do not explain a change that began last week."
+      }
+    ]
+  },
+  {
+    "id": "s-cfg-20",
+    "text": "A Project has worked well for months. Twice, its quality fell slowly, and nobody noticed until customers complained. The causes were an old price file and a changed Skill. The owner wants to notice such problems earlier. Which measures will help?",
+    "options": [
+      {
+        "text": "Keep a few standard requests with good answers, and run them again after each change.",
+        "correct": true,
+        "why": "The same test shows quickly if quality has moved. This would have revealed the effect of the changed Skill."
+      },
+      {
+        "text": "Set fixed dates to review files, Skills, instructions and memory, with a named person for each review.",
+        "correct": true,
+        "why": "Regular care finds outdated content before customers do. A named person makes sure that it happens."
+      },
+      {
+        "text": "Allow only one person to use the Project, so that fewer things can change.",
+        "why": "Files grow old even if only one person uses them. The team would lose a useful tool."
+      },
+      {
+        "text": "Use the most capable model at a high effort level, because it can recognise by itself which prices are out of date.",
+        "why": "A model cannot know that a supplied price file is old. Better reasoning does not replace current sources."
+      },
+      {
+        "text": "Rewrite the instructions every month, even if the results are good.",
+        "why": "Changes without a reason can create new problems. They do not show whether a file or a Skill is out of date."
+      }
+    ]
+  }
+]

@@ -1,0 +1,574 @@
+[
+  {
+    "id": "dp-orc-01",
+    "text": "A research product uses a supervisor with five parallel workers. For one new task type, each worker needs decisions that the other workers make, so they keep sending questions back through the supervisor. The team compared 400 production runs:\n\ndesign        | quality | tokens per run\nsupervisor+5  | 0.81    | 410k\nsingle agent  | 0.84    | 95k\n\nWhat should the team do for this task type?",
+    "options": [
+      {
+        "text": "Run it as one agent and keep the supervisor design for separable tasks.",
+        "correct": true,
+        "why": "Tightly dependent steps gain nothing from separate contexts. The data shows equal or better quality at about a quarter of the tokens."
+      },
+      {
+        "text": "Let the five workers message each other directly so that they stop waiting for the supervisor.",
+        "why": "This removes one hop, but the workers still depend on each other's unfinished decisions. It also makes failures harder to trace."
+      },
+      {
+        "text": "Give every worker the full transcript of all other workers at each step.",
+        "why": "This multiplies tokens that are already four times too high. It also removes the context isolation that is the point of using workers."
+      },
+      {
+        "text": "Move the supervisor to a stronger model.",
+        "why": "Better planning does not make dependent work independent. The single agent already wins without extra model cost."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-02",
+    "text": "Two workers in an order-management system can both update the shipping record of an order. Last week 1.3% of orders ended with a wrong address. Traces show that each worker acted correctly on what it had read, but the later write replaced the earlier one. Which change addresses the cause?",
+    "options": [
+      {
+        "text": "Tell both workers in their prompts to check whether another worker is active before they write.",
+        "why": "A prompt cannot close the gap between reading and writing. The other worker can still write a moment after the check."
+      },
+      {
+        "text": "Let workers return proposed changes, and give one component the only write access.",
+        "correct": true,
+        "why": "The failure is a lost update between two writers. One owner of the write can merge or reject conflicting changes."
+      },
+      {
+        "text": "Increase the level of detail in the traces.",
+        "why": "The traces already show the problem. More detail helps with repairs but lets the wrong writes continue."
+      },
+      {
+        "text": "Raise the effort level of both workers.",
+        "why": "Neither worker reasoned badly on the data it had. The error comes from uncoordinated writes, not from weak thinking."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-03",
+    "text": "In a due-diligence system, analysts pass prose summaries to a section writer, which passes a summary to an editor. Reviewers find that figures are often rounded or attached to the wrong company in the final report. The analysts' raw outputs are correct. What should you change?",
+    "options": [
+      {
+        "text": "Ask each agent to write a longer summary, so that fewer details are lost at each handover.",
+        "why": "Longer prose is still rewritten at every step. Each rewrite is another chance to change a figure."
+      },
+      {
+        "text": "Add a final agent that reads the finished report and corrects figures that look unlikely.",
+        "why": "It has no reliable source to check against. A wrong figure that looks plausible would pass."
+      },
+      {
+        "text": "Have analysts save findings to a shared store, so that later agents read the originals.",
+        "correct": true,
+        "why": "The figures are lost through repeated retelling. When later agents read the original record, no step can change it on the way."
+      },
+      {
+        "text": "Merge the writer and the editor into one agent to shorten the chain by one step.",
+        "why": "One handover fewer reduces the damage but keeps the cause. The writer still works from a retold version."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-04",
+    "text": "A finance agent asks a manager to approve a supplier payment. The approval record stores \"approved: true\" for the run. In one case the agent re-read an invoice after approval, changed the amount from 4,200 to 42,000, and paid it. How should the approval flow change?",
+    "options": [
+      {
+        "text": "Require two managers to approve each payment run before it begins.",
+        "why": "Two people would still approve a run and not a payment. The amount could change after both had agreed."
+      },
+      {
+        "text": "Instruct the agent that it must not call any other tool after an approval has been granted.",
+        "why": "This is only an instruction, and the agent may ignore it. The payment tool itself would still accept any amount."
+      },
+      {
+        "text": "Shorten the approval timeout.",
+        "why": "A shorter window makes the problem rarer but does not prevent it. The change needs only one extra step."
+      },
+      {
+        "text": "Bind the approval to the exact payment details, and have the payment tool reject any mismatch.",
+        "correct": true,
+        "why": "The approval must cover the action that is executed. A check in the tool stops changed parameters, whatever the agent decides."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-05",
+    "text": "A supervisor sends 12 workers to assess 12 regions. The final report is due in 30 minutes. One worker fails with a tool timeout after the other 11 have finished. Today the supervisor discards everything and starts the whole run again, which often misses the deadline. What is the best behaviour?",
+    "options": [
+      {
+        "text": "Continue without the region, and leave it out of the report so that readers are not confused.",
+        "why": "Readers would believe that the report is complete. A silent gap is worse than a visible one."
+      },
+      {
+        "text": "Retry only the failed worker within a time limit, and mark the region as missing if it fails again.",
+        "correct": true,
+        "why": "This keeps the 11 good results and contains the failure. If the retry fails, readers can see exactly what is missing."
+      },
+      {
+        "text": "Have the supervisor write the missing region from patterns in the other 11 results.",
+        "why": "This invents an assessment that no source supports. The report would present a guess as a finding."
+      },
+      {
+        "text": "Start two copies of all 12 workers from the beginning, and use whichever result arrives first for each region.",
+        "why": "This doubles the cost of every run to cover a rare failure. A targeted retry solves it for the price of one worker."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-06",
+    "text": "An operations agent asks a human to approve every tool call. The approval log for one month shows:\n\nrequests: 18,400 | approved: 99.7% | median decision time: 1.8 s\n\nAn audit found four harmful actions among the approved ones. Which changes make the human review effective again?",
+    "options": [
+      {
+        "text": "Ask for approval only for actions above a defined risk level.",
+        "correct": true,
+        "why": "Reviewers approve by habit because almost everything is harmless. Fewer and more relevant requests bring back real attention."
+      },
+      {
+        "text": "Show the exact target, the change and its effect in each request.",
+        "correct": true,
+        "why": "A decision in 1.8 seconds suggests that reviewers do not see what matters. Clear evidence lets them judge the action itself."
+      },
+      {
+        "text": "Add a second reviewer who confirms each of the 18,400 requests after the first reviewer.",
+        "why": "A second person faces the same flood and builds the same habit. The workload doubles without better judgment."
+      },
+      {
+        "text": "Require a minimum waiting time of ten seconds before the approve button works.",
+        "why": "Waiting does not create attention. Reviewers still see thousands of harmless requests with too little information."
+      },
+      {
+        "text": "Remove the approvals, because reviewers agree with the agent in 99.7% of cases.",
+        "why": "The four harmful actions show that a control is needed. High agreement here shows habit, not safety."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-07",
+    "text": "A refund agent runs on workers that may restart at any time. The log shows:\n\n10:02:11 step=7 call refund(order=881, amount=60)\n10:02:12 provider: refund accepted\n10:02:12 worker killed (checkpoint for step 7 not written)\n10:02:40 run resumed from step 6\n10:02:44 step=7 call refund(order=881, amount=60)\n10:02:45 provider: refund accepted\n\nWhich change prevents the second refund?",
+    "options": [
+      {
+        "text": "Write the checkpoint more often, for example every second instead of after each step.",
+        "why": "There is always a moment between the refund and the next checkpoint. A crash in that moment repeats the refund."
+      },
+      {
+        "text": "After a resume, tell the agent in the prompt that earlier steps may already have been executed.",
+        "why": "The agent cannot know which calls succeeded. A warning leaves it guessing about money."
+      },
+      {
+        "text": "Derive a stable key from the run and step, and send it with the call so the provider ignores repeats.",
+        "correct": true,
+        "why": "A crash can always fall between the effect and the checkpoint. An idempotency key makes the repeated call safe."
+      },
+      {
+        "text": "Mark step 7 as complete before the refund tool is called.",
+        "why": "If the worker dies before the call, the refund never happens but is recorded as done. This swaps one error for another."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-08",
+    "text": "A support agent built on the Agent SDK runs in autoscaled containers. A user returns after an hour and their session is resumed by ID. This works when the request reaches the original container and fails with a missing session on all others. Users must be able to continue on any container. What should you do?",
+    "options": [
+      {
+        "text": "Keep every container running permanently.",
+        "why": "The other containers would still not have the session. Permanent containers also remove the benefit of autoscaling."
+      },
+      {
+        "text": "Send the session ID as part of the user's message.",
+        "why": "The model cannot look up a transcript from an ID. The harness must load the session before the model is called."
+      },
+      {
+        "text": "Raise the maximum number of turns, so that conversations finish before a container is replaced.",
+        "why": "The turn limit has no link to where a session is stored. A user can come back at any time."
+      },
+      {
+        "text": "Mirror session transcripts to shared storage, and load them from there when a session is resumed.",
+        "correct": true,
+        "why": "By default the SDK writes transcripts to the local disk of the host. A shared store makes them available to every container."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-09",
+    "text": "A company runs agents that work on insurance cases for up to three weeks. A new model version has passed the general evaluation suite. About 900 cases are in progress with state written under the old version. Which steps make the change safe for long-running work?",
+    "options": [
+      {
+        "text": "Keep running cases on the old version, so that only new cases meet the new one.",
+        "correct": true,
+        "why": "Cases in progress keep the behaviour that they started with. The number of cases on the old version falls by itself."
+      },
+      {
+        "text": "Test the new version by resuming copies of saved mid-case states.",
+        "correct": true,
+        "why": "A general suite starts from clean input. Only resumed copies show whether the new version handles old plans and notes."
+      },
+      {
+        "text": "Switch all 900 cases overnight, because the new version has already passed the evaluation suite.",
+        "why": "The suite did not cover half-finished cases. A problem would then affect all of them at the same time."
+      },
+      {
+        "text": "Delete the stored state, and restart every case from the beginning on the new version.",
+        "why": "This throws away up to three weeks of work and approvals. It may also repeat actions that were already taken."
+      },
+      {
+        "text": "Ask the new model at each resume whether it can work with the old state.",
+        "why": "The model's own statement is not evidence. Behaviour has to be measured on real saved states."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-10",
+    "text": "A data-migration agent runs for about five hours in nine stages. It saves a checkpoint at the end of each stage. After a crash it resumed from stage 6, but stage 6 had written only half of its rows and the later stages built on that. What should define a valid checkpoint?",
+    "options": [
+      {
+        "text": "A checkpoint is valid when the agent states in its last message that the stage is finished.",
+        "why": "The agent's statement is what failed here. It can believe that a stage is complete when rows are missing."
+      },
+      {
+        "text": "A checkpoint is valid when it is less than one hour old at the time of the resume.",
+        "why": "Age says nothing about completeness. A fresh checkpoint can still describe half-written data."
+      },
+      {
+        "text": "A checkpoint is valid when it contains the complete conversation of the stage, including every tool result and message.",
+        "why": "A full transcript describes what was tried. It does not prove that the output of the stage is complete."
+      },
+      {
+        "text": "A checkpoint is valid when a check in code has confirmed the output of the stage.",
+        "correct": true,
+        "why": "The run must resume only from states known to be good. A deterministic check, such as row counts, catches the half-written stage."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-11",
+    "text": "A coding agent paused on Friday while it waited for a review. On Monday the harness restores its full session and the agent continues at once. It edits files that a colleague deleted over the weekend. The restored conversation was complete. What was missing in the resume step?",
+    "options": [
+      {
+        "text": "A check of the current state of the repository before the agent acts.",
+        "correct": true,
+        "why": "A restored session holds what was true on Friday. The agent must compare it with the real state before it changes anything."
+      },
+      {
+        "text": "A larger context window.",
+        "why": "The history was restored in full. The missing facts arose after the pause and were in no transcript."
+      },
+      {
+        "text": "A rule that sessions which have been paused for more than one day must always be thrown away and started again.",
+        "why": "This loses valid work and approvals. A short check of what changed is enough to continue safely."
+      },
+      {
+        "text": "A more frequent checkpoint while the agent was still active on Friday.",
+        "why": "The state from Friday was saved correctly. More checkpoints before the pause cannot record changes made after it."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-12",
+    "text": "An account assistant keeps long-term memory for each customer. The entries for one customer are:\n\n- \"Contact is Maria Lopez\"\n- \"Contact is Jonas Weber\"\n- \"Prefers calls in the morning\"\n- \"Do not call, e-mail only\"\n\nThe assistant picks an entry at random when they conflict. Which memory design fixes this?",
+    "options": [
+      {
+        "text": "Store the complete conversations instead of single facts, and load all of them at the start of each session.",
+        "why": "The conflicting statements would still be in the text. Loading everything also fills the context without solving the conflict."
+      },
+      {
+        "text": "Limit memory to ten entries per customer, and remove entries at random when it is full.",
+        "why": "Random removal can delete the correct entry and keep the old one. The number of entries is not the problem."
+      },
+      {
+        "text": "Store each fact with its source and date, and replace the old fact when a new one contradicts it.",
+        "correct": true,
+        "why": "Facts about customers change over time. One current value with a known origin removes the conflict and can be checked."
+      },
+      {
+        "text": "Ask the model to mention both entries to the customer whenever they conflict.",
+        "why": "This moves a data problem to the customer in every session. The memory would stay wrong."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-13",
+    "text": "An agent handles warranty claims with eight tools. An analysis of 60,000 traces shows that 93% of claims follow the same four calls in the same order. The other 7% vary widely. Cost and p95 latency are above target, and quality is good for both groups. What is the best next step for the architecture?",
+    "options": [
+      {
+        "text": "Keep the agent, and add an instruction to work faster and use fewer tokens.",
+        "why": "The agent still plans each step of a path that is already known. The cost comes from the design, not from its manners."
+      },
+      {
+        "text": "Build a coded workflow for the common path, because its steps are known, and keep the agent for the rest.",
+        "correct": true,
+        "why": "The trace data shows a stable path that needs no planning. The agent stays where its flexibility is really used."
+      },
+      {
+        "text": "Replace the agent with the four-step workflow for all claims.",
+        "why": "This would break the 7% of claims that do not follow the path. Those are the cases that need an agent."
+      },
+      {
+        "text": "Split the agent into a supervisor and eight workers with one tool each.",
+        "why": "This adds coordination and tokens to a task that is mostly fixed. Both cost and latency would rise."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-14",
+    "text": "A coded workflow triages IT requests. It started with 6 branches and now has 47. Each month the team adds more, and the share of requests that end in the \"other\" branch has still risen from 8% to 31%. These requests need different numbers of steps, and each step depends on what the previous one found. A wrong step can be undone. What does this evidence support?",
+    "options": [
+      {
+        "text": "Continue to add branches, because a workflow is always more reliable than an agent.",
+        "why": "The data shows that branches no longer keep up. Reliability on known paths does not help the 31% that match none."
+      },
+      {
+        "text": "Send the \"other\" requests to a larger model inside the same fixed sequence of steps.",
+        "why": "A stronger model cannot help when the sequence itself does not fit. The steps need to depend on what is found."
+      },
+      {
+        "text": "Move all requests to an agent, and delete the workflow at the same time.",
+        "why": "The 69% that fit the branches work well and cheaply. Replacing them adds cost and risk without a reason."
+      },
+      {
+        "text": "Let an agent with limited tools handle the \"other\" requests, because their steps cannot be planned.",
+        "correct": true,
+        "why": "The path of these requests cannot be known in advance, and errors can be undone. That is where an agentic loop pays off."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-15",
+    "text": "Six product teams each wrote their own agent loop. A bug in the handling of parallel tool results had to be fixed six times, and two teams still have no cost limits. The teams do need different tools and prompts. Which standard should the platform group set?",
+    "options": [
+      {
+        "text": "One central agent that contains the tools and prompts of all six teams, operated by the platform group.",
+        "why": "This forces different products into one system. Every team would depend on one release and one very large set of tools."
+      },
+      {
+        "text": "A document with best practices that each team follows when it maintains its own loop.",
+        "why": "The teams would still fix every bug six times. A document does not add the missing cost limits."
+      },
+      {
+        "text": "A shared harness for the loop, limits and telemetry, with tools and prompts supplied by each team.",
+        "correct": true,
+        "why": "The common parts are solved once and enforced for everybody. The teams stay free where their needs really differ."
+      },
+      {
+        "text": "A rule that every team must use the same model at the same effort level.",
+        "why": "The problems lie in the loop, not in the model. Equal models would leave the duplicated code in place."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-16",
+    "text": "A team compares two designs for contract review. A failed run must be redone by a lawyer, which costs about $40.\n\ndesign   | success | model cost per run\nworkflow | 90%     | $0.20\nagent    | 96%     | $1.10\n\nThe team lead wants to keep the workflow because it is \"five times cheaper\". What does the data say?",
+    "options": [
+      {
+        "text": "The agent is cheaper overall, because failed runs cost far more than tokens.",
+        "correct": true,
+        "why": "Expected cost is about $4.20 per run for the workflow and $2.70 for the agent. The cost of failure decides here."
+      },
+      {
+        "text": "The workflow is cheaper overall, because model cost is the only part that grows with volume.",
+        "why": "Failed runs grow with volume as well. At 10% failures, the lawyers' time adds about $4 per run."
+      },
+      {
+        "text": "The two designs cost the same, because a higher success rate always comes at an equally higher price.",
+        "why": "There is no such rule. The numbers must be calculated, and here they differ by about $1.50 per run."
+      },
+      {
+        "text": "No statement is possible until both designs reach the same success rate.",
+        "why": "Different success rates can be compared through cost per finished case. That is exactly what the $40 figure allows."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-17",
+    "text": "A team wants to replace a stable claims workflow with an agent. In a demo the agent solved 20 selected cases well. The owner of the service asks for evidence before any customer traffic moves. Which evidence is most useful for this decision?",
+    "options": [
+      {
+        "text": "A statement from the developers that the agent design is more modern and easier to extend with new tools later.",
+        "why": "This may be true, but it says nothing about results. The owner asked for evidence on quality and risk."
+      },
+      {
+        "text": "Results of both designs on the same representative sample of real claims.",
+        "correct": true,
+        "why": "Only the same realistic input makes the designs comparable. Twenty selected cases can hide weak areas."
+      },
+      {
+        "text": "The average number of tool calls the agent made in the demo.",
+        "why": "This describes activity and not success. It comes from the same selected cases."
+      },
+      {
+        "text": "The type and severity of the failures that each design produces.",
+        "correct": true,
+        "why": "Two systems with equal success rates can fail very differently. An agent may add rare but serious errors."
+      },
+      {
+        "text": "The agent's own confidence score for each of the 20 demo cases.",
+        "why": "Confidence that was never checked against real outcomes proves little. The sample is also not representative."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-18",
+    "text": "An agent completes a 20-step provisioning task without any check until the end. Measured on traces, each step succeeds in about 97% of cases, and one wrong step usually spoils everything after it. The full task succeeds in 55% of runs. Each step is already well tuned. Which change should raise the success rate most?",
+    "options": [
+      {
+        "text": "Allow more turns per run.",
+        "why": "The runs do not fail for lack of turns. A longer run after a wrong step only builds on the error."
+      },
+      {
+        "text": "Run the complete task twice, and use the result of the run that finishes first.",
+        "why": "The faster run is not the correct run. Without a check, you cannot tell which of the two is good."
+      },
+      {
+        "text": "Ask the agent to rate its overall confidence at the end of the task, and accept only results with a high rating.",
+        "why": "This filters results at best and does not prevent errors. The rating also comes from the agent that made the mistake."
+      },
+      {
+        "text": "Verify intermediate results at a few points, so that an error is repaired before later steps use it.",
+        "correct": true,
+        "why": "Small error rates multiply over 20 steps (0.97^20 is about 0.54). Checks along the way stop an error before it spreads."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-19",
+    "text": "A long-running agent uses context editing to clear old tool results. Since it was switched on, input cost has gone up. The team's telemetry shows:\n\nturn 41: cleared 900 tokens, cache write 118k\nturn 42: cleared 700 tokens, cache write 119k\nturn 43: cleared 1,100 tokens, cache write 118k\n\nWhat should you change?",
+    "options": [
+      {
+        "text": "Turn off prompt caching, because it cannot be combined with context editing.",
+        "why": "The two features can be combined. Without the cache, the agent would pay the full input price on every turn."
+      },
+      {
+        "text": "Clear a much larger amount at once, so that clearing happens rarely.",
+        "correct": true,
+        "why": "Each clearing changes the prefix and forces a new cache write. A large and rare clearing earns back the cost of that write."
+      },
+      {
+        "text": "Clear tool results on every turn, but keep the newest ones so that less is removed.",
+        "why": "This keeps the problem. Even a small change to the early history makes the following cache entry useless."
+      },
+      {
+        "text": "Move the tool results into the system prompt, where clearing does not affect them.",
+        "why": "Changing the system prompt also breaks the cache, and even earlier in the request. Tool results do not belong there."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-20",
+    "text": "A coding assistant lets users switch to \"review only\" mode in the middle of a long session. The application then edits the top-level system prompt. Logs show that the whole conversation is written to the cache again after each switch. The model in use supports system messages inside the conversation. What is the best way to apply the new mode?",
+    "options": [
+      {
+        "text": "Start a new session at each switch, and copy the last user message into it.",
+        "why": "This avoids a second write of the history by losing it. The assistant would forget the work it should now review."
+      },
+      {
+        "text": "Leave the mode out of the request, and filter the assistant's answers in the interface afterwards.",
+        "why": "The model would still plan edits and call tools. Hiding text does not change what the assistant does."
+      },
+      {
+        "text": "Append a system message with the new mode at that point, and leave the earlier content unchanged.",
+        "correct": true,
+        "why": "The cached prefix stays the same, so it is still read from the cache. The new rule still has the weight of a system instruction."
+      },
+      {
+        "text": "Put both modes into the system prompt from the start, and let the model work out which one the user probably wants.",
+        "why": "The model then has to guess the mode. The user's switch must reach it as a clear instruction."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-21",
+    "text": "An internal assistant connects to nine MCP servers with 210 tools. The tool definitions take 58,000 tokens in each request. A typical task uses three or four tools, but over a week almost all of them are used by somebody. Users also report that similar tools are confused. What should you change?",
+    "options": [
+      {
+        "text": "Shorten every tool description to one sentence, so that the definitions need fewer tokens.",
+        "why": "Short descriptions make similar tools even harder to tell apart. All 210 would still be loaded each time."
+      },
+      {
+        "text": "Cache the tool definitions, and leave everything else as it is.",
+        "why": "Caching lowers the price of these tokens. They still fill the context, and the model still chooses among 210 tools."
+      },
+      {
+        "text": "Remove the least used tools until the definitions take less than 10,000 tokens of the context.",
+        "why": "Nearly every tool is needed by somebody. This would break real tasks to save space."
+      },
+      {
+        "text": "Load a small core set, and let Claude find the other tools through a tool search.",
+        "correct": true,
+        "why": "Only the definitions that a task needs enter the context. This saves tokens and leaves fewer similar tools to choose from."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-22",
+    "text": "An agent answers questions such as \"Which of our 300 projects are over budget?\" It calls get_project once for each project, and every full record enters the context. The final answer needs about ten names. The calculation is simple and always the same. Which technique fits best?",
+    "options": [
+      {
+        "text": "Let Claude write code that calls the tool in a loop and returns only the matching projects.",
+        "correct": true,
+        "why": "The records are filtered outside the context. The model sees only the small result and needs far fewer round trips."
+      },
+      {
+        "text": "Split the 300 projects among 30 subagents, which each report the projects that are over budget.",
+        "why": "This works but uses 30 model contexts for simple arithmetic. Code does the same check more cheaply and exactly."
+      },
+      {
+        "text": "Compact the conversation after every 50 projects to make room for the next records.",
+        "why": "All records still pass through the model. The summaries may also lose projects along the way."
+      },
+      {
+        "text": "Use a model with a larger context window.",
+        "why": "The model would still pay for and read every record. Counting over long input is also error-prone."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-23",
+    "text": "At the start of a long session a user says: \"Never change anything for tenants in the EU region.\" After an automatic compaction, the agent updates an EU tenant. The summary describes the progress well but does not contain the rule. Which change is most reliable?",
+    "options": [
+      {
+        "text": "Delay compaction as long as possible.",
+        "why": "This only moves the moment of loss. The next summary can drop the rule again."
+      },
+      {
+        "text": "Compact more often.",
+        "why": "More summaries mean more chances to lose the rule. The process still depends on what the summary keeps."
+      },
+      {
+        "text": "Keep binding rules outside the summarised history, and block forbidden calls in the tool layer.",
+        "correct": true,
+        "why": "A summary may drop any detail. A rule that is supplied separately and enforced in code does not depend on it."
+      },
+      {
+        "text": "Ask the user to repeat important rules in every message during a long session with the agent.",
+        "why": "This makes the user responsible for a weakness of the system. One forgotten message is enough for a failure."
+      }
+    ]
+  },
+  {
+    "id": "dp-orc-24",
+    "text": "A maintenance agent writes notes to a memory directory and loads all of them at the start of each run. After four months the notes take 90,000 tokens. Many describe servers that no longer exist. Answers have become slower and sometimes use outdated facts. Which changes fit this situation?",
+    "options": [
+      {
+        "text": "Load a short index first, and open single notes when the task needs them.",
+        "correct": true,
+        "why": "Most notes do not matter for a given task. An index keeps the start small and still makes everything available."
+      },
+      {
+        "text": "Delete the whole directory every month, so that the agent always starts with a clean and small memory.",
+        "why": "This also removes knowledge that is still correct. The agent would have to learn it again each month."
+      },
+      {
+        "text": "Review notes regularly, and remove or correct those that are no longer true.",
+        "correct": true,
+        "why": "Loading less does not make old facts correct. Memory needs maintenance, or outdated notes keep causing errors."
+      },
+      {
+        "text": "Copy the notes into the system prompt.",
+        "why": "Caching lowers the price but not the amount of context. The outdated facts would become even more prominent."
+      },
+      {
+        "text": "Tell the agent to write longer notes.",
+        "why": "Longer notes increase the load. The problem is too much and outdated content, not unclear notes."
+      }
+    ]
+  }
+]

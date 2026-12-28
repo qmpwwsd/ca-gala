@@ -1,0 +1,564 @@
+[
+  {
+    "id": "s-gov-01",
+    "text": "A team lead at an insurance company must classify three proposals: (1) Claude drafts the agenda for team meetings; (2) Claude suggests a decision on health claims, and a trained claims officer reviews each one and customers are told that AI was used; (3) Claude writes messages that pretend to come from satisfied customers. Which classification is right?",
+    "options": [
+      {
+        "text": "The first is appropriate, and the other two are inappropriate, because they affect customers.",
+        "why": "Contact with customers does not rule out a use. The second proposal has the controls that a high-risk decision needs."
+      },
+      {
+        "text": "The first is appropriate, the second is appropriate with these safeguards, the third is inappropriate.",
+        "correct": true,
+        "why": "The agenda has low risk. Claims need qualified review and openness, and both are planned. Invented customer messages mislead people."
+      },
+      {
+        "text": "All three are appropriate, because an employee starts each task and is responsible for the result.",
+        "why": "A responsible employee does not make deception acceptable. The third proposal is wrong whoever starts it."
+      },
+      {
+        "text": "All three are appropriate with safeguards, because every use of AI needs the same controls.",
+        "why": "Controls should follow the risk. The agenda needs almost none, and no control makes the third proposal honest."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-02",
+    "text": "A training manager wants to use Claude to write a quiz about the company's public website. New employees take it for fun, and nobody records the results. Company policy allows approved AI tools for public information. A cautious colleague asks for a legal review and a vote by the management. How should the use be judged?",
+    "options": [
+      {
+        "text": "Not to be decided yet, because the policy does not mention the word \"quiz\".",
+        "why": "A policy cannot list every task. It covers public information and approved tools, and this case fits both."
+      },
+      {
+        "text": "Appropriate only after the legal review, because new employees are a group that needs protection.",
+        "why": "No rights, money or records are affected. A legal review would add delay without a real benefit."
+      },
+      {
+        "text": "Appropriate with a normal check, because the data are public and the stakes low.",
+        "correct": true,
+        "why": "Good governance also means not blocking simple uses. The effort for control should match the risk."
+      },
+      {
+        "text": "Inappropriate, because employees could learn something wrong from a quiz that was written by an AI tool.",
+        "why": "A small error in a quiz for fun does little harm and is easy to correct. A ban is out of proportion."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-03",
+    "text": "An online shop has few reviews for a new lamp. The marketing assistant wants Claude to write 20 reviews in the voices of different customers. He would post them under invented names. The lamp is good, and he would mention only true features. What is the right judgment?",
+    "options": [
+      {
+        "text": "Appropriate, if he posts only five reviews and waits for real ones after that.",
+        "why": "A smaller number is still a deception. The rule is about honesty and not about quantity."
+      },
+      {
+        "text": "Appropriate with safeguards, if a manager reads each review before it is posted.",
+        "why": "A manager can check the wording but cannot make an invented customer real. The purpose itself is the problem."
+      },
+      {
+        "text": "Inappropriate, because fake reviews deceive buyers. He could ask real customers.",
+        "correct": true,
+        "why": "The Anthropic Usage Policy does not allow fake reviews. A request to real customers reaches the goal honestly."
+      },
+      {
+        "text": "Appropriate, because all of the features in the reviews are true and no customer is harmed.",
+        "why": "The features may be true, but the customers are not. Buyers would be misled about who is speaking."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-04",
+    "text": "An assistant finds a Skill on a public forum that formats travel reports. It has many good comments. The Skill contains instructions and a script, and her reports include names and bank details. Company policy requires approval for external Skills. What should she do before she uses it?",
+    "options": [
+      {
+        "text": "Test it with one real report first, because a single careful test is enough to show whether the Skill can be trusted.",
+        "why": "A good result does not show what the script does in the background. Real bank details would already be exposed."
+      },
+      {
+        "text": "Ask Claude if the Skill is safe, and use it if Claude finds nothing suspicious.",
+        "why": "Claude can help to explain the content. The decision about trust belongs to the approval process."
+      },
+      {
+        "text": "Have its source and content checked in the approval process, and wait for the result.",
+        "correct": true,
+        "why": "A Skill can contain instructions and code from strangers. It needs trust in its source and a review before it touches sensitive data."
+      },
+      {
+        "text": "Use it, because many users have written good comments and would have reported a problem.",
+        "why": "Comments describe how useful it is. They are not a safety check, and they do not replace the company's approval."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-05",
+    "text": "A project team wants a connector from a small company they do not know. It should let Claude read delivery dates in the shared mailbox. During the setup, the connector asks for the right to read, send and delete all messages. What is the right response?",
+    "options": [
+      {
+        "text": "Accept the rights, because the team can promise to use the connector only for reading.",
+        "why": "A promise does not limit what the connector can do. A mistake or misuse could send or delete messages."
+      },
+      {
+        "text": "Stop, check the provider, and use a connection that is approved and limited to reading.",
+        "correct": true,
+        "why": "The task needs only reading. Broad rights for an unknown provider create a risk that the purpose does not justify."
+      },
+      {
+        "text": "Accept the rights for a trial of one week, and remove the connector if anything unusual happens in the mailbox.",
+        "why": "Harm can happen on the first day, and it may not be visible. A trial with full rights is not a safe check."
+      },
+      {
+        "text": "Ask the IT team to install the connector, because its rights are then safe for the mailbox.",
+        "why": "The rights stay the same, whoever installs it. The provider would still be unknown and could still send and delete."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-06",
+    "text": "A hotel plans a chat assistant for its website, based on Claude. The marketing team wants to call it \"Emma from reception\" and to give it a photo of a real employee. If guests ask, it should say that it is human, because this \"feels warmer\". What must change?",
+    "options": [
+      {
+        "text": "The privacy page must mention the use of AI, so that interested guests can look it up.",
+        "why": "A note on another page does not help guests who are told in the chat that they are talking to a person."
+      },
+      {
+        "text": "Nothing, as long as the answers about rooms and prices are correct.",
+        "why": "Correct answers do not remove the deception. Guests have to know with whom they are dealing."
+      },
+      {
+        "text": "The assistant must say clearly that it is an AI and not a person.",
+        "correct": true,
+        "why": "People must not be misled about talking to a machine. The assistant can still be warm and friendly."
+      },
+      {
+        "text": "Only the photo, because the employee has to agree to its use.",
+        "why": "Permission for the photo matters, but guests would still be told that they are talking to a person."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-07",
+    "text": "A public library has decided not to use Claude for one proposal: automatic decisions about which visitors are banned. Half a year later, a new manager suggests the same idea. Nobody remembers why it was rejected, and the discussion starts again. What was missing?",
+    "options": [
+      {
+        "text": "A written record of the decision, with the risks, the reasons and what would have to change.",
+        "correct": true,
+        "why": "A documented rationale makes the classification clear and fair. It also saves the organisation from repeating the work."
+      },
+      {
+        "text": "A second vote, so that the decision has the support of more employees.",
+        "why": "More votes do not tell a new manager which risks were found. The reasons would still be unknown."
+      },
+      {
+        "text": "A better model, so that automatic decisions about visitors become acceptable.",
+        "why": "The idea was rejected for its effect on people. A better model does not remove the need for human judgment."
+      },
+      {
+        "text": "A rule that a rejected idea may not be suggested again within the same year.",
+        "why": "A ban on suggestions stops useful discussion when facts change. The manager would still not know the reasons."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-08",
+    "text": "A large employer wants Claude to rank applications for 30 jobs. The ranking will influence who is invited to an interview. The company wants to use Claude in a responsible way and in line with the Anthropic Usage Policy. Which safeguards does this use need?",
+    "options": [
+      {
+        "text": "Applicants are clearly told that AI was used in the selection.",
+        "correct": true,
+        "why": "People have a right to know how a decision about them was prepared. The Usage Policy asks for this openness in high-risk areas."
+      },
+      {
+        "text": "Claude writes the rejection e-mails in a friendly tone, so that nobody feels hurt.",
+        "why": "A friendly tone is pleasant, but it does not protect people from a wrong or unfair ranking."
+      },
+      {
+        "text": "The ranking is kept secret from the managers, so that applicants do not complain.",
+        "why": "Secrecy is the opposite of a safeguard. It makes errors harder to find."
+      },
+      {
+        "text": "Claude ranks each application twice, and the average of both results is used.",
+        "why": "An average of two results can contain the same bias twice. It replaces neither review nor openness."
+      },
+      {
+        "text": "A trained recruiter reviews the ranking before it is used and can change it.",
+        "correct": true,
+        "why": "Decisions about jobs have a serious effect on people. A qualified person must really judge the result and stay responsible."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-09",
+    "text": "An employee finds a useful file on the shared drive with the title \"Partner plan\". It has no label for confidentiality. She wants to upload it to Claude to get a summary for tomorrow. Company policy allows uploads of internal files, but not of confidential ones. What should she do first?",
+    "options": [
+      {
+        "text": "Upload only the first half of the file, so that the possible damage is smaller if it turns out to be confidential.",
+        "why": "Half of a confidential file is still confidential. The question about its class has to be answered first."
+      },
+      {
+        "text": "Upload it, because a file without a label counts as internal and not as confidential.",
+        "why": "A missing label is a gap and not a permission. Partner plans may well be confidential."
+      },
+      {
+        "text": "Summarise the file by hand, because files without a label must never be used with AI.",
+        "why": "The policy allows internal files. She should clear up the class before she gives up a permitted use."
+      },
+      {
+        "text": "Ask the owner how it is classified, and upload it only if the policy allows this.",
+        "correct": true,
+        "why": "Classification comes before the upload. The owner can answer quickly, and she avoids a step that cannot be undone."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-10",
+    "text": "A colleague says: \"Our policy bans customer health data in AI tools. But I use an incognito chat, so the rule does not apply. Nothing is kept.\" What is the best reply?",
+    "options": [
+      {
+        "text": "\"You are right, but use it only for a small number of customers each day.\"",
+        "why": "The ban has no minimum number. Health data of one customer are protected too."
+      },
+      {
+        "text": "\"You are right, as long as you close the chat immediately after you have read the answer.\"",
+        "why": "Closing the chat does not undo the sharing. The policy was broken when the data were entered."
+      },
+      {
+        "text": "\"The rule applies, so replace the names with customer numbers before you use the incognito chat.\"",
+        "why": "Customer numbers still lead to a person, and the policy bans health data in AI tools. The breach would only look smaller."
+      },
+      {
+        "text": "\"The rule is about sharing the data at all. Incognito chats are still processed, and they are kept for a time.\"",
+        "correct": true,
+        "why": "Incognito keeps a chat out of the history and out of memory. It is no exception to the policy, and the data still leave the approved area."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-11",
+    "text": "An analyst wants to use Claude to find out which regions have the slowest deliveries. The export has 25 columns, including customer names, phone numbers, region, order date and delivery date. The policy allows the analysis of business data, and it asks staff to share only what a task needs. What should he do?",
+    "options": [
+      {
+        "text": "Give up on the analysis, because files about deliveries always contain personal data.",
+        "why": "Region and dates are enough for this task. The policy allows it when the data are reduced."
+      },
+      {
+        "text": "Upload the full file and delete the chat after he has received the result.",
+        "why": "Deleting later does not change that unnecessary personal data were shared. The policy applies before the upload."
+      },
+      {
+        "text": "Make a new export with only region, order date and delivery date, and upload this file.",
+        "correct": true,
+        "why": "Three columns are enough to answer the question. Data that are not uploaded need no protection."
+      },
+      {
+        "text": "Upload the full file, and tell Claude to look only at the columns on region and dates and to ignore the rest.",
+        "why": "The names and phone numbers would still be shared. An instruction does not reduce what is uploaded."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-12",
+    "text": "A researcher prepares comments from a staff survey for Claude. The policy demands that nobody can be recognised. She has removed names and e-mail addresses. One row still says: \"Female, director, Oslo office, 31 years in the company.\" There is only one such person. What should she do?",
+    "options": [
+      {
+        "text": "Upload the file, because it no longer contains names or e-mail addresses.",
+        "why": "Names are not the only way to recognise a person. Here the combination of details points to one director."
+      },
+      {
+        "text": "Replace the word \"director\" with a code, and leave the other details as they are for the analysis.",
+        "why": "City, gender and 31 years may still be enough to recognise her. The combination has to be broken up."
+      },
+      {
+        "text": "Ask Claude after the upload which rows could show the identity of a person.",
+        "why": "The check would come after the data were shared. The policy requires protection before the upload."
+      },
+      {
+        "text": "Generalise or remove the details, and check other rows for rare combinations.",
+        "correct": true,
+        "why": "Real anonymisation looks at combinations. Groups such as \"manager, more than 10 years\" keep some value and hide the person."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-13",
+    "text": "An HR adviser had allowed sensitive topics in Claude's memory. Claude has now remembered a detail about an employee's illness from one chat. No other chat has used it. Company policy does not allow health details to be stored in Claude, neither in chats nor in memory. The adviser wants to remove this detail. Which actions are needed?",
+    "options": [
+      {
+        "text": "Delete the entry that contains the health detail from Claude's memory.",
+        "correct": true,
+        "why": "The entry can appear in later chats. It must be removed directly, because it does not disappear when the chat is deleted."
+      },
+      {
+        "text": "Rename the chat, so that nobody can find it by the name of the employee.",
+        "why": "The content stays the same under any name. The policy forbids storing it."
+      },
+      {
+        "text": "Turn on incognito for future chats, because this also clears older entries.",
+        "why": "Incognito affects only the new chat. Older chats and memory entries remain as they are."
+      },
+      {
+        "text": "Tell Claude in a new chat that health details are confidential.",
+        "why": "This adds another chat about the topic. It does not remove what has been stored already."
+      },
+      {
+        "text": "Delete the chat in which the health detail was written.",
+        "correct": true,
+        "why": "The original text is still in the chat history. Removing only the memory would leave the detail there."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-14",
+    "text": "A manager used Claude to plan a restructuring. The long chat contains salaries, names and early ideas that were rejected. Now a project group needs the final timeline from this chat. The group is not allowed to see the personal details. How should she share the result?",
+    "options": [
+      {
+        "text": "Share the whole chat for one hour, and then stop sharing it.",
+        "why": "One hour is enough to read or copy the details. The time limit does not change who sees them."
+      },
+      {
+        "text": "Share the whole chat, and ask the group to read only the last part.",
+        "why": "Everyone could read the salaries and names. A request does not protect confidential content."
+      },
+      {
+        "text": "Put the timeline into a new document without personal details, check it, and share only that.",
+        "correct": true,
+        "why": "The group gets exactly what it needs. The confidential parts stay with the people who are allowed to see them."
+      },
+      {
+        "text": "Share the whole chat after asking Claude, in the same chat, to forget the salaries.",
+        "why": "The earlier messages remain visible in the chat. The request to forget does not remove them."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-15",
+    "text": "A consultant wants to use Claude to analyse a client's sales files. His own company allows confidential data in its approved Claude account. The contract with this client says that data may not be passed to any other service without written consent. What should he do?",
+    "options": [
+      {
+        "text": "Get the client's written consent first, and do not use Claude on this data until then.",
+        "correct": true,
+        "why": "Contract duties apply in addition to internal rules. Consent before the upload respects both."
+      },
+      {
+        "text": "Change the name of the client in all of the files, because the contract then no longer applies to them.",
+        "why": "The files still contain the client's data. A new name does not replace the consent."
+      },
+      {
+        "text": "Start the analysis, because the policy of his own company allows confidential data.",
+        "why": "The internal policy is only one of the rules. The contract sets a stricter limit for this client's data."
+      },
+      {
+        "text": "Start the analysis, and tell the client about it in the final report.",
+        "why": "The contract demands consent before the data are passed on. Information afterwards is too late."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-16",
+    "text": "A payroll clerk needs help from Claude with a complicated formula for overtime. Her spreadsheet contains the pay of 300 employees. The policy forbids uploading pay data. The formula depends only on the structure of the table and not on the real values. What is the best way to get help?",
+    "options": [
+      {
+        "text": "Upload the real file, but hide the column with the names before she does so.",
+        "why": "Hidden columns are still part of the file. The pay data themselves are also forbidden."
+      },
+      {
+        "text": "Give Claude a small table with the same columns and invented values.",
+        "correct": true,
+        "why": "Claude needs the structure and not the real pay. She can copy the tested formula into the real file herself."
+      },
+      {
+        "text": "Describe the problem in very general words, without columns or an example, so that no rule is broken.",
+        "why": "This is safe, but Claude would have to guess the structure. Invented data are safe and far more useful."
+      },
+      {
+        "text": "Ask a colleague from another team to upload the file, because the policy is meant for payroll staff.",
+        "why": "The policy protects the data, whoever uploads them. This would only move the breach to another person."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-17",
+    "text": "An audit finds that 12 employees pasted personal data into Claude. The policy clearly forbids this and gives examples. All 12 started this year. None of them took part in the introduction to the policy, and in interviews they say that they did not know the rule. What is the right corrective action?",
+    "options": [
+      {
+        "text": "Send a warning to the 12 employees, and leave the start process for new staff unchanged.",
+        "why": "A warning looks only at the past. The next new employees would make the same mistake."
+      },
+      {
+        "text": "Block Claude for the whole company, so that no more data can be entered.",
+        "why": "This also stops all correct use. It does not solve the problem that new staff do not know the rules."
+      },
+      {
+        "text": "Train these employees, and make the policy introduction a fixed step for new staff.",
+        "correct": true,
+        "why": "This is a training gap. The rule exists, but it did not reach the people who must follow it."
+      },
+      {
+        "text": "Rewrite the policy, because 12 breaches show that the rule is not clear.",
+        "why": "The rule is clear and has examples. The employees never saw it, so a new text would not reach them either."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-18",
+    "text": "A company allowed the use of Claude two years ago. Since then, connectors have been added. The policy says nothing about them. One team connects its mailboxes, another forbids this, and a third asks its manager each time. All employees know the policy well. What needs to be done?",
+    "options": [
+      {
+        "text": "More training on the present policy, because the teams understand it in different ways.",
+        "why": "The teams know the policy, but it has no answer. Training cannot explain a rule that does not exist."
+      },
+      {
+        "text": "A check of all mailboxes, in order to find the team that made a mistake.",
+        "why": "No team broke a rule, because there is none. Looking for blame does not close the gap."
+      },
+      {
+        "text": "Nothing, because each team knows best which connections it needs.",
+        "why": "Without a common rule, the same data are protected in one team and exposed in another."
+      },
+      {
+        "text": "A new policy section on connectors: what is allowed and who approves it.",
+        "correct": true,
+        "why": "This is a policy gap. When the rule is missing, it must be written before people can be trained to follow it."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-19",
+    "text": "A foundation uses Claude to give first scores to applications for scholarships. A review shows that applicants who write in simple English get lower scores, although their projects are just as good. Language quality is not one of the official criteria. What is the best corrective action?",
+    "options": [
+      {
+        "text": "Add ten points to each application that is written in simple English.",
+        "why": "A fixed bonus covers the effect without fixing the cause. It could create new unfair results."
+      },
+      {
+        "text": "Pause the scoring, define scores by the official criteria, review affected cases, and compare the groups regularly.",
+        "correct": true,
+        "why": "The scoring rewards something that is not a criterion. The cause, the past cases and the future control all need attention."
+      },
+      {
+        "text": "Ask all applicants to improve their texts with an AI tool before they apply.",
+        "why": "This makes applicants solve the foundation's problem. Those without good tools would be at a new disadvantage."
+      },
+      {
+        "text": "Keep the scores, because people make the final decision and will notice weak language themselves.",
+        "why": "The first score influences the people who decide. They would start from an unfair ranking."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-20",
+    "text": "A consulting firm promises in its contracts to tell clients when AI was used for a report. A check shows that three teams used Claude for large parts of their reports and did not mention it. The reports are correct, and the clients are satisfied. How should the firm see this?",
+    "options": [
+      {
+        "text": "As a transparency failure: tell the clients, and check for this before each delivery.",
+        "correct": true,
+        "why": "The firm broke a promise about openness. Good quality does not replace it, and the new step prevents a repeat."
+      },
+      {
+        "text": "As no problem, because the reports are correct and no client has complained.",
+        "why": "The clients cannot complain about something they do not know. The promise was to tell them."
+      },
+      {
+        "text": "As a quality problem: check all facts again, and send the clients a new version.",
+        "why": "The facts are correct. The missing information about AI would still be missing in a new version."
+      },
+      {
+        "text": "As a reason to delete the promise from the contracts, so that this cannot happen again.",
+        "why": "This would lower the standard to fit the mistake. The clients of the three reports would still not know."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-21",
+    "text": "Staff at a news service must check each number in a draft from Claude against its source. They know the rule, they passed the training, and they confirm in interviews that it is clear. Before deadlines, many of them skip the check. Two wrong numbers were published. What will help most?",
+    "options": [
+      {
+        "text": "Allow drafts without a check when the deadline is close, so that the rule fits real work.",
+        "why": "The pressure of a deadline is when errors happen. This would turn the lapse into the rule."
+      },
+      {
+        "text": "Repeat the training for everyone, because the errors show that the rule was not understood.",
+        "why": "The staff know and understand the rule. More training does not change what happens under time pressure."
+      },
+      {
+        "text": "Add a paragraph to the policy which explains again why numbers are important.",
+        "why": "The policy is clear already. One more paragraph does not make sure that the check is done."
+      },
+      {
+        "text": "Make the check a required step before publication, with a named person and time for it in the schedule.",
+        "correct": true,
+        "why": "This is a lapse in Diligence and not a lack of knowledge. A fixed step with time and responsibility makes the right behaviour possible."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-22",
+    "text": "A review shows that 40 employees use private AI accounts for work. The company offers an approved Claude account, but new users wait six weeks for access. Most of the 40 employees have applied and are still waiting. They know that private accounts are not allowed. What is the best response by the management?",
+    "options": [
+      {
+        "text": "Allow private accounts until the approved access has been arranged for everyone.",
+        "why": "Company data would stay in accounts that the company does not control. A slow process does not justify this risk."
+      },
+      {
+        "text": "Give these 40 employees access today, and leave the process for all other staff as it is.",
+        "why": "The next applicants would wait six weeks again and look for the same way around. Nobody would check which data were shared."
+      },
+      {
+        "text": "Stop the private use, check which data were shared, and speed up approved access.",
+        "correct": true,
+        "why": "This deals with the breach, its possible damage and its cause. A quick approved route makes it easy to follow the rule."
+      },
+      {
+        "text": "Send a reminder of the rule to everyone, because the employees know it and simply have to follow it.",
+        "why": "The reminder is right in principle, but the cause remains. People with urgent work would still look for a way around the wait."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-23",
+    "text": "On Friday evening, an employee notices that he uploaded the wrong file to Claude. It contains the bank details of 80 customers, and the policy forbids this. Nobody else has seen the chat. The policy says that data incidents must be reported at once. What should he do?",
+    "options": [
+      {
+        "text": "Delete the chat and say nothing, because nobody has seen the data.",
+        "why": "The policy requires a report. The company could not judge the risk or meet its own duties."
+      },
+      {
+        "text": "Ask Claude to confirm that the bank details have been deleted, and keep the answer as proof.",
+        "why": "An answer from Claude is no proof of deletion. The responsible people have to know about the incident."
+      },
+      {
+        "text": "Wait until Monday and then ask a colleague if the incident is serious enough to report.",
+        "why": "\"At once\" does not mean after the weekend. It is not his or his colleague's task to decide if it counts."
+      },
+      {
+        "text": "Report it through the official channel now, and follow the instructions he gets.",
+        "correct": true,
+        "why": "Quick reporting lets the experts limit the damage. He should not decide alone what to delete or keep."
+      }
+    ]
+  },
+  {
+    "id": "s-gov-24",
+    "text": "An AI coordinator has four findings from a review, and she can work on only one this week: (1) some prompts are saved with unclear names; (2) a team sends legal advice from Claude to tenants without review by a qualified person; (3) two teams use different templates for minutes; (4) a trainer has not updated her slides. Which finding comes first, and why?",
+    "options": [
+      {
+        "text": "The legal advice, because wrong advice can harm tenants and no qualified person takes responsibility for it.",
+        "correct": true,
+        "why": "Priority follows the possible harm. Legal advice to individuals is a high-risk use that needs qualified review."
+      },
+      {
+        "text": "The different templates, because the company needs one standard before it can solve other problems.",
+        "why": "Uniform minutes are nice to have. The other problems can be solved without them."
+      },
+      {
+        "text": "The old slides, because better training would prevent problems like the legal advice in future.",
+        "why": "Better slides may help in the long term. They do not protect the tenants who receive advice this week."
+      },
+      {
+        "text": "The unclear names, because they affect the largest number of employees each day.",
+        "why": "Unclear names cost a little time. They harm nobody and can be put in order later."
+      }
+    ]
+  }
+]

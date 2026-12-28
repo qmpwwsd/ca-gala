@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildSession, isCorrect, remainingSeconds, requiredCount, scoreSession } from '../src/lib/exam.js'
+import { buildSession, groupBySection, isCorrect, remainingSeconds, requiredCount, scoreSession } from '../src/lib/exam.js'
+import { loadSeen, markSeen } from '../src/lib/seen.js'
 
 const question = (id, extra = {}) => ({
   id,
@@ -12,13 +13,24 @@ const question = (id, extra = {}) => ({
 const scenarioExam = {
   mockSize: 4,
   scenariosPerMock: 2,
-  scenarios: { s1: {}, s2: {}, s3: {} },
-  questions: ['s1', 's2', 's3'].flatMap((scenario) => [1, 2].map((n) => question(`${scenario}-${n}`, { scenario }))),
+  scenarios: { s1: { title: 'S1' }, s2: { title: 'S2' }, s3: { title: 'S3' } },
+  questions: ['s1', 's2', 's3'].flatMap((scenario) =>
+    [1, 2, 3, 4].map((n) => question(`${scenario}-${n}`, { scenario })),
+  ),
 }
-const flatExam = { mockSize: 12, questions: Array.from({ length: 12 }, (_, i) => question(`q${i}`)) }
+const flatExam = {
+  mockSize: 12,
+  domains: { a: { name: 'A', mock: 8 }, b: { name: 'B', mock: 4 } },
+  questions: [
+    ...Array.from({ length: 16 }, (_, i) => question(`a${i}`)),
+    ...Array.from({ length: 8 }, (_, i) => question(`b${i}`, { domain: 'b' })),
+  ],
+}
+const ids = (questions) => questions.map((q) => q.id)
+const seenOnce = (questions) => Object.fromEntries(ids(questions).map((id) => [id, 1]))
 
 describe('buildSession', () => {
-  it('draws the configured number of whole scenarios and keeps each one together', () => {
+  it('draws random scenarios with an equal share each and keeps each one together', () => {
     const session = buildSession(scenarioExam, 'mock')
     expect(session).toHaveLength(4)
     expect(new Set(session.map((q) => q.scenario)).size).toBe(2)
@@ -26,22 +38,70 @@ describe('buildSession', () => {
     expect(session[2].scenario).toBe(session[3].scenario)
   })
 
-  it('uses the full mock size without scenarios and 10 questions for practice', () => {
-    expect(buildSession(flatExam, 'mock')).toHaveLength(12)
+  it('draws the set number of questions per domain and 10 for practice', () => {
+    const session = buildSession(flatExam, 'mock')
+    expect(session.map((q) => q.domain).join('')).toBe('aaaaaaaabbbb')
     expect(buildSession(flatExam, 'practice')).toHaveLength(10)
   })
 
-  it('never repeats a question and does not change the bank', () => {
+  it.each([['flat', flatExam], ['scenario', scenarioExam]])('repeats nothing in two %s mocks', (_, exam) => {
+    const first = buildSession(exam, 'mock')
+    const second = buildSession(exam, 'mock', seenOnce(first))
+    expect(new Set([...ids(first), ...ids(second)]).size).toBe(exam.mockSize * 2)
+  })
+
+  it('starts again with the least-seen questions when the bank is used up', () => {
+    const seen = { ...seenOnce(flatExam.questions), a0: 2, b0: 2 }
+    const session = buildSession(flatExam, 'mock', seen)
+    expect(session).toHaveLength(12)
+    expect(ids(session)).not.toContain('a0')
+    expect(ids(session)).not.toContain('b0')
+  })
+
+  it('draws a different set for different random values', () =>
+    expect(ids(buildSession(flatExam, 'mock', {}, () => 0))).not.toEqual(
+      ids(buildSession(flatExam, 'mock', {}, () => 0.99)),
+    ))
+
+  it('does not change the bank', () => {
     const before = structuredClone(flatExam)
-    const ids = buildSession(flatExam, 'mock').map((q) => q.id)
-    expect(new Set(ids).size).toBe(12)
+    buildSession(flatExam, 'mock')
     expect(flatExam).toEqual(before)
   })
 
   it('shuffles options without losing any', () => {
-    const [first] = buildSession(flatExam, 'practice', () => 0)
+    const [first] = buildSession(flatExam, 'practice', {}, () => 0)
     expect(first.options.map((o) => o.text).sort()).toEqual(['right', 'wrong 1', 'wrong 2'])
     expect(first.options[0].text).not.toBe('right')
+  })
+})
+
+describe('groupBySection', () => {
+  it('groups by domain and keeps each question index', () => {
+    const groups = groupBySection(flatExam, [question('x'), question('y', { domain: 'b' }), question('z')])
+    expect(groups.map((g) => [g.title, g.items.map((i) => i.index)])).toEqual([['A', [0, 2]], ['B', [1]]])
+  })
+  it('groups by scenario when the exam has scenarios', () =>
+    expect(groupBySection(scenarioExam, [question('x', { scenario: 's2' })])[0].title).toBe('S2'))
+})
+
+describe('seen questions', () => {
+  const storage = (initial) => {
+    let value = initial
+    return { getItem: () => value, setItem: (_, next) => (value = next) }
+  }
+  it('counts and stores each question', () => {
+    const store = storage(null)
+    markSeen(['x', 'y'], store)
+    markSeen(['x'], store)
+    expect(loadSeen(store)).toEqual({ x: 2, y: 1 })
+  })
+  it('starts empty when the stored data is broken or storage is blocked', () => {
+    expect(loadSeen(storage('{oops'))).toEqual({})
+    expect(loadSeen(storage('null'))).toEqual({})
+    const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
+    expect(loadSeen(blocked)).toEqual({})
+    expect(() => markSeen(['x'], blocked)).not.toThrow()
   })
 })
 

@@ -3,6 +3,8 @@
 > **For agentic workers:** executed natively in one session (superpowers:executing-plans style). The owner approved
 > building on 2026-12-28. No commits without the owner's approval.
 
+> **Done.** This plan built the first version (two exams). Later changes are described in the spec, not here.
+
 **Goal:** A local app that runs mock exams for CCAR-F and CCDV-F and explains every option at the end.
 
 **Architecture:** Question banks are JSON files, one for each scenario or domain. All exam logic is pure functions in `src/lib/exam.js`, tested

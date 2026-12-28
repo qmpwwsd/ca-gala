@@ -1,0 +1,472 @@
+[
+  {
+    "id": "s-cap-01",
+    "text": "A strategy manager must prepare an overview of how six competitors handle returns. The information is spread over company websites, news articles and industry reports. She needs sources for each statement, because colleagues will check them. Which capability fits best?",
+    "options": [
+      {
+        "text": "An artifact, since the overview should be a separate document that colleagues can open and read.",
+        "why": "An artifact is a form for the result. It does not collect the information or the sources."
+      },
+      {
+        "text": "A normal chat without web access, since Claude already knows most large companies from its training.",
+        "why": "Training knowledge can be out of date, and it does not give her sources that colleagues can open."
+      },
+      {
+        "text": "Research, since it runs many connected searches and returns a report with sources.",
+        "correct": true,
+        "why": "The question is broad and needs many sources. Research explores several angles and shows where each finding comes from."
+      },
+      {
+        "text": "A Skill for competitor reports, since a fixed method makes the findings about the companies reliable.",
+        "why": "A Skill can define how a report is built. It does not make missing or old facts current."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-02",
+    "text": "A sales assistant needs one fact before a call in five minutes: did a certain customer open its new factory last week, as planned? The company normally publishes such news on its website. What should he use?",
+    "options": [
+      {
+        "text": "A normal chat with web search, asking for the one fact and the page it comes from.",
+        "correct": true,
+        "why": "The question is narrow and current. One or two searches are quick enough, and he can open the page to confirm it."
+      },
+      {
+        "text": "A chat without web search, because the opening was planned, so Claude should know about it.",
+        "why": "A plan is not proof that it happened. An event from last week needs current information."
+      },
+      {
+        "text": "A Project for this customer, so that all future questions about the factory are kept in one place.",
+        "why": "A Project may be useful later. Setting it up now does not give him the fact in five minutes."
+      },
+      {
+        "text": "The research capability, because it reads many sources and therefore gives the most complete answer.",
+        "why": "Research is made for broad questions and takes longer. One simple fact does not need a full report."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-03",
+    "text": "A project coordinator wants to know what a supplier agreed to in an e-mail exchange last month. The messages are in her company Gmail account. The connector is approved, and she has access to all of the messages. What is the best way to get the answer?",
+    "options": [
+      {
+        "text": "Use the Gmail connector and ask for the agreement, with the messages it is based on.",
+        "correct": true,
+        "why": "The answer is in her mailbox, and the connector is approved. She can open the named messages and check the result."
+      },
+      {
+        "text": "Use the research capability on the public web, with the name of the supplier and the month.",
+        "why": "A private agreement is not on the public web. The search would look in the wrong place."
+      },
+      {
+        "text": "Forward all messages of the last month to a colleague, and ask her to upload them to a chat.",
+        "why": "This adds manual work and shares many messages for no reason. An approved direct route already exists."
+      },
+      {
+        "text": "Ask Claude in a normal chat what suppliers usually agree to in such situations.",
+        "why": "This gives a general answer. It says nothing about what this supplier wrote."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-04",
+    "text": "A company has one fixed method for writing incident reports. Staff need it in many different Projects: safety, IT, buildings and transport. At the moment, the method is copied into the instructions of every Project, and the copies are no longer the same. What is the better choice?",
+    "options": [
+      {
+        "text": "One large Project for all departments, so that the method has to be stored only once.",
+        "why": "This mixes the files and contexts of separate teams. The method can be shared without merging all their work."
+      },
+      {
+        "text": "A long chat that contains the method, which staff open whenever they have to write a report.",
+        "why": "One shared chat would soon be full of unrelated incidents. It is hard to control and to find."
+      },
+      {
+        "text": "A Skill that contains the method and that Claude can load in each of these Projects.",
+        "correct": true,
+        "why": "A Skill packages a repeatable procedure and works across Projects. The method then has one source to maintain."
+      },
+      {
+        "text": "Memory, so that Claude learns the method from the reports that each employee writes.",
+        "why": "Memory helps with personal context and differs between people. It is not a controlled company method."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-05",
+    "text": "A teacher prepares a course over one term. She will have many separate chats about lessons, tests and letters to parents. All of them need the same curriculum, class profile and marking rules. At present, she uploads these files again each time. What should she use?",
+    "options": [
+      {
+        "text": "A Project that holds the three files as knowledge, with a separate chat for each task.",
+        "correct": true,
+        "why": "Project knowledge is available in all chats of the Project. She gets shared background and still keeps tasks apart."
+      },
+      {
+        "text": "One single chat for the whole term, so that the files are uploaded only once at the start.",
+        "why": "A chat over a whole term becomes long and mixes lessons, tests and letters. Focus and earlier details suffer."
+      },
+      {
+        "text": "An incognito chat for each task, so that older chats cannot influence the new material.",
+        "why": "Incognito chats would remove the shared context she needs. She would still upload the files every time."
+      },
+      {
+        "text": "Research at the start of each chat, so that Claude finds a suitable curriculum by itself.",
+        "why": "She already has the right curriculum. A search could bring in rules from another school."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-06",
+    "text": "An operations analyst has a file with 18 months of delivery data. He needs exact average delays for each region. The managers also want something they can open and filter by region during a meeting. Which capabilities should he combine?",
+    "options": [
+      {
+        "text": "Code-executed analysis for the average delays.",
+        "correct": true,
+        "why": "Exact values from many rows need calculation. Code does this reliably, and the method can be checked."
+      },
+      {
+        "text": "Memory, so that Claude can keep the 18 months of data for the next analysis.",
+        "why": "Memory is for useful context about the user and the work. It is not a storage place for a data file."
+      },
+      {
+        "text": "An interactive artifact that shows the results by region.",
+        "correct": true,
+        "why": "Managers want to explore the results themselves. An artifact can be a small dashboard that opens beside the chat and can be shared."
+      },
+      {
+        "text": "A Gmail connector, so that each manager receives the averages as an e-mail.",
+        "why": "E-mail can deliver numbers, but managers could not filter them. It does not meet the second need."
+      },
+      {
+        "text": "The research capability for reasons that deliveries are late in general.",
+        "why": "The task is about his own data. General reasons from the web do not provide his averages or a filter view."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-07",
+    "text": "A receptionist wants to make one paragraph of a notice more friendly. The notice is about a lift repair and is needed only once. The text contains nothing confidential. A colleague advises her to create a Project with instructions and a Skill for friendly notices. What is the best choice?",
+    "options": [
+      {
+        "text": "The Project with a Skill, because a proper setup always gives better results than a simple request.",
+        "why": "A setup pays off when a task is repeated or needs shared knowledge. This is one small, single task."
+      },
+      {
+        "text": "Only the Skill, because tone is a procedure, and procedures belong in Skills.",
+        "why": "Building and testing a Skill for one paragraph takes more time than the task itself."
+      },
+      {
+        "text": "A normal chat, in which she pastes the paragraph and names the readers and the tone.",
+        "correct": true,
+        "why": "The task is short, happens once and needs no stored context. The simplest option gives a good result at once."
+      },
+      {
+        "text": "Research, because Claude should first find out how other buildings write about lift repairs.",
+        "why": "Examples from other buildings are not needed. She already has the text and knows her readers."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-08",
+    "text": "A library must sort 6,000 short visitor comments into five clear topics. A test with 200 comments shows that the faster, lower-cost model agrees with the staff as often as the most capable model. A wrong label has little effect. Which model should the library use?",
+    "options": [
+      {
+        "text": "The most capable model, because the number of comments is high, and large tasks need a strong model.",
+        "why": "Volume is not the same as difficulty. Each comment is a simple decision, and the test shows no gain."
+      },
+      {
+        "text": "The faster, lower-cost model, because the test shows that its quality is good enough for this task.",
+        "correct": true,
+        "why": "The task is simple, the stakes are low and the evidence is clear. More capability would cost more and add nothing."
+      },
+      {
+        "text": "The most capable model for every tenth comment and the faster model for all others.",
+        "why": "This adds work without a reason. The test found no difference in quality between the two models."
+      },
+      {
+        "text": "The faster model without any test, because low cost is the most important factor with 6,000 comments.",
+        "why": "The choice is right, but the reason is weak. Low cost only counts when the quality is good enough, which the test showed."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-09",
+    "text": "A management team must decide whether to close one of three sites. Claude will compare long reports that contradict each other, weigh legal, financial and staff effects, and point out hidden assumptions. It will be done once, and the team has two days. Which choice is best?",
+    "options": [
+      {
+        "text": "The fastest model at low effort, because the team can ask many follow-up questions in two days.",
+        "why": "Speed is not the limit here. Fast, shallow answers can miss the contradictions that matter for the decision."
+      },
+      {
+        "text": "The model that was used for last month's newsletter, because the team already knows how it writes.",
+        "why": "Familiar style is not a reason. The model has to fit the difficulty and the stakes of this task."
+      },
+      {
+        "text": "The most capable model at a high effort level, with managers who check the key points.",
+        "correct": true,
+        "why": "The task is complex, rare and has serious effects. Deeper reasoning is worth the time, and people still own the decision."
+      },
+      {
+        "text": "The fastest model for the whole task, because a single analysis should not cost more than necessary.",
+        "why": "Cost for one analysis is small compared with the effect of a wrong decision. The task needs deeper reasoning."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-10",
+    "text": "A planner uses a highly capable model at the lowest effort level. Simple tasks go well. For a plan with many dependencies between teams, the answers are quick but overlook several conflicts. The prompt and files are complete. Company rules allow only this one model. What should she try first?",
+    "options": [
+      {
+        "text": "Raise the effort level for this task, and compare the new plan with the known conflicts.",
+        "correct": true,
+        "why": "Effort controls how thoroughly Claude works on an answer. The model is fixed and the input is complete, so this is the setting to change."
+      },
+      {
+        "text": "Keep the low effort level and ask for a longer plan, so that there is more room for conflicts.",
+        "why": "A longer text is not deeper thinking. The same shallow analysis would only use more words."
+      },
+      {
+        "text": "Remove some of the files, so that Claude can read the remaining ones more carefully.",
+        "why": "The files are needed to see the dependencies. Without them, more conflicts would be missed."
+      },
+      {
+        "text": "Raise the effort level for all of her tasks, so that she never has to think about the setting again.",
+        "why": "Simple tasks already go well. Higher effort everywhere costs time and usage without a benefit."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-11",
+    "text": "A manager asks why his team uses a mid-range model for meeting summaries. He says: \"We should always use the best one. Anything else is a risk.\" The team wants to defend its choice. Which answer is strongest?",
+    "options": [
+      {
+        "text": "\"We check every summary anyway, so it does not matter which model writes the first version.\"",
+        "why": "Checking is good, but a weak draft would cost more time to correct. The answer gives no evidence that the quality is good enough."
+      },
+      {
+        "text": "\"The mid-range model is newer in our team, and most people like the way it writes.\"",
+        "why": "Popularity does not answer his concern about risk. He needs evidence about the quality of the summaries."
+      },
+      {
+        "text": "\"We compared 20 summaries from both models. They met our checklist equally well, and ours were ready sooner.\"",
+        "correct": true,
+        "why": "It compares the options against clear requirements for this task. That is how a choice of model can be defended."
+      },
+      {
+        "text": "\"The best model is more expensive, and our department has been told to save money this year.\"",
+        "why": "Cost is a valid factor, but alone it suggests that quality was given up. It does not address the risk he sees."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-12",
+    "text": "After a serious accident at a plant, a communications manager must write a statement of 80 words. It has to respect the injured workers, admit no legal fault and still sound honest. A colleague says: \"It is only one paragraph, so the fastest model at low effort is enough.\" What is the best view?",
+    "options": [
+      {
+        "text": "The colleague is right, because the length of a text shows how difficult it is for a model.",
+        "why": "Short texts can be very difficult. Here every word has to balance respect, law and honesty."
+      },
+      {
+        "text": "A more capable model is justified, because its statement can then be published without approval by a person.",
+        "why": "The choice fits, but the reason is dangerous. No model takes over accountability for a public statement."
+      },
+      {
+        "text": "A more capable model is justified, because the stakes and the nuance matter here and not the length.",
+        "correct": true,
+        "why": "Model choice follows complexity and stakes. The extra cost for one paragraph is tiny, and people must still approve the text."
+      },
+      {
+        "text": "The colleague is right, because a person will approve the statement and can repair a weak draft.",
+        "why": "Approval is necessary in any case. It is no reason to start with a weaker draft when the stakes are this high."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-13",
+    "text": "A publisher uses the most capable model for a whole workflow: it sorts 500 book ideas by type, removes duplicates and then writes a careful analysis of the 10 best ones. The results are good, but the process is slow and uses much of the team's limit. What should the team change?",
+    "options": [
+      {
+        "text": "Reduce the list to 100 ideas before the process starts, so that the best model has less to do.",
+        "why": "This throws away ideas without looking at them. The goal is to save effort, not to lose good candidates."
+      },
+      {
+        "text": "Use a faster model for sorting and duplicates, and keep the capable model for the final analysis.",
+        "correct": true,
+        "why": "Each step gets the level it needs. Most of the volume becomes quicker, and the difficult part keeps its quality."
+      },
+      {
+        "text": "Use the fastest model for all steps, because most of the work is simple sorting.",
+        "why": "The analysis of the best ideas needs careful judgment. One weak step at the end can spoil the result."
+      },
+      {
+        "text": "Keep one model for all steps, because results from different models cannot be used together.",
+        "why": "The result of one step is only text or data. Another model can use it without a problem."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-14",
+    "text": "A manager has worked on a budget plan in one very long chat. Claude now forgets limits that were agreed near the beginning, and answers have become vague. The work must continue next week with the same decisions. What is the best next step?",
+    "options": [
+      {
+        "text": "Ask Claude for a summary of decisions, limits and open points, check it, and start a new chat with it.",
+        "correct": true,
+        "why": "A checked summary keeps what matters and drops the rest. The new chat starts with clear and complete context."
+      },
+      {
+        "text": "Start a new chat and write \"continue where we stopped\", since Claude keeps the whole old chat in view.",
+        "why": "A new chat does not start with the full old conversation. Important limits could be missing without notice."
+      },
+      {
+        "text": "Continue in the same chat, and repeat the forgotten limits each time Claude makes a mistake.",
+        "why": "Each repetition makes the chat longer. The manager would have to notice every mistake first."
+      },
+      {
+        "text": "Change to a more capable model in the same chat, so that the early limits are remembered again.",
+        "why": "The long, crowded conversation stays the same. A clean context is the more direct solution."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-15",
+    "text": "An assistant has just finished a chat about a customer complaint. Next, she needs a job advert for a gardener. She plans to type the request in the same chat, because it is still open. What is the best advice, and why?",
+    "options": [
+      {
+        "text": "Start a new chat, because the complaint has nothing to do with the advert and could influence it.",
+        "correct": true,
+        "why": "Old context can affect tone and content. An unrelated task works best with a clean start."
+      },
+      {
+        "text": "Start a new chat, but paste the whole complaint into it, so that Claude knows what was done before.",
+        "why": "This brings the unrelated content back. The advantage of a clean start would be lost."
+      },
+      {
+        "text": "Stay in the chat, because Claude writes better after it has worked with a user for some time.",
+        "why": "Useful context improves results, but this context is not useful. A complaint does not help with an advert."
+      },
+      {
+        "text": "Stay in the chat, but first ask for a summary of the complaint, so that nothing is lost for the advert.",
+        "why": "A summary helps when the same work continues. The advert needs nothing from the complaint."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-16",
+    "text": "A team of five works on one tender in a shared Project. All of them must use the same approved list of product terms, in every chat, for the next two months. One member suggests: \"I will tell Claude to remember the list.\" What is the better solution?",
+    "options": [
+      {
+        "text": "This suggestion is enough, because what Claude remembers for one member is used for everyone in the Project.",
+        "why": "What Claude remembers is not a controlled list that the team can check and update together."
+      },
+      {
+        "text": "Each member should paste the list at the start of every chat.",
+        "why": "This works only if nobody forgets it and everybody has the latest list. Five people will not do this perfectly for two months."
+      },
+      {
+        "text": "The approved list should be added to the Project knowledge, where one person keeps it up to date.",
+        "correct": true,
+        "why": "Project knowledge is shared and used across the chats of the Project. The team has one approved version."
+      },
+      {
+        "text": "The list should be kept in one long chat which all five members read before they write.",
+        "why": "Reading the list helps the people. It does not put the terms into the chats where Claude writes."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-17",
+    "text": "A consultant works with Claude every day on different topics. In almost every chat she writes that she is based in Oslo, prefers short answers and wants prices in Norwegian kroner. These points are not secret and rarely change. What is the most suitable solution?",
+    "options": [
+      {
+        "text": "A Skill called \"Oslo\", which contains the city, the answer length and the currency.",
+        "why": "Skills are for task procedures. Three simple personal preferences do not need one."
+      },
+      {
+        "text": "One endless chat for all topics, so that she has to write the three points only once.",
+        "why": "Different topics would mix, and the chat would become too long. This creates a larger problem than it solves."
+      },
+      {
+        "text": "A Project for each topic, with these three points in every set of instructions.",
+        "why": "This works, but she must repeat and maintain the points in many places. They belong to her and not to a topic."
+      },
+      {
+        "text": "Let Claude remember these points, and check from time to time that they are still right.",
+        "correct": true,
+        "why": "Memory suits stable personal context that is useful in many chats. A regular review keeps it correct."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-18",
+    "text": "A strategist often discusses her plan with Claude, and Claude remembers her opinions. Now she wants a critical view of the plan that is not influenced by what Claude remembers about her. She must keep this chat in her history, because her team will refer to it later. What should she use?",
+    "options": [
+      {
+        "text": "An incognito chat, because it ignores what Claude remembers about her.",
+        "why": "Incognito does avoid memory, but the chat is not saved to her history. She could not open it again later."
+      },
+      {
+        "text": "A new chat with memory turned off for this one chat, because it still stays in her history.",
+        "correct": true,
+        "why": "This meets both needs. Claude does not use what it remembers, and she can find the chat again."
+      },
+      {
+        "text": "A normal chat, after she has deleted everything that Claude remembers about her.",
+        "why": "This would work once, but she would lose useful memory for all other work. The need is limited to one chat."
+      },
+      {
+        "text": "A normal chat, in which she asks Claude to be neutral and to forget her opinions for a moment.",
+        "why": "The remembered opinions could still influence the answer. An instruction is weaker than a chat that does not use memory."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-19",
+    "text": "A manager wants to try out an unusual idea: what would happen if her team worked at night for a month? It is only a thought experiment. It should not appear in her chat history or influence later chats with Claude. She will not need the text again. What should she use?",
+    "options": [
+      {
+        "text": "An incognito chat, and she should copy anything that she wants to keep before she closes it.",
+        "correct": true,
+        "why": "Incognito chats are not added to the history or to memory. They cannot be opened again, so she must save useful parts."
+      },
+      {
+        "text": "A new Project with the instruction \"Do not use this idea anywhere else\".",
+        "why": "A Project is made for work that continues. The chat would be kept in the history, which she does not want."
+      },
+      {
+        "text": "A normal chat, at the end of which she asks Claude to forget everything that was said.",
+        "why": "The chat would still be in her history. It is safer to choose the right type of chat before she starts."
+      },
+      {
+        "text": "A normal chat, which she renames \"Only an experiment\" so that Claude does not take it seriously.",
+        "why": "A new name does not change how the chat is stored or remembered. Later chats could still pick up the idea."
+      }
+    ]
+  },
+  {
+    "id": "s-cap-20",
+    "text": "An account manager reviews what Claude remembers about her work. She finds these entries: her correct job title, a client project that ended last year, her preference for tables, a wrong name for her largest client, and her usual report day. Which actions improve the quality of the memory?",
+    "options": [
+      {
+        "text": "Delete the entry about the client project that ended last year.",
+        "correct": true,
+        "why": "Old work can appear in new answers. Removing it makes the memory more relevant."
+      },
+      {
+        "text": "Delete all of the entries, and let Claude learn everything again from new chats.",
+        "why": "Three entries are right and useful. A full reset loses them in order to fix two problems."
+      },
+      {
+        "text": "Correct the name of her largest client.",
+        "correct": true,
+        "why": "A wrong fact can spread to letters and reports. Editing the entry fixes it for future chats."
+      },
+      {
+        "text": "Delete the preference for tables, because preferences belong in the prompt of each chat.",
+        "why": "A stable preference is a good use of memory. Without it, she would have to repeat it in every chat."
+      },
+      {
+        "text": "Leave all entries as they are, because Claude ignores entries that are wrong.",
+        "why": "Claude cannot know that the name is wrong. It would use it until somebody corrects it."
+      }
+    ]
+  }
+]

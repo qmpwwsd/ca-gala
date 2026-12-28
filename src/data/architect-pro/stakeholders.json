@@ -1,0 +1,237 @@
+[
+  {
+    "id": "ap-stk-01",
+    "text": "A support assistant answers from an index that is rebuilt once each night. It runs on one cloud surface, which the provider guarantees with 99.5% availability, and there is no second route. The draft SLA contains these lines. Which commitments can the architecture not meet?",
+    "options": [
+      {
+        "text": "\"Policy changes appear in answers within 15 minutes.\"",
+        "correct": true,
+        "why": "The index is rebuilt once a night, so a change can take almost a day. The promise needs a faster update or a live lookup."
+      },
+      {
+        "text": "\"The assistant is available 99.95% of the time.\"",
+        "correct": true,
+        "why": "The only route guarantees 99.5%. A higher promise needs a tested second route or a lower figure."
+      },
+      {
+        "text": "\"Each answer names the documents that it is based on.\"",
+        "why": "The assistant retrieves passages, so it can pass on their source with each answer."
+      },
+      {
+        "text": "\"If no source is found, the assistant offers contact with a person.\"",
+        "why": "A search with no good result can be detected in code, and a handover can be offered."
+      },
+      {
+        "text": "\"Conversation logs are deleted after 90 days.\"",
+        "why": "The company stores these logs itself, so it can control the deletion."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-02",
+    "text": "A sales manager has written in a contract draft: \"The assistant gives correct answers in 100% of cases and always answers the same question with the same words.\" The customer needs the assistant for questions about spare parts. Which reply by the architect resolves the problem?",
+    "options": [
+      {
+        "text": "Keep the sentence, and add that errors by the assistant are corrected within one working day after a report.",
+        "why": "A repair promise does not make 100% possible. The company would be in breach with the first error."
+      },
+      {
+        "text": "Keep the sentence, and set the temperature to zero, because the assistant then no longer varies its answers.",
+        "why": "This reduces variation but guarantees neither identical words nor correct content."
+      },
+      {
+        "text": "Delete the sentence, and state in the contract that no promise can be made about the quality of AI systems.",
+        "why": "This gives the customer nothing to rely on, although quality can be measured and agreed."
+      },
+      {
+        "text": "Offer a measured accuracy on an agreed test set, a rule for uncertain cases, and exact part numbers.",
+        "correct": true,
+        "why": "Model output varies and is not free of errors. The reply replaces the promise with something testable, and identical part numbers cover the real need."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-03",
+    "text": "Discovery notes for a procurement platform say: \"All requests are answered within 2 seconds, including the supplier check.\" A prototype shows that simple questions take 1.4 seconds. The supplier check makes 8 to 15 tool calls in registers of other companies and takes 40 to 90 seconds. Buyers start about 20 checks a day and read the result later. What should the architect propose?",
+    "options": [
+      {
+        "text": "One target of 2 seconds, with a smaller model for the supplier check that answers faster",
+        "why": "Most of the time goes into calls to outside registers. A smaller model does not make them faster."
+      },
+      {
+        "text": "One target of 2 seconds, with a supplier check that uses only the first two registers",
+        "why": "Buyers would get an incomplete check that looks complete. Speed is not what they need here."
+      },
+      {
+        "text": "Two targets: 2 seconds for simple questions, and 2 minutes in the background for the check",
+        "correct": true,
+        "why": "The check cannot be done in 2 seconds, and buyers do not need it that fast. Separate targets are honest and fit the use."
+      },
+      {
+        "text": "One target of 90 seconds for all requests, because the slowest request type determines what can be promised",
+        "why": "This would allow very slow answers to simple questions, although they already take only 1.4 seconds."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-04",
+    "text": "An architecture decision record contains this sentence: \"We chose retrieval with source references. The assistant therefore does not hallucinate, and no further controls are needed.\" The head of compliance must sign it. Which revision is best?",
+    "options": [
+      {
+        "text": "\"We chose retrieval with source references. The provider is responsible for the correctness of the model's statements.\"",
+        "why": "Responsibility for the use of the system stays with the company, and the risk is not described at all."
+      },
+      {
+        "text": "\"In our test of 500 questions, 2.4% of answers had unsupported statements. We check samples weekly and review the decision above 4%.\"",
+        "correct": true,
+        "why": "The sentence gives measured evidence, names the remaining risk, and says when the decision must be looked at again."
+      },
+      {
+        "text": "\"We chose retrieval with source references. Experience shows that the assistant hardly ever hallucinates, and we expect further progress.\"",
+        "why": "\"Hardly ever\" cannot be checked, and an expectation is no control. The remaining risk stays vague."
+      },
+      {
+        "text": "\"We chose retrieval with source references. Language models are unpredictable, so no statement about errors is possible.\"",
+        "why": "This is too pessimistic. The error rate can be measured, and compliance needs a basis for its decision."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-05",
+    "text": "A draft decision record compares a hosted agent runtime with a self-hosted one by development time, cost and features, and chooses the hosted one. The legal team had stated in writing that session data may be kept for 30 days at most. The record does not mention this. Hosted sessions are kept until they are deleted. What is the best revision?",
+    "options": [
+      {
+        "text": "Add the 30-day limit as a criterion, compare both options against it, and state who runs and checks the deletion.",
+        "correct": true,
+        "why": "The record must show how the choice meets the constraint and who carries the remaining risk that the deletion fails."
+      },
+      {
+        "text": "Add a sentence that the legal team was informed and that it raised no objection to the project as a whole.",
+        "why": "The constraint exists in writing. Such a sentence hides the conflict and does not solve it."
+      },
+      {
+        "text": "Change the decision to the self-hosted runtime, because legal requirements always rule out hosted services.",
+        "why": "The hosted option may meet the limit with a reliable deletion. The record should compare this and not assume it."
+      },
+      {
+        "text": "Move the legal limit to an appendix with other open questions, so that the decision itself stays short.",
+        "why": "The limit can decide between the options, so it belongs in the comparison."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-06",
+    "text": "A decision record recommends the largest model tier for all requests. It says: \"Monthly cost: $14,000.\" The finance director has set a limit of $30,000 per month and expects three times the present volume by autumn. Cost grows in proportion to volume. What must the revision contain?",
+    "options": [
+      {
+        "text": "A note that prices for models usually fall over time, so that the cost will probably stay below the limit of $30,000",
+        "why": "This is a hope and not a plan. The finance director's limit would depend on something nobody controls."
+      },
+      {
+        "text": "A more exact figure for the present month, with cost per team, per request type and per day of the week",
+        "why": "More detail about today still does not show that the expected volume breaks the limit."
+      },
+      {
+        "text": "A comparison of the quality of all tiers, so that the finance director understands why the largest one was chosen",
+        "why": "Quality matters, but the record would still leave the stated cost limit without an answer."
+      },
+      {
+        "text": "The cost of about $42,000 at the expected volume, and a point at which simple requests move to a smaller tier",
+        "correct": true,
+        "why": "The present figure hides that the limit will be broken. The revision makes this visible and names a planned response."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-07",
+    "text": "A project team hands a claims assistant to the operations team. The package contains an architecture diagram, all prompts, access data and a dashboard. In the first night an alert appears: \"groundedness 0.71, threshold 0.85\". The person on call does not know what it means or what to do. Which element was missing?",
+    "options": [
+      {
+        "text": "A lower threshold of 0.70, so that the person on call is not disturbed without need",
+        "why": "This hides a real loss of quality to avoid a question that the package should answer."
+      },
+      {
+        "text": "A training course on language models for the members of the operations team",
+        "why": "General knowledge is helpful, but it does not contain the specific steps for this system."
+      },
+      {
+        "text": "A runbook that explains each alert, the first checks, how to roll back, and whom to call",
+        "correct": true,
+        "why": "The alert worked, but the receiving team had no steps for action. A runbook closes this gap."
+      },
+      {
+        "text": "A more detailed architecture diagram that shows the path of data between all components",
+        "why": "A diagram explains the structure. It does not say what to do at night when a value falls."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-08",
+    "text": "An operations team has run a translation service for eight months without changes. One morning all requests fail. The log says that the requested model does not exist. The project team had known the retirement date of the pinned model, but the handoff package only said \"model: see configuration file\". What should the package have contained?",
+    "options": [
+      {
+        "text": "A daily test request with an alert, so that the operations team learns immediately when the service no longer works",
+        "why": "The team would notice the failure sooner, but the service would still stop on the retirement date."
+      },
+      {
+        "text": "The model as a dependency with its retirement date, an owner, and the steps for changing to a successor",
+        "correct": true,
+        "why": "The service depends on a model version with a limited life. The receiving team must know the date, the owner and the procedure."
+      },
+      {
+        "text": "A setting that always uses the newest model version, so that the operations team never has to deal with model versions",
+        "why": "Failures by retirement would stop, but untested behaviour changes would reach production without anyone deciding on them."
+      },
+      {
+        "text": "The contact details of the provider's support team, together with the contract number and the times at which it can be reached",
+        "why": "Support can explain the failure afterwards. The change still has to be prepared and tested by the team itself."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-09",
+    "text": "After a handoff, a sales assistant suddenly treats all customers as new customers. The code and the prompt are unchanged. The investigation shows that another department renamed the field \"tier\" in the customer database. The prompt relies on this field. The receiving team did not know that, and neither did the other department. Which documentation would have prevented this?",
+    "options": [
+      {
+        "text": "A list of the outside fields that the assistant relies on, with their owners and an automatic check",
+        "correct": true,
+        "why": "The hidden assumption becomes visible to both sides, and the check reports a change before customers notice it."
+      },
+      {
+        "text": "A copy of the complete database structure at the time of the handoff, with all tables, all fields and their data types",
+        "why": "Among thousands of fields, nobody would see that the assistant depends on this one, and the other department would still not know."
+      },
+      {
+        "text": "A complete history of all prompt versions, with the reason for each change and the name of the person who made it",
+        "why": "The prompt did not change. Its history does not show that it relies on a field of another department."
+      },
+      {
+        "text": "A description of how the assistant should talk to new customers, to regular customers and to customers with a contract",
+        "why": "This explains the intended behaviour, but not where the information about the customer comes from."
+      }
+    ]
+  },
+  {
+    "id": "ap-stk-10",
+    "text": "A receiving team wants to change one sentence in the prompt of a contract assistant. The handoff package contains the prompts, the source code and a user guide. The team asks: \"How do we know that our change does not make anything worse?\" Which addition answers the question?",
+    "options": [
+      {
+        "text": "A rule that only the original project team may change the prompt, with a form for requests",
+        "why": "This avoids the question and makes the receiving team permanently dependent on others."
+      },
+      {
+        "text": "A collection of the best answers of the assistant, as an example of the expected quality",
+        "why": "Good examples show the goal but give no method and no limit for judging a change."
+      },
+      {
+        "text": "A detailed explanation of each sentence in the prompt and why the project team wrote it",
+        "why": "Background helps with writing a change. It does not show what effect the change has."
+      },
+      {
+        "text": "The evaluation set, the command that runs it, the pass marks, and the last results as a baseline",
+        "correct": true,
+        "why": "With these, the team can compare its change with the known quality before release."
+      }
+    ]
+  }
+]

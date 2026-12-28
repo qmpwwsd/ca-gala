@@ -9,16 +9,42 @@ function shuffle(items, random) {
   return result
 }
 
-function pickMock(exam, random) {
-  if (!exam.scenariosPerMock) return shuffle(exam.questions, random).slice(0, exam.mockSize)
-  return shuffle(Object.keys(exam.scenarios), random)
-    .slice(0, exam.scenariosPerMock)
-    .flatMap((id) => shuffle(exam.questions.filter((q) => q.scenario === id), random))
+// Least-seen questions first, in random order among equals, so nothing repeats until the bank is used up.
+function draw(pool, count, seen, random) {
+  return shuffle(pool, random)
+    .sort((a, b) => (seen[a.id] ?? 0) - (seen[b.id] ?? 0))
+    .slice(0, count)
 }
 
-export function buildSession(exam, mode, random = Math.random) {
-  const picked = mode === 'mock' ? pickMock(exam, random) : shuffle(exam.questions, random).slice(0, PRACTICE_SIZE)
-  return picked.map((q) => ({ ...q, options: shuffle(q.options, random) }))
+function pickMock(exam, seen, random) {
+  if (exam.scenariosPerMock) {
+    const perScenario = exam.mockSize / exam.scenariosPerMock
+    return shuffle(Object.keys(exam.scenarios), random)
+      .slice(0, exam.scenariosPerMock)
+      .flatMap((id) => draw(exam.questions.filter((q) => q.scenario === id), perScenario, seen, random))
+  }
+  return Object.entries(exam.domains).flatMap(([id, { mock }]) =>
+    draw(exam.questions.filter((q) => q.domain === id), mock, seen, random),
+  )
+}
+
+const sectionId = (exam, question) => (exam.scenarios ? question.scenario : question.domain)
+
+export function groupBySection(exam, questions) {
+  const groups = new Map()
+  questions.forEach((question, index) => {
+    const id = sectionId(exam, question)
+    if (!groups.has(id)) groups.set(id, { id, title: exam.scenarios?.[id].title ?? exam.domains[id].name, items: [] })
+    groups.get(id).items.push({ question, index })
+  })
+  return [...groups.values()]
+}
+
+export function buildSession(exam, mode, seen = {}, random = Math.random) {
+  const picked = mode === 'mock' ? pickMock(exam, seen, random) : draw(exam.questions, PRACTICE_SIZE, seen, random)
+  return groupBySection(exam, picked)
+    .flatMap((group) => group.items)
+    .map(({ question }) => ({ ...question, options: shuffle(question.options, random) }))
 }
 
 export function requiredCount(question) {
@@ -29,7 +55,7 @@ export function isCorrect(question, selected = []) {
   return selected.length === requiredCount(question) && selected.every((index) => question.options[index]?.correct)
 }
 
-const withPercent = ({ correct, total }) => ({ correct, total, percent: Math.round((correct / total) * 100) })
+export const withPercent = ({ correct, total }) => ({ correct, total, percent: Math.round((correct / total) * 100) })
 
 export function scoreSession(questions, answers) {
   const overall = { correct: 0, total: 0 }

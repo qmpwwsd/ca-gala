@@ -2,28 +2,40 @@ import { describe, expect, it } from 'vitest'
 import { exams } from '../src/data/index.js'
 import { requiredCount } from '../src/lib/exam.js'
 
-const [architect, developer] = exams
+const architect = exams.find((exam) => exam.code === 'CCAR-F')
+const domainExams = exams.filter((exam) => !exam.scenarios)
 const countBy = (questions, key) =>
   questions.reduce((counts, q) => ({ ...counts, [q[key]]: (counts[q[key]] ?? 0) + 1 }), {})
 
-describe('architect bank', () => {
-  it('has 15 questions for each scenario', () => {
-    const perScenario = countBy(architect.questions, 'scenario')
-    expect(perScenario).toEqual(Object.fromEntries(Object.keys(architect.scenarios).map((id) => [id, 15])))
-  })
+describe('architect foundations bank', () => {
+  it('has 30 questions for each scenario, enough for two mocks', () =>
+    expect(countBy(architect.questions, 'scenario')).toEqual(
+      Object.fromEntries(Object.keys(architect.scenarios).map((id) => [id, 30])),
+    ))
   it('follows the official domain weights', () =>
     expect(countBy(architect.questions, 'domain')).toEqual({
-      agents: 24, tools: 16, 'claude-code': 18, prompts: 18, context: 14,
+      agents: 48, tools: 32, 'claude-code': 36, prompts: 36, context: 28,
     }))
   it('has exactly one right answer everywhere', () =>
     expect(architect.questions.filter((q) => requiredCount(q) !== 1).map((q) => q.id)).toEqual([]))
 })
 
-describe('developer bank', () => {
-  it('follows the official domain weights', () =>
-    expect(countBy(developer.questions, 'domain')).toEqual({
-      agents: 12, applications: 14, 'claude-code': 6, evals: 7, models: 8, prompts: 10, security: 6, tools: 7,
-    }))
+describe.each(domainExams)('$code bank', ({ domains, mockSize, questions }) => {
+  it('draws a full mock that follows the official weights', () => {
+    const list = Object.values(domains)
+    expect(list.reduce((sum, d) => sum + d.weight, 0)).toBe(100)
+    expect(list.reduce((sum, d) => sum + d.mock, 0)).toBe(mockSize)
+    for (const { weight, mock } of list) expect(Math.abs(mock - (weight * mockSize) / 100)).toBeLessThan(1)
+  })
+  it('has enough questions in each domain for two mocks', () =>
+    expect(countBy(questions, 'domain')).toEqual(
+      Object.fromEntries(Object.entries(domains).map(([id, { mock }]) => [id, mock * 2])),
+    ))
+})
+
+it('uses each question id in one exam only', () => {
+  const ids = exams.flatMap((exam) => exam.questions.map((q) => q.id))
+  expect(new Set(ids).size).toBe(ids.length)
 })
 
 describe.each(exams)('$code questions', ({ questions, mockSize }) => {

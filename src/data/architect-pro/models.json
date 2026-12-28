@@ -1,0 +1,426 @@
+[
+  {
+    "id": "ap-mod-01",
+    "text": "A bank tests three model tiers for sorting payment messages. The binding limits are: at least 92% correct, p95 latency of at most 2 seconds, and at most $9,000 per month at the expected volume.\n\ntier | correct | p95 | cost/month\nsmall | 86% (90% with ten examples) | 0.8 s | $2,100\nmiddle | 94% | 1.6 s | $7,400\nlarge | 97% | 3.9 s | $8,800\n\nWhich conclusion is correct?",
+    "options": [
+      {
+        "text": "Use the middle tier; the small one misses the quality limit, and the large one is too slow.",
+        "correct": true,
+        "why": "The middle tier is the only one inside all three limits, and each rejected tier fails exactly one limit."
+      },
+      {
+        "text": "Use the large tier; it is inside the budget, and its higher quality justifies a longer response time.",
+        "why": "The latency limit is binding. Better quality cannot compensate for 3.9 seconds when 2 are allowed."
+      },
+      {
+        "text": "Use the small tier with examples; it is the cheapest, and the 2 missing points will come with more examples.",
+        "why": "A result that nobody has measured cannot be the basis of a choice, and 90% is below the limit."
+      },
+      {
+        "text": "Use the small tier first and send each result to the large tier for a check, so that both strengths are used.",
+        "why": "Each message would then wait for the large tier, so the total latency is even higher than its 3.9 seconds."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-02",
+    "text": "A publisher answers reader questions with Claude. In the evaluation, 90% of questions are simple, and all tiers answer them equally well. The other 10% need reasoning over several articles; there the small tier reaches 71% and the large tier 95%. The quality target is 93% for each group. Using the large tier for everything exceeds the budget by a factor of four. A cheap classifier separates the two groups with 98% accuracy. What should the architect choose?",
+    "options": [
+      {
+        "text": "Use the small tier for everything, because its weighted average over all questions is still above 93%.",
+        "why": "The target applies to each group. The good average hides the 71% for difficult questions."
+      },
+      {
+        "text": "Use a middle tier for everything, because it is the natural compromise between quality and cost.",
+        "why": "Nothing shows that it reaches 93% on difficult questions, and simple questions would cost more than needed."
+      },
+      {
+        "text": "Use the large tier for everything and reduce the cost by limiting each reader to a few questions per day.",
+        "why": "This hurts readers to pay for a tier that gives no benefit on 90% of the questions."
+      },
+      {
+        "text": "Use the classifier to route simple questions to the small tier and difficult ones to the large tier.",
+        "correct": true,
+        "why": "Both groups reach the target, and only the 10% that benefit from the large tier pay for it."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-03",
+    "text": "The system prompt of a bank's assistant reads:\n\n\"You are a helpful assistant for Northbank. Be concise. Be thorough. Help customers with everything they need.\"\n\nIn a sample of 100 chats, 11 answers gave personal tax advice, and the length for the same question varied from one line to a full page. Which revision addresses the cause?",
+    "options": [
+      {
+        "text": "Add \"You are a world-class banking expert with 30 years of experience\" in front of the existing sentences.",
+        "why": "A stronger role does not define scope or length, and it may even encourage more expert advice on tax."
+      },
+      {
+        "text": "Keep the prompt, and shorten answers in code by cutting everything that follows the first five sentences.",
+        "why": "Cutting can remove important information, and the assistant still gives advice outside its field."
+      },
+      {
+        "text": "List the topics it covers, say what to do with other questions, and state the expected length for each type of question.",
+        "correct": true,
+        "why": "Both faults come from missing scope and contradictory length rules. The revision defines exactly these two things."
+      },
+      {
+        "text": "Add \"Never give tax advice\" and leave the rest, because this is the only behaviour that creates a legal risk.",
+        "why": "This closes one gap in an open scope. Other unwanted topics and the varying length remain."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-04",
+    "text": "A software company wrote this rule in its support prompt: \"Always answer with exactly three bullet points of at most 12 words.\" Users now complain about two things: yes-or-no questions get padded with two empty points, and setup guides with nine steps lose important steps. The company still wants short, easy-to-scan answers. Which revision is best?",
+    "options": [
+      {
+        "text": "Keep the rule and add 20 examples in which different questions are answered with exactly three bullet points.",
+        "why": "More examples of a form that does not fit would only make the same fault more stable."
+      },
+      {
+        "text": "State the goal of short, scannable answers, and describe the form for quick questions, steps and explanations.",
+        "correct": true,
+        "why": "The model knows the purpose and gets a suitable form for each case, so useful variation is allowed."
+      },
+      {
+        "text": "Change the rule to \"Always answer with three to nine bullet points\" so that both kinds of question fit into it.",
+        "why": "A yes-or-no question would still be padded to three points, so one fixed form remains wrong for some cases."
+      },
+      {
+        "text": "Remove the rule, because modern models choose the right length and form without any instruction from the company.",
+        "why": "The company still has a real requirement for short, scannable answers, and this revision no longer states it."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-05",
+    "text": "A travel assistant sometimes quotes upgrade prices and sometimes refuses to do so. The prompt was edited by several teams and contains these lines:\n\nline 4: \"Never discuss prices. Send the customer to the booking page.\"\nline 31: \"When a customer asks about an upgrade, always give the price from the tool result.\"\n\nWhich revision removes the inconsistency with the least side effect?",
+    "options": [
+      {
+        "text": "Merge both lines: give upgrade prices, and send other price questions to the booking page.",
+        "correct": true,
+        "why": "The two lines conflict for upgrade questions. One rule with a clear condition keeps the intent of both teams."
+      },
+      {
+        "text": "Delete line 4, because the more specific line should win and the general line is only older text.",
+        "why": "Without line 4, the assistant would also discuss prices of flights and hotels, which one team wanted to prevent."
+      },
+      {
+        "text": "Write line 4 in capital letters and move it to the end of the prompt, so that the model sees it last.",
+        "why": "This makes the refusal stronger, so customers would get no upgrade price although the business wants one."
+      },
+      {
+        "text": "Lower the temperature so that the model always chooses the same one of the two conflicting lines.",
+        "why": "The conflict would remain in the prompt. Which line wins would still be accidental, and perhaps the wrong one."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-06",
+    "text": "An insurer's assistant decides if a claim qualifies for fast payment. It answers directly, with no examples and with thinking turned off. The error analysis shows:\n\nclaims with 1 condition: 98% correct\nclaims with 2 conditions: 95% correct\nclaims with 3 or more conditions that affect each other: 67% correct\n\nThe last group is 8% of all claims and can be recognised by code. The accuracy target is 93% per group. Which change fits the failure pattern without wasting tokens?",
+    "options": [
+      {
+        "text": "Turn on thinking for all claims, so that all three groups are handled in the same way.",
+        "why": "This may fix the third group but adds thinking tokens to 92% of claims that already meet the target."
+      },
+      {
+        "text": "Add five examples of claims with one condition, to show the model the desired answer.",
+        "why": "Such claims are already 98% correct. The examples do not show how conditions affect each other."
+      },
+      {
+        "text": "Require a strict output schema that contains one field for the decision and one for the reason.",
+        "why": "A schema controls the form of the answer. The decisions are wrong, not badly formatted."
+      },
+      {
+        "text": "Turn on thinking only for claims that code recognises as having three or more conditions.",
+        "correct": true,
+        "why": "The errors appear when several conditions must be combined. Reasoning helps there, and the other 92% do not pay for it."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-07",
+    "text": "A service extracts order data and passes it to a program that expects JSON with fixed fields. The team reviewed 200 failed runs:\n\ncorrect values, but a sentence before or after the JSON: 171\ncorrect values, but the field name \"qty\" instead of \"quantity\": 27\nwrong values: 2\n\nWhich technique addresses this pattern most directly?",
+    "options": [
+      {
+        "text": "Several examples of complete, correct JSON objects in the prompt",
+        "why": "Examples make the form more likely but cannot guarantee it, so some runs would still break the program."
+      },
+      {
+        "text": "A second call that asks Claude to repair each answer that does not parse",
+        "why": "This adds cost and delay for a fault that can be prevented in the first call."
+      },
+      {
+        "text": "Structured outputs with a schema that names the required fields",
+        "correct": true,
+        "why": "Nearly all failures concern form. A schema enforces the structure and the field names during generation."
+      },
+      {
+        "text": "Native thinking at a high effort level before each extraction",
+        "why": "The values are already right in 198 of 200 runs, so extra reasoning costs tokens and does not enforce a format."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-08",
+    "text": "A team turned on native thinking for a planning task but kept an old prompt that says: \"Think step by step. Step 1: list all dates. Step 2: list all people. ... Step 9: write the plan.\" Reviewers note that Claude follows the nine steps even where they do not fit, and token use has doubled. Plans for unusual requests are the weakest. What should the team change?",
+    "options": [
+      {
+        "text": "Keep both, and add the sentence \"Skip steps that are not needed\" together with a limit on the length of the plan.",
+        "why": "The prompt would still describe a detailed path and pay twice for reasoning. A shorter plan does not mean a better one."
+      },
+      {
+        "text": "Replace the nine steps with the goal, the constraints and what makes a good plan, and let native thinking find the path.",
+        "correct": true,
+        "why": "The model already reasons on its own. A fixed script duplicates this work and leads it the wrong way in unusual cases."
+      },
+      {
+        "text": "Extend the script with steps for unusual requests, so that each kind of plan has its own numbered path.",
+        "why": "The script grows with each special case, and Claude would still follow steps that do not fit the next one."
+      },
+      {
+        "text": "Turn off native thinking and keep the nine steps, because visible steps are easier for reviewers to check.",
+        "why": "This keeps the fixed path, which causes the weak plans, and removes the reasoning that could adapt to a request."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-09",
+    "text": "An assistant answers questions about products. The average request looks like this:\n\nsystem prompt: 1,900 tokens\ndefinitions of 45 tools: 14,000 tokens (5 tools are used in practice)\n20 retrieved passages: 16,000 tokens (97% of answers cite only the top 4)\nconversation so far: 1,200 tokens\n\nThe team must cut input tokens by at least half without losing relevant information. Which changes should it make?",
+    "options": [
+      {
+        "text": "Keep only the last user message and drop the earlier conversation.",
+        "why": "This saves about 1,200 tokens at most and removes context that follow-up questions need."
+      },
+      {
+        "text": "Set a lower limit for the number of output tokens in each answer.",
+        "why": "The output limit does not change the number of input tokens at all."
+      },
+      {
+        "text": "Send only the best few passages after reranking, instead of 20.",
+        "correct": true,
+        "why": "The passages are the largest part, and answers almost never use anything beyond the top four."
+      },
+      {
+        "text": "Load tool definitions on demand, and keep the five common tools ready.",
+        "correct": true,
+        "why": "Forty definitions are paid for in every request and are not used in practice."
+      },
+      {
+        "text": "Rewrite the system prompt so that it needs only about half of its tokens.",
+        "why": "This saves fewer than 1,000 of about 33,000 tokens and risks losing instructions."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-10",
+    "text": "A legal team has a tool with a 60,000-token contract collection in its prompt. The collection has a cache breakpoint. Lawyers ask about six questions a day, usually several hours apart. The usage log shows this for every request:\n\ncache_creation_input_tokens: 60,000\ncache_read_input_tokens: 0\n\nA cache entry expires at most one hour after its last use, and writing it costs more than normal input. Most questions concern one contract of about 3,000 tokens. What should the team do?",
+    "options": [
+      {
+        "text": "Move the breakpoint to the end of the prompt, so that the question is also cached.",
+        "why": "Questions differ each time, and the entry would still expire before the next request arrives."
+      },
+      {
+        "text": "Send an automatic dummy request every few minutes to keep the cache entry alive.",
+        "why": "This pays for reading 60,000 tokens hundreds of times a day to save six normal requests."
+      },
+      {
+        "text": "Shorten the instructions in front of the contracts until the cache begins to work.",
+        "why": "The cache fails because of the time between requests, and not because of the instructions."
+      },
+      {
+        "text": "Remove the breakpoint, and retrieve only the contract that a question is about.",
+        "correct": true,
+        "why": "At this rhythm each request pays for a write that nobody reads. Selecting the relevant contract cuts the input itself."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-11",
+    "text": "A finance agent must find the employees who went over their travel budget. It calls get_expenses once for each of 25 employees. Each result has about 300 expense lines, which all go into the context, and then the model adds them up. Runs are expensive, and the sums are sometimes wrong. The tool belongs to another team and cannot be changed. Which design is best?",
+    "options": [
+      {
+        "text": "Summarise the conversation after every fifth employee, so that old expense lines leave the context.",
+        "why": "All lines are still processed once, and a summary of partial sums can introduce new errors."
+      },
+      {
+        "text": "Use a model with a larger context window, so that all 7,500 lines fit in without any problem.",
+        "why": "Capacity is not the fault. The cost stays high, and adding thousands of lines is still error-prone."
+      },
+      {
+        "text": "Let Claude write code that calls the tool, adds up the amounts, and returns only employees over budget.",
+        "correct": true,
+        "why": "The 7,500 lines never enter the context, and code does the arithmetic exactly."
+      },
+      {
+        "text": "Split the work over 25 subagents, each of which adds up the lines of one employee in its own context.",
+        "why": "The main context stays small, but every line is still read by a model, and the sums can still be wrong."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-12",
+    "text": "A SaaS assistant has a long, stable system prompt with a cache breakpoint. The list of tools comes before it and is built for each user: features that the user has not bought are left out. There are many combinations of features, and almost every request writes a new cache entry instead of reading one. The feature restrictions must stay effective. What is the best change?",
+    "options": [
+      {
+        "text": "Sort the tools of each user by name before sending, so that equal lists always have an equal order.",
+        "why": "Sorting helps users with the same features, but the many different combinations would still produce different prefixes."
+      },
+      {
+        "text": "Send the same tool list for all users, and check the user's features in code when a tool is called.",
+        "correct": true,
+        "why": "Tools are at the start of the cached prefix. One stable list restores cache reads, and the check in code keeps the restriction safe."
+      },
+      {
+        "text": "Add a second breakpoint after the system prompt, so that the tools and the prompt are cached separately.",
+        "why": "A cached prefix always includes everything before it. If the tools differ, the later part cannot be reused."
+      },
+      {
+        "text": "Move the system prompt into the first user message, so that it is no longer behind the changing tool list.",
+        "why": "Tools still come before all messages, so the prefix continues to differ between users."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-13",
+    "text": "A platform serves 200 client companies. Each request contains four parts:\n\n(a) general rules, 7,000 tokens, equal for all clients\n(b) client settings, 5,000 tokens, change about once a week\n(c) the conversation, grows with each turn\n(d) the current time and the new user message\n\nAll 200 clients are active all day. Which arrangement gives the most cache reuse?",
+    "options": [
+      {
+        "text": "Order a, b, c, d, with breakpoints after a, after b and after c.",
+        "correct": true,
+        "why": "The parts go from most stable to least stable, so all clients share a, each client reuses b, and each conversation reuses c."
+      },
+      {
+        "text": "Order b, a, c, d, with breakpoints after b, after a and after c.",
+        "why": "Client settings at the start make every prefix different, so the general rules can no longer be shared between clients."
+      },
+      {
+        "text": "Order a, b, c, d, with a single breakpoint placed after d.",
+        "why": "The entry would contain the time and the new message, so the next request finds nothing that it can read."
+      },
+      {
+        "text": "Order d, a, b, c, with breakpoints after a, after b and after c.",
+        "why": "The current time at the start changes with each request and makes everything behind it new."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-14",
+    "text": "Six internal applications have the same 9,000-token guide for audit reports in their system prompts, together with two template files that are pasted in as text. Only about 5% of requests ask for an audit report. When the guide changes, six teams must update their prompts. How should the architect package the guide?",
+    "options": [
+      {
+        "text": "As a cached block at the start of each system prompt, so that repeated requests cost less.",
+        "why": "Caching lowers the price, but the guide still fills the context in 95% of requests and still exists six times."
+      },
+      {
+        "text": "As a separate report agent to which the six applications send every request they receive.",
+        "why": "Sending everything through one agent adds a step for the 95% of requests that have nothing to do with reports."
+      },
+      {
+        "text": "As a shorter summary of 1,000 tokens in each prompt, without the two template files.",
+        "why": "Details and templates would be missing when a report is needed, and six copies must still be maintained."
+      },
+      {
+        "text": "As one versioned Skill with the templates as files, which the applications load when a report is requested.",
+        "correct": true,
+        "why": "The other 95% of requests no longer carry the guide, and one version replaces six copies."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-15",
+    "text": "An agent system creates market studies. One planner breaks down the task, and about 30 subagents each look up one simple fact on a given page. All of them use the same model at high effort. Telemetry shows that the lookups cause 84% of the cost. An evaluation gives these results:\n\nlookups at low effort: same accuracy as at high effort\nplanning at low effort: 19 points worse\n\nWhat should the team change?",
+    "options": [
+      {
+        "text": "Keep all levels, and reduce the number of subagents from 30 to about 10.",
+        "why": "Fewer lookups mean fewer facts in the study, while each lookup stays more expensive than necessary."
+      },
+      {
+        "text": "Run the planner at low effort and the lookups at high effort, because facts must be correct.",
+        "why": "This is the reverse of the evaluation result: lookups gain nothing, and planning loses 19 points."
+      },
+      {
+        "text": "Run the lookups at low effort, and keep high effort for the planner that breaks down the task.",
+        "correct": true,
+        "why": "The evaluation shows that effort only pays off in planning, and most of the cost is in the lookups."
+      },
+      {
+        "text": "Run everything at medium effort, because one level is easier to operate and to explain.",
+        "why": "The planner may lose quality, and the lookups still use more effort than they need."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-16",
+    "text": "A debugging agent works for several hours. Its context is almost full. An analysis shows that 78% of it is raw log output from earlier tool calls. The agent has already written its conclusions in its messages, and it can fetch any log again. The exact wording of earlier decisions must not change. Which strategy fits best?",
+    "options": [
+      {
+        "text": "Start a new session every hour with the text of the original task as its only content.",
+        "why": "This frees the context but throws away all conclusions and decisions of the previous hours."
+      },
+      {
+        "text": "Clear old tool results from the context, and always remove a large block at once.",
+        "correct": true,
+        "why": "The logs are the largest and most replaceable part, and decisions stay word for word. Clearing breaks the cached prefix, so it should be done rarely and in large blocks."
+      },
+      {
+        "text": "Summarise the complete conversation with compaction whenever the context is nearly full.",
+        "why": "A summary rewrites everything, including the decisions whose exact wording must not change."
+      },
+      {
+        "text": "Write all log output to a memory file, and read the complete file back in after each step.",
+        "why": "Reading the file back would fill the context again with the same logs."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-17",
+    "text": "A migration assistant works on a project for two weeks, in a new session each day. Within one day the context never fills up. Users complain that every morning the assistant asks again which naming rules were agreed and which modules are done. Which mechanism solves this problem?",
+    "options": [
+      {
+        "text": "A memory store outside the session for decisions and progress, which it reads at the start.",
+        "correct": true,
+        "why": "The information must survive the end of a session. Notes in external storage do this and stay small."
+      },
+      {
+        "text": "Automatic compaction with a lower threshold, so that a summary is created several times during each working day.",
+        "why": "Compaction shortens one conversation. It does not carry anything into a new session."
+      },
+      {
+        "text": "Clearing of old tool results, so that important decisions are easier to find in the context of each session.",
+        "why": "The context is not too full. The decisions are missing because each session starts from nothing."
+      },
+      {
+        "text": "One endless session for two weeks at the highest effort level, so that the assistant never has to begin again.",
+        "why": "The context would fill up over time, and a higher effort level does not extend how long information is kept."
+      }
+    ]
+  },
+  {
+    "id": "ap-mod-18",
+    "text": "A contract assistant holds negotiations of up to 400 messages. It uses no tools. Before the context is full, the team summarises the conversation. Users report two faults afterwards: agreed amounts have changed slightly, and the assistant does not know the exact words of the last few messages. Which measures correct these faults?",
+    "options": [
+      {
+        "text": "Clear old tool results before the summary is made, so that it has more room.",
+        "why": "This conversation has no tool results, so there is nothing to clear."
+      },
+      {
+        "text": "Ask for a summary of one page at most, so that it contains only important points.",
+        "why": "A shorter summary drops more details and makes both faults more likely."
+      },
+      {
+        "text": "Use the highest effort level for all answers that follow after a summary.",
+        "why": "More reasoning cannot recover words and figures that are no longer in the context."
+      },
+      {
+        "text": "Keep the agreed amounts in a separate record that is added to each request in full.",
+        "correct": true,
+        "why": "Exact figures no longer pass through a summary, so they cannot change."
+      },
+      {
+        "text": "Summarise only the older part, and keep the most recent messages word for word.",
+        "correct": true,
+        "why": "The assistant then still sees the exact text to which the user is referring."
+      }
+    ]
+  }
+]

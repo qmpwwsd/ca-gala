@@ -1,0 +1,385 @@
+[
+  {
+    "id": "dp-eva-01",
+    "text": "A prompt for contract analysis scores 97% on the golden set but only about 80% in weekly checks of live contracts. The team finds that 60 of the 150 golden contracts were also used as examples while the prompt was being written. What should the team do?",
+    "options": [
+      {
+        "text": "Raise the release threshold from 95% to 99%, so that weaker prompts no longer pass.",
+        "why": "The score is too high because the prompt has already seen the cases. A higher threshold on the same set does not correct this."
+      },
+      {
+        "text": "Remove the examples from the prompt, and keep the golden set as it is.",
+        "why": "The examples may be useful for the prompt. The set is still spoiled, because the prompt was tuned on these cases."
+      },
+      {
+        "text": "Build a separate test set, so that scores come from contracts that never shaped the prompt.",
+        "correct": true,
+        "why": "A score is only meaningful on cases that did not shape the prompt. A strict separation keeps the measure honest."
+      },
+      {
+        "text": "Ignore the live checks, because 150 golden contracts are more reliable than a weekly sample.",
+        "why": "The live sample shows the real performance. The golden set is the one that is distorted."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-02",
+    "text": "Every candidate of the last five months has scored between 98.8% and 99.3% on the evaluation suite. Users notice clear differences between the versions, and the suite does not show them. All cases are still correct and relevant. What is the best next step?",
+    "options": [
+      {
+        "text": "Delete the suite, and rely on the feedback of users after each release.",
+        "why": "The suite still protects against losing abilities that work today. Users should not be the first to find errors."
+      },
+      {
+        "text": "Add harder cases from recent failures, and keep the old ones as regression tests.",
+        "correct": true,
+        "why": "The suite is saturated and can no longer separate good from better. Harder cases restore this, and the old ones still catch steps back."
+      },
+      {
+        "text": "Report the results with two more decimal places to make the small differences visible.",
+        "why": "Differences that small are mostly chance. The suite does not contain cases on which the versions really differ."
+      },
+      {
+        "text": "Run each case ten times.",
+        "why": "The averages would be stable and still almost equal. The cases are too easy for all candidates."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-03",
+    "text": "A CI gate blocks a release when the score falls below the score of the current version. The suite has 120 cases. Repeated runs of the same version vary by up to 2.5 points. This week the gate blocked four harmless changes and let one bad change through. How should the gate be improved?",
+    "options": [
+      {
+        "text": "Turn the gate into a recommendation.",
+        "why": "Then even clear regressions could be released. The gate needs a better decision rule, not less authority."
+      },
+      {
+        "text": "Repeat a failed evaluation until the candidate passes, and stop after five attempts.",
+        "why": "With this variation, nearly every candidate passes once. The gate would no longer protect anything."
+      },
+      {
+        "text": "Set the temperature to its lowest value in the evaluation, and keep the rest of the gate as it is.",
+        "why": "Results can still vary, and production uses other settings. The gate would test something that users do not see."
+      },
+      {
+        "text": "Run each case several times on both versions, and block only if the drop is larger than the noise.",
+        "correct": true,
+        "why": "A single run cannot separate a real drop from chance. Repeated paired runs show how large the normal variation is."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-04",
+    "text": "A bank releases an agent when its average score rises. The latest candidate moves from 88% to 91%. A closer look shows:\n\nbalance questions: 90% -> 96%\ncard blocking: 94% -> 81%\ntransfers without confirmation: 0 -> 3 cases\n\nWhich rules should be part of the release criteria?",
+    "options": [
+      {
+        "text": "A rule that the average must rise by at least five points instead of any small amount.",
+        "why": "A higher average can still hide a loss in one area. The three transfers would not even be noticed."
+      },
+      {
+        "text": "A lowest acceptable score for each important category.",
+        "correct": true,
+        "why": "Card blocking became much worse while the average rose. A limit per category makes such a loss visible."
+      },
+      {
+        "text": "A rule that every candidate must be released if it is better in most categories.",
+        "why": "The number of categories says nothing about their importance. A loss in card blocking is not balanced by easier questions."
+      },
+      {
+        "text": "A complete block if a forbidden action occurs even once.",
+        "correct": true,
+        "why": "A transfer without confirmation is not acceptable at any average. Such behaviour needs a hard limit, not a score."
+      },
+      {
+        "text": "A rule that the results of all categories are weighted equally in the average and shown on one page.",
+        "why": "Presentation and equal weights do not stop a dangerous release. The rule would still look at a single average."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-05",
+    "text": "A legal assistant is evaluated in stages:\n\ncontext precision: 0.91\ncontext recall: 0.48\ngroundedness of the answers: 0.96\n\nLawyers say that the answers are correct but often miss important exceptions. What should the team improve first?",
+    "options": [
+      {
+        "text": "The retrieval, so that it finds more of the relevant passages.",
+        "correct": true,
+        "why": "Recall of 0.48 means that about half of the needed passages are missing. The model cannot mention exceptions it never receives."
+      },
+      {
+        "text": "The answer prompt.",
+        "why": "Groundedness of 0.96 shows that it already does this. The gap is in what the passages contain."
+      },
+      {
+        "text": "The filter for irrelevant passages, so that the context becomes cleaner.",
+        "why": "Precision of 0.91 shows that there is little irrelevant text. A stricter filter could lower recall even more."
+      },
+      {
+        "text": "The model, because a stronger one would know the missing exceptions from its own general legal knowledge.",
+        "why": "Statements without a source are dangerous in legal work. The exceptions are in the documents and must be found there."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-06",
+    "text": "An LLM judge rates support answers from 1 to 5. Over ten releases the scores rose, and so did the length of the answers, from 90 to 260 words. Users now say that the answers are too long. In a test, the judge gave the same correct answer a higher score after an engineer had added empty phrases. What is the right conclusion?",
+    "options": [
+      {
+        "text": "The users are wrong, because a judge that rates thousands of answers is more objective.",
+        "why": "The number of ratings does not remove a systematic error. The test with empty phrases proves that there is one."
+      },
+      {
+        "text": "The answers are better, and users only have to get used to more detailed help.",
+        "why": "The judge rewards words without content. Its rising scores do not show better help."
+      },
+      {
+        "text": "The judge prefers long answers, and its rubric must be corrected and checked again.",
+        "correct": true,
+        "why": "Adding empty phrases must not raise the score. The rubric should rate content and brevity, and human labels should confirm the result."
+      },
+      {
+        "text": "The judge should see only the first 90 words of each answer.",
+        "why": "The judge would miss errors and content that come later. The answers would still become longer."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-07",
+    "text": "A team wants to calibrate an LLM judge. Two experts label 200 answers as \"helpful\" or \"not helpful\". Their labels agree only slightly more than chance would explain. The judge agrees with each of them equally badly. What should happen next?",
+    "options": [
+      {
+        "text": "Use the judge as the deciding vote whenever the two experts disagree about an answer.",
+        "why": "Nobody knows yet whether the judge is right. It cannot settle a question that has no clear definition."
+      },
+      {
+        "text": "Change the judge's prompt until it agrees with the first expert as closely as possible.",
+        "why": "This copies the personal view of one expert. The second one has just as good a claim to be right."
+      },
+      {
+        "text": "Collect 2,000 more labels from the same experts with the same instructions.",
+        "why": "More labels of the same kind repeat the disagreement. The amount of data is not the problem."
+      },
+      {
+        "text": "Define \"helpful\" more clearly with the experts, and have them label the answers again.",
+        "correct": true,
+        "why": "If experts do not agree, there is no fixed standard for the judge. The definition has to be clear before any calibration."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-08",
+    "text": "The weekly quality score of a product rises by 0.4 points overnight. The product was not changed. The LLM judge uses a model name that always points to the newest version, and that version changed on the same day. How can the team keep its scores comparable over time?",
+    "options": [
+      {
+        "text": "Pin the version of the judge, and rate a constant set of answers again before each change of it.",
+        "correct": true,
+        "why": "A fixed version stops silent changes. The constant set shows how much a new judge moves the scale."
+      },
+      {
+        "text": "Subtract 0.4 points from all future scores.",
+        "why": "The new judge may differ in other ways for other answers. A fixed correction would hide this."
+      },
+      {
+        "text": "Calculate the monthly average instead of the weekly one.",
+        "why": "The change in the scale would still be in the data. It would only be harder to see."
+      },
+      {
+        "text": "Always use the same model for the judge and for the product, and update both of them on the same day.",
+        "why": "Two changes at once make it impossible to explain a new score. A judge may also favour answers from its own model."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-09",
+    "text": "A judge rates sales e-mails from 1 to 10 with the instruction \"Rate the overall quality\". Nearly all e-mails get a 7 or an 8. Good and bad versions cannot be told apart, and nobody can explain a single score. How should the rubric be changed?",
+    "options": [
+      {
+        "text": "Extend the scale to 1-100, so that the judge has more room for small differences.",
+        "why": "The judge would still not know what to look at. The results would gather around 70 to 80."
+      },
+      {
+        "text": "Ask separate yes-or-no questions, such as \"Does it name the customer's problem?\"",
+        "correct": true,
+        "why": "Clear and observable criteria give stable answers. The team can also see which point an e-mail fails."
+      },
+      {
+        "text": "Tell the judge to use all values from 1 to 10 equally often.",
+        "why": "This forces a spread that has no link to quality. The score of one e-mail would depend on the others."
+      },
+      {
+        "text": "Ask the judge for a longer general explanation before it gives the overall score from 1 to 10.",
+        "why": "An explanation helps to read the score. Without defined criteria, \"overall quality\" stays unclear."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-10",
+    "text": "A team reports that its LLM judge agrees with human reviewers in 94% of 500 cases. In the same data, the reviewers marked 95% of the answers as good. The judge is supposed to stop bad answers before a release. Which steps show whether it can do this?",
+    "options": [
+      {
+        "text": "Repeat the measurement with 500 new cases that are drawn at random in the same way.",
+        "why": "The new sample would again contain only about 25 bad answers. The high agreement would again say little."
+      },
+      {
+        "text": "Measure how many of the answers marked as bad by humans the judge finds.",
+        "correct": true,
+        "why": "A judge that calls everything good would reach 95% agreement. The share of detected bad answers is what counts for a gate."
+      },
+      {
+        "text": "Round the agreement to 95%, and set this as the minimum for all future judges.",
+        "why": "The figure does not separate a useful judge from a useless one. Making it a standard would spread the error."
+      },
+      {
+        "text": "Add more bad answers with human labels to the test data.",
+        "correct": true,
+        "why": "With about 25 bad cases, any estimate is very uncertain. More of them make the result reliable."
+      },
+      {
+        "text": "Ask the judge to state how sure it is, and count only cases in which it reports being very sure.",
+        "why": "This removes the difficult cases from the measurement. Those may be exactly the bad answers."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-11",
+    "text": "An A/B test compares two versions of an assistant. The plan says 14 days. On day 2, version B leads clearly with 60 against 48 solved cases, and the product manager wants to stop the test and release B. In earlier tests, such early leads often disappeared. What should the team do?",
+    "options": [
+      {
+        "text": "Release version B now, because a clear lead in the first days is a strong signal.",
+        "why": "Early results vary a lot. Stopping at a lucky moment makes chance look like a real effect."
+      },
+      {
+        "text": "Extend the test to 28 days, because the lead appeared so early that something must be wrong.",
+        "why": "Early leads are normal and no sign of an error. The planned period is still appropriate."
+      },
+      {
+        "text": "Continue to the planned end, unless a safety limit that was set in advance is crossed.",
+        "correct": true,
+        "why": "The length was planned so that chance has little influence. Only harm that was defined beforehand justifies an early stop."
+      },
+      {
+        "text": "Look at the result every day, and stop as soon as one of the two versions is clearly ahead of the other.",
+        "why": "Many looks give chance many opportunities to win. This is the reason why earlier leads disappeared."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-12",
+    "text": "To measure the live quality of a chat assistant, a team reviews 200 conversations each week. All of them are conversations with a negative user rating. The team reports that \"quality is at 35%\" and is worried. What should be changed in the measurement?",
+    "options": [
+      {
+        "text": "Review 200 conversations with a positive rating instead, to get a fairer picture.",
+        "why": "This is one-sided in the other direction. Most conversations have no rating at all."
+      },
+      {
+        "text": "Review only conversations with more than ten turns, because they contain more information.",
+        "why": "Long conversations are a special group as well. The result would not describe the whole traffic."
+      },
+      {
+        "text": "Keep the selection, but double it to 400 negative conversations per week to make the figure more exact.",
+        "why": "The figure would describe negative conversations more exactly. It would still say nothing about overall quality."
+      },
+      {
+        "text": "Add a random sample of all conversations, so that the figure represents the whole traffic.",
+        "correct": true,
+        "why": "A quality figure needs a selection that represents all traffic. The negative cases stay useful for finding errors."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-13",
+    "text": "An agent changes reservations in a hotel system. The team rates the final message with a judge, and 96% of the messages are \"clear and correct\". Hotels report that in about 10% of cases the reservation was not changed at all. Which metric fits this task best?",
+    "options": [
+      {
+        "text": "The share of runs after which the reservation in the system has the requested state.",
+        "correct": true,
+        "why": "The value of an agent lies in the changed state, not in its message. The state can be checked directly in the system."
+      },
+      {
+        "text": "The share of messages that contain the word \"confirmed\" and the correct hotel name.",
+        "why": "The agent can write this without changing anything. It is the same weakness in a simpler form."
+      },
+      {
+        "text": "The average number of tool calls per run, because more calls show more thorough work.",
+        "why": "The number of calls does not show whether the change worked. A failing run can contain many calls."
+      },
+      {
+        "text": "The rating of the final message by a second judge.",
+        "why": "Both judges read only the text. Neither can see that the reservation is unchanged."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-14",
+    "text": "A system reads invoice number, date and total from scanned invoices. The team measures the text similarity between the output and the correct data and reports 0.97. Accounting complains about wrong totals almost every day. Why is the metric not suitable, and what should replace it?",
+    "options": [
+      {
+        "text": "The metric is suitable, but the target must be raised from 0.97 to 0.99 before a release.",
+        "why": "One wrong digit in a total changes the similarity hardly at all. A higher target does not repair this."
+      },
+      {
+        "text": "Similarity hides small but serious errors, so measure exact matches for each field.",
+        "correct": true,
+        "why": "\"1,840.00\" and \"1,340.00\" are almost the same as text. A check per field shows how often the total is really wrong."
+      },
+      {
+        "text": "Similarity is too strict for scans, so an LLM judge should rate the general impression of the output.",
+        "why": "The metric is too soft, not too strict. A general impression would overlook a wrong digit as well."
+      },
+      {
+        "text": "The metric should be replaced by user satisfaction, because accounting is the only group that can judge the result.",
+        "why": "Satisfaction is slow and does not show which field is wrong. Exact data is available for a direct comparison."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-15",
+    "text": "An assistant drafts replies that support staff edit and send. Only 0.4% of the staff click on the thumbs-up or thumbs-down buttons. The team wants a richer signal about quality from daily use, without extra work for the staff. What is the best approach?",
+    "options": [
+      {
+        "text": "Make the rating buttons mandatory before a reply can be sent to the customer.",
+        "why": "This is extra work for the staff. Forced ratings are often clicked without thought."
+      },
+      {
+        "text": "Count how many drafts are created each day, because good drafts lead to more use.",
+        "why": "The number of drafts depends mostly on the number of requests. It does not show whether they were good."
+      },
+      {
+        "text": "Measure how much the staff change each draft, and check on a sample that this reflects quality.",
+        "correct": true,
+        "why": "Edits happen anyway and exist for every draft. The sample confirms that they stand for errors and not only for personal style."
+      },
+      {
+        "text": "Use the few existing ratings, and multiply them so that they represent all of the drafts created in the week.",
+        "why": "The people who rate are not a typical group. Multiplying their votes also multiplies this distortion."
+      }
+    ]
+  },
+  {
+    "id": "dp-eva-16",
+    "text": "A new version of a support assistant raises the share of conversations that end without a human from 58% to 70%. The team wants to celebrate. A colleague points out that some customers may simply have given up. Which measurements show whether the customers were really helped?",
+    "options": [
+      {
+        "text": "The number of conversations per hour, compared with the previous version.",
+        "why": "This describes load. It does not show whether a problem was solved."
+      },
+      {
+        "text": "The share of customers who contact support again about the same problem within a week.",
+        "correct": true,
+        "why": "Customers whose problem was not solved often come back. A rise here would show that the 70% is misleading."
+      },
+      {
+        "text": "The share of conversations without a human, but calculated per week instead of per day.",
+        "why": "This is the same figure over a longer period. It still counts customers who gave up as successes."
+      },
+      {
+        "text": "The average length of the assistant's answers in conversations that were closed without any human.",
+        "why": "Long or short answers can both fail to help. The length is not a measure of solved problems."
+      },
+      {
+        "text": "A review of a random sample of these conversations for a real solution.",
+        "correct": true,
+        "why": "Reading the conversations shows directly how many were solved. It also shows how many customers left without help."
+      }
+    ]
+  }
+]

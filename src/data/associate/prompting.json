@@ -1,0 +1,518 @@
+[
+  {
+    "id": "s-pro-01",
+    "text": "A facilities manager needs the executive team to approve new meeting-room equipment. She has quotes, usage data and complaints from staff. Her first prompt was \"Write something about our meeting rooms\", and the result was a general article about office design. Which prompt is most likely to give a usable first draft?",
+    "options": [
+      {
+        "text": "\"Act as a world-class facilities consultant and write a persuasive, professional and engaging document about improving our meeting rooms.\"",
+        "why": "The role and adjectives set a tone, but Claude still does not know the decision, the readers or the facts to use."
+      },
+      {
+        "text": "\"Write a detailed article about meeting rooms. Cover equipment, design, staff wellbeing and trends, and make it as complete as you can.\"",
+        "why": "More topics make the text broader, not closer to the goal. Executives need a decision request, not an overview."
+      },
+      {
+        "text": "\"Write a one-page request asking executives to approve option B. Use the attached quotes and usage data, and end with the cost and decision date.\"",
+        "correct": true,
+        "why": "It names the decision, the readers, the length, the sources and the ending. These are the facts Claude cannot guess."
+      },
+      {
+        "text": "\"Rewrite the last answer so that it sounds less general, and add more detail in every section so that executives will find it convincing.\"",
+        "why": "This asks for a better version without giving the missing purpose and data. Claude can only add more general detail."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-02",
+    "text": "An account manager asks Claude to draft renewal letters for \"all Tier 2 clients under the Harbour terms\". Both names exist only inside his company. The drafts look polished, but they describe discounts the company does not offer. What should he add to the prompt?",
+    "options": [
+      {
+        "text": "A senior role, such as \"You are our head of client success\", so that Claude writes with the knowledge of that position.",
+        "why": "A role shapes tone and point of view. It does not give Claude the private knowledge of a real person in that job."
+      },
+      {
+        "text": "A definition of Tier 2 and of the Harbour terms, together with the discounts that apply to each of them.",
+        "correct": true,
+        "why": "Internal vocabulary is context that Claude does not have by default. A short definition removes the need to guess."
+      },
+      {
+        "text": "A request to check the usual meaning of both terms on the web before writing.",
+        "why": "The terms are internal, so public sources cannot define them. A search could even bring in another company's meaning."
+      },
+      {
+        "text": "An instruction to write more carefully and to avoid any statement that could be wrong.",
+        "why": "Claude cannot see which statements are wrong, because it does not know what the terms mean. Caution does not replace the definition."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-03",
+    "text": "A charity director wants to find the weak points in a funding application before he sends it. The funder has published its scoring criteria. He asked Claude: \"Is this application good?\" The answer praised the text and suggested two small changes in wording. Which new prompt is most useful?",
+    "options": [
+      {
+        "text": "\"Read this as a member of the funder's jury. Score it on the attached criteria, and name the three weakest points.\"",
+        "correct": true,
+        "why": "The role gives Claude the right reader, and the criteria give it a standard. The request for weak points replaces polite praise."
+      },
+      {
+        "text": "\"You are a world-class expert in fundraising. Is this application good, and how could it be made even better?\"",
+        "why": "The grand title adds no viewpoint and no standard. The question is still so open that polite praise is a fitting answer."
+      },
+      {
+        "text": "\"Rewrite this application so that it is as convincing as possible for any organisation that supports charities.\"",
+        "why": "He wants to know the weak points of his text. A rewrite for any funder hides them and ignores the published criteria."
+      },
+      {
+        "text": "\"Be brutally honest and very critical, and do not hold anything back when you read this application.\"",
+        "why": "A harsh tone is not a standard. Claude could criticise points that the funder does not care about."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-04",
+    "text": "An operations assistant uses Claude to turn supplier e-mails into rows for an inventory system. The system accepts only four columns in a fixed order, with dates as YYYY-MM-DD. Claude extracts the right facts, but the layout is different each time. What is the best change to the prompt?",
+    "options": [
+      {
+        "text": "Process all of the e-mails in one message, so that Claude uses one layout for all.",
+        "why": "One batch may be consistent inside, but the chosen layout can still be wrong, and it can change in the next batch."
+      },
+      {
+        "text": "Name the four columns in order, state the date format, and show one correct example row.",
+        "correct": true,
+        "why": "The content is already right, so only the output format is missing. Exact columns plus an example make the layout predictable."
+      },
+      {
+        "text": "Ask for a short summary of each e-mail first, and then copy the facts into the inventory system by hand.",
+        "why": "This gives up on a task Claude already does well. A clear format is less work than typing by hand."
+      },
+      {
+        "text": "Tell Claude that the output will be imported into a system, so it must be clean, structured and consistent.",
+        "why": "This explains the reason but not the layout. \"Clean\" and \"structured\" can mean many different formats."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-05",
+    "text": "A communications officer wants member updates that match the voice of her organisation. She has described it as \"warm but not casual, confident but modest\". After several tries, the drafts still sound wrong, and she finds the voice hard to describe in words. What should she do next?",
+    "options": [
+      {
+        "text": "Remove the tone instruction and let Claude choose the voice.",
+        "why": "Without guidance Claude falls back on a general style, which is further from the voice she wants."
+      },
+      {
+        "text": "Add more adjectives to the description, so that each part of the voice is covered from several sides.",
+        "why": "She has already found that words do not capture the voice. More adjectives leave the same room for interpretation."
+      },
+      {
+        "text": "Give Claude two or three approved updates as examples, and ask it to match their voice.",
+        "correct": true,
+        "why": "Good examples show qualities that are hard to describe, such as rhythm and word choice. Claude can follow the pattern."
+      },
+      {
+        "text": "Ask Claude to write in the style of a well-known organisation, and then edit each draft until it sounds right.",
+        "why": "This replaces her voice with someone else's and moves the work to editing every time."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-06",
+    "text": "A marketing coordinator asks Claude for \"an email about our webinar on 14 May\". The draft describes the speakers and topics well. However, the real goal is that existing customers bring a colleague who has not used the product. Nothing in the draft supports this. What does the prompt need most?",
+    "options": [
+      {
+        "text": "A stricter word limit, so that the e-mail focuses on the most important points.",
+        "why": "A shorter e-mail about speakers is still about speakers. Claude does not know which point matters most."
+      },
+      {
+        "text": "The action customers should take, and why it is worth their time.",
+        "correct": true,
+        "why": "The prompt named a topic but not the business goal. When Claude knows the desired action, it can build the e-mail around it."
+      },
+      {
+        "text": "A request for five subject lines, so that more customers open it.",
+        "why": "More opens do not help if the body never asks readers to invite a colleague."
+      },
+      {
+        "text": "A longer description of the speakers and their careers.",
+        "why": "The draft already covers the speakers well. More of this moves the text further from the referral goal."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-07",
+    "text": "A project manager pastes three texts into one prompt without any labels: the client's requirements, an old proposal for another client, and his own notes. He asks for a new proposal. The draft includes promises that were made only to the other client. How should he change the prompt to keep the useful layout of the old proposal?",
+    "options": [
+      {
+        "text": "Leave out the old proposal and describe its layout from memory in a few words.",
+        "why": "This prevents the mix-up but loses the layout he wants to reuse. Clear labels solve the problem without that loss."
+      },
+      {
+        "text": "Ask Claude to remove anything that seems not to belong to this client after the draft is finished.",
+        "why": "Without labels, Claude still cannot know which promises belong to whom. The cause of the mix-up remains."
+      },
+      {
+        "text": "Label each of the three texts with its purpose, and say that the old proposal is a model for layout only.",
+        "correct": true,
+        "why": "Labels separate source facts from a style reference. Claude then knows what it may copy and what it may not."
+      },
+      {
+        "text": "Move the old proposal to the end of the prompt, so that it gets less weight.",
+        "why": "Order alone does not explain the purpose of each text. Claude could still treat old promises as valid content."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-08",
+    "text": "A recruiter asks Claude to write a job advert from a hiring manager's notes. The notes do not mention a salary, but company rules require a salary range in every advert. The advert must also attract people who come from other industries. Which instructions should be added to the prompt?",
+    "options": [
+      {
+        "text": "\"Follow all of our company rules for job adverts and make sure that nothing important is forgotten.\"",
+        "why": "Claude has not seen the company rules. The rule about salary has to be stated for it to have an effect."
+      },
+      {
+        "text": "\"Make the advert exciting and modern, so that it stands out from the adverts of our competitors.\"",
+        "why": "This describes a mood. It does not address the missing salary or the readers from other industries."
+      },
+      {
+        "text": "\"Our readers may come from other industries, so explain each requirement in everyday words.\"",
+        "correct": true,
+        "why": "This gives Claude the audience and says what it means for the text. Without it, the advert would keep insider terms."
+      },
+      {
+        "text": "\"If a required item such as the salary range is missing from the notes, mark it as missing. Do not fill it in.\"",
+        "correct": true,
+        "why": "This handles the known gap safely. Claude shows what is missing instead of inventing a believable range."
+      },
+      {
+        "text": "\"Use a salary range that is typical for this role in our region, so that the advert is complete.\"",
+        "why": "A typical range is not the approved range. The advert could promise pay that the company does not offer."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-09",
+    "text": "A sustainability lead must produce a 40-page annual report with eight chapters. She asked Claude for the full report in one message. The result was thin, and later chapters contradicted earlier ones. The source files are complete. How should she organise the work?",
+    "options": [
+      {
+        "text": "Send the same request again, and ask for more detail in each chapter.",
+        "why": "The request is still too large for one step. More detail in one pass gives more places for contradictions."
+      },
+      {
+        "text": "Ask for each chapter in a separate new chat with only that chapter's files, and then join the results into one document.",
+        "why": "Small tasks help depth, but isolated chats share no outline or key figures. Contradictions between chapters would remain."
+      },
+      {
+        "text": "Agree on an outline and key figures first, then draft chapter by chapter, and finish with a check for consistency.",
+        "correct": true,
+        "why": "Stages give each chapter full attention. The shared outline, key figures and final check deal with the contradictions."
+      },
+      {
+        "text": "Ask Claude to write a two-page summary of the report, and then expand each paragraph of it until the total length is reached.",
+        "why": "Expanding a summary adds words, not facts from the source files. The chapters would stay thin."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-10",
+    "text": "Claude helps an analyst with 900 open survey comments. The steps are: group comments into themes, count the themes, draw conclusions, write recommendations. A mistake in an early step would spread to everything after it. The analyst has time for one careful check. Where should it be?",
+    "options": [
+      {
+        "text": "Before the first step, by reading all 900 comments and writing the themes by hand.",
+        "why": "This does the main work manually and leaves the output of Claude unchecked. A sample after grouping is enough."
+      },
+      {
+        "text": "After the counts, by asking Claude to count a second time.",
+        "why": "Matching counts only show that the counting is stable. Comments in the wrong theme would be counted wrongly twice."
+      },
+      {
+        "text": "After the recommendations, because this is the part the managers will read and act on.",
+        "why": "A check at the end can find weak wording, but wrong themes are hard to see by then and all later work must be redone."
+      },
+      {
+        "text": "After the themes are formed, by comparing a sample of the comments with the themes they were given.",
+        "correct": true,
+        "why": "Every later step depends on the themes. An early check stops an error before it spreads to counts and recommendations."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-11",
+    "text": "A team assistant has learned to split large tasks into stages. She now plans four prompts for a short thank-you note to a speaker: outline, draft, tone check, final version. She knows the speaker's name, the event and the tone she wants. What is the best advice?",
+    "options": [
+      {
+        "text": "Keep the stages, but run each of them in a separate new chat.",
+        "why": "Separate chats lose the shared context. This makes a simple task slower and less consistent."
+      },
+      {
+        "text": "Keep the four stages, because work done in steps is always more accurate than work done in one request.",
+        "why": "Stages help when a task is large or has many parts. Here they add effort without a gain in quality."
+      },
+      {
+        "text": "Skip the details and ask for \"a nice thank-you note\", because a short text does not need much context.",
+        "why": "The task is small, but the name, event and tone still matter. Without them the note would be generic."
+      },
+      {
+        "text": "Send one prompt with the name, the event and the tone, and adjust the draft if needed.",
+        "correct": true,
+        "why": "The task is small and all the context is known. One clear request is enough, and a quick follow-up can fix details."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-12",
+    "text": "A product team uses the same prompt style for every task: exact steps, a fixed format and \"give only the best answer\". It works well for extracting data from forms. For naming a new service, it returns one dull suggestion. How should they change the approach for naming?",
+    "options": [
+      {
+        "text": "Remove the information about the service and its customers, so that Claude feels free to suggest unusual names.",
+        "why": "Freedom should come from the task, not from missing context. The names would no longer fit the service."
+      },
+      {
+        "text": "Keep the prompt and send it ten times in new chats, so that random variation produces enough different names.",
+        "why": "Each run is still told to give one safe answer. Repetition is a slow and weak way to get variety."
+      },
+      {
+        "text": "Add more exact steps, as in the form prompts that already work.",
+        "why": "Tight steps suit tasks with one right answer. For ideas, they narrow the results even more."
+      },
+      {
+        "text": "Ask for many varied ideas first, and apply the selection criteria in a second step.",
+        "correct": true,
+        "why": "Creative work needs range before judgment. Separating the two steps gives variety and still leads to a reasoned choice."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-13",
+    "text": "A learning manager wants Claude to help build a two-day course for new supervisors. She plans separate prompts for the slides, the exercises, the test and the learning goals. In which order should the work start?",
+    "options": [
+      {
+        "text": "With all four parts in parallel, because separate prompts do not influence each other and this saves the most time.",
+        "why": "The parts do influence each other. Parallel work would produce slides, exercises and a test that do not match."
+      },
+      {
+        "text": "With the slides, because they contain most of the content and the goals can be written from them later.",
+        "why": "Goals written afterwards only describe what is on the slides. Nobody has checked that this is what supervisors need."
+      },
+      {
+        "text": "With the learning goals, because the other parts have to serve them.",
+        "correct": true,
+        "why": "Slides, exercises and test all depend on what people should learn. Fixing the goals first keeps the parts aligned."
+      },
+      {
+        "text": "With the test, because it is short and quick to write.",
+        "why": "A test measures goals. Without agreed goals, the questions would be based on guesses."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-14",
+    "text": "A consultant works on a market-entry plan for six weeks in one Project. She uses separate chats for research, pricing and launch planning. In the pricing chat, Claude does not use the customer segments that were approved in the research chat. The work must stay in separate chats. What is the best workflow?",
+    "options": [
+      {
+        "text": "Repeat the full history of the research chat at the start of each new chat, so that nothing is lost between stages.",
+        "why": "Pasting everything adds noise and mixes rejected ideas with approved ones. Only the approved result is needed."
+      },
+      {
+        "text": "Let each chat create its own customer segments, and compare the different versions at the end of the project.",
+        "why": "The segments are already approved. New versions create conflicts that somebody must resolve later."
+      },
+      {
+        "text": "Save each approved result as a file in the Project knowledge before the next stage starts.",
+        "correct": true,
+        "why": "Project knowledge is available to all chats in the Project. Later stages then build on the approved version."
+      },
+      {
+        "text": "Ask Claude in every chat to remember the earlier decisions.",
+        "why": "Chats in a Project do not simply share their full content. The approved result needs a place that every chat uses."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-15",
+    "text": "A procurement officer has nine supplier proposals of 30 pages each, all with different structures. She needs a fair comparison on price, delivery, support and risk. In one large prompt, Claude covered two proposals in depth and hardly mentioned the others. What should she do?",
+    "options": [
+      {
+        "text": "Ask Claude for a one-paragraph summary of each proposal, and compare the paragraphs.",
+        "why": "Free summaries stress different points for each supplier. She could not compare price, delivery, support and risk side by side."
+      },
+      {
+        "text": "Extract the same four criteria from each proposal in a separate step, and then compare the nine results in one table.",
+        "correct": true,
+        "why": "The same small extraction for each document gives even coverage. The comparison then works on equal, structured facts."
+      },
+      {
+        "text": "Ask again and tell Claude to give all nine proposals equal care.",
+        "why": "The request states the wish but not a method. The same very large task will tend to produce uneven coverage again."
+      },
+      {
+        "text": "Ask Claude to choose the three strongest proposals first, and then compare only those three in detail.",
+        "why": "The first choice would rest on the same uneven reading. Good suppliers could be dropped without a fair look."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-16",
+    "text": "An event planner asks Claude to \"invite our recent customers in a friendly tone\" and to select them from an attached list. Claude includes everyone who bought in the last two years. She meant the last three months. The rest of the result is good. What is the cause, and what is the fix?",
+    "options": [
+      {
+        "text": "The model is too weak for lists, so she should switch to a more capable one and repeat the same request.",
+        "why": "Claude followed a possible reading of the request. A stronger model would still have to guess what she means by \"recent\"."
+      },
+      {
+        "text": "The list was too long, so she should split it into smaller files and send them one at a time.",
+        "why": "Every small file would be filtered with the same wrong period. Size did not cause this error."
+      },
+      {
+        "text": "The prompt was too short, so she should add more background.",
+        "why": "More background does not define \"recent\". The one unclear word is the problem, not the length."
+      },
+      {
+        "text": "\"Recent\" was ambiguous, so she should state the exact period and run the request again.",
+        "correct": true,
+        "why": "Several readings of \"recent\" are reasonable. A precise date range removes the guess and leaves the good parts unchanged."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-17",
+    "text": "A support lead uses Claude to draft replies to complaints. The replies are polite and correct, but some of them offer refunds or free months. Only managers may offer these. The prompt describes the tone, the length and the product. What is missing?",
+    "options": [
+      {
+        "text": "A rule about what the reply must not promise, and what to write instead.",
+        "correct": true,
+        "why": "This is an absent constraint. Claude cannot know the limits of authority, so the prompt must state them and give an alternative."
+      },
+      {
+        "text": "Information about typical refund amounts, so that the offers are at least realistic.",
+        "why": "Realistic offers are still offers that support staff may not make. This would make the problem harder to notice."
+      },
+      {
+        "text": "An example of a very angry complaint, so that Claude learns to stay calm in difficult situations.",
+        "why": "The tone is already good. An example of an angry customer does not say what Claude may promise."
+      },
+      {
+        "text": "A request to keep all of the replies shorter.",
+        "why": "A short reply can still contain a refund offer. The limit has to be about content."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-18",
+    "text": "A policy officer has worked on one briefing for 35 messages. The goal changed twice, and she has corrected the scope several times. Now each new version brings back ideas she rejected earlier. She still knows exactly what she wants. What should she do?",
+    "options": [
+      {
+        "text": "Ask Claude to write the briefing again from the beginning in the same chat, without giving new instructions.",
+        "why": "The same conversation, with all its contradictions, would still guide the new version."
+      },
+      {
+        "text": "Write another correction that lists all rejected ideas and tells Claude very firmly not to use them again.",
+        "why": "This adds more text about the rejected ideas to a confused chat. Earlier corrections of this kind have already failed."
+      },
+      {
+        "text": "Accept the current version and remove the rejected ideas by hand in each new round.",
+        "why": "This treats the symptom each time. The source of the problem stays in the conversation."
+      },
+      {
+        "text": "Start a new chat with one complete brief that contains only the final goal, scope and decisions.",
+        "correct": true,
+        "why": "The chat is full of conflicting directions. A clean start with a full brief removes the rejected ideas from view."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-19",
+    "text": "Claude has drafted a six-page proposal for a consultant. He is happy with the structure, the facts and the style. Only the section on risks is too technical for the client's finance director. What is the most efficient next step?",
+    "options": [
+      {
+        "text": "Ask Claude to rewrite only the risk section for a reader with a finance background.",
+        "correct": true,
+        "why": "One local problem needs one targeted follow-up. The good parts stay as they are."
+      },
+      {
+        "text": "Ask Claude to make the whole proposal clearer for the client.",
+        "why": "This open request can change parts he already likes, and it does not name the real problem."
+      },
+      {
+        "text": "Start a new chat with a longer prompt that describes the finance director, and generate the whole proposal again.",
+        "why": "A full restart puts five good sections at risk to repair one. The deficiency is small and local."
+      },
+      {
+        "text": "Switch to the most capable model and ask for a better proposal, because the current one could not adapt to the reader.",
+        "why": "Claude was not told about this reader's needs for the section. The model is not the cause."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-20",
+    "text": "A department head asks Claude to \"write our strategy for flexible working\". She has not yet decided what she wants, and she knows many facts that are not written down. Three drafts in a row are smooth but general. What change of approach is most likely to help?",
+    "options": [
+      {
+        "text": "Ask for a fourth draft with more pages, to make space for specific content.",
+        "why": "More space does not create specific content. The facts are still only in her head."
+      },
+      {
+        "text": "Ask Claude to combine the best parts of the three drafts into one final version.",
+        "why": "Three general drafts make one general draft. None of them contains the missing decisions."
+      },
+      {
+        "text": "Ask Claude to interview her with questions first, and to write a draft only after she has answered them.",
+        "correct": true,
+        "why": "The needed input is unwritten and undecided. Questions bring out facts and choices that no draft can guess."
+      },
+      {
+        "text": "Ask Claude to use the published strategies of large companies as a model.",
+        "why": "This would replace one general text with another. It says nothing about her department."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-21",
+    "text": "A sales analyst wants a slide that explains why orders fell in March. He has rewritten the prompt four times. Every answer lists possible reasons, such as season or price, with words like \"may\" and \"could\". The only file he supplied contains monthly order totals. What should he conclude?",
+    "options": [
+      {
+        "text": "The chat has become too long, so he should repeat the same prompt and file in a new chat.",
+        "why": "A new chat with the same file has the same gap. The totals still cannot explain the fall."
+      },
+      {
+        "text": "The prompt still needs work, so he should ask for one clear reason.",
+        "why": "This would push Claude to present a guess as a fact. The slide would look better and be less true."
+      },
+      {
+        "text": "The wording is weak, so he should forbid \"may\" and \"could\".",
+        "why": "Removing careful words hides the uncertainty. It does not remove it."
+      },
+      {
+        "text": "The data cannot show the reason, so he should find data on customers, prices or stock first.",
+        "correct": true,
+        "why": "Monthly totals show that orders fell, not why. No prompt can draw a cause out of data that does not contain it."
+      }
+    ]
+  },
+  {
+    "id": "s-pro-22",
+    "text": "A nurse educator asked Claude for a handout about a new booking system. The prompt was: \"Write a handout about the new booking system, based on this technical manual.\" The result has seven pages and is full of IT terms. She wanted one page that patients can read. Which gaps in the prompt caused these problems?",
+    "options": [
+      {
+        "text": "The prompt did not set a length.",
+        "correct": true,
+        "why": "Seven pages is a reasonable size when no limit is given. A one-page limit would have forced a selection."
+      },
+      {
+        "text": "The prompt did not ask Claude to check the handout for errors after writing it.",
+        "why": "No errors were reported. A check for errors would not make the handout shorter or simpler."
+      },
+      {
+        "text": "The prompt did not ask Claude to read the manual carefully before writing.",
+        "why": "The content came from the manual, so it was read. The problem is how the content was presented."
+      },
+      {
+        "text": "The prompt did not give Claude a role, such as an experienced technical writer.",
+        "why": "A technical writer could still produce seven technical pages. A role alone does not set the reader or the length."
+      },
+      {
+        "text": "The prompt did not say who the handout is for.",
+        "correct": true,
+        "why": "Without a named reader, Claude followed the language of the manual. \"For patients\" would have led to everyday words."
+      }
+    ]
+  }
+]

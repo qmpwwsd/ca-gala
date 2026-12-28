@@ -1,0 +1,615 @@
+[
+  {
+    "id": "ap-des-01",
+    "text": "A property insurer wants Claude to help with storm claims. The process has four steps: extract damage details from photos and forms, calculate the payout with a published formula, reject claims that fall outside the policy, and write the customer letter. Rejections can be appealed to a regulator, who asks for the name of the person who decided. Which assignment of work fits these constraints?",
+    "options": [
+      {
+        "text": "Claude extracts details and drafts letters, code calculates payouts, and a claims officer decides rejections.",
+        "correct": true,
+        "why": "Language work goes to Claude, exact arithmetic goes to code, and the contested decision stays with a named person who can answer to the regulator."
+      },
+      {
+        "text": "Claude performs all four steps, and a claims officer reviews a random sample of rejected claims each week.",
+        "why": "A weekly sample leaves most rejections without an accountable person, which is exactly what the regulator asks for."
+      },
+      {
+        "text": "Claude extracts details, calculates payouts and decides rejections, and a claims officer writes each customer letter.",
+        "why": "This gives the human the easiest and most reversible task and gives Claude the one with legal accountability."
+      },
+      {
+        "text": "Claims officers perform the extraction and the payouts, and Claude decides rejections because it applies the policy evenly.",
+        "why": "Even application of rules does not create accountability, and people are left with the routine work that Claude does well."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-02",
+    "text": "A hospital uses Claude to draft discharge summaries. A physician must check and sign each draft. After three months the logs show this:\n\nmedian time from open to sign: 7 seconds\ndrafts signed without any edit: 98.6%\nlater corrections, mostly wrong medication doses: 41\n\nThe hospital wants to keep the time savings but restore real oversight. What should the architect change?",
+    "options": [
+      {
+        "text": "Remove the signature step for drafts that Claude rates as highly reliable, so physicians have more time for the remaining ones.",
+        "why": "A self-rated score is not proven to track dose errors, and this removes the accountable human from high-stakes documents."
+      },
+      {
+        "text": "Return the whole summary to physicians and use Claude only to correct spelling and grammar after they finish.",
+        "why": "This restores control but throws away almost all of the time savings that the hospital wants to keep."
+      },
+      {
+        "text": "Add a banner that reminds physicians of their legal responsibility every time they open a draft for signing.",
+        "why": "A reminder does not make checking easier, and people who sign in seconds will learn to ignore it."
+      },
+      {
+        "text": "Show the chart source beside each medication and dose, and require the physician to confirm those entries one by one.",
+        "correct": true,
+        "why": "The errors sit in the medication entries, so targeted confirmation with evidence makes the human check real where the stakes are high."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-03",
+    "text": "A logistics company wants to hand one task completely to Claude, without human review, as a first step. An analyst prepared this table:\n\ntask | volume/day | can be undone | cost of one error\nA: reroute trucks in transit | 60 | no | high\nB: label incoming e-mails by topic | 9,000 | yes | low, wrong label is moved by hand\nC: approve carrier contracts | 4 | no | very high\nD: reply to customs authorities | 25 | no | high, fines possible\n\nWhich task is the right one to delegate fully first?",
+    "options": [
+      {
+        "text": "Task A, because fast decisions in transit bring the greatest operational benefit.",
+        "why": "The benefit may be large, but a truck cannot be sent back in time, so this task needs a human in the loop."
+      },
+      {
+        "text": "Task D, because official letters follow fixed templates that Claude can learn from examples.",
+        "why": "A regular format does not lower the stakes. A wrong statement to an authority can lead to fines."
+      },
+      {
+        "text": "Task B, because errors are cheap, visible and easy to reverse by hand.",
+        "correct": true,
+        "why": "Full delegation is justified when a mistake costs little and can be corrected, and the large volume makes the gain meaningful."
+      },
+      {
+        "text": "Task C, because so few items per day make problems easy to notice.",
+        "why": "Low volume does not help when a single wrong contract is very costly and cannot be undone."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-04",
+    "text": "A lender receives 900 loan applications a day. Fixed rules clearly approve or decline about 860 of them. The other 40 are borderline, and underwriters spend most of their time collecting facts from bank statements and letters. Regulation demands that a person makes and explains every borderline decision. How should the work be divided?",
+    "options": [
+      {
+        "text": "Underwriters decide all 900 cases, and Claude checks afterwards whether their written reasons are complete and polite.",
+        "why": "This increases human work on cases that rules already solve and does not reduce the slow fact collection."
+      },
+      {
+        "text": "Rules handle the clear cases, Claude prepares an evidence file for each borderline case, and underwriters decide and record their reasons.",
+        "correct": true,
+        "why": "Each part does what it is best at: rules for clear cases, Claude for reading documents, and a person for the regulated judgment."
+      },
+      {
+        "text": "Claude decides all 900 cases so that one consistent method is used, and underwriters are told about borderline declines by a daily report.",
+        "why": "Rules already solve the clear cases more cheaply and exactly, and a report afterwards does not mean that a person decided."
+      },
+      {
+        "text": "Rules handle the clear cases, and Claude decides borderline cases and writes the explanation that an underwriter then signs.",
+        "why": "Signing an explanation that was written by the decision maker is not the same as making the decision, so the rule is not met."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-05",
+    "text": "A manufacturer maps its purchasing process and asks which steps must stay with people. The policy says that spending commitments need an authorised employee, and that any departure from the supplier code needs a manager who takes responsibility for it. Which steps should humans keep?",
+    "options": [
+      {
+        "text": "Drafting the questions that buyers send to suppliers about unclear delivery terms",
+        "why": "A draft has no effect until a buyer sends it, so this is a good task for Claude."
+      },
+      {
+        "text": "Signing the purchase agreement with the selected supplier",
+        "correct": true,
+        "why": "A signature creates a binding commitment, and the policy assigns that authority to an employee."
+      },
+      {
+        "text": "Granting an exception to a supplier that fails one rule of the code",
+        "correct": true,
+        "why": "An exception is a judgment for which a manager must take responsibility, so it cannot be delegated."
+      },
+      {
+        "text": "Converting quotes with different layouts into one comparison table",
+        "why": "This is reversible document work that can be checked against the quotes, so Claude can do it."
+      },
+      {
+        "text": "Finding certificates that are missing from the documents a supplier has sent",
+        "why": "A missing document is easy to verify, and a false alarm only leads to a second look."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-06",
+    "text": "A document service uses this synchronous design:\n\nclient -> gateway (2,000 req/s) -> 40 workers -> Claude (30 s per request, limit 50 req/s) -> database (500 writes/s)\n\nEach worker holds one request until Claude has answered. The business expects a peak of 10 requests per second. Which component fails first, and why?",
+    "options": [
+      {
+        "text": "The Claude rate limit, because 30-second requests use up the allowed request rate.",
+        "why": "The limit counts 50 requests per second, and only 10 arrive. Long duration does not raise the request rate."
+      },
+      {
+        "text": "The database, because all results that finish at the same time are written together.",
+        "why": "Even at the full peak the database receives 10 writes per second, and it can take 500."
+      },
+      {
+        "text": "The gateway, because it must keep every client connection open while the workers wait.",
+        "why": "The gateway has a large margin at this load. Requests pile up behind the workers long before it is a problem."
+      },
+      {
+        "text": "The workers, because 40 blocked workers finish only about 1.3 requests per second.",
+        "correct": true,
+        "why": "40 workers divided by 30 seconds gives about 1.3 requests per second, far under the peak of 10."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-07",
+    "text": "A law firm builds a search assistant over 80,000 case files. Each file has a list of lawyers who may read it. In the proposed design all files are in one index, the top 10 passages go to Claude, and the system prompt says: \"Only use passages that the current user is allowed to read. The user's groups are: {groups}.\" Which judgment of this design is correct?",
+    "options": [
+      {
+        "text": "Access control fails at output; a second model should read each answer and remove names of clients that the user may not see.",
+        "why": "Checking the answer is a late and unreliable net. Facts can leak without a client name, and the source of the problem remains."
+      },
+      {
+        "text": "The design is sound for reading rights, but 80,000 files are too many for one index, so it should be split by year.",
+        "why": "Splitting by year changes nothing about who sees which file, and the size is not the failing part."
+      },
+      {
+        "text": "Access control fails at retrieval; the index query must filter by the signed-in user's rights before anything reaches the model.",
+        "correct": true,
+        "why": "Forbidden text is already in the model's context in this design. Only a filter in the retrieval layer enforces the reading rights."
+      },
+      {
+        "text": "The design is sound if the model is tested on enough forbidden questions and the refusal rate stays above an agreed target.",
+        "why": "A refusal rate below 100% means leaks, and passages from forbidden files would still reach the model on each request."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-08",
+    "text": "An internal help assistant collects thumbs-up votes. To \"learn from success\", the design automatically adds every upvoted answer to the knowledge base that the assistant searches. After two months, a wrong statement about parental leave appears in many answers, and no official document contains it. Which change to the feedback stage fixes the design?",
+    "options": [
+      {
+        "text": "Give generated answers a lower search weight than official documents, and keep adding them automatically.",
+        "why": "Wrong answers still appear whenever no official document matches well, which is when they do the most harm."
+      },
+      {
+        "text": "Send voted answers to content owners, and index only what they approve and link to an official source.",
+        "correct": true,
+        "why": "The loop fed unverified model output back as truth. A review by owners keeps the feedback and stops errors from reinforcing themselves."
+      },
+      {
+        "text": "Require at least five upvotes from different users before an answer is added to the knowledge base.",
+        "why": "Users vote for answers that sound helpful, and several people can like the same wrong statement."
+      },
+      {
+        "text": "Delete the feedback feature, because user votes cannot be used in a system that relies on retrieval.",
+        "why": "Votes are useful signals for finding good and bad answers. The problem is only the automatic path into the index."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-09",
+    "text": "Fourteen product teams each copied the same prompt, tool client and safety text into their own service. Last month the refund policy changed. Thirteen teams updated their copy, one forgot, and customers got the old policy for three weeks. Teams still need their own tone and product data. Which redesign best meets the need for maintainability?",
+    "options": [
+      {
+        "text": "One shared, versioned component owns policy text and tools, and teams pass in tone and product data as parameters.",
+        "correct": true,
+        "why": "The common part now has one place to change and one owner, while the differences between teams remain possible."
+      },
+      {
+        "text": "A central team writes a checklist and asks all 14 teams to confirm in writing after each policy change.",
+        "why": "The copies remain, so the next change can fail in the same way. A checklist only records who says it is done."
+      },
+      {
+        "text": "A single assistant replaces all 14 services, with one tone and one combined product catalogue for everyone.",
+        "why": "This removes the copies but also the tone and product differences that the teams still need."
+      },
+      {
+        "text": "A nightly job compares the 14 prompts and sends an alert when two of them are no longer identical.",
+        "why": "The prompts are meant to differ in tone and data, so the alert fires constantly and nobody fixes the duplication."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-10",
+    "text": "A company has one internal assistant. Five departments want it to follow their own document procedures, for example how to build a tender or an audit file. Each procedure has instructions, templates and a small script. Procedures must be reviewed by compliance, reused in other tools, and loaded only when needed. Which pattern fits?",
+    "options": [
+      {
+        "text": "Build five separate agents, one for each department, and place a router in front of them.",
+        "why": "The assistant's behaviour differs only in the procedure. Five agents multiply the prompts, tools and tests to maintain."
+      },
+      {
+        "text": "Write all five procedures into the system prompt and tell the assistant to choose the right one.",
+        "why": "Every request then carries all procedures, and a change to one of them touches a prompt that all departments share."
+      },
+      {
+        "text": "Create a fixed workflow with five branches, and call Claude only to fill in the template fields.",
+        "why": "Fixed branches cover known steps well, but the procedures could not be reused in other tools as units."
+      },
+      {
+        "text": "Package each procedure as a Skill with an owner, a version and a review before release.",
+        "correct": true,
+        "why": "A Skill bundles instructions, templates and scripts, loads on demand, and gives compliance a clear unit to review and reuse."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-11",
+    "text": "A telecom company wants to answer the question \"Why is my bill higher this month?\" in its app. Each answer needs the last two bills, which one API call returns, and a short explanation. Answers must arrive in under two seconds, and the wording varies with the bill. Which architecture is the best fit?",
+    "options": [
+      {
+        "text": "An orchestrator with one subagent per bill and a third subagent that compares the results.",
+        "why": "Comparing two short bills needs no separate contexts. The coordination only adds delay and cost."
+      },
+      {
+        "text": "A chain of four calls that extracts, compares, explains and then improves the text of the answer.",
+        "why": "Four calls in a row will probably miss two seconds, and the task is simple enough for one."
+      },
+      {
+        "text": "A single model call that receives both bills in its context and writes the explanation.",
+        "correct": true,
+        "why": "The data needed is known in advance, so code can fetch it first. One augmented call meets the time limit."
+      },
+      {
+        "text": "An agent with billing tools that decides for itself which bills and tariffs to look at.",
+        "why": "Nothing needs to be discovered here, and each extra decision step costs time that the limit does not allow."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-12",
+    "text": "An operations team wants faster diagnosis of outages. Each outage is different: the next check depends on what the last one showed, and it may involve logs, metrics or recent deployments. Security accepts automated reading of these systems, but every change in production needs an engineer. Which pattern and delegation boundary fit best?",
+    "options": [
+      {
+        "text": "A single model call that receives all logs of the last 24 hours and names the most probable cause.",
+        "why": "One call cannot follow a trail across systems, and a day of logs is mostly irrelevant to the outage."
+      },
+      {
+        "text": "An agent with read-only tools that investigates freely and hands a proposed fix to an engineer.",
+        "correct": true,
+        "why": "The path cannot be known in advance, which suits an agent, and read-only tools place the boundary exactly where security wants it."
+      },
+      {
+        "text": "A fixed workflow that runs the same twelve checks in order and restarts the service if one of them fails.",
+        "why": "The order of useful checks changes with each outage, and an automatic restart crosses the boundary for production changes."
+      },
+      {
+        "text": "An agent with full access that must describe each production change in the incident channel before making it.",
+        "why": "Announcing a change is not approval. The agent would still act in production without an engineer."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-13",
+    "text": "A bank uses an autonomous agent to onboard business customers. The rules require five checks in a fixed order, with stored evidence for each. A review of 2,000 traces shows that the agent skipped the sanctions check in 38 cases, usually when the customer was already known. Language understanding is needed inside three of the checks. What should the architect select?",
+    "options": [
+      {
+        "text": "A coded workflow that runs the five checks in order and calls Claude inside the three that need language.",
+        "correct": true,
+        "why": "Order and completeness are now guaranteed by code, and Claude is used only where understanding text is needed."
+      },
+      {
+        "text": "The same agent with a stronger instruction and a reminder of the sanctions check after every tool result.",
+        "why": "Instructions lower the skip rate but cannot guarantee zero, and the rule allows no exceptions."
+      },
+      {
+        "text": "The same agent, with a second agent that reads each finished trace and reports customers with missing checks.",
+        "why": "Missing checks are found only after onboarding has ended, and the order of the checks is still not enforced."
+      },
+      {
+        "text": "An orchestrator that starts five subagents at once, one per check, so that no check can be forgotten.",
+        "why": "Parallel checks break the required order, and the bank does not need autonomy for a known sequence."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-14",
+    "text": "An orchestrator starts three subagents in parallel for a software change. The trace shows:\n\n10:00 schema-agent: started\n10:00 api-agent: started\n10:00 ui-agent: started\n10:06 schema-agent: renamed field cust_no to customer_id\n10:07 api-agent: finished, endpoint returns cust_no\n10:09 ui-agent: finished, reads customerNumber\n10:10 orchestrator: integration tests failed\n\nEvery subagent completed its own task. What is wrong with the decomposition?",
+    "options": [
+      {
+        "text": "The subagents had too little context; give each of them the complete conversation of the orchestrator at the start.",
+        "why": "The orchestrator itself had not decided on the name, so its conversation does not contain the missing fact."
+      },
+      {
+        "text": "The orchestrator integrated too early; let it wait ten more minutes so that all subagents can compare their results.",
+        "why": "Time does not help, because the subagents cannot see each other's work and had already finished."
+      },
+      {
+        "text": "The tests ran at the wrong level; let each subagent write and pass its own tests before it reports success.",
+        "why": "Each agent would test against its own guess and pass, so the mismatch would still appear at integration."
+      },
+      {
+        "text": "The three tasks share an interface that nobody fixed first; agree on the field names, then run them in parallel.",
+        "correct": true,
+        "why": "Each agent had to guess a shared contract. Once the contract is settled, the tasks really are independent."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-15",
+    "text": "An orchestrator sends 12 subagents to check one sales region each. Each returns a short text. The final report says: \"All 12 regions meet the discount policy.\" A manual check finds that the subagent for region 7 timed out and returned an empty text. Which change to the design addresses this failure most directly?",
+    "options": [
+      {
+        "text": "The orchestrator uses a more capable model that will notice when the text for one region is missing.",
+        "why": "Noticing a gap in free text stays a matter of luck. The information about the failure is not being passed on."
+      },
+      {
+        "text": "A second orchestrator writes its own report from the same 12 texts, and the two reports are compared.",
+        "why": "Both would work from the same incomplete texts and could agree on the same wrong conclusion."
+      },
+      {
+        "text": "Each result carries a status and its coverage, and the synthesis must list regions that were not checked.",
+        "correct": true,
+        "why": "An empty text looked like \"no problems found\". An explicit status lets the synthesis tell a gap from a clean result."
+      },
+      {
+        "text": "Each subagent gets a longer time limit, so that slow regions can finish before the synthesis step starts.",
+        "why": "This lowers the number of timeouts, but the next one would again be hidden in the final report."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-16",
+    "text": "A migration job converts 200 reports in about six hours. One orchestrator delegates each report to a subagent and keeps the list of finished reports in its conversation. Twice the process crashed after several hours, and all 200 reports were started again. The requirement is to lose at most one report's work in a crash. What should change?",
+    "options": [
+      {
+        "text": "Ask the orchestrator to repeat the list of finished reports after every tenth report as a safety measure.",
+        "why": "Text in the conversation is lost with the process, no matter how often it is repeated."
+      },
+      {
+        "text": "Write each report's state to a durable store when it changes, and let a restarted orchestrator continue from there.",
+        "correct": true,
+        "why": "Progress survives the crash outside the conversation, so only reports that were in progress must be repeated."
+      },
+      {
+        "text": "Compress the conversation of the orchestrator every hour, so that the list of finished reports stays short and clear.",
+        "why": "Compression saves context space but the list still exists only in the process that crashes."
+      },
+      {
+        "text": "Start all 200 subagents at the same moment, so that the complete job ends before a crash becomes probable.",
+        "why": "A shorter job may crash less often, but a crash would now interrupt all 200 reports at once."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-17",
+    "text": "A research system uses an orchestrator and six subagents. Subagents return plain paragraphs, which the orchestrator merges. Auditors now demand that every statement in the final report can be followed back to the subagent that produced it and to the source it used. Which changes meet this demand?",
+    "options": [
+      {
+        "text": "Have subagents return findings as records with a source reference that the synthesis must keep.",
+        "correct": true,
+        "why": "Plain paragraphs lose their origin when they are merged. Records keep each statement tied to its source."
+      },
+      {
+        "text": "Ask the orchestrator to describe at the end of the report how the subagents worked together.",
+        "why": "This is a reconstruction from memory. It can be wrong and does not cover single statements."
+      },
+      {
+        "text": "Replace the six subagents with one that receives all sources, so that there is only one possible origin.",
+        "why": "One agent removes the question of which subagent, but statements would still have no source reference."
+      },
+      {
+        "text": "Store the final report with the date, the model version and the total number of tokens for the run.",
+        "why": "These facts describe the run as a whole and cannot link a single statement to a source."
+      },
+      {
+        "text": "Pass one trace ID through each delegation and tool call, and log it with the subagent's name.",
+        "correct": true,
+        "why": "A shared ID connects the final report to the exact subagent run and its tool calls."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-18",
+    "text": "A service centre can build one assistant this year. The goal is to save as many agent hours as possible. The ceiling is $20,000 per month, and callers must not wait longer than 5 seconds (p95).\n\nproposal | hours saved/month | cost/month | p95 latency\nP: multi-agent research | 1,900 | $17,000 | 14 s\nQ: retrieval plus drafting | 1,400 | $18,000 | 4 s\nR: draft replies only | 900 | $9,000 | 3 s\nS: Q with a larger model | 1,600 | $24,000 | 4 s\n\nWhich proposal should the architect recommend?",
+    "options": [
+      {
+        "text": "Proposal R",
+        "why": "It has the best ratio of hours to cost, but the goal is the most hours within the ceiling, not the best ratio."
+      },
+      {
+        "text": "Proposal P",
+        "why": "It saves the most hours and is within budget, but callers would wait almost three times the allowed limit."
+      },
+      {
+        "text": "Proposal S",
+        "why": "Its result is better than that of Q, but it breaks the monthly ceiling, which is a fixed limit."
+      },
+      {
+        "text": "Proposal Q",
+        "correct": true,
+        "why": "It saves the most hours among the proposals that respect both the cost ceiling and the latency limit."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-19",
+    "text": "A travel company tests two designs for sorting customer feedback. The business has agreed that 94% correct labels is enough, because the labels feed a monthly trend chart. Design 1 is a single call with 95% correct labels. Design 2 uses three specialised agents and a referee, reaches 97%, and costs six times as much. The head of product prefers Design 2 because it is \"more advanced\". What should the architect advise?",
+    "options": [
+      {
+        "text": "Choose Design 2 for one year, and then return to Design 1 if the budget becomes tight.",
+        "why": "There is no evidence that the extra points create value, so paying for them for a year is not justified."
+      },
+      {
+        "text": "Choose neither design until a third one offers 97% quality at the price of the single call.",
+        "why": "Design 1 already meets the target, so waiting delays the benefit for no reason."
+      },
+      {
+        "text": "Choose Design 1, and spend the difference on a use case where better quality changes a result.",
+        "correct": true,
+        "why": "Both designs meet the agreed level, and two more points do not change a monthly trend chart. The extra cost buys no business value."
+      },
+      {
+        "text": "Choose Design 2, because a higher measured quality always protects the company from later complaints about the chart.",
+        "why": "Quality above the agreed need is not a benefit in itself, and here it costs six times as much."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-20",
+    "text": "An online shop compares two configurations for its support assistant. Every case that the assistant cannot solve goes to a person, which costs $6.00.\n\nconfig | model cost per case | solved by assistant\nX | $0.04 | 50%\nY | $0.15 | 70%\n\nCustomer satisfaction is equal for solved cases. The company wants the lowest total cost per case. Which configuration should it choose?",
+    "options": [
+      {
+        "text": "Neither one, because a solution rate below 80% means that an assistant costs more than a team of people.",
+        "why": "People alone would cost $6.00 per case, so both configurations already cost clearly less."
+      },
+      {
+        "text": "Y, because its total cost per case, including the human work, is about $1.95 and that of X is about $3.04.",
+        "correct": true,
+        "why": "Y costs $0.15 plus 30% of $6.00. X costs $0.04 plus 50% of $6.00. The human work decides the result."
+      },
+      {
+        "text": "X, because it costs less than a third of Y per case and model cost grows with every new customer.",
+        "why": "This looks only at the model cost. The extra cases for people make X more expensive overall."
+      },
+      {
+        "text": "X, because the 20 points between the solution rates will disappear when agents write better help articles.",
+        "why": "The question is about measured results. An improvement that is only hoped for cannot decide it."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-21",
+    "text": "The board of a software company has set one priority for this year: revenue from countries where it does not sell yet. Four Claude projects compete for one budget, and all four fit within it. Which project should the architect recommend?",
+    "options": [
+      {
+        "text": "Localised onboarding and support in three languages, measured by paid sign-ups in new countries",
+        "correct": true,
+        "why": "This is the only project whose measure is the priority itself: revenue in new markets."
+      },
+      {
+        "text": "A meeting summariser for all 900 employees, measured by the number of hours saved in each department",
+        "why": "It may save many hours, but it improves internal efficiency and not the stated priority."
+      },
+      {
+        "text": "A faster model for the existing English support chat, measured by a 40% shorter response time",
+        "why": "It improves performance for customers in markets that the company already serves."
+      },
+      {
+        "text": "A code review assistant for the engineering teams, measured by merged changes per developer and week",
+        "why": "Higher developer output is a productivity gain that has no direct link to new countries."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-22",
+    "text": "A payment company needs a small loop: Claude reads a dispute, calls one internal lookup tool one to three times, and returns a decision proposal. No files or shell are needed. The company's existing workflow engine must store the state after every single step and must be able to replay a step. Which runtime fits best?",
+    "options": [
+      {
+        "text": "Claude Managed Agents with one cloud session per dispute that the engine reads after it ends",
+        "why": "The hosted service would own the loop and the session state, while the engine must control and store every step."
+      },
+      {
+        "text": "Headless Claude Code that the workflow engine starts as one command for each dispute",
+        "why": "One command hides several steps from the engine, and the coding tools it brings are not needed here."
+      },
+      {
+        "text": "A self-hosted Agent SDK service with file tools and a container for each dispute",
+        "why": "This brings a complete agent harness and a container for a task with one lookup tool, and the engine sees only the final result."
+      },
+      {
+        "text": "A loop on the Messages API that the workflow engine controls step by step",
+        "correct": true,
+        "why": "The loop is small, and owning it lets the engine save and replay each step. No sandbox or built-in tools are needed."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-23",
+    "text": "A consulting firm has promised its clients that the AI provider stores no prompts or outputs after a response is returned. The firm has a zero-data-retention agreement for the API. The project team plans to use Claude Managed Agents with cloud sessions, because these sessions keep their history until it is deleted. What should the architect conclude?",
+    "options": [
+      {
+        "text": "The hosted sessions are acceptable if the project team deletes every session at the end of the working day.",
+        "why": "Data would still be stored for hours, and the promise says that nothing is stored after the response."
+      },
+      {
+        "text": "The hosted sessions are acceptable if they run in a data centre in the same country as the client.",
+        "why": "Location answers the question of where data is processed. The promise is about whether data is kept."
+      },
+      {
+        "text": "The hosted sessions break the promise; run the loop in the firm's own environment and use only API features that the agreement covers.",
+        "correct": true,
+        "why": "Stored session history is the opposite of zero retention. The agreement covers eligible API features, not every product."
+      },
+      {
+        "text": "The agreement covers the whole organisation, so the hosted sessions are treated in the same way as all other API calls.",
+        "why": "Zero retention applies to eligible features. A stateful hosted session keeps its transcript until it is deleted."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-24",
+    "text": "A retailer has a European unit whose data must stay with its current cloud provider in a European region. The American unit has no such rule and depends on new Claude features soon after release. The retailer wants one assistant codebase. Which design should the architect choose?",
+    "options": [
+      {
+        "text": "The Anthropic API for both units, with European names removed from the text before each request is sent.",
+        "why": "The rule covers the data as a whole, not only names. The remaining business data would still leave the provider."
+      },
+      {
+        "text": "One codebase with a surface adapter: the cloud provider in Europe, the Anthropic API in America, and evaluations on both.",
+        "correct": true,
+        "why": "Each unit gets the surface that its binding constraint requires. Separate evaluations catch differences between the surfaces."
+      },
+      {
+        "text": "The Anthropic API for both units, because one surface makes the codebase and all later evaluations much simpler.",
+        "why": "Simplicity cannot override the European rule, and this option sends European data outside the approved provider."
+      },
+      {
+        "text": "The cloud provider for both units, because a surface that is good enough for Europe is good enough for all.",
+        "why": "This is compliant, but the American unit loses the early features that it depends on, without any rule that demands it."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-25",
+    "text": "A ministry has approved exactly one cloud surface for Claude. The design of its budget assistant uses a code execution tool that runs on the provider's servers. The architect learns that this tool is not offered on the approved surface. The assistant must be able to run calculations on uploaded tables. What is the best response?",
+    "options": [
+      {
+        "text": "Keep the approved surface, and offer a calculation tool that runs code in a sandbox inside the ministry's own cloud.",
+        "correct": true,
+        "why": "The surface is fixed by the approval. A client-side tool gives the same function, and the ministry then has to run the sandbox."
+      },
+      {
+        "text": "Send only the requests with calculations to the Anthropic API, and keep all other requests on the approved surface.",
+        "why": "The requests with uploaded tables are the sensitive ones, and they would go to a surface that is not approved."
+      },
+      {
+        "text": "Keep the approved surface, and let the model do the calculations in its answer with a request to work carefully.",
+        "why": "Calculations on large tables in plain text are error-prone. The requirement is to run them, and not to estimate them."
+      },
+      {
+        "text": "Pause the project until the tool is offered on the approved surface, because the approval cannot be changed.",
+        "why": "There is a simple way to provide the function now, so an open-ended wait is not needed."
+      }
+    ]
+  },
+  {
+    "id": "ap-des-26",
+    "text": "A media company moves an agent from a hosted agent runtime to its own servers with the Claude Agent SDK, because it wants full control over the data. The project plan currently lists only \"change API calls\". Which additional work must the plan include?",
+    "options": [
+      {
+        "text": "Storing sessions so that a run can continue after a server restarts",
+        "correct": true,
+        "why": "A hosted runtime keeps session state for you. On your own servers this becomes your responsibility."
+      },
+      {
+        "text": "Isolating the environment in which the agent runs commands and edits files",
+        "correct": true,
+        "why": "The hosted service provided a sandbox. Without one, the agent's commands run directly on company servers."
+      },
+      {
+        "text": "Writing a new agent loop that detects tool calls and returns the results",
+        "why": "The Agent SDK already contains the agent loop, so this would repeat existing work."
+      },
+      {
+        "text": "Replacing custom tools, because the SDK can only use its built-in ones",
+        "why": "The SDK supports custom tools and MCP servers, so existing tools can be connected."
+      },
+      {
+        "text": "Training the model again on the company's own data after the move",
+        "why": "The model does not change when the runtime changes. No training is involved."
+      }
+    ]
+  }
+]

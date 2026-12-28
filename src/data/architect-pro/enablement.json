@@ -1,0 +1,237 @@
+[
+  {
+    "id": "ap-ena-01",
+    "text": "A platform team turns a proven Claude Code setup into a plugin. It contains a review subagent whose definition file has the line \"permissionMode: plan\", so that it only reads. On the test machine it worked from .claude/agents. After installation through the plugin, the subagent changes files. For security reasons, Claude Code ignores permissionMode in subagents that come from a plugin. What is the best correction?",
+    "options": [
+      {
+        "text": "Limit the tools field of the subagent to tools for reading and searching.",
+        "correct": true,
+        "why": "The tool list also applies to plugin subagents. Without tools for editing or a shell, the subagent cannot change files in any mode."
+      },
+      {
+        "text": "Write in the text of the subagent that it must never change files.",
+        "why": "This is only guidance. The subagent would still have the tools with which it changes files."
+      },
+      {
+        "text": "Ask each developer to switch the session to plan mode before each review.",
+        "why": "The protection would depend on each person's memory and would limit the whole session."
+      },
+      {
+        "text": "Remove the subagent from the plugin, and send it to all teams by e-mail.",
+        "why": "The copies would soon differ, which is exactly what a plugin is meant to prevent."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-02",
+    "text": "A company with 60 development teams rolls out Claude Code. Teams have different languages, test tools and coding styles. Security has two concerns: sessions without any permission checks, and plugins from unknown sources. Which settings should be enforced centrally through managed settings?",
+    "options": [
+      {
+        "text": "Allow plugins only from a list of approved marketplaces.",
+        "correct": true,
+        "why": "The source of plugins is a supply-chain risk for the whole company and needs one common rule."
+      },
+      {
+        "text": "Define one command that runs the tests after each change.",
+        "why": "Teams use different test tools, so each project should define its own command."
+      },
+      {
+        "text": "Set one common coding style in a central CLAUDE.md file.",
+        "why": "Styles differ by language and team. Project files are the right place for such rules."
+      },
+      {
+        "text": "Fix one common set of skills that teams cannot add to.",
+        "why": "Teams need skills for their own work. The list of marketplaces already controls the source."
+      },
+      {
+        "text": "Switch off the bypassPermissions mode for all users.",
+        "correct": true,
+        "why": "This is a safety limit that no team should be able to lift, so it belongs in managed settings."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-03",
+    "text": "A bank distributes a plugin with a hook that stops secrets from being written to files. An audit finds that 14% of developers have disabled the plugin, because it sometimes slows down their work. The rule applies to all employees without exception. How should the architect enforce it?",
+    "options": [
+      {
+        "text": "Add the rule about secrets to the CLAUDE.md file of all projects, so that Claude knows it without a plugin.",
+        "why": "An instruction gives no guarantee. A hook works independently of what the model decides."
+      },
+      {
+        "text": "Send each developer who disables the plugin an automatic reminder that explains the rule.",
+        "why": "Reminders depend on goodwill, but the rule must apply without exception."
+      },
+      {
+        "text": "Enable the plugin in the managed settings, which developers' own settings cannot override.",
+        "correct": true,
+        "why": "Managed settings have precedence, so the hook also runs on machines where a developer has disabled the plugin."
+      },
+      {
+        "text": "Enable the plugin in the settings file of each project repository, and check these files during code review.",
+        "why": "Developers can still disable it for themselves, and work outside these repositories is not covered."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-04",
+    "text": "A central team maintains an internal plugin marketplace in a git repository for 40 teams. Automatic updates are switched on for it. On Monday it changed a hook in the main branch. By noon, builds failed in 30 teams, because the plugin had updated itself everywhere. The central team wants to continue to deliver improvements quickly. Which release process should it adopt?",
+    "options": [
+      {
+        "text": "Allow changes to the plugin only once a year, so that all teams can prepare for the date.",
+        "why": "Improvements would take months, and the yearly change would still hit all teams at once."
+      },
+      {
+        "text": "Publish tagged versions, give a new one to two pilot teams first, and move the others to it after a few days.",
+        "correct": true,
+        "why": "Teams stay on a fixed, tested version. A fault then affects two teams and not thirty."
+      },
+      {
+        "text": "Send all teams a message before each change to the main branch, with a description of the new behaviour.",
+        "why": "A message does not stop a faulty version from reaching all teams at the same moment."
+      },
+      {
+        "text": "Let each team copy the plugin into its own repository and take over changes when it has time.",
+        "why": "This prevents a common failure, but 40 different copies develop, and important corrections arrive late or never."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-05",
+    "text": "A nightly pipeline should let Claude Code repair formatting errors. The job may read and edit files in the project and run \"npm run lint\". Everything else must be refused at once, because nobody is there to answer a question. Which configuration fits?",
+    "options": [
+      {
+        "text": "Permission mode dontAsk, with allow rules for reading, editing and \"npm run lint\"",
+        "correct": true,
+        "why": "Approved tools run, and every call that would need a question is refused, so the job neither waits nor goes beyond its task."
+      },
+      {
+        "text": "Permission mode bypassPermissions, with a prompt that names the three permitted activities",
+        "why": "This approves practically everything. The prompt describes the limits but does not enforce them."
+      },
+      {
+        "text": "Permission mode plan, with an allow rule for \"npm run lint\" at the end of the job",
+        "why": "Plan mode is made for examining and planning. The job must change files."
+      },
+      {
+        "text": "Permission mode acceptEdits, with no rules, because the job mainly changes files",
+        "why": "Edits would run, but the lint command is not approved in this mode, so the job cannot do its work."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-06",
+    "text": "A team wrote a PreToolUse hook that should stop commands against the production database. A test shows:\n\ncommand: psql -h prod-db -c \"DELETE FROM orders\"\nhook output: \"Blocked: production database\"\nhook exit code: 1\nresult: the command was executed\n\nWhat must be changed?",
+    "options": [
+      {
+        "text": "Move the check to a PostToolUse hook, because the result of the command is known there.",
+        "why": "A PostToolUse hook runs after the command. The data would already be deleted."
+      },
+      {
+        "text": "Write the message of the hook in capital letters, so that Claude takes it seriously and stops.",
+        "why": "The decision is not made by reading the message. The exit code tells Claude Code to block the call."
+      },
+      {
+        "text": "Replace the hook with a rule in CLAUDE.md that forbids commands against production.",
+        "why": "An instruction is weaker than a hook. The hook only needs the right exit code."
+      },
+      {
+        "text": "End the hook with exit code 2, because code 1 counts as an error that does not block.",
+        "correct": true,
+        "why": "The check found the command, but it gave the wrong signal. Exit code 2 stops the tool call and returns the message to Claude."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-07",
+    "text": "A team wants Claude Code to work through large migrations overnight without questions. The commands cannot be predicted, so a list of approved commands is not practical. At present it runs with bypassPermissions on a shared build server that also holds production credentials. Which setup makes unattended work acceptable?",
+    "options": [
+      {
+        "text": "Stay on the build server, and have Claude write a list of all executed commands for the next morning.",
+        "why": "The list shows damage only after it has happened. Nothing on the server is protected."
+      },
+      {
+        "text": "Run the jobs on a developer's laptop, because the developer can see in the morning what has changed.",
+        "why": "A laptop also contains personal credentials and access rights, and nobody watches it at night."
+      },
+      {
+        "text": "Run each job in a separate container with a copy of the repository, restricted network access, and no production credentials.",
+        "correct": true,
+        "why": "If all commands are approved, the environment must limit the damage. Here a wrong command can only harm a throwaway copy."
+      },
+      {
+        "text": "Stay on the build server, and add deny rules for the most dangerous commands, such as rm and curl.",
+        "why": "A list of forbidden commands always has gaps, and the production credentials remain within reach."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-08",
+    "text": "A company introduces Claude Code. A look at the merged changes of one month shows:\n\nauthor prompts Claude, Claude writes the code\nan automatic Claude review reports \"no findings\"\nthe same author approves and merges\n\nAfter an incident, nobody else had ever read the faulty code. The company wants to keep the automatic review. Which control restores human ownership?",
+    "options": [
+      {
+        "text": "Require a label \"AI-generated\" on each change, so that such code can be found quickly after an incident.",
+        "why": "A label helps with statistics and searches. It does not lead to anyone checking the code."
+      },
+      {
+        "text": "Require approval by a second person before the merge, and treat the automatic review as advice.",
+        "correct": true,
+        "why": "A person who did not create the change reads it and takes responsibility. The automatic review can still point out problems early."
+      },
+      {
+        "text": "Require two automatic reviews by different models, and allow the merge if both report no findings.",
+        "why": "Two tools can find more faults, but there is still no other person who has read the code and answers for it."
+      },
+      {
+        "text": "Require the author to wait a day before the merge, so that the code can be read again with fresh eyes.",
+        "why": "The same person remains the only one who has seen the change. A delay is not an independent review."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-09",
+    "text": "Since a team began to use Claude Code, the numbers have changed:\n\naverage size of a change: 180 -> 2,400 lines\nmedian review time: 35 -> 6 minutes\nfaults found after release: twice as many\n\nEach change is still approved by a second person. The team does not want to stop using AI. Which measure addresses the cause?",
+    "options": [
+      {
+        "text": "Limit the size of a change, and have the author split the work and explain the purpose of each part.",
+        "correct": true,
+        "why": "Nobody can seriously check 2,400 lines in 6 minutes. Small, explained changes make the existing review effective again."
+      },
+      {
+        "text": "Require three approvals instead of one, so that more people take part in the review of large changes.",
+        "why": "Three people who skim 2,400 lines find little, and each one relies on the others."
+      },
+      {
+        "text": "Let Claude write a summary of each change, and base the approval on this summary only.",
+        "why": "The approver would check the description and not the code. Faults that the summary omits would stay hidden."
+      },
+      {
+        "text": "Measure the review time per person, and publish a monthly list with the fastest reviewers.",
+        "why": "This rewards speed, although reviews are already too fast for the size of the changes."
+      }
+    ]
+  },
+  {
+    "id": "ap-ena-10",
+    "text": "An agent creates and merges small changes to a payment module under the account \"ai-bot\". After a serious fault, the team notices that the history lists only \"ai-bot\" as the author, and that no one feels responsible or can explain the logic. The team wants to keep the agent. What should change?",
+    "options": [
+      {
+        "text": "Give the agent several accounts, one for each module, so that the history shows where a change comes from.",
+        "why": "The history becomes more detailed, but behind each account there is still no person who is responsible."
+      },
+      {
+        "text": "Have the agent write a longer explanation in each commit, so that the logic can be understood later.",
+        "why": "Better explanations are useful, but they do not decide who checks the change and answers for it."
+      },
+      {
+        "text": "Make the head of development responsible for all changes by the agent, with a report at the end of the quarter.",
+        "why": "Responsibility on paper, far from the code and months later, does not mean that anyone understands the change."
+      },
+      {
+        "text": "Name a developer for each change who understands it, approves it and is called if there is a fault.",
+        "correct": true,
+        "why": "An account cannot take responsibility. A named person who must explain the change creates real ownership."
+      }
+    ]
+  }
+]

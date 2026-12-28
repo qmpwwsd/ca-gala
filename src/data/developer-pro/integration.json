@@ -1,0 +1,666 @@
+[
+  {
+    "id": "dp-int-01",
+    "text": "A document assistant sometimes returns answers that end in the middle. The team doubled max_tokens, but the share of cut-off answers did not change. The logs for these requests show:\n\nstop_reason=model_context_window_exceeded\nhistory=61 turns, 14 attached files\n\nWhat should the service do for these requests?",
+    "options": [
+      {
+        "text": "Raise max_tokens again, because long answers need an even higher output limit than the current one.",
+        "why": "The output limit was not reached. The input and the answer together filled the context window, so a higher limit has no effect."
+      },
+      {
+        "text": "Retry the same request with exponential backoff until it completes.",
+        "why": "The same input fills the window again. Backoff helps with temporary capacity errors, not with a size problem."
+      },
+      {
+        "text": "Reduce the input, for example by compacting old turns, and then continue.",
+        "correct": true,
+        "why": "This stop reason means that the context window is full. Only a smaller input makes room for the rest of the answer."
+      },
+      {
+        "text": "Send the request to the safety-handling path, because the model stopped by itself.",
+        "why": "The model did not decline anything. A refusal has its own stop reason and needs a different reaction."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-02",
+    "text": "A gateway protects a Claude integration with one circuit breaker. It opens when 20% of calls fail within a minute. On Tuesday, one customer sent malformed requests and the breaker opened for all customers:\n\nstatus 400: 4,120 | status 529: 3 | status 200: 11,900\n\nHow should the breaker be changed?",
+    "options": [
+      {
+        "text": "Raise the threshold to 50%.",
+        "why": "A larger wave of bad requests would open it again. A real outage would also be noticed much later."
+      },
+      {
+        "text": "Count only overload and server errors, because bad requests say nothing about the service.",
+        "correct": true,
+        "why": "A 400 error says that the request is wrong, not that the service is unhealthy. Such errors must not stop healthy traffic."
+      },
+      {
+        "text": "Remove the breaker, and let each client decide on its own when to stop calling.",
+        "why": "During a real outage, every client would continue to send load. The protection is useful once it measures the right thing."
+      },
+      {
+        "text": "Retry the failed requests three times before they are counted by the circuit breaker as failures.",
+        "why": "Malformed requests fail each time. The retries triple useless traffic and the breaker still opens."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-03",
+    "text": "After a short overload, a service with 600 clients recovers and fails again every few seconds. The log shows the number of requests per second:\n\n12:00:00 41 | 12:00:01 38 | 12:00:02 590 | 12:00:03 35 | 12:00:04 588\n\nEach client waits exactly 2 seconds and then 4 seconds before it retries. What is the best change?",
+    "options": [
+      {
+        "text": "Shorten the waits to one second, so that the clients get their answers back faster.",
+        "why": "Shorter equal waits create more frequent peaks. The clients would still act at the same moment."
+      },
+      {
+        "text": "Remove the limit on the number of retries.",
+        "why": "Unlimited retries increase the load during an overload. The synchronised peaks would last longer."
+      },
+      {
+        "text": "Give all clients the same fixed wait of 10 seconds.",
+        "why": "A longer common wait only moves the peak. All 600 clients would come back together 10 seconds later."
+      },
+      {
+        "text": "Add random variation to the waits, and limit the share of traffic that may be retries.",
+        "correct": true,
+        "why": "The clients retry in step and overload the service again each time. Jitter spreads them out, and a retry budget limits the extra load."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-04",
+    "text": "A service uses the first-party Claude API and falls back to a cloud platform during outages. In the first real failover, 40% of the fallback requests returned a 400 error. All of them used a server-side web search tool that the cloud platform did not offer. The normal health check of the fallback was green. What should the team do?",
+    "options": [
+      {
+        "text": "Retry the failed requests on the cloud platform with a longer wait between the attempts.",
+        "why": "A 400 error for an unsupported feature does not go away with time. The request itself has to change."
+      },
+      {
+        "text": "Drop the cloud platform, because a fallback without every feature has no value.",
+        "why": "It served 60% of the requests well. A fallback with a known, smaller feature set is better than an outage."
+      },
+      {
+        "text": "Keep a tested request variant for each platform, because their features differ.",
+        "correct": true,
+        "why": "Platforms differ in the features they offer. The variant can replace or drop web search, and regular tests find such gaps before an outage."
+      },
+      {
+        "text": "Extend the health check to send a short text message to the cloud platform every second instead of every minute.",
+        "why": "A simple text request would still succeed. More frequent checks do not cover the feature that failed."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-05",
+    "text": "A chat product streams answers. When a stream breaks, the service sends the same request to a second model and streams its answer into the same message. Users see texts such as \"Your plan includes three Your contract covers\". How should the service handle a break after text has been shown?",
+    "options": [
+      {
+        "text": "Mark the partial answer as replaced, and show the new answer from its beginning.",
+        "correct": true,
+        "why": "The second model does not continue the first text. A clear replacement avoids a mixture of two answers."
+      },
+      {
+        "text": "Hide the error, and append the new answer after a line break.",
+        "why": "Users would still read half an answer followed by a different one. The two parts can also contradict each other."
+      },
+      {
+        "text": "Stop using streaming, because a broken stream can never be repaired for the user.",
+        "why": "Streaming is useful in nearly all cases. The rare break needs clean handling, not the loss of the feature."
+      },
+      {
+        "text": "Compare both texts, and remove from the second answer every sentence whose words also occur in the first.",
+        "why": "Two models write different sentences for the same content. Removing words this way would damage the new answer."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-06",
+    "text": "A help-center assistant depends on Claude for its answers. During an outage of 25 minutes, users saw only a spinner. Search over the help articles was available the whole time. Management asks for a design that still offers something useful in the next outage. Which measures fit?",
+    "options": [
+      {
+        "text": "Answer from a small set of generic texts that are written to look like normal assistant answers.",
+        "why": "Users would trust generic text as an answer to their question. A degraded mode should be visible and honest."
+      },
+      {
+        "text": "Show the best search results directly, with a note that the assistant is unavailable.",
+        "correct": true,
+        "why": "Search does not depend on the model. Users get real help and know why it looks different."
+      },
+      {
+        "text": "Keep the request open for up to 25 minutes, and let the client retry in the background.",
+        "why": "This is close to what users have now. They would wait without information and without help."
+      },
+      {
+        "text": "Offer to send the answer later, and process saved questions after the recovery.",
+        "correct": true,
+        "why": "Some questions can wait. Saving them with the user's consent keeps the request without blocking the screen."
+      },
+      {
+        "text": "Switch the search off too, so that the page is in one consistent state during the outage.",
+        "why": "This removes the one part that still works. Users would have even less than in the last outage."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-07",
+    "text": "A mobile app gives up after 30 seconds. Its backend calls Claude with a timeout of 60 seconds and up to three attempts. During a slow phase, the backend spent large amounts on answers that nobody received. What is the best fix?",
+    "options": [
+      {
+        "text": "Raise the timeout of the app to 180 seconds.",
+        "why": "Users of a mobile app will not wait three minutes. The app would look frozen instead of failing."
+      },
+      {
+        "text": "Set the number of attempts in the backend to one, and keep the timeout of 60 seconds.",
+        "why": "A single attempt can still run 30 seconds longer than the app waits. It also gives up useful quick retries."
+      },
+      {
+        "text": "Send all requests to a faster model.",
+        "why": "No model guarantees this in a slow phase. The backend would still work for users who have left."
+      },
+      {
+        "text": "Pass the app's deadline to the backend, and stop or skip attempts that cannot meet it.",
+        "correct": true,
+        "why": "All layers should share one time budget. Work that ends after the user has left costs money and helps nobody."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-08",
+    "text": "A summarisation service receives 429 errors in peak hours. The dashboard for a peak minute shows how much of each limit is used:\n\nrequests per minute: 14%\ninput tokens per minute: 38%\noutput tokens per minute: 99%\n\nWhich change relieves the actual bottleneck?",
+    "options": [
+      {
+        "text": "Combine several documents in one request to lower the number of requests per minute.",
+        "why": "Requests are only at 14% of their limit. The combined request produces the same amount of output."
+      },
+      {
+        "text": "Cut the length of the summaries, and move summaries that nobody waits for out of the peak.",
+        "correct": true,
+        "why": "Output tokens are the limit that is reached. Shorter output and shifted work both reduce exactly this figure."
+      },
+      {
+        "text": "Cache the shared instructions.",
+        "why": "Input is at 38% and does not block anything. Caching saves cost here but does not stop the 429 errors."
+      },
+      {
+        "text": "Trim the source documents before they are sent, so that each request contains far fewer input tokens.",
+        "why": "This lowers a value that is not at its limit. It could also remove content that the summary needs."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-09",
+    "text": "A classification service on the first-party API is blocked by its limit for input tokens per minute. Each request has 20,000 tokens of identical guidelines and 1,500 tokens of new text. Output is tiny. The guidelines change once a month. What gives the largest increase in throughput without a higher limit?",
+    "options": [
+      {
+        "text": "Ask for shorter answers.",
+        "why": "Output is already tiny, and the input limit is what blocks. Faster answers do not reduce input tokens."
+      },
+      {
+        "text": "Spread the requests over more API keys in the same organization.",
+        "why": "Limits apply to the organization or workspace, not to single keys. More keys share the same budget."
+      },
+      {
+        "text": "Put the guidelines first and cache them, so that most input is read from the cache.",
+        "correct": true,
+        "why": "Cache reads do not count toward the standard input limit on this API. Only the small new part of each request then uses it."
+      },
+      {
+        "text": "Retry rejected requests at once.",
+        "why": "Immediate retries add load at the worst moment. The number of tokens per request stays the same."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-10",
+    "text": "A SaaS platform serves 300 tenants through one Claude integration with a first-in, first-out queue. On Monday, one tenant uploaded 9,000 long documents. All other tenants then waited more than 20 minutes for short chat answers. Upgrading the rate limit is not possible this quarter. Which design prevents this?",
+    "options": [
+      {
+        "text": "Ask tenants in the contract to announce large uploads one day in advance.",
+        "why": "This depends on people and enforces nothing. One forgotten message blocks everybody again."
+      },
+      {
+        "text": "Give each tenant its own queue and a token share, and serve the queues in turn.",
+        "correct": true,
+        "why": "A large tenant can then use only its share and any spare capacity. Counting tokens matters because the documents are long."
+      },
+      {
+        "text": "Limit each tenant to the same number of requests per minute, whatever the size of the requests is.",
+        "why": "A long document uses many times more tokens than a chat message. Equal request counts would still let one tenant take most of the capacity."
+      },
+      {
+        "text": "Process the shortest requests of all tenants first, and long ones only when nothing else waits.",
+        "why": "Long documents might never be processed on busy days. One tenant could also flood the queue with short requests."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-11",
+    "text": "Each night a pipeline sends 80,000 product texts to the Message Batches API at 22:00. The texts must be ready at 07:00. Usually the batch finishes in two hours, but last week it was still running at 07:00 and the shop opened with old texts. The team wants to keep the batch price for most of the work. What should change?",
+    "options": [
+      {
+        "text": "Set a cut-off time, and process what is still missing through the normal API.",
+        "correct": true,
+        "why": "Batch processing has no guarantee for a few hours. A cut-off keeps the low price on normal nights and still meets the deadline."
+      },
+      {
+        "text": "Send all texts through the normal API each night, because batches cannot be trusted for any deadline.",
+        "why": "This gives up the lower price every night to cover a rare delay. Only the remaining texts need the faster path."
+      },
+      {
+        "text": "Submit the same batch twice at 22:00, and use the copy that finishes first.",
+        "why": "Both copies can be slow on the same night. The cost doubles without any guarantee."
+      },
+      {
+        "text": "Poll the batch status every second.",
+        "why": "Polling does not make processing faster. The results would still be missing at 07:00."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-12",
+    "text": "An assistant puts incoming questions into a queue without a size limit. During a peak, the queue grows to 40,000 entries. The workers run at full speed, but most answers go to users who closed the page long ago, and new users wait too. What is the best change?",
+    "options": [
+      {
+        "text": "Store the queue on faster disks, so that entries can be read and written more quickly.",
+        "why": "The workers are limited by model capacity, not by reading the queue. The backlog would stay the same."
+      },
+      {
+        "text": "Alert the on-call engineer when the queue reaches 40,000 entries.",
+        "why": "An alert reports the problem after it has happened. The service itself has to stop building a useless backlog."
+      },
+      {
+        "text": "Process the entries in the order of arrival, but use a shorter prompt for every question while the peak lasts.",
+        "why": "Shorter prompts help a little. The workers would still spend their time on questions whose users have left."
+      },
+      {
+        "text": "Limit the queue and drop expired entries, so that capacity goes to users who still wait.",
+        "correct": true,
+        "why": "This is backpressure. Without a limit, the workers spend their time on answers that nobody reads."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-13",
+    "text": "A team plans capacity for the launch of an agent product. Tests show:\n\naverage per task: 6 model calls, 900 output tokens per call\nexpected peak: 200 tasks started per minute\ncurrent limit: 800,000 output tokens per minute\n\nA colleague calculates 200 x 900 = 180,000 tokens and says there is plenty of room. What is the right conclusion?",
+    "options": [
+      {
+        "text": "The colleague is right, because the limits apply to tasks and not to single model calls.",
+        "why": "The API knows nothing about tasks. Each model call counts toward the limit."
+      },
+      {
+        "text": "The limit is sufficient, because the calls of one task run one after the other.",
+        "why": "They are still spread over the same busy minutes. With a steady 200 new tasks per minute, all calls add up."
+      },
+      {
+        "text": "The peak needs about 1.08 million tokens, so the limit or the design must change.",
+        "correct": true,
+        "why": "200 tasks x 6 calls x 900 tokens is 1,080,000 per minute. Agents multiply calls, and planning must include that."
+      },
+      {
+        "text": "The numbers do not allow an estimate, because the number of calls per task is different each time in an agent system.",
+        "why": "Averages from tests are a normal basis for a first plan. The spread is a reason to add a margin, not to skip the estimate."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-14",
+    "text": "At 09:00 a feature is switched on for all customers at once. Traffic rises from almost zero to full load in seconds. The service receives 429 errors, although all usage stays below the per-minute limits. The errors carry a retry-after header. Which actions address this?",
+    "options": [
+      {
+        "text": "Raise the traffic in steps instead of switching on everybody together.",
+        "correct": true,
+        "why": "A very sharp increase can cause 429 errors even below the normal limits. A gradual start avoids the jump."
+      },
+      {
+        "text": "Divide the traffic among several API keys of the same workspace.",
+        "why": "The limits do not belong to single keys. The total increase stays just as sharp."
+      },
+      {
+        "text": "Wait at least as long as the header says before a retry.",
+        "correct": true,
+        "why": "The header states when a new attempt makes sense. Earlier attempts will probably fail and add load."
+      },
+      {
+        "text": "Treat these errors as permanent, and show each user an error page.",
+        "why": "A 429 is temporary. With a short wait, most of these requests would succeed."
+      },
+      {
+        "text": "Send the same request to the same model again at once, up to ten times.",
+        "why": "This turns one sharp rise into a much sharper one. It ignores the time that the service asked for."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-15",
+    "text": "A platform team runs an MCP server that 25 internal agents use. They want to rename the parameter \"cust\" to \"customer_id\" in the most used tool and add a new required field. The agents belong to different teams with different release dates. How should the change be made?",
+    "options": [
+      {
+        "text": "Change the tool on a weekend, and inform all teams by e-mail one week earlier.",
+        "why": "Agents that are not updated would fail on Monday. A date does not make a breaking change compatible."
+      },
+      {
+        "text": "Let the server guess the missing field from the other parameters whenever an old call arrives.",
+        "why": "A guessed value can lead to wrong actions without any error. The old contract should be kept openly instead."
+      },
+      {
+        "text": "Keep the tool as it is forever, because any change to a shared tool is too dangerous.",
+        "why": "This blocks needed improvements. A second version allows progress without breaking anybody."
+      },
+      {
+        "text": "Offer a new version of the tool next to the old one, and remove the old one when its usage ends.",
+        "correct": true,
+        "why": "Each team can move at its own pace. Usage data shows when nobody depends on the old contract."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-16",
+    "text": "A remote MCP server gives agents access to a billing API. The server takes the access token it receives from the client and sends the same token on to the billing API. It does not check for whom the token was issued. A security review rejects this design. What should the server do?",
+    "options": [
+      {
+        "text": "Accept the token only over HTTPS, and continue to pass it on to the billing API as before.",
+        "why": "Encryption protects the transport. The server would still accept tokens that were issued for other services."
+      },
+      {
+        "text": "Accept only tokens issued for it, and use a separate credential for the billing API.",
+        "correct": true,
+        "why": "MCP forbids passing tokens through. Audience checks and a separate credential keep the two trust relations apart."
+      },
+      {
+        "text": "Write every received token to the log.",
+        "why": "Tokens in logs are a new leak. The unchecked access also remains possible."
+      },
+      {
+        "text": "Replace the token with one shared password that all clients of the server know.",
+        "why": "A shared password removes the identity of the caller. It is weaker than the design that was rejected."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-17",
+    "text": "A remote MCP server works well with one instance. After it was scaled to three instances behind a load balancer, about two thirds of the follow-up calls fail with \"unknown session\". Each instance keeps its sessions in memory. The server must survive the loss of an instance. What is the right solution?",
+    "options": [
+      {
+        "text": "Route each client to the instance that created its session, based on the session ID.",
+        "why": "This stops most errors. However, all sessions of an instance are still lost when it fails, which is not allowed here."
+      },
+      {
+        "text": "Go back to one large instance.",
+        "why": "This removes the errors but also the resilience. The loss of the one instance would end every session."
+      },
+      {
+        "text": "Keep the session state in a shared store, so that any instance can serve any call.",
+        "correct": true,
+        "why": "Any instance can then serve any call. Sessions also survive when one instance is lost."
+      },
+      {
+        "text": "Let clients retry a failed call until the load balancer happens to select the correct instance for the session.",
+        "why": "This hides the fault behind extra load and delay. It fails completely when the right instance is gone."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-18",
+    "text": "A team releases a new prompt together with a changed tool schema and a new model version. Quality drops, and the team rolls back the prompt. Now many tool calls fail, because the old prompt describes parameters that no longer exist. How should releases be organised?",
+    "options": [
+      {
+        "text": "Release the prompt last, because it can be changed faster than the model and the tools.",
+        "why": "The order does not matter for the rollback. Old and new parts would still be mixed afterwards."
+      },
+      {
+        "text": "Never roll back a prompt, and always correct problems with another new version.",
+        "why": "A new version takes time while users see bad results. A safe way back is needed."
+      },
+      {
+        "text": "Store the prompt in the same repository as the application code, with a comment about the tool version it needs.",
+        "why": "A comment does not stop anybody from mixing versions. The parts must be released and rolled back as a unit."
+      },
+      {
+        "text": "Give prompt, model and tool schemas one common version, and switch them together.",
+        "correct": true,
+        "why": "These parts are tested in combination, so they must move in combination. A rollback then returns to a state that is known to work."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-19",
+    "text": "A new prompt version goes to 5% of the traffic. The router decides at random for each request. Users of the canary report that the assistant changes its tone and forgets agreed formats in the middle of a conversation. The metrics of both versions look almost the same. What should be changed?",
+    "options": [
+      {
+        "text": "Assign the version per conversation, and keep it until the conversation ends.",
+        "correct": true,
+        "why": "Random choice per request mixes both versions in one conversation. Fixed assignment gives a consistent experience and clean metrics."
+      },
+      {
+        "text": "Raise the canary to 50%, so that conversations meet the new version more often.",
+        "why": "More conversations would then mix the versions. The comparison would stay blurred."
+      },
+      {
+        "text": "End the canary, and give the new version to all users at once.",
+        "why": "The metrics are mixed and prove nothing yet. A full switch would remove the protection of the canary."
+      },
+      {
+        "text": "Add an instruction to both versions that they must keep the tone and the format of the earlier answers.",
+        "why": "This hides the symptom at best. The metrics would still compare conversations that contain both versions."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-20",
+    "text": "Some teams call Claude directly and others go through a company gateway. A feature that works in direct calls has no effect through the gateway. There is no error. It turns out that the gateway removes request headers and fields that it does not know. What prevents such cases in the future?",
+    "options": [
+      {
+        "text": "Ask all teams to go around the gateway when they need a new feature.",
+        "why": "This gives up the central control and the cost records. It does not repair the gateway."
+      },
+      {
+        "text": "Have the gateway team read the release notes of the API once a quarter and update the list of known fields.",
+        "why": "Features could be broken without notice for months. Nothing would show that a field had been dropped."
+      },
+      {
+        "text": "Run contract tests with the used features on every route, and fail when a field is dropped.",
+        "correct": true,
+        "why": "The problem is a silent difference between routes. A test that checks the effect of each feature makes it visible."
+      },
+      {
+        "text": "Let the gateway repeat each request without the unknown fields if the first attempt fails.",
+        "why": "The first attempt does not fail here. The fields are already removed, and that is the problem."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-21",
+    "text": "A service with 14 tools moves to a new model version. The general evaluation of answer quality is already green. In an earlier migration, the answers were fine, but production broke because request settings were rejected and tools were called with different arguments. Which tests should be added before the rollout?",
+    "options": [
+      {
+        "text": "A test in which the new model explains in its own words how it differs from the old one.",
+        "why": "A model's description of itself is not reliable. Only its behaviour on real requests shows the differences."
+      },
+      {
+        "text": "A replay of recorded tasks that compares tool choice and arguments.",
+        "correct": true,
+        "why": "Changes in tool behaviour stay invisible in a score for answer quality. The replay shows them before users do."
+      },
+      {
+        "text": "A longer run of the same evaluation of answer quality, with three times as many general questions as before.",
+        "why": "This makes a green result more certain but does not look at new things. The earlier failure would pass again."
+      },
+      {
+        "text": "A run of the exact production request settings against the new model.",
+        "correct": true,
+        "why": "Parameters can be rejected or behave differently on another version. Only the real configuration reveals this."
+      },
+      {
+        "text": "A load test with the old model, to record its maximum throughput.",
+        "why": "This says nothing about the new version. Throughput was not the cause of the earlier failure."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-22",
+    "text": "An assistant helps developers in a repository with 9,000 files. The code changes hundreds of times a day. Questions mention exact function names and often need several steps, such as \"Who calls this, and which tests cover it?\" The current vector index is rebuilt each night and often returns outdated code. What is the best retrieval approach?",
+    "options": [
+      {
+        "text": "Rebuild the vector index every hour.",
+        "why": "Results would still be outdated in a fast-moving repository. Similarity search also remains weak for exact names and call chains."
+      },
+      {
+        "text": "Give the agent search and read tools, so that it works on the current files.",
+        "correct": true,
+        "why": "Exact names are easy to find with text search. The agent can follow several steps and always sees the current code."
+      },
+      {
+        "text": "Load all 9,000 files into the context at the beginning of every session.",
+        "why": "This is far too much input for most questions. It is slow and expensive, and important lines get lost in it."
+      },
+      {
+        "text": "Train the developers to describe the behaviour they look for instead of using the exact function name.",
+        "why": "This fits the users to a weak tool. Exact names are the best search terms they have."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-23",
+    "text": "A public service answers short questions from 3 million stable regulations. Almost every answer is in one passage. The answer must start within two seconds, and there are 50 questions per second. A prototype lets an agent search in several rounds. It is accurate but needs 25 seconds. What should the production design be?",
+    "options": [
+      {
+        "text": "Keep the agent, and tell users that a good answer takes about half a minute.",
+        "why": "The two-second target is a fixed requirement. The questions also do not need several rounds."
+      },
+      {
+        "text": "Keep the agent, but limit it to one search call and remove its ability to read the results in full.",
+        "why": "The agent still needs extra model turns to plan the search. Without the full passage, the answer would lose its basis."
+      },
+      {
+        "text": "Put as many regulations as possible into the prompt of each request, and cache them.",
+        "why": "Three million documents do not fit in any prompt. A selection is needed in every case."
+      },
+      {
+        "text": "Build an index in advance, retrieve the best passages once, and answer from them.",
+        "correct": true,
+        "why": "The content is stable and the answers are in one place. One fast retrieval step meets the target at this volume."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-24",
+    "text": "A support assistant searches product manuals with embeddings. General questions work well. For questions such as \"What does error E-4471 mean?\" it returns passages about other error codes. The correct passage exists in the index and contains the code. What is the best improvement?",
+    "options": [
+      {
+        "text": "Add a keyword search, and combine its results with those of the embedding search.",
+        "correct": true,
+        "why": "Embeddings capture meaning but treat similar codes almost alike. Keyword search finds the exact string, and the combination keeps both strengths."
+      },
+      {
+        "text": "Replace the embedding search with a keyword search for all questions.",
+        "why": "This would fix codes and damage general questions, which often use other words than the manual."
+      },
+      {
+        "text": "Return 100 passages instead of 5.",
+        "why": "The model would have to read many similar and wrong passages. This costs time and invites confusion between codes."
+      },
+      {
+        "text": "Ask the model to answer questions about error codes from its general knowledge of the product.",
+        "why": "The codes are specific to the product. Without the passage, the model would probably invent a meaning."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-25",
+    "text": "A team measures its retrieval on 500 labelled questions. The five best passages go into the prompt:\n\ncorrect passage in the top 50: 96%\ncorrect passage in the top 5: 58%\n\nAnswers are good whenever the correct passage is in the prompt. The prompt cannot take many more passages. What should be improved?",
+    "options": [
+      {
+        "text": "Use smaller chunks and rebuild the index, because the search obviously fails to find the right content.",
+        "why": "The search finds the right passage in 96% of cases. The content is there but not near the top."
+      },
+      {
+        "text": "Add a reranking step that sorts the 50 candidates before the best five are used.",
+        "correct": true,
+        "why": "The first stage finds the passage but ranks it too low. A reranker compares each candidate closely with the question."
+      },
+      {
+        "text": "Rewrite the answer prompt.",
+        "why": "Answers are already good when the passage is present. In 42% of cases it is simply missing."
+      },
+      {
+        "text": "Lower the effort level, and use the time that is saved to load all 50 passages into the prompt.",
+        "why": "The prompt cannot take so many passages. Much irrelevant text would also make the answers worse."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-26",
+    "text": "An assistant answers questions about loan contracts. The search returns the chunk \"The rate rises to 3% after the second year\", but the assistant names the wrong loan. The product name appears only in the chapter title, and chunks are cut every 300 words. What is the most effective correction?",
+    "options": [
+      {
+        "text": "Increase the number of chunks per question from 5 to 20.",
+        "why": "More chunks without a product name increase the confusion. The missing link is still missing."
+      },
+      {
+        "text": "Tell the model to name a loan only when it is completely sure about it.",
+        "why": "The model would often have to refuse. The information about the product is absent from what it receives."
+      },
+      {
+        "text": "Cut the chunks every 100 words, so that each one contains only a single statement.",
+        "why": "Smaller chunks lose even more context. The distance to the chapter title grows."
+      },
+      {
+        "text": "Add the product name and chapter title to each chunk, so that it can be understood alone.",
+        "correct": true,
+        "why": "The chunk is meaningless without its context. With the title attached, both the search and the model know which loan is meant."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-27",
+    "text": "A team examines 200 wrong answers of a grounded assistant:\n\ncorrect passage was retrieved: 188 of 200\ncorrect passage was in the final prompt: 186 of 200\nanswer agrees with the passage: 21 of 200\n\nTwo engineers want to buy a better embedding model. What does the data suggest?",
+    "options": [
+      {
+        "text": "Buy the embedding model, because 12 passages were not found by the current search.",
+        "why": "This would address 12 of 200 errors at most. The large loss happens later."
+      },
+      {
+        "text": "Work on the step that builds the prompt, because it loses many of the retrieved passages.",
+        "why": "Only two passages are lost there. This stage works almost perfectly."
+      },
+      {
+        "text": "Work on the generation step, because the model does not use the passage that it receives.",
+        "correct": true,
+        "why": "In 186 cases the right passage was in the prompt, yet only 21 answers agree with it. The fault lies in how the answer is made."
+      },
+      {
+        "text": "Collect more documents, because wrong answers usually show that the knowledge base has gaps.",
+        "why": "The needed passage was present in 94% of the cases. More documents would not change how it is used."
+      }
+    ]
+  },
+  {
+    "id": "dp-int-28",
+    "text": "A medical information service shows a source link under each statement. An audit finds that 9% of the links lead to a real document that does not support the statement. In other cases, the assistant answers with certainty although the search found only loosely related text. Which measures address these two problems?",
+    "options": [
+      {
+        "text": "Check for each statement whether the cited passage supports it.",
+        "correct": true,
+        "why": "A link to a real document proves nothing by itself. The check must compare the statement with the passage."
+      },
+      {
+        "text": "Show more links under each statement.",
+        "why": "Readers would have to do the checking. More links also make weak support look strong."
+      },
+      {
+        "text": "Let the assistant say that the sources are not sufficient when the evidence is weak.",
+        "correct": true,
+        "why": "Loosely related text is no basis for a firm answer. A clear statement of uncertainty is safer in a medical service."
+      },
+      {
+        "text": "Ask the model to give a confidence value in percent and show it next to each statement as proof of quality.",
+        "why": "An unchecked value from the model is not a measure of support. Readers might trust it more than they should."
+      },
+      {
+        "text": "Remove the links, because wrong links are worse than no links at all.",
+        "why": "This hides the problem from readers and auditors. The unsupported statements would remain."
+      }
+    ]
+  }
+]

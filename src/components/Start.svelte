@@ -1,9 +1,12 @@
 <script>
-  let { exams, onstart } = $props()
+  let { exams, onstart, onstats } = $props()
 </script>
 
-<h1 class="text-3xl font-bold">Claude Certification Trainer</h1>
-<p class="mt-2">Pick an exam. Answers and explanations appear after you submit.</p>
+<div class="flex flex-wrap items-center justify-between gap-2">
+  <h1 class="text-3xl font-bold">Claude Certification Trainer</h1>
+  <button class="btn" onclick={onstats}>Statistics</button>
+</div>
+<p class="mt-2">Pick an exam. Each start draws new random questions. You see the right answer and the reasons after each question and again at the end.</p>
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2">
   {#each exams as exam (exam.id)}
@@ -14,6 +17,7 @@
           <li>Mock: {exam.mockSize} questions, {exam.minutes} minutes</li>
           <li>Practice: 10 random questions, no time limit</li>
           <li>{exam.questions.length} questions in the bank</li>
+          <li><a class="link" href={exam.guide} target="_blank" rel="noreferrer">Official exam guide (PDF)</a></li>
         </ul>
         <div class="card-actions mt-2">
           <button class="btn btn-primary" onclick={() => onstart(exam, 'mock')}>Start mock exam</button>

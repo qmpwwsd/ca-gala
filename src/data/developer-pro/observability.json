@@ -1,0 +1,380 @@
+[
+  {
+    "id": "dp-obs-01",
+    "text": "An orchestrator puts tasks into a message queue, and worker agents pick them up. In the tracing tool, each worker run appears as a separate trace without a parent. Engineers need hours to match a failed worker to the user request that caused it. What should be changed?",
+    "options": [
+      {
+        "text": "Write the start time of each request to the log, and match the workers by time.",
+        "why": "Many requests run at the same time. Matching by time is slow guesswork, which is what the engineers do today."
+      },
+      {
+        "text": "Record more details inside each worker trace, such as the full prompt and all tool results.",
+        "why": "This makes the single trace richer. The link to the original request is still missing."
+      },
+      {
+        "text": "Send the trace context with each queue message, so that the worker continues the same trace.",
+        "correct": true,
+        "why": "The context is lost at the queue. Passing it on connects the request, the orchestrator and all workers in one trace."
+      },
+      {
+        "text": "Run the workers in the same process as the orchestrator.",
+        "why": "This gives up scaling and isolation to solve a tracing problem. The context can simply travel with the message."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-02",
+    "text": "A hospital runs an agent under an agreement that no patient content may be stored. The on-call team still has to find out why single runs fail. Today nothing is logged at all, and failures cannot be explained. What should the telemetry contain?",
+    "options": [
+      {
+        "text": "Run and step IDs, tool names, status codes, stop reasons, token counts and timings.",
+        "correct": true,
+        "why": "These facts show where and how a run failed. They contain no patient content, so the agreement is kept."
+      },
+      {
+        "text": "Full prompts and answers in a separate log that only the on-call team can read.",
+        "why": "Restricted access does not change the fact that patient content is stored. The agreement forbids exactly that."
+      },
+      {
+        "text": "Full prompts and answers, but deleted after 24 hours by an automatic job that runs every night.",
+        "why": "Content would be stored for up to a day. The agreement makes no exception for short periods."
+      },
+      {
+        "text": "Only the total number of failed runs per day, because any detail could be sensitive.",
+        "why": "A daily count shows that something is wrong but not what. Technical metadata is possible without patient content."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-03",
+    "text": "After a deployment, the share of input tokens read from the cache falls from 88% to 9%. The prompt text was not changed. The team logs a hash of each request part:\n\npod-a: tools=7f21 system=c0de\npod-b: tools=91ab system=c0de\npod-c: tools=3e07 system=c0de\n\nWhat is the most likely cause?",
+    "options": [
+      {
+        "text": "The system prompt contains the current time, so it is different in every request.",
+        "why": "The hash of the system prompt is the same on all pods. A changing time would change it."
+      },
+      {
+        "text": "The cache was switched off by the provider for the new deployment of this service.",
+        "why": "Some tokens are still read from the cache. The different hashes already explain the drop."
+      },
+      {
+        "text": "The users now ask more varied questions, so there is less common content to read.",
+        "why": "New questions come at the end of the request. They do not change the tool definitions."
+      },
+      {
+        "text": "Each pod writes the tool definitions in a different order, so the prefixes do not match.",
+        "correct": true,
+        "why": "Tools come first in the prefix. The same tools in another order give a different prefix, and each pod builds its own cache."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-04",
+    "text": "A customer disputes an answer that a policy assistant gave five weeks ago. The team has the question and the answer. The document index has been rebuilt twice since then, and nobody can say what the assistant had read. What should be recorded for each answer from now on?",
+    "options": [
+      {
+        "text": "The version of the model and the total number of tokens that were used for the answer.",
+        "why": "This helps with other questions. It does not show which documents the answer was based on."
+      },
+      {
+        "text": "The IDs and versions of the retrieved passages, and which of them were cited.",
+        "correct": true,
+        "why": "An answer can only be judged against the sources of that moment. Versions make this possible even after the index changes."
+      },
+      {
+        "text": "A daily copy of the most frequent questions together with their typical answers.",
+        "why": "Typical answers do not explain one specific answer. The disputed case might not be among them."
+      },
+      {
+        "text": "A new answer to the same question, created with the current index whenever a customer complains.",
+        "why": "This shows what the assistant would say today. The basis of the old answer stays unknown."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-05",
+    "text": "A team adds request_id, user_id and model as labels to all token metrics. After a week, the metrics system is slow and very expensive, and it holds 40 million time series. The team still needs to look at token use per model and to examine single requests. Which changes solve this?",
+    "options": [
+      {
+        "text": "Keep all labels, but record the metrics only once an hour instead of once a minute.",
+        "why": "The number of time series stays the same, because each ID still creates its own. Hourly values are also too coarse."
+      },
+      {
+        "text": "Keep only labels with few values on the metrics, such as model and release.",
+        "correct": true,
+        "why": "Each combination of label values creates a time series. A small, fixed set of values keeps the number low."
+      },
+      {
+        "text": "Remove the model label too, because fewer labels are always better for a metrics system.",
+        "why": "The team needs token use per model. This label has few values and causes no problem."
+      },
+      {
+        "text": "Put request_id and user_id on traces and log events instead.",
+        "correct": true,
+        "why": "Traces and logs are made for details of single requests. They can hold many different values without this problem."
+      },
+      {
+        "text": "Give every user a separate dashboard.",
+        "why": "The time series would still exist and cost money. Many dashboards do not reduce the stored data."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-06",
+    "text": "The dashboard of a report generator shows 99.97% success, measured as HTTP status 200. At the same time, support receives many complaints about incomplete reports. Samples show answers that stopped at the output limit and JSON that the application could not read. Which service level indicator should the team use?",
+    "options": [
+      {
+        "text": "The share of requests that the API answers with status 200 within ten seconds.",
+        "why": "This adds speed to the wrong measure. An incomplete report can arrive quickly and with status 200."
+      },
+      {
+        "text": "The number of support complaints per week, divided by the number of active users.",
+        "why": "Complaints arrive late, and many users never write. They are a useful second signal but not a direct measure."
+      },
+      {
+        "text": "The share of requests that end in a complete and valid report.",
+        "correct": true,
+        "why": "The indicator must describe what users need. An HTTP status only says that a response arrived."
+      },
+      {
+        "text": "The average length of the reports, because incomplete reports are shorter than complete ones.",
+        "why": "Correct reports can be short as well. The average would hide a small share of broken ones."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-07",
+    "text": "An agent service has an SLO of 99% successful tasks over 30 days. An alert fires whenever a single minute falls below 99%. The team received 340 alerts last month, and nearly all resolved themselves. The one serious incident was overlooked among them. How should the alert work?",
+    "options": [
+      {
+        "text": "It should fire when the error budget is being used up too fast over both a short and a long window.",
+        "correct": true,
+        "why": "A burn-rate alert reacts to problems that threaten the SLO. Short blips no longer wake anybody."
+      },
+      {
+        "text": "It should fire only when the value for the full 30 days has fallen below 99%.",
+        "why": "The target would already be missed at that point. An alert has to leave time to act."
+      },
+      {
+        "text": "It should fire for each minute below 95% instead of 99%, so that there are fewer alerts.",
+        "why": "Single bad minutes would still cause noise. A slow but lasting loss at 96% would never be reported."
+      },
+      {
+        "text": "It should send all alerts to a chat channel that the team reads together once a week.",
+        "why": "The noise would only move to another place. A serious incident could wait for days."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-08",
+    "text": "Two weeks after a model update, the average quality score of an assistant falls from 4.4 to 4.1. In the same period, a new customer group started to use the product with much harder questions. The team wants to know whether the update caused the decline. What is the best first analysis?",
+    "options": [
+      {
+        "text": "Return to the old model for all users, and see whether the average rises again within two weeks.",
+        "why": "The new customer group would still lower the average. The users would wait two weeks for an unclear result."
+      },
+      {
+        "text": "Conclude that the update is the cause, because the decline came after it.",
+        "why": "Two things changed at the same time. The order of events does not show which one caused the decline."
+      },
+      {
+        "text": "Remove the new customer group from the product until the score has recovered.",
+        "why": "This hurts customers and explains nothing. The question about the update would remain open."
+      },
+      {
+        "text": "Compare the scores within the same type of question, and run a fixed set of tasks on both versions.",
+        "correct": true,
+        "why": "Splitting by question type separates the change in users from the change in the model. The fixed set shows the pure effect of the update."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-09",
+    "text": "A platform monitors the number of requests per tenant. In one week, the bill for a tenant is three times higher than usual, but the alert stays silent:\n\nrequests per day: 1,010 -> 1,040\nmodel turns per request: 5 -> 17\ntokens per request: 21k -> 66k\n\nWhich signal should have an alert to catch such cases early?",
+    "options": [
+      {
+        "text": "The number of requests per tenant, with a much lower threshold than today.",
+        "why": "The number of requests hardly changed. No reasonable threshold would have reacted."
+      },
+      {
+        "text": "The turns and tokens per request, compared with the tenant's usual values.",
+        "correct": true,
+        "why": "The change is within each request, where the agent now works in long loops. A comparison with the normal level finds this quickly."
+      },
+      {
+        "text": "The total bill of the platform at the end of each month.",
+        "why": "One tenant disappears in the total. The signal would also come weeks too late."
+      },
+      {
+        "text": "The number of tenants that are active at the same time on the platform during each hour of the day.",
+        "why": "This describes load across tenants. It says nothing about a single tenant whose requests became expensive."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-10",
+    "text": "Users of an assistant complain about long waits, but the dashboard shows an average latency of 3.1 seconds, which is within the target. The service has two routes: short lookups (90% of traffic) and deep analyses (10%). What should the dashboard show?",
+    "options": [
+      {
+        "text": "The average latency over a longer period.",
+        "why": "This hides the slow requests even better. The complaints are about exactly those requests."
+      },
+      {
+        "text": "The highest latency of each day, because it represents the worst experience.",
+        "why": "One extreme request decides this value. It does not show how many users wait too long."
+      },
+      {
+        "text": "The average latency of the two routes in one chart with the number of requests, updated in real time.",
+        "why": "An average can still hide a slow group within a route. The update speed is not the problem."
+      },
+      {
+        "text": "High percentiles, such as p95, separately for each route.",
+        "correct": true,
+        "why": "The many fast lookups hide the slow analyses in the average. Percentiles per route show what the slower users really experience."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-11",
+    "text": "A service handles 2 million agent runs per day and stores a random 1% of the traces. The decision is made at the start of each run. A rare failure affects about 30 runs per day, and engineers almost never find a stored trace for it. Storing all traces is too expensive. What should be changed?",
+    "options": [
+      {
+        "text": "Raise the random share from 1% to 5%, and accept the higher storage cost.",
+        "why": "About one or two of the 30 failures would be stored each day. The cost grows five times for little benefit."
+      },
+      {
+        "text": "Store all traces, but remove the tool calls to make them smaller.",
+        "why": "Tool calls are often needed to explain a failure. Even smaller traces of all runs may be too expensive."
+      },
+      {
+        "text": "Decide after the run ends, and keep all failed or unusual runs plus a small random share.",
+        "correct": true,
+        "why": "At the end it is known whether a run failed. The rare failures are all kept, and the random share still shows normal behaviour."
+      },
+      {
+        "text": "Store the traces of a fixed group of 100 test users completely, and no others.",
+        "why": "The rare failures would seldom hit these users. Test users may also behave differently from everybody else."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-12",
+    "text": "A tracing system keeps all failed runs and 1% of the successful runs. A manager opens the trace database and counts:\n\nfailed: 3,800 | successful: 6,200\n\nHe reports a failure rate of 38%. What is wrong with this figure?",
+    "options": [
+      {
+        "text": "Nothing is wrong, because the database contains 10,000 runs and is large enough for an estimate.",
+        "why": "The size does not repair a one-sided selection. Failures were stored 100 times more often than successes."
+      },
+      {
+        "text": "The stored successes stand for 100 times as many runs, so the real rate is below 1%.",
+        "correct": true,
+        "why": "The 6,200 traces represent about 620,000 runs. That gives roughly 3,800 of 623,800, or about 0.6%."
+      },
+      {
+        "text": "The real rate must be higher than 38%, because some failures are never recorded in a trace.",
+        "why": "Lost failures are possible, but their effect is small here. The missing 99% of the successes matters far more."
+      },
+      {
+        "text": "The rate cannot be calculated, because successful and failed runs were stored in different ways.",
+        "why": "It can be calculated, because the sampling rates are known. Each trace is weighted by the share it represents."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-13",
+    "text": "An agent's failure rate rises from 2% to 5%. The team groups the traces of the last week:\n\n                    | tool v1 | tool v2\nlanguage: English   | 2%      | 2%\nlanguage: Japanese  | 2%      | 34%\n\nWhat should the team investigate first?",
+    "options": [
+      {
+        "text": "Japanese requests in general, because their failure rate is by far the highest in the table.",
+        "why": "With tool v1, Japanese requests fail as rarely as English ones. The language alone is not the cause."
+      },
+      {
+        "text": "Tool v2 in general, because the failures began when it was released.",
+        "why": "With English requests, v2 works as well as v1. The fault appears only under one more condition."
+      },
+      {
+        "text": "The model, because a tool cannot react differently to different languages.",
+        "why": "A tool can fail on certain characters or text lengths. The table points to the tool version, not to the model."
+      },
+      {
+        "text": "How tool v2 handles Japanese input.",
+        "correct": true,
+        "why": "Only the combination of v2 and Japanese shows the high rate. Looking at each factor alone would hide this."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-14",
+    "text": "A team has 4,000 failed agent traces from one month. An engineer has read 25 of them and proposes to fix the five problems he saw. The team has time for two fixes this month and wants the largest effect. What should it do first?",
+    "options": [
+      {
+        "text": "Group all failures by the first step that went wrong, and count the groups.",
+        "correct": true,
+        "why": "The counts show which problems are common. Reading a few examples from each large group then explains them."
+      },
+      {
+        "text": "Read all 4,000 traces one after the other, and decide when everything is known.",
+        "why": "This takes weeks. Most traces repeat the same few causes, which grouping reveals much faster."
+      },
+      {
+        "text": "Fix the two problems that the engineer found most interesting in the 25 traces.",
+        "why": "A small and personal choice may show rare problems. Nothing says that they matter for the 4,000 cases."
+      },
+      {
+        "text": "Ask a model to write one summary of all 25 traces, and derive the two fixes from its summary.",
+        "why": "The basis is still only 25 traces. A summary adds no information about how common each problem is."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-15",
+    "text": "Runs of a procurement agent are marked as successful in 98% of cases, and single traces look normal. Still, the token cost per run has doubled in two months. In some traces the agent calls the same search with the same arguments several times before it goes on. How can the team find out how much this behaviour matters?",
+    "options": [
+      {
+        "text": "Read ten traces of successful runs again, and look more carefully for unusual steps.",
+        "why": "The behaviour has already been seen in single traces. Ten more do not show its share of the cost."
+      },
+      {
+        "text": "Lower the target for successful runs.",
+        "why": "The success rate does not measure repeated calls. The change would only mix two different things."
+      },
+      {
+        "text": "Compute the number of identical calls per run for all traces, and relate it to the cost.",
+        "correct": true,
+        "why": "The pattern is harmless in one trace and expensive in the sum. A measure over all runs shows its size and trend."
+      },
+      {
+        "text": "Limit all runs to half of the current number of turns, and see how many users complain about it.",
+        "why": "This acts before the problem is understood. Runs that need many turns for good reasons would fail."
+      }
+    ]
+  },
+  {
+    "id": "dp-obs-16",
+    "text": "An analyst finds that failed runs have 22 turns on average and successful runs have 9. He proposes a limit of 12 turns to cut the number of failures. The team doubts that the turns are the cause. Which analyses help to find out?",
+    "options": [
+      {
+        "text": "A chart of the average number of turns per day over the last year, split by weekday.",
+        "why": "This shows how the number of turns moves over time. It does not show whether long runs fail because of their length."
+      },
+      {
+        "text": "Compare failed and successful runs of similar tasks.",
+        "correct": true,
+        "why": "Hard tasks may need more turns and also fail more often. Similar tasks remove this difference from the comparison."
+      },
+      {
+        "text": "Introduce the limit for all users, and check whether there are fewer runs with more than 12 turns.",
+        "why": "There will be fewer long runs in any case. This says nothing about the number of solved tasks."
+      },
+      {
+        "text": "Find the first step at which failed runs leave the path of good runs.",
+        "correct": true,
+        "why": "If an early error comes first, the many turns are its result. The fix then belongs to that early step."
+      },
+      {
+        "text": "Calculate the averages again with more decimal places.",
+        "why": "More exact averages show the same connection. They still do not say what causes what."
+      }
+    ]
+  }
+]

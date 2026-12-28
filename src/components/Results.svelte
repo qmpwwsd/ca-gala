@@ -1,9 +1,9 @@
 <script>
   import { isCorrect, scoreSession } from '../lib/exam.js'
+  import { PASS_PERCENT, isPassed } from '../lib/history.js'
+  import OptionReview from './OptionReview.svelte'
 
-  const TARGET = 80
-
-  let { session, answers, onrestart, onhome } = $props()
+  let { session, answers, saved, onrestart, onstats, onhome } = $props()
   let onlyWrong = $state(false)
 
   const score = $derived(scoreSession(session.questions, answers))
@@ -21,13 +21,17 @@
 <h1 class="text-2xl font-bold">{session.exam.title}: {score.percent}%</h1>
 <p class="mt-1">
   {score.correct} of {score.total} correct.
-  {score.percent >= TARGET ? `You reached the ${TARGET}% practice target.` : `The practice target is ${TARGET}%.`}
+  {isPassed(score) ? `You reached the ${PASS_PERCENT}% practice target.` : `The practice target is ${PASS_PERCENT}%.`}
 </p>
 <p class="mt-1 text-sm">The real exam reports a scaled score, so this percentage does not predict a pass.</p>
+{#if saved !== null}
+  <p class="mt-1 text-sm">{saved ? 'Saved to your statistics.' : 'This result could not be saved in the browser.'}</p>
+{/if}
 
 <div class="mt-4 flex gap-2">
   <button class="btn btn-primary" onclick={onrestart}>New attempt</button>
-  <button class="btn" onclick={onhome}>All exams</button>
+  <button class="btn" onclick={onstats}>Statistics</button>
+  <button class="btn" onclick={onhome}>Main menu</button>
 </div>
 
 <div class="mt-6 overflow-x-auto">
@@ -66,23 +70,9 @@
         <p class="text-sm">Scenario: {session.exam.scenarios[question.scenario].title}</p>
       {/if}
       <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
-      <ul class="mt-2 grid gap-2">
-        {#each question.options as option, i (i)}
-          <li
-            class={[
-              'rounded-box border p-3',
-              option.correct ? 'border-success' : selected.includes(i) ? 'border-error' : 'border-base-300',
-            ]}
-          >
-            <div class="flex flex-wrap gap-2">
-              {#if option.correct}<span class="badge badge-success badge-sm">Correct answer</span>{/if}
-              {#if selected.includes(i)}<span class="badge badge-neutral badge-sm">Your answer</span>{/if}
-            </div>
-            <p class="font-medium">{option.text}</p>
-            <p class="mt-1 text-sm"><strong>{option.correct ? 'Why it is right:' : 'Why it is wrong:'}</strong> {option.why}</p>
-          </li>
-        {/each}
-      </ul>
+      <OptionReview {question} {selected} />
     </div>
   </article>
 {/each}
+
+<button class="btn mt-6" onclick={onhome}>Main menu</button>

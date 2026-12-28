@@ -1,0 +1,83 @@
+<script>
+  import { PASS_PERCENT, isPassed, summarize } from '../lib/history.js'
+
+  let { exams, history, onhome } = $props()
+
+  const stats = $derived(summarize(history, exams))
+  const percent = (value) => (value === null ? '–' : `${value}%`)
+  const date = (iso) => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+</script>
+
+<div class="flex flex-wrap items-center justify-between gap-2">
+  <h1 class="text-2xl font-bold">Statistics</h1>
+  <button class="btn" onclick={onhome}>Main menu</button>
+</div>
+<p class="mt-1 text-sm">Mock exams only. Passed means {PASS_PERCENT}% or more, the practice target of this app.</p>
+
+<h2 class="mt-6 text-xl font-bold">All certifications</h2>
+<dl class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+  {#each [
+    ['Mock exams', stats.overall.count],
+    ['Passed', stats.overall.passed],
+    ['Average', percent(stats.overall.average)],
+    ['Best', percent(stats.overall.best)],
+    ['Certifications passed', `${stats.overall.examsPassed} of ${exams.length}`],
+  ] as [label, value] (label)}
+    <div class="card card-border p-3">
+      <dt class="text-sm">{label}</dt>
+      <dd class="text-xl font-bold tabular-nums">{value}</dd>
+    </div>
+  {/each}
+</dl>
+
+<h2 class="mt-8 text-xl font-bold">By certification</h2>
+{#if stats.overall.count === 0}
+  <p class="mt-2">No results yet. Finish a mock exam and it appears here.</p>
+{/if}
+{#each stats.perExam as { exam, count, passed, average, best, last, sections, attempts } (exam.id)}
+  <section class="card card-border mt-4">
+    <div class="card-body">
+      <h3 class="card-title">{exam.title} <span class="badge badge-neutral">{exam.code}</span></h3>
+      {#if count === 0}
+        <p>No mock exam finished yet.</p>
+      {:else}
+        <p>Passed {passed} of {count}. Last {last}%, average {average}%, best {best}%.</p>
+        <details>
+          <summary class="cursor-pointer font-semibold">Sections, weakest first</summary>
+          <table class="table table-sm mt-2">
+            <thead><tr><th>Section</th><th>Correct</th><th>Score</th></tr></thead>
+            <tbody>
+              {#each sections as section (section.name)}
+                <tr>
+                  <td>{section.name}</td>
+                  <td class="tabular-nums">{section.correct}/{section.total}</td>
+                  <td class="tabular-nums">{section.percent}%</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary class="cursor-pointer font-semibold">Previous results ({count})</summary>
+          <table class="table table-sm mt-2">
+            <thead><tr><th>Date</th><th>Correct</th><th>Score</th><th>Result</th></tr></thead>
+            <tbody>
+              {#each attempts as attempt (attempt.finishedAt)}
+                <tr>
+                  <td>{date(attempt.finishedAt)}</td>
+                  <td class="tabular-nums">{attempt.correct}/{attempt.total}</td>
+                  <td class="tabular-nums">{attempt.percent}%</td>
+                  <td>
+                    <span class={['badge badge-sm whitespace-nowrap', isPassed(attempt) ? 'badge-success' : 'badge-error']}>
+                      {isPassed(attempt) ? 'Passed' : 'Not passed'}
+                    </span>
+                  </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </details>
+      {/if}
+    </div>
+  </section>
+{/each}

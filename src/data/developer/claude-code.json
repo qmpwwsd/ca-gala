@@ -24,9 +24,9 @@
 {"text":"A SessionStart hook that explains the rule at the beginning","why":"This runs once at the start and does not see the later commands."},
 {"text":"A skill with a checklist for commands that touch databases","why":"A skill guides the model. It does not enforce anything."},
 {"text":"A PreToolUse hook that ends with exit code 2 for such commands","correct":true,"why":"PreToolUse runs before the tool. Exit code 2 blocks the call and gives Claude the reason."}]},
-{"id":"d-cc-06","text":"You want to try two different approaches from the same point in a long Claude Code session, without the attempts influencing each other. What should you use?","options":[
+{"id":"d-cc-06","text":"You want to try two different approaches from the same point in a long Claude Code session, without the two conversations influencing each other. What should you use?","options":[
 {"text":"Resume the session twice in two terminals and work in both","why":"Both would continue the same session, so the attempts could mix."},
-{"text":"Resume the session with --fork-session for each approach","correct":true,"why":"A fork takes over the history but gets its own session, so each approach develops separately."},
+{"text":"Resume the session with --fork-session for each approach","correct":true,"why":"A fork takes over the history but gets its own session, so each conversation develops separately. Both still work on the same files unless you separate those too."},
 {"text":"Run /clear between the two approaches in the same session","why":"This removes the shared history that both approaches should start from."},
 {"text":"Describe both approaches in one prompt and let Claude mix them","why":"Mixing is what you want to avoid. The result would not show how each approach performs."}]}
 ]

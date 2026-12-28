@@ -1,8 +1,8 @@
 [
-{"id":"d-mod-01","text":"100 requests are sent within a few minutes. All start with the same 10,000 tokens of instructions. The first response starts before the others are sent, and the cache stays active. Assume a cache write costs 1.25 times and a cache read 0.1 times the normal input price. By how much does caching reduce the cost of these 10,000 tokens per request, in total?","options":[
+{"id":"d-mod-01","text":"100 requests are sent within a few minutes. All start with the same 10,000 tokens of instructions. The first response starts before the others are sent, and the cache stays active. Assume a cache write costs 1.25 times and a cache read 0.1 times the normal input price. By how much does caching reduce the total cost of these tokens over all 100 requests?","options":[
 {"text":"By about 10%, because a cache read costs 0.1 times the normal price","why":"0.1 is the price that remains for a read, not the saving."},
 {"text":"By about 50%, because half of the requests write and half read","why":"Only the first request writes. The other 99 read, as long as the cache stays active."},
-{"text":"By about 89%, because there is one write and 99 reads","correct":true,"why":"Without a cache you pay for 1,000,000 tokens. With a cache you pay 12,500 for the write plus 99 × 1,000 for the reads, which is 111,500."},
+{"text":"By about 89%, because there is one write and 99 reads","correct":true,"why":"Without a cache you pay for 1,000,000 tokens. With a cache you pay 12,500 for the write plus 99 × 1,000 for the reads, which is 111,500. Real read prices depend on the model."},
 {"text":"By 100% from the second request on, because cached tokens are free","why":"Reads are much cheaper, but they are not free."}]},
 {"id":"d-mod-02","text":"Your system prompt has 8,000 tokens and is marked for caching. Its first line is \"Current time: 14:03:27\". The usage data shows cache writes on each request but no reads. What is the fix?","options":[
 {"text":"Move the time behind the cached part, for example into the user message","correct":true,"why":"A cache hit needs an identical prefix. The changing first line makes each prefix new."},

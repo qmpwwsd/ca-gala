@@ -1,0 +1,707 @@
+[
+  {
+    "id": "ap-int-01",
+    "text": "A subagent reads public web pages about competitors and returns a summary to its orchestrator. Its configuration is:\n\ntools:\n  - web_search\n  - fetch_page\n  - write_file      # shared team drive\n  - send_email\n  - query_db        # role: admin\n\nThe orchestrator stores the summary itself. Which configuration follows least privilege?",
+    "options": [
+      {
+        "text": "Keep web_search and fetch_page, and remove the other three tools completely.",
+        "correct": true,
+        "why": "The task only needs to read the web and return text. The other tools add risk and serve no step of the job."
+      },
+      {
+        "text": "Keep all five tools, but change the database role from admin to read-only.",
+        "why": "The subagent never needs the database, and it could still send e-mails or write files after reading a manipulated page."
+      },
+      {
+        "text": "Keep web_search, fetch_page and write_file, so that the summary has a backup copy.",
+        "why": "The orchestrator already stores the summary. Write access to a shared drive is an unnecessary risk."
+      },
+      {
+        "text": "Keep all five tools, and require the subagent to explain each use of the last three.",
+        "why": "An explanation does not limit anything. A manipulated page could cause both the action and a plausible reason."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-02",
+    "text": "A customer chat agent answers \"Where is my order?\". It has one database tool: run_sql(query), connected with an account that can read and write all tables. The security team asks for a smaller footprint without loss of function. What should replace the tool?",
+    "options": [
+      {
+        "text": "run_sql(query) with a read-only account, so that no text in the chat can lead to a change in the data.",
+        "why": "The agent could still read the orders and personal data of every other customer."
+      },
+      {
+        "text": "get_order_status(order_id, customer_id), with both values filled in by the model from the conversation.",
+        "why": "A user could simply claim another customer's ID. The identity must not come from the conversation."
+      },
+      {
+        "text": "run_sql(query) with a system prompt that lists the allowed tables and gives examples of safe queries.",
+        "why": "A prompt is guidance and no access control. The account behind the tool keeps all its rights."
+      },
+      {
+        "text": "get_order_status(order_id), which adds the signed-in customer's ID on the server and reads only the needed columns.",
+        "correct": true,
+        "why": "The tool can do exactly one thing, and the customer's identity comes from the session and not from the model."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-03",
+    "text": "A finance agent is connected to nine MCP servers with 140 tools, and their definitions use 60,000 tokens in each request. Logs of three months show that the agent used only get_invoice, list_invoices and get_vendor, which come from two of the servers. Security also wants fewer reachable systems. What should the architect do?",
+    "options": [
+      {
+        "text": "Keep all nine servers, and cache the tool definitions at the start of each request.",
+        "why": "Caching lowers the price of the definitions, but neither the context nor the number of reachable systems gets smaller."
+      },
+      {
+        "text": "Connect the nine servers to nine subagents, and let the finance agent delegate to them.",
+        "why": "All systems stay reachable through the subagents, and the setup becomes much more complex."
+      },
+      {
+        "text": "Disconnect seven servers, and allow only the three needed tools on the other two.",
+        "correct": true,
+        "why": "This shrinks the context and also removes the access rights that nobody uses, so both goals are met."
+      },
+      {
+        "text": "Keep all nine servers, and use tool search so that definitions are loaded when needed.",
+        "why": "This solves the context problem, but the agent could still find and call all 140 tools."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-04",
+    "text": "A deployment agent has two jobs: read logs in all environments, and restart services in staging. Its current setup is a general shell tool and a cluster credential with administrator rights for staging and production. Which changes bring the setup in line with least privilege?",
+    "options": [
+      {
+        "text": "Record all shell commands in an audit log that the platform team reads each week.",
+        "why": "A log helps to find out what happened, but it does not reduce what the agent can do."
+      },
+      {
+        "text": "Use a more capable model, so that commands for staging and production are not confused.",
+        "why": "Fewer mistakes are welcome, but the excessive rights are still there."
+      },
+      {
+        "text": "Replace the shell with narrow tools: one that reads logs and one that restarts a staging service.",
+        "correct": true,
+        "why": "The agent can then do its two jobs, and no arbitrary command is possible."
+      },
+      {
+        "text": "Replace the credential with one that can read logs everywhere but can restart only in staging.",
+        "correct": true,
+        "why": "Even if a tool is misused, the platform itself refuses changes in production."
+      },
+      {
+        "text": "Add a system prompt rule that production may only be read and never be changed.",
+        "why": "The agent would still hold the rights. One wrong or manipulated step could change production."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-05",
+    "text": "An MCP server for project data receives an access token from each client. It forwards this same token unchanged to the company's document API, and that API accepts it. A reviewer finds that the server also accepts tokens that were issued for other internal services. Which correction should the architect specify?",
+    "options": [
+      {
+        "text": "Accept only tokens issued for this server, and get a separate token for the document API.",
+        "correct": true,
+        "why": "Checking the audience stops tokens from other services. A token of its own for the API keeps the trust boundary and the audit trail clear."
+      },
+      {
+        "text": "Encrypt the token before it is forwarded, and store it only for as long as the request lasts.",
+        "why": "Protection in transit is useful, but the server would still accept and pass on tokens that were not meant for it."
+      },
+      {
+        "text": "Forward the token only if the document API confirms that the user still exists in the directory.",
+        "why": "An existing user does not prove that the token was issued for this server or for the API."
+      },
+      {
+        "text": "Replace the tokens with one shared administrator key for the document API, kept on the server.",
+        "why": "The API could no longer distinguish between users, and every client would act with administrator rights."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-06",
+    "text": "An integration calls a shipping service. The system prompt contains:\n\n\"Use this key when you call create_label: sk_live_51x...\"\n\nThe model fills the key into the tool's api_key parameter. The conversations are stored for quality checks. Which design removes the exposure?",
+    "options": [
+      {
+        "text": "The key stays in the prompt, and the model is told never to repeat it in an answer to a user.",
+        "why": "The key would still be in each request and in the stored conversations, and an instruction is no protection."
+      },
+      {
+        "text": "The key is changed automatically every week, and the new value is written into the system prompt.",
+        "why": "Regular changes shorten the damage, but each new key is exposed in the same way."
+      },
+      {
+        "text": "The stored conversations are encrypted, and only the quality team receives the right to read them.",
+        "why": "This protects one place where the key appears. It is still visible to the model and could be leaked in an answer."
+      },
+      {
+        "text": "The code behind the tool reads the key from a secrets manager, and the model never sees it.",
+        "correct": true,
+        "why": "The key disappears from the prompt, the tool call and the stored conversations. The old key must also be replaced."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-07",
+    "text": "An HR assistant uses one service account with rights to all employee records. An employee asked for \"the salary of my colleague Dana\" and received it. The HR system itself has correct rules about who may see which record. How should the integration be changed?",
+    "options": [
+      {
+        "text": "Let the model check each question and refuse those that mention the name of another employee.",
+        "why": "Managers have legitimate questions about their team, and a rephrased question can get past the model."
+      },
+      {
+        "text": "Keep the service account, and inform employees that all of their questions are recorded and reviewed.",
+        "why": "Deterrence does not stop access. The data has already been disclosed when the review takes place."
+      },
+      {
+        "text": "Call the HR system with the identity of the signed-in employee, so that its rules apply.",
+        "correct": true,
+        "why": "The assistant had more rights than its user. With delegated identity, the HR system refuses records that the user may not see."
+      },
+      {
+        "text": "Give the service account rights to all records except salaries, and answer salary questions by e-mail.",
+        "why": "This blocks the user's own salary too, and all other confidential fields of colleagues remain visible."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-08",
+    "text": "An orchestrator hands a scheduling task to an external agent that a partner company runs. For simplicity it sends its own access token, which is valid for 30 days and covers calendar, mail and files. The external agent needs to read free time slots for one meeting. Which mitigation fits?",
+    "options": [
+      {
+        "text": "Shorten the validity of the same token from 30 days to one day, and renew it each morning.",
+        "why": "The exposure is shorter, but mail and files are still open to an agent that needs neither."
+      },
+      {
+        "text": "Issue a new token for this task that covers only reading free slots and expires soon.",
+        "correct": true,
+        "why": "Even if the partner's agent is compromised, the damage is limited to one narrow right for a short period."
+      },
+      {
+        "text": "Keep the token, and add a contract clause that forbids the partner to use mail and files.",
+        "why": "A contract may help after an incident, but technically the partner could still read everything."
+      },
+      {
+        "text": "Send the token in an encrypted message, so that only the partner's agent can read its content.",
+        "why": "The recipient is the risk here. After decryption it still holds far too many rights."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-09",
+    "text": "A claims assistant must answer within 4 seconds (p95). Accuracy is 4 points above its required minimum. A trace of a typical slow request shows:\n\nretrieval: 0.2 s\nreranking: 0.2 s\ntime to first token: 0.6 s\ngeneration of 1,500 output tokens: 6.1 s\n\nUsers copy only the decision and two reasons from the long answer. Which change relieves the constraint at the lowest cost to accuracy?",
+    "options": [
+      {
+        "text": "Ask for the decision and two reasons only, so that the answer gets shorter.",
+        "correct": true,
+        "why": "Most of the time goes into output tokens. A shorter answer removes text that nobody uses and keeps the evidence and the model."
+      },
+      {
+        "text": "Retrieve three passages instead of ten, so that less text must be processed.",
+        "why": "Retrieval and first token together take less than a second, so this saves little and puts accuracy at risk."
+      },
+      {
+        "text": "Remove the reranking step, because its result is only used inside the system.",
+        "why": "This saves 0.2 of about 7 seconds and could bring worse passages into the context."
+      },
+      {
+        "text": "Switch to a smaller model that generates tokens at twice the speed.",
+        "why": "About 4 seconds in total is still at the limit, and the accuracy margin could be lost."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-10",
+    "text": "A medical search assistant has to improve its accuracy from 70% to 85%. The latency limit is 5 seconds, and responses now take 3 seconds. An analysis shows:\n\ncorrect passage is in the top 5: 72% of questions\nanswer is correct when the passage is present: 96%\nanswer is correct when the passage is missing: 4%\n\nWhich change should the architect choose first?",
+    "options": [
+      {
+        "text": "Use a larger model for the answer, because medical questions are difficult.",
+        "why": "With the right passage, 96% of answers are already correct, so a larger model has almost nothing to improve."
+      },
+      {
+        "text": "Add examples of good medical answers to the prompt of the assistant.",
+        "why": "Examples improve form and reasoning, but they do not bring the missing passage into the context."
+      },
+      {
+        "text": "Cache the system prompt and the instructions, so that more time is available.",
+        "why": "There is already enough time. Caching does not change which passages are found."
+      },
+      {
+        "text": "Retrieve 50 candidates, rerank them, and pass on the best five to the model.",
+        "correct": true,
+        "why": "The missing passage is the constraint. More candidates and reranking raise the hit rate and use some of the free 2 seconds."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-11",
+    "text": "A trip planner agent prepares an offer. The trace of one request shows:\n\nturn 1: get_flights 0.9 s\nturn 2: get_hotels 0.9 s\nturn 3: get_weather 0.8 s\nturn 4: get_visa_rules 0.9 s\nturn 5: final answer 1.4 s\n\nBetween the turns the model needs about 1 second each time. No call uses the result of another. The answer quality is good, but the total time is too long. What is the best change?",
+    "options": [
+      {
+        "text": "Store all lookup results for a day, so that later requests can use them without a call.",
+        "why": "Flight prices and availability change quickly, and the first request for each trip would be just as slow."
+      },
+      {
+        "text": "Remove the weather and visa lookups, because they are less important than flights and hotels.",
+        "why": "This saves time by giving users less information, although the same speed is possible without any loss."
+      },
+      {
+        "text": "Have the agent request the four lookups together in one turn, and run them in parallel.",
+        "correct": true,
+        "why": "The lookups are independent. One turn with parallel calls takes only as long as the slowest and removes three model turns."
+      },
+      {
+        "text": "Use a smaller model for the five turns, so that the time between the calls gets shorter.",
+        "why": "The four lookups would still run one after another, and the good quality could suffer."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-12",
+    "text": "An advisor tool sends the same 40,000 tokens of product rules with every request, followed by a short question. Requests arrive every few seconds. The evaluation shows that all rules are needed. The time to first token is 5 seconds and must fall below 2. The accuracy is exactly at the required minimum. Which change should be tried first?",
+    "options": [
+      {
+        "text": "Show the answer as a stream, so that users see the first words before the answer is finished.",
+        "why": "Streaming shows text from the first token on. It does not reduce the 5 seconds before that token."
+      },
+      {
+        "text": "Mark the product rules as a cached prefix, and put the question after them.",
+        "correct": true,
+        "why": "Processing the same long prefix causes the wait. Reading it from the cache reduces this without changing what the model sees."
+      },
+      {
+        "text": "Move to a smaller model that processes the 40,000 tokens faster than the present one.",
+        "why": "Accuracy has no reserve. A smaller model would probably fall below the minimum."
+      },
+      {
+        "text": "Retrieve only the ten product rules that are most similar to each question.",
+        "why": "The evaluation shows that all rules are needed, so leaving some out would harm accuracy."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-13",
+    "text": "An agent books training courses. For three weeks a partner system rejected all bookings, but the agent told users that they were booked. The partner's answer looked like this:\n\nHTTP 200\n{\"status\":\"error\",\"reason\":\"course_full\"}\n\nThe dashboards show HTTP error rate, latency and token use, and all of them looked normal. Which monitoring would have found the failure early?",
+    "options": [
+      {
+        "text": "A regular comparison of the bookings that the agent reports with those in the partner system",
+        "correct": true,
+        "why": "The failure is a gap between a claimed and a real result. Only a check against the system of record makes it visible."
+      },
+      {
+        "text": "An alert when the HTTP error rate of the partner system is above 1% for more than five minutes",
+        "why": "The partner answered every request with HTTP 200, so this rate would have stayed at zero."
+      },
+      {
+        "text": "An alert when the average length of the agent's answers differs strongly from the week before",
+        "why": "The agent wrote its normal confirmation text, so the length of answers did not change."
+      },
+      {
+        "text": "A dashboard that shows the number of calls to the booking tool per hour and per region",
+        "why": "The calls were made as usual. Their number does not show that each one was rejected."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-14",
+    "text": "A system with one orchestrator and eight subagent services handles 20,000 requests a day. Customers report that sometimes one section is missing in their result. Each service writes detailed logs with its own request numbers. Engineers cannot find out which service lost the section. What was missing in the instrumentation?",
+    "options": [
+      {
+        "text": "A higher log level in all nine services, so that complete prompts and answers are written",
+        "why": "More text with nine different numbering systems is still not connected, and it creates privacy risks."
+      },
+      {
+        "text": "A daily report from each service with its number of successful and failed requests",
+        "why": "Totals can look normal, and they do not show what happened to one particular request."
+      },
+      {
+        "text": "An alert in the orchestrator when a complete result takes longer than usual to arrive",
+        "why": "Results with a missing section may arrive at normal speed, and the alert does not say which service is responsible."
+      },
+      {
+        "text": "A common trace ID that each service receives and logs, with one span per subagent and tool call",
+        "correct": true,
+        "why": "The logs exist but cannot be connected. One shared ID shows the whole path of a request and where it ended."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-15",
+    "text": "A tax assistant uses retrieval. In March a new document set was loaded. Since then, more and more answers contain statements that the cited documents do not support. Latency, error rate and token use are stable, and the team learned of the problem only from customers in May. Which monitoring would have shown it in March?",
+    "options": [
+      {
+        "text": "A synthetic test request every minute that checks whether the assistant returns an answer",
+        "why": "The assistant always returned answers. The test does not check whether the documents support them."
+      },
+      {
+        "text": "A limit on the number of documents that can be loaded into the index on a single day",
+        "why": "This is a restriction and not monitoring. Bad documents could be loaded slowly without being noticed."
+      },
+      {
+        "text": "Daily scoring of a sample of answers against their cited passages, with an alert",
+        "correct": true,
+        "why": "The quality changed and not the operation of the system. A groundedness score on live traffic reacts when support falls."
+      },
+      {
+        "text": "The full offline evaluation with last year's questions and documents before each new release",
+        "why": "The old documents are still answered well, and in March the data changed without a new release."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-16",
+    "text": "A coding agent platform runs about 3,000 sessions a day. One night a single session called the same failing tool 900 times and used more tokens than 400 normal sessions. The dashboard shows average cost per session and total requests per hour. Both moved by less than the normal daily variation. Which control would have surfaced this in time?",
+    "options": [
+      {
+        "text": "An alert on the total number of requests per hour across the whole platform",
+        "why": "900 calls disappear in the traffic of 3,000 sessions, as the existing chart already showed."
+      },
+      {
+        "text": "A live counter of steps and cost for each session, with an alert and a stop at a fixed limit",
+        "correct": true,
+        "why": "The problem lies in one session. A value per session shows it immediately, while averages hide it."
+      },
+      {
+        "text": "A tighter alert on average cost per session, for example at 2% above the average of last week",
+        "why": "Normal daily variation is larger than this, so the alert would fire all the time for other reasons."
+      },
+      {
+        "text": "A weekly list of the most expensive sessions that is discussed in the team meeting",
+        "why": "The session would be found, but only days after the money was spent."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-17",
+    "text": "A support search uses embeddings only. The team collected these failures:\n\nquery \"error E-4471\": best hit is the page for error E-4417\nquery \"limit in year two\": the right passage says \"It rises to 5,000 from the second year\" but does not name the product, so it is ranked 38th\n\nThe corpus has 300,000 passages and changes weekly. Which changes to the index address the two causes?",
+    "options": [
+      {
+        "text": "Add a short description of document and product to each passage before it is indexed.",
+        "correct": true,
+        "why": "The passage lost its context when the document was split. The added text lets the search find it."
+      },
+      {
+        "text": "Double the number of passages that are sent to the model for each question.",
+        "why": "The right passage is ranked 38th or does not appear, and more passages mostly add irrelevant text."
+      },
+      {
+        "text": "Put all 300,000 passages into the context and leave the choice to the model.",
+        "why": "A corpus of this size does not fit into a context, and the cost for each question would be extreme."
+      },
+      {
+        "text": "Use a larger model that can guess which product the question is about.",
+        "why": "The model only sees what the search returns. It cannot repair a missing or wrong passage."
+      },
+      {
+        "text": "Combine the embedding search with a keyword search over the same passages.",
+        "correct": true,
+        "why": "Embeddings blur codes that look alike. A keyword search such as BM25 matches the exact string E-4471."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-18",
+    "text": "A team compares index configurations for a help centre. The required recall is at least 93%, and retrieval may take at most 500 ms.\n\nconfiguration | recall | retrieval time\n1: embeddings | 88% | 120 ms\n2: contextual embeddings | 91% | 130 ms\n3: contextual embeddings + keyword search | 94% | 190 ms\n4: configuration 3 + reranking | 96% | 640 ms\n\nWhich configuration should be selected?",
+    "options": [
+      {
+        "text": "Configuration 4, because reranking always gives the best quality and retrieval is a small part of the total time.",
+        "why": "Its recall is the best, but 640 ms breaks the fixed limit of 500 ms."
+      },
+      {
+        "text": "Configuration 2, because 91% is close to the target and the index is simpler to operate than two searches.",
+        "why": "The recall is below the required minimum, and configuration 3 reaches it with only 60 ms more."
+      },
+      {
+        "text": "Configuration 1, because it is fastest and the model can fill the gaps with its own general knowledge.",
+        "why": "Its recall is the lowest, and answers from general knowledge are not based on the help centre."
+      },
+      {
+        "text": "Configuration 3, because it reaches the required recall and its retrieval time stays well below the limit.",
+        "correct": true,
+        "why": "It is the only configuration that meets both limits. The extra step in configuration 4 costs too much time here."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-19",
+    "text": "Engineers want to ask questions such as \"Why did we stop retrying payments in the checkout service?\" The answer is spread over code, commit messages and tickets, and it takes several steps to follow the links between them. The sources change every few minutes. Answers may take up to a minute. Which retrieval architecture fits best?",
+    "options": [
+      {
+        "text": "The full text of all repositories and tickets in the context, with prompt caching for lower cost",
+        "why": "The sources are too large, and changes every few minutes would make the cache useless."
+      },
+      {
+        "text": "A pre-built index over the tickets only, because tickets usually explain the reason for a change",
+        "why": "Part of the answer is in code and commits, so the connection between them would be lost."
+      },
+      {
+        "text": "An agent that searches code, commits and tickets with live tools and follows links step by step",
+        "correct": true,
+        "why": "The question needs several dependent searches in fresh data, and the generous time limit allows them."
+      },
+      {
+        "text": "A pre-built index over all sources that is updated each night and returns the ten best passages",
+        "why": "The index would be out of date most of the day, and one search cannot follow links between the sources."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-20",
+    "text": "An index-based assistant answers most policy questions well in 2 seconds. For about 6% of questions, the best passage has a very low relevance score. The assistant answers these too, and most of the answers are wrong. The company accepts 10 seconds for such rare cases. How should the fallback be designed?",
+    "options": [
+      {
+        "text": "Answer in all cases, and show the relevance score so that users can judge the quality for themselves.",
+        "why": "Users do not know what the score means and would still receive answers that are mostly wrong."
+      },
+      {
+        "text": "Below a tested score, run a broader search with tools; if it also finds nothing, say so openly.",
+        "correct": true,
+        "why": "The normal path stays fast, rare cases get a second chance within the limit, and the assistant no longer invents an answer."
+      },
+      {
+        "text": "Use the broader search with tools for all questions, so that every answer is based on the same method.",
+        "why": "94% of the questions are already answered well in 2 seconds and would become slower and more expensive."
+      },
+      {
+        "text": "Below a tested score, send the ten next passages as well, and ask the model to give its best possible answer.",
+        "why": "If the best passage does not fit, the next ones fit even less. The request for a best answer invites guessing."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-21",
+    "text": "One backend service must look up exchange rates while Claude writes a quote. Only this service needs the rates. The rate system is internal, has a stable REST interface, and answers in 30 ms. The time budget is tight, and no other application will use the connection. Which connection mechanism fits?",
+    "options": [
+      {
+        "text": "A tool inside the service that calls the existing REST interface directly",
+        "correct": true,
+        "why": "With a single consumer and a stable interface, a direct call is the fastest and simplest solution."
+      },
+      {
+        "text": "A remote MCP server that offers the exchange rates to all possible clients",
+        "why": "The strength of MCP is reuse across clients. Here it adds a further server and network step with no benefit."
+      },
+      {
+        "text": "A separate exchange rate agent that receives the question by handoff",
+        "why": "An agent would need its own model calls for a simple lookup and would use up the time budget."
+      },
+      {
+        "text": "A command line program that the service starts in a new process for each rate",
+        "why": "Starting a process for each lookup is slower than the existing 30 ms call and gives no advantage."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-22",
+    "text": "A company wants to make its contract archive, its ticket system and its product catalogue available to Claude Code, to a desktop assistant and to four internal agents. At present each client has its own connectors, so 18 connectors must be maintained. Access must follow central sign-in rules. Which mechanism should the architect choose?",
+    "options": [
+      {
+        "text": "One shared code library with direct API calls that is built into all six clients",
+        "why": "Not every client can include the library, and each change would again require six updates."
+      },
+      {
+        "text": "One agent per system, to which the six clients hand over their questions",
+        "why": "The clients need data and functions, not a partner with its own judgment. Each lookup would cost extra model calls."
+      },
+      {
+        "text": "One local MCP server per system on each computer, with keys in a settings file",
+        "why": "The protocol is reusable, but keys on every computer avoid the central sign-in rules."
+      },
+      {
+        "text": "One remote MCP server per system, with central sign-in, used by all six clients",
+        "correct": true,
+        "why": "Each system is connected once through a standard protocol, and access rules are enforced in one place."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-23",
+    "text": "A shipping company wants its agent to agree on delivery changes with the agent of a customs broker, which is a separate company. The broker does not want to expose its internal tools or rules. One case can take two days, with questions in both directions, and both sides must be able to see the state of the case. Which mechanism fits?",
+    "options": [
+      {
+        "text": "A direct API call to the broker that waits for the final result of the case",
+        "why": "One call cannot stay open for two days and offers no way to ask questions in between."
+      },
+      {
+        "text": "A shared database table to which both agents have full read and write access",
+        "why": "This opens internal systems across a company border, and nobody defines who may do what in a case."
+      },
+      {
+        "text": "An agent-to-agent handoff with a task that keeps its state and accepts messages from both sides",
+        "correct": true,
+        "why": "The other side is an independent agent with its own rules, and the case is long and has a state. This is the purpose of a handoff."
+      },
+      {
+        "text": "An MCP server at the broker that offers each internal customs function as a separate tool",
+        "why": "The broker does not want to expose its functions, and tools alone do not model a two-day dialogue."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-24",
+    "text": "An assistant checks expense reports against company rules. The rules are six short files with 8,000 tokens in total, and tests show that almost every check needs five or six of them. Users expect an answer in about 2 seconds, and requests arrive all day. The team plans to list only the file names and let Claude open files when needed. What do you recommend?",
+    "options": [
+      {
+        "text": "Put the six files into a search index, and retrieve the three best passages per check.",
+        "why": "Checks need five or six files, so three passages would leave out rules that apply."
+      },
+      {
+        "text": "Load all six files at the start of each request, and cache them as a stable prefix.",
+        "correct": true,
+        "why": "Nearly everything is needed each time, so loading on demand only adds extra turns. Caching keeps the repeated text cheap."
+      },
+      {
+        "text": "Follow the plan, because loading on demand always uses the context more economically.",
+        "why": "It saves context only if most files are not needed. Here Claude would open almost all of them, one turn after another."
+      },
+      {
+        "text": "Load a summary of each file, and let Claude open the full text when it is not sure.",
+        "why": "Checks depend on the exact rules. Claude would either decide on incomplete text or open the files anyway."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-25",
+    "text": "An incident agent can use 300 runbooks with 1.2 million tokens in total. A typical incident needs one to three of them, and which ones becomes clear only during the investigation. Runbooks have clear titles and a one-line purpose. Incidents take 10 to 30 minutes. How should the runbooks reach the agent?",
+    "options": [
+      {
+        "text": "Give it a list of titles and purposes, and let it open a runbook when the investigation points to it.",
+        "correct": true,
+        "why": "Only a small part is needed, and the need appears during the work. The short extra time does not matter in a 10-minute task."
+      },
+      {
+        "text": "Place the 50 most used runbooks completely in the context, and do not mention the other ones.",
+        "why": "Most of the 50 would be irrelevant to an incident, and rare incidents could not be solved at all."
+      },
+      {
+        "text": "Choose three runbooks by similarity to the first alarm text, and load them before the work starts.",
+        "why": "The right runbook becomes clear only during the investigation, so a choice from the first alarm is often wrong."
+      },
+      {
+        "text": "Create a condensed version of all runbooks that fits into the context of a single request.",
+        "why": "Strong condensing removes the exact commands and limits that make a runbook useful."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-26",
+    "text": "A sales agent opens product documents only when it needs them. There are 80 documents, and the latency is now the main complaint. The traces of 1,000 runs show:\n\npricing_rules.md: opened in 98% of runs, always in the first two steps\ndiscounts.md: opened in 97% of runs, always in the first two steps\neach other document: opened in less than 4% of runs\n\nBoth frequent files are short. Which change improves latency with the least extra context?",
+    "options": [
+      {
+        "text": "Load all 80 documents at the start, so that the agent never has to open a file.",
+        "why": "This removes the steps too, but it fills the context with 78 documents that are almost never used."
+      },
+      {
+        "text": "Keep loading on demand, and use a faster model that needs less time for each step.",
+        "why": "The two needless steps stay in every run, and a change of model could lower the quality."
+      },
+      {
+        "text": "Remove the list of the 78 rare documents, so that the agent chooses among fewer files.",
+        "why": "The two frequent files would still be opened step by step, and rare questions could no longer be answered."
+      },
+      {
+        "text": "Load the two frequent files at the start, and leave the others to be opened on demand.",
+        "correct": true,
+        "why": "Two steps disappear from almost every run for a small number of tokens, and rare documents still cost nothing."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-27",
+    "text": "At 02:00 a nightly job starts 5,000 requests at once. The log shows the same picture in each run:\n\n02:00:00 5,000 requests sent, 4,100 x 429, header retry-after: 20\n02:00:01 4,100 retries sent, 4,100 x 429\n02:00:02 4,100 retries sent, 4,100 x 429\n...\n02:00:08 job stopped: retry limit reached\n\nThe job has until 06:00. Which controls resolve this pattern?",
+    "options": [
+      {
+        "text": "Wait for the time in retry-after, plus a small random delay, before a retry.",
+        "correct": true,
+        "why": "The server says when a retry makes sense, and the random part prevents all clients from returning together."
+      },
+      {
+        "text": "Attach an idempotency key to each request, so that retries cannot create duplicates.",
+        "why": "These requests were rejected and did nothing. Duplicates are not the problem here."
+      },
+      {
+        "text": "Raise the retry limit from 8 to 100, and keep the interval of one second.",
+        "why": "The clients would continue to send in waves, and each rejected wave keeps the job at the limit."
+      },
+      {
+        "text": "Extend the client's time limit, so that slow answers are not cancelled too early.",
+        "why": "The requests are rejected immediately. None of them fails because an answer is slow."
+      },
+      {
+        "text": "Limit the number of requests in progress, and feed the rest from a queue.",
+        "correct": true,
+        "why": "The burst itself exceeds the limit. A controlled flow uses the four available hours."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-28",
+    "text": "A refund tool supports idempotency keys, and the team uses them. Finance still finds double refunds. The log of one case shows:\n\n14:02:10 attempt 1, refund order 8812, key 7f3a..., timeout after 10 s\n14:02:21 attempt 2, refund order 8812, key c91e..., success\npayment system: two refunds for order 8812\n\nWhat is the correct fix?",
+    "options": [
+      {
+        "text": "Turn off retries for the refund tool, and let the customer start the refund again if it fails.",
+        "why": "If the first attempt was in fact carried out, the customer's new request creates the same double refund."
+      },
+      {
+        "text": "Create the key once for each refund before the first attempt, store it, and reuse it for all retries.",
+        "correct": true,
+        "why": "The key was new in each attempt, so the payment system saw two different refunds. A stable key links the retry to the first attempt."
+      },
+      {
+        "text": "Extend the timeout from 10 to 60 seconds, so that the first attempt has enough time to finish.",
+        "why": "Timeouts would become rarer, but a retry after one would still carry a new key and pay twice."
+      },
+      {
+        "text": "Use the order number as the key, so that each order has exactly one key for all of its refunds.",
+        "why": "This would block a legitimate second partial refund for the same order."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-29",
+    "text": "A support assistant depends on one model. During the last outage, the API answered with 529 (overloaded) for about 20 minutes. The client retried with growing delays for up to 30 seconds and then showed an error. The assistant must stay available, and slightly lower quality is acceptable for a short time. Which control should be added?",
+    "options": [
+      {
+        "text": "After a few failed retries, switch for a time to another model that has passed the evaluation.",
+        "correct": true,
+        "why": "Retries cover short disturbances. For a longer outage, a tested alternative keeps the service available."
+      },
+      {
+        "text": "Continue the retries for up to 25 minutes, because an outage of this kind usually ends within that time.",
+        "why": "Customers in a chat cannot wait for 25 minutes, so the assistant would in fact be unavailable."
+      },
+      {
+        "text": "Send each request three times in parallel, and use the first answer that comes back.",
+        "why": "This triples the load during an overload, and all three requests go to the same overloaded model."
+      },
+      {
+        "text": "Ask for a higher rate limit, so that the assistant's requests are accepted during an outage.",
+        "why": "A 529 means that the service as a whole is overloaded. It is not the customer's own rate limit."
+      }
+    ]
+  },
+  {
+    "id": "ap-int-30",
+    "text": "A document pipeline has a growing backlog. The log of one worker shows:\n\nreq 5521: 413 request_too_large, retry 1 of 6\nreq 5521: 413 request_too_large, retry 2 of 6\n...\nreq 5521: 413 request_too_large, retry 6 of 6, back to queue\n\nAbout 3% of the documents behave like this, because they are larger than the allowed request size. Which control solves the problem?",
+    "options": [
+      {
+        "text": "Increase the delay between the six attempts, so that the service has more time to recover.",
+        "why": "The service is not overloaded. The document is too large, and waiting does not change that."
+      },
+      {
+        "text": "Add more workers, so that the retries no longer slow down the other documents.",
+        "why": "The useless retries would continue and use more capacity, and the 3% would still never be processed."
+      },
+      {
+        "text": "Skip each document after the first error of any kind, and continue with the next one.",
+        "why": "This would also throw away documents that failed for a temporary reason and would succeed on a retry."
+      },
+      {
+        "text": "Do not retry this error; move the document to a separate queue where it is split or examined.",
+        "correct": true,
+        "why": "The request will fail in the same way each time. Sorting by error type frees the workers and does not lose the document."
+      }
+    ]
+  }
+]

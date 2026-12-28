@@ -1,0 +1,288 @@
+[
+  {
+    "id": "dp-cst-01",
+    "text": "A team plans a cascade: a small model answers first, and a check passes difficult cases to a large model. Tests with real traffic show:\n\nsmall model incl. check: $0.002 per request\nlarge model: $0.010 per request\nshare passed on to the large model: 85%\n\nQuality is equal to sending everything to the large model. What should the team do?",
+    "options": [
+      {
+        "text": "Use the cascade, because the small model costs only a fifth of the large one.",
+        "why": "The price of one call does not decide. With 85% passed on, most requests pay for both models."
+      },
+      {
+        "text": "Send all requests to the large model, because the cascade costs more per request.",
+        "correct": true,
+        "why": "The cascade costs 0.002 + 0.85 x 0.010 = $0.0105 on average. That is more than $0.010, and it is slower too."
+      },
+      {
+        "text": "Use the cascade, and lower the check's standard until only 20% of the requests are passed on.",
+        "why": "This would let many weak answers through. The test shows that the small model cannot handle most of this traffic."
+      },
+      {
+        "text": "Run both models at the same time for each request, and use the better answer.",
+        "why": "Every request would then cost $0.012. That is the most expensive option at the same quality."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-02",
+    "text": "All requests of a support platform go to the most capable model. An evaluation with the smaller model shows the share of correct answers:\n\nintent         | traffic | large | small\norder status   | 55%     | 98%   | 98%\nreturns        | 20%     | 97%   | 96%\ncontract terms | 15%     | 94%   | 71%\ncomplaints     | 10%     | 92%   | 78%\n\nThe required value is 90% for each intent. Which routing does the data support?",
+    "options": [
+      {
+        "text": "Keep the large model for everything, because it is at least as good for every intent.",
+        "why": "This wastes money on 75% of the traffic. The small model reaches the required value there."
+      },
+      {
+        "text": "Send everything to the small model, because its average over all of the traffic is still above 90%.",
+        "why": "Two intents fall far below their required value. An average must not hide this."
+      },
+      {
+        "text": "Send order status and returns to the small model, and the rest to the large one.",
+        "correct": true,
+        "why": "The small model is above 90% for these two intents, which make up 75% of the traffic. The other two need the large model."
+      },
+      {
+        "text": "Send short messages to the small model and long messages to the large one.",
+        "why": "Nothing shows that length describes the difficulty. The evaluation gives a clear criterion, which is the intent."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-03",
+    "text": "A job sends 50 questions about the same long report. All requests start at the same moment and have the same cached prefix. The usage data shows 50 cache writes and no cache reads. The prefixes are identical. How can the job benefit from the cache?",
+    "options": [
+      {
+        "text": "Put the report at the end of each request.",
+        "why": "The questions differ, so there would be no common prefix any more. The report has to come before them."
+      },
+      {
+        "text": "Give each request its own copy of the report with a unique number.",
+        "why": "Different prefixes prevent any reuse. A common entry is exactly what the job needs."
+      },
+      {
+        "text": "Repeat the complete job a second time, so that all of the requests find the entries of the first run.",
+        "why": "This pays for everything twice. The first run would gain nothing."
+      },
+      {
+        "text": "Send one request first, wait until its response starts, and then send the other 49.",
+        "correct": true,
+        "why": "A cache entry can be used only after the first response has begun. After that, the other requests can read it."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-04",
+    "text": "An advisor tool keeps a cached prefix of 80,000 tokens per customer case. Employees ask a question, talk to the customer for 15 to 30 minutes, and then ask the next one. The cache entries live for five minutes. Nearly every question causes a new cache write. The API also offers a lifetime of one hour with a higher write price. What should the team do?",
+    "options": [
+      {
+        "text": "Use the longer lifetime for this prefix, because it covers the usual pauses.",
+        "correct": true,
+        "why": "The pauses are longer than five minutes but shorter than an hour. One more expensive write can then replace several normal ones."
+      },
+      {
+        "text": "Turn caching off, because cache entries that are never read cost more than normal input.",
+        "why": "This is better than the current state. However, it gives up the savings that the longer lifetime makes possible."
+      },
+      {
+        "text": "Send a small request every second.",
+        "why": "This works in principle but creates a huge number of requests. Each one also reads the full prefix at a cost."
+      },
+      {
+        "text": "Ask employees to put all their questions together at the beginning of the conversation with the customer.",
+        "why": "The questions come from the conversation itself. The tool should fit the work and not the other way round."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-05",
+    "text": "A company wants to lower its costs with batch processing, which is cheaper but can take many hours. It lists its workloads. Which of them should move to batch processing?",
+    "options": [
+      {
+        "text": "The check of card payments, which must release or stop a payment before the customer leaves the shop.",
+        "why": "The customer waits at the till. A result after some hours has no value."
+      },
+      {
+        "text": "The monthly classification of two million archived documents.",
+        "correct": true,
+        "why": "Nobody waits for a single result, and the volume is large. This is where the lower price has the most effect."
+      },
+      {
+        "text": "The assistant that helps support staff during a call with a customer.",
+        "why": "The staff need the answer in seconds. A batch cannot promise this."
+      },
+      {
+        "text": "The weekly evaluation run that is read on Monday morning.",
+        "correct": true,
+        "why": "The run can start on the weekend and has a lot of time. The requests are independent of each other."
+      },
+      {
+        "text": "The agent that repairs failed builds and decides on each step after it sees the result of the last one.",
+        "why": "Each step needs the previous result. In a batch, every one of these steps could wait for hours."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-06",
+    "text": "Each tenant of a platform has a monthly budget. A job adds up the costs once per hour and blocks tenants that are over their budget. Last month, one tenant started 200 agents in parallel and spent four times its budget within 40 minutes. Which design enforces the budget?",
+    "options": [
+      {
+        "text": "Run the hourly job every ten minutes, and send the tenant an e-mail when 80% is reached.",
+        "why": "Even ten minutes are long for 200 agents. An e-mail does not stop any of them."
+      },
+      {
+        "text": "Write the budget into the system prompt of each agent.",
+        "why": "An agent does not know what the other 199 spend. An instruction is also not a hard limit."
+      },
+      {
+        "text": "Reserve an estimated cost before each model call, so that calls over the budget can be rejected.",
+        "correct": true,
+        "why": "The check happens before the money is spent and counts parallel calls. The reservation is corrected when the real cost is known."
+      },
+      {
+        "text": "Charge the tenant for the additional cost at the end of the month, according to the contract.",
+        "why": "This settles who pays. It does not enforce the budget, and the tenant may dispute the bill."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-07",
+    "text": "A legal assistant feels slow. The target is a first visible word within two seconds. The trace of a typical request shows:\n\ninput: 140,000 tokens, cache read: 0\ntime to first token: 6.8 s\ntotal time: 7.9 s, output: 90 tokens\n\nThe input is the same set of laws each time plus a short question. What helps most?",
+    "options": [
+      {
+        "text": "Ask for shorter answers, because the length of the output decides how long users wait.",
+        "why": "The output takes only about one second. Even an empty answer would come after almost seven seconds."
+      },
+      {
+        "text": "Turn on streaming.",
+        "why": "Streaming shows text from the first token on. Here, the time before the first token is the problem."
+      },
+      {
+        "text": "Split the question into three parts, and send them to the model at the same time.",
+        "why": "Each part would have to process the same long input. The first word would come just as late."
+      },
+      {
+        "text": "Cache the set of laws at the beginning of the prompt, so that it is not processed again each time.",
+        "correct": true,
+        "why": "Nearly all the time passes before the first token while the long input is processed. Reading it from the cache shortens exactly this phase."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-08",
+    "text": "A report assistant streams its answers. The trace of a typical request shows:\n\ntime to first token: 0.6 s\ntotal time: 19 s\noutput: 2,400 tokens, visible to the user: all\n\nUsers need only the key figures, but they wait for the end because the figures come last. The complete response should take less than six seconds. What is the best change?",
+    "options": [
+      {
+        "text": "Cache the input, so that the model can begin with the answer earlier than today.",
+        "why": "The first token already arrives after 0.6 seconds. There is almost nothing left to gain in this phase."
+      },
+      {
+        "text": "Limit the answer to the key figures, because writing the output takes most of the time.",
+        "correct": true,
+        "why": "The time is spent on writing 2,400 tokens. Fewer output tokens shorten the total time directly."
+      },
+      {
+        "text": "Show a progress bar while the report is being written.",
+        "why": "This can improve the impression. The response still takes 19 seconds and misses the target."
+      },
+      {
+        "text": "Shorten the instructions in the system prompt by half.",
+        "why": "This makes the input smaller. The time is lost while the output is written."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-09",
+    "text": "A travel agent asks for four independent searches in one response. The trace shows:\n\n0.0-1.6 s flight search\n1.6-3.1 s hotel search\n3.1-4.7 s car search\n4.7-6.2 s weather\n\nAll four results are then returned together in one message. How can the time for this step be reduced most?",
+    "options": [
+      {
+        "text": "Tell the model to request the four searches in one response.",
+        "why": "The model already does this. The delay arises after the request, in the application."
+      },
+      {
+        "text": "Return each result to the model in its own message as soon as it is available.",
+        "why": "The results of parallel calls belong together in the next message. Extra model turns would also cost more time."
+      },
+      {
+        "text": "Let the application run the four searches at the same time.",
+        "correct": true,
+        "why": "The model has asked for independent searches, but the harness runs them one by one. In parallel, the step takes about as long as the slowest search."
+      },
+      {
+        "text": "Use a faster model for the step, because it would produce the four search requests in less time.",
+        "why": "The six seconds are spent in the tools and not in the model. A faster model hardly changes this."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-10",
+    "text": "A pipeline handles each insurance claim with separate, independent calls, all at high effort. The team tests lower effort for each step:\n\nstep              | high | low\nread the form     | 99%  | 99%\ncheck the rules   | 95%  | 82%\nwrite the letter  | 97%  | 97%\n\nLatency should fall, and no step may lose quality. What should the team do?",
+    "options": [
+      {
+        "text": "Use low effort for reading and writing only, because the rule check loses quality.",
+        "correct": true,
+        "why": "The data shows no loss for these two steps and a clear loss for the rules. The setting can be chosen for each call."
+      },
+      {
+        "text": "Use low effort for all steps, because the average loss is only about four points.",
+        "why": "The rule check would lose 13 points. The requirement applies to every step and not to the average."
+      },
+      {
+        "text": "Keep high effort for all steps, because different settings in one pipeline lead to inconsistent results.",
+        "why": "The steps are separate calls with their own tasks. The measurement shows equal quality for two of them."
+      },
+      {
+        "text": "Use a medium effort for all three steps as a fair compromise between speed and quality.",
+        "why": "This level was not tested. The rule check could lose quality, and two steps would stay slower than necessary."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-11",
+    "text": "An agent adds up to 70 content blocks to its conversation in one turn, because it alternates many times between text and single tool calls. A cache breakpoint is always set on the last block. After such large turns, the usage data shows a full cache write, although nothing earlier was changed. The search for older entries looks back only a limited number of blocks from a breakpoint. What should be changed?",
+    "options": [
+      {
+        "text": "Remove the breakpoint at the end, and keep only one on the system prompt.",
+        "why": "The conversation would then never be cached. Every turn would pay the full price for the complete history."
+      },
+      {
+        "text": "Shorten earlier tool results after each turn.",
+        "why": "This changes the prefix and breaks the cache by itself. The number of blocks also stays the same."
+      },
+      {
+        "text": "Send the same request twice after each large turn.",
+        "why": "The large turn would still cause a full write. The second request only adds cost."
+      },
+      {
+        "text": "Set an additional breakpoint closer to the previous entry, so that it lies within the search range.",
+        "correct": true,
+        "why": "The old entry exists but is too far from the new breakpoint. A breakpoint in between finds it, and only the new part is written."
+      }
+    ]
+  },
+  {
+    "id": "dp-cst-12",
+    "text": "A bank's assistant must start its answer within one second. Today, a safety check reads the whole answer before anything is shown, so users wait nine seconds. A second check examines the question before the model starts. The checks may not be dropped, and unsafe text must not reach the user. Checking a short passage takes 100 milliseconds. Which changes bring the service closer to its target?",
+    "options": [
+      {
+        "text": "Stream the answer in short passages, and release each one after its check.",
+        "correct": true,
+        "why": "Users see the first passage soon, and nothing is shown unchecked. The check runs along with the writing."
+      },
+      {
+        "text": "Stream the whole answer at once, and remove it from the screen if the check fails at the end.",
+        "why": "Users would already have read the unsafe text. This breaks the requirement."
+      },
+      {
+        "text": "Run the check of the user's question while the model is already starting.",
+        "correct": true,
+        "why": "The two tasks do not depend on each other. Running them side by side removes one wait before the first text."
+      },
+      {
+        "text": "Show a standard sentence at once, and count this as the start of the answer.",
+        "why": "This meets the figure only on paper. Users would still wait nine seconds for real content."
+      },
+      {
+        "text": "Check only every tenth answer completely, and send the others to the users without any check.",
+        "why": "Unsafe text could reach users in nine of ten answers. The checks may not be dropped."
+      }
+    ]
+  }
+]

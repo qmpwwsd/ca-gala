@@ -1,6 +1,10 @@
 # Claude Certification Trainer
 
-A local app to practise for Architect Foundations (CCAR-F) and Developer Foundations (CCDV-F).
+A local app to practise for the five Claude certifications:
+
+- Associate Foundations (CCAO-F)
+- Developer Foundations (CCDV-F) and Professional (CCDV-P)
+- Architect Foundations (CCAR-F) and Professional (CCAR-P)
 
 ## Start
 
@@ -15,7 +19,16 @@ The browser opens by itself. You need Node.js 22.12 or newer.
 
 - **Mock exam:** full length with a 120-minute timer. It submits itself when the time runs out.
 - **Practice 10:** ten random questions without a timer.
-- After you submit, each question shows why the right answer is right and why the others are wrong.
+- **Submit answer:** shows at once why the right answer is right and why the others are wrong.
+- **Finish exam:** opens the results with every answer explained. **Main menu** takes you back.
+- **Statistics:** previous mock results, in general and for each certification, with your weakest sections first. Passed
+  means 80% or more. Practice is not counted, and neither is a mock finished without any answer.
+
+Each start draws new random questions. Two full mocks of an exam never share a question; after that, the ones you saw
+least come first. Practice takes from the same bank, so it uses questions up too.
+
+Seen questions and results are kept only in this browser. Clearing its site data deletes both. They belong to the address
+`http://localhost:5173`, so the app always uses that port and stops with an error if it is taken.
 
 Do not reload the page during an exam: progress is not saved.
 
@@ -23,8 +36,8 @@ Do not reload the page during an exam: progress is not saved.
 
 All questions are original and based on the public exam guides. They are not real exam questions.
 
-They are in `src/data/architect/*.json` and `src/data/developer/*.json`. Mark each right option with `"correct": true`
-and give every option a `why`. Then run `npm test`, which checks the counts and the format.
+They are in `src/data/<exam>/<section>.json`; a file named `<section>-2.json` adds to the same section. Mark each right
+option with `"correct": true` and give every option a `why`. Then run `npm test`, which checks the counts and the format.
 
-To add an exam, copy `src/data/developer.js`, point it to new JSON files, and add it to `src/data/index.js`. Add its
-counts to `tests/banks.test.js`.
+To add an exam, copy `src/data/developer.js`, change its details and domains, put the JSON files in a folder and add the
+exam to `src/data/index.js`.

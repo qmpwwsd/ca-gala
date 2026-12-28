@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { loadHistory, saveResult, summarize } from '../src/lib/history.js'
+
+const memory = (value = null) => ({ getItem: () => value, setItem: (_, next) => (value = next) })
+const result = (examId, correct, domains = {}, finishedAt = '2026-12-28T10:00:00.000Z') => ({
+  examId, finishedAt, correct, total: 10, percent: correct * 10, domains,
+})
+const exams = [
+  { id: 'x', title: 'X', domains: { a: { name: 'A' }, b: { name: 'B' } } },
+  { id: 'y', title: 'Y', domains: { a: { name: 'A' } } },
+]
+
+describe('saved results', () => {
+  it('keeps every result in order', () => {
+    const store = memory()
+    expect(saveResult(result('x', 5), store)).toBe(true)
+    expect(saveResult(result('x', 8), store)).toBe(true)
+    expect(loadHistory(store).map((r) => r.percent)).toEqual([50, 80])
+  })
+  it('starts empty when the stored data is broken', () => {
+    expect(loadHistory(memory('{oops'))).toEqual([])
+    expect(loadHistory(memory('{"a":1}'))).toEqual([])
+  })
+  it('reports when a result cannot be saved', () => {
+    const blocked = { getItem: () => null, setItem: () => { throw new Error('full') } }
+    expect(saveResult(result('x', 5), blocked)).toBe(false)
+  })
+})
+
+describe('summarize', () => {
+  it('is empty without results', () => {
+    const { overall, perExam } = summarize([], exams)
+    expect(overall).toEqual({ count: 0, passed: 0, average: null, best: null, examsPassed: 0 })
+    expect(perExam.map((e) => [e.exam.id, e.count, e.last])).toEqual([['x', 0, null], ['y', 0, null]])
+  })
+
+  it('counts 80% as passed and 79% as not passed', () => {
+    const near = { ...result('x', 8), percent: 79 }
+    expect(summarize([near, result('x', 8)], exams).overall.passed).toBe(1)
+  })
+
+  it('reports totals in general and for each certification, newest first', () => {
+    const { overall, perExam } = summarize([result('x', 5), result('x', 9), result('y', 7)], exams)
+    expect(overall).toEqual({ count: 3, passed: 1, average: 70, best: 90, examsPassed: 1 })
+    expect(perExam[0]).toMatchObject({ count: 2, passed: 1, average: 70, best: 90, last: 90 })
+    expect(perExam[0].attempts.map((r) => r.percent)).toEqual([90, 50])
+    expect(perExam[1]).toMatchObject({ count: 1, passed: 0, last: 70 })
+  })
+
+  it('adds up the sections of all attempts, weakest first', () => {
+    const history = [
+      result('x', 5, { a: { correct: 4, total: 5 }, b: { correct: 1, total: 5 } }),
+      result('x', 7, { a: { correct: 5, total: 5 }, b: { correct: 2, total: 5 } }),
+    ]
+    expect(summarize(history, exams).perExam[0].sections).toEqual([
+      { name: 'B', correct: 3, total: 10, percent: 30 },
+      { name: 'A', correct: 9, total: 10, percent: 90 },
+    ])
+  })
+
+  it('ignores results of exams that no longer exist', () =>
+    expect(summarize([result('gone', 9)], exams).overall.count).toBe(0))
+})

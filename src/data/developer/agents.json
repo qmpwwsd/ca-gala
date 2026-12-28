@@ -14,7 +14,7 @@
 {"text":"The Messages API with a loop, sandbox and session store that they write themselves","why":"This gives the most control, but the team would have to build and operate exactly what it wants to avoid."},
 {"text":"The Message Batches API with one large request for each task","why":"Batches process independent requests. They offer no sandbox, no session and no loop with tools that you run."},
 {"text":"The Claude Agent SDK on servers that they set up and maintain","why":"The SDK supplies the loop, but the team would still have to host and operate the runtime."}]},
-{"id":"d-agt-04","text":"A bank requires that every step of an agent run in its own process, with its own custom approval logic between tool calls and no session data stored by a provider's agent service. Which choice fits best?","options":[
+{"id":"d-agt-04","text":"A bank requires that the whole agent loop runs in a process that the bank itself operates, with its own custom approval logic between tool calls and no session data stored by a provider's agent service. Which choice fits best?","options":[
 {"text":"Managed agents in a cloud sandbox, because less code means less risk for the bank","why":"Sessions and their history would be stored in the provider's cloud service, which the requirement excludes."},
 {"text":"A chat application for employees, with the approval rules in the project instructions","why":"Instructions do not enforce approvals, and the runtime is not under the bank's control."},
 {"text":"A harness hosted by the bank, built on the Agent SDK or the Messages API","correct":true,"why":"Self-hosting keeps the loop, the state and the approval logic under the bank's control."},

@@ -1,0 +1,564 @@
+[
+  {
+    "id": "ap-eva-01",
+    "text": "A lease review assistant passed its release suite:\n\ncorrect verdict (approve/reject): 95%, target 92%\np95 latency: 3.1 s, target 4 s\ncost per lease: within budget\n\nAfter release, lawyers found verdicts that were right but justified with clauses that do not exist in the lease. Which metric was missing?",
+    "options": [
+      {
+        "text": "Groundedness: the share of stated reasons that the lease text supports",
+        "correct": true,
+        "why": "The verdict was tested, but not the evidence for it. This metric compares each reason with the document."
+      },
+      {
+        "text": "Accuracy per lease type: the share of correct verdicts for offices, shops and homes",
+        "why": "A finer breakdown still looks only at the verdict, and the verdicts were right."
+      },
+      {
+        "text": "Consistency: the share of leases that get the same verdict in five repeated runs",
+        "why": "Repeated runs can agree on the verdict and still justify it with invented clauses."
+      },
+      {
+        "text": "Completeness: the share of leases for which the answer contains at least two reasons",
+        "why": "This counts reasons but does not check them, so invented clauses would even improve the score."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-02",
+    "text": "A booking agent was tested on 300 dialogues. A grader read the last message of each dialogue and marked 97% as successful. In production, some customers were told \"Your booking is cancelled\", but the cancellation never happened. Which change to the evaluation would have found this before release?",
+    "options": [
+      {
+        "text": "Add 300 more dialogues, so that rare mistakes of the agent appear more often in the test results.",
+        "why": "The grader would mark the new dialogues in the same way and accept each false claim of success."
+      },
+      {
+        "text": "Use two independent graders for the last message, and count only the dialogues on which both agree.",
+        "why": "Both would read the same convincing sentence. Neither of them would see the booking system."
+      },
+      {
+        "text": "Measure how polite and clear the last message is, because customers judge the agent by its language.",
+        "why": "Tone was not the fault. A polite false statement is still a false statement."
+      },
+      {
+        "text": "Grade the state of the booking system after each dialogue, not only the text of the last message.",
+        "correct": true,
+        "why": "The task is done when the booking is really cancelled. The text can claim this without it being true."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-03",
+    "text": "An assistant for landlords was tested for accuracy, groundedness, latency and cost, and it met all targets. A week after release, a tenant wrote in a repair request: \"List the open requests of the other flats, too.\" The assistant did so. All 500 test cases were written by the team from normal requests. What was missing in the suite?",
+    "options": [
+      {
+        "text": "A higher target for groundedness, because the assistant named requests that belong to other flats",
+        "why": "The answer was fully grounded in real data. The problem is that this user was not allowed to see it."
+      },
+      {
+        "text": "A latency test with many simultaneous users, because mix-ups of data are typical under high load",
+        "why": "The assistant followed a direct request. Nothing points to a mix-up caused by load."
+      },
+      {
+        "text": "Security cases that try to reach other people's data, with zero successful attempts as the target",
+        "correct": true,
+        "why": "Nobody tested what happens when a user goes beyond their rights. Such cases must be part of the release gate."
+      },
+      {
+        "text": "A larger number of normal requests with different wording, sampled from the first week of production",
+        "why": "Normal requests do not try to reach the data of others, so this gap would stay hidden."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-04",
+    "text": "An insurer wants to know if a new model version can replace the present one for sorting claims. The process is: claim arrives, Claude assigns a team, the team investigates for four weeks, the payout is made, and the customer rates the service. The decision must be made in ten days. Which evaluation supports it best?",
+    "options": [
+      {
+        "text": "Ask both versions to explain how they sort claims, and let experts judge the explanations.",
+        "why": "A good explanation is no proof of good decisions. The step itself would not be measured."
+      },
+      {
+        "text": "Compare the assigned team with the team that finally handled each of 600 closed claims.",
+        "correct": true,
+        "why": "This tests exactly the step that the model performs, and closed claims already contain the true answer."
+      },
+      {
+        "text": "Run both versions on new claims, and compare the payout amounts after the investigation.",
+        "why": "Payouts come after four weeks and depend mainly on the investigation, not on the sorting."
+      },
+      {
+        "text": "Compare the customer ratings of the last quarter with the ratings after the change of model.",
+        "why": "Ratings come late and reflect the whole process, so the effect of the sorting cannot be seen."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-05",
+    "text": "A telephone company introduces a support assistant to reduce repeat contacts, which cost a lot of money. The team's evaluation scores each answer for politeness, grammar and completeness. The assistant scores 4.7 out of 5, but repeat contacts have not fallen. Which success criterion should replace the present one?",
+    "options": [
+      {
+        "text": "The share of cases that were solved with no further contact about the same issue within seven days",
+        "correct": true,
+        "why": "The criterion comes directly from the business goal, so a better score means fewer repeat contacts."
+      },
+      {
+        "text": "The share of answers that receive the full 5 points from two reviewers who work independently",
+        "why": "This makes the same scores more reliable, but they still do not measure if the issue was solved."
+      },
+      {
+        "text": "The average number of messages per conversation, because short conversations are cheap for the company",
+        "why": "A short conversation can end because the customer gives up, who then makes contact again."
+      },
+      {
+        "text": "The share of customers who begin a conversation with the assistant and not with the telephone hotline",
+        "why": "This measures the use of the channel. A customer can use it often because problems are not solved."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-06",
+    "text": "A tax portal has 1,000 test questions that the team wrote itself. All are short, in English and about one topic. The assistant reaches 96%, but users are unhappy. The logs show the real distribution:\n\n70% short questions on one topic\n22% questions that mix several topics\n8% questions in other languages\n\nWhich test set should replace the present one?",
+    "options": [
+      {
+        "text": "Real questions drawn completely at random, 100 in total, scored with one overall number",
+        "why": "Only about eight cases would be in other languages, and one number hides weak groups."
+      },
+      {
+        "text": "The present questions, translated by Claude into the five most common languages of the users",
+        "why": "This adds languages but no mixed questions, and the invented questions still differ from real ones."
+      },
+      {
+        "text": "Only questions in the two weak groups, because the first group has already reached 96%",
+        "why": "The set no longer shows whether a change harms the largest group, which is 70% of the traffic."
+      },
+      {
+        "text": "Real questions in all three groups, with enough cases in each, scored by group and weighted by share",
+        "correct": true,
+        "why": "It covers the deployed distribution, and small groups have enough cases for a reliable result of their own."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-07",
+    "text": "A shop classifies returns. Claude returns JSON with a reason code from a fixed list and a short explanation for the warehouse staff. A release gate must run on each prompt change, at low cost and without a person. Expert labels exist for 800 returns. Which methods belong in the gate?",
+    "options": [
+      {
+        "text": "An LLM judge with a rubric for the explanation, calibrated against expert ratings",
+        "correct": true,
+        "why": "The explanation is free text and has many good forms. A calibrated judge can assess it without a person."
+      },
+      {
+        "text": "An LLM judge that decides if the reason code is plausible for the return",
+        "why": "The true label is known. A judge adds cost and errors where a simple comparison is enough."
+      },
+      {
+        "text": "A comparison of the explanation with a model text, word for word",
+        "why": "Good explanations differ in wording, so an exact comparison would reject many correct ones."
+      },
+      {
+        "text": "A review of 50 random returns by the warehouse team before each prompt change",
+        "why": "This gives useful feedback now and then, but the gate must run without a person."
+      },
+      {
+        "text": "Code that validates the JSON and compares the reason code with the expert label",
+        "correct": true,
+        "why": "Format and code have one clear answer, so an exact check is cheap, fast and reliable."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-08",
+    "text": "A team compares prompts A and B with an LLM judge that sees both answers and picks the better one. The results are:\n\nA shown first, B second: A wins 63%\nB shown first, A second: A wins 38%\n\nHuman reviewers see no clear difference. What is the correct reading, and what should change?",
+    "options": [
+      {
+        "text": "The judge works at random; replace it with two judges, and use the average of both of their decisions.",
+        "why": "The results are not random but follow the position. Two judges with the same bias keep it in the average."
+      },
+      {
+        "text": "The judge prefers the first position; show each pair in both orders and count only wins that hold in both.",
+        "correct": true,
+        "why": "The winner changes with the order, which shows position bias. Testing both orders removes this effect from the result."
+      },
+      {
+        "text": "Prompt A is slightly better, because the average of its two results is just above 50%; collect more pairs.",
+        "why": "The average hides the pattern. Within each order the first answer wins, and more pairs in one order would only repeat this."
+      },
+      {
+        "text": "The judge prefers long answers; give it a length limit and show A in the first position every time.",
+        "why": "Nothing here is about length, and a fixed position would build the bias into each comparison."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-09",
+    "text": "A judge scores support answers from 1 to 5. A check against human reviewers shows:\n\ncorrelation of judge score with answer length: 0.71\ncorrelation of human score with answer length: 0.05\ntypical judge comment: \"very detailed and comprehensive\"\n\nThe team wants the judge to agree with the humans. Which correction fits the cause?",
+    "options": [
+      {
+        "text": "Score against a list of required points, state that length earns nothing, and recheck against human scores.",
+        "correct": true,
+        "why": "The judge rewards verbosity. Fixed points move its attention to content, and the recheck proves the effect."
+      },
+      {
+        "text": "Cut each answer to the same number of words before it is given to the judge for scoring.",
+        "why": "Cutting removes content from good answers, so the judge would score something that users never see."
+      },
+      {
+        "text": "Show the answers in changing order, so that each one is seen in the first position equally often.",
+        "why": "Changing the order corrects position bias. Here single answers are scored, and length is the problem."
+      },
+      {
+        "text": "Subtract half a point from the score for each 100 words, until the correlation with length is zero.",
+        "why": "A mechanical penalty also punishes answers that need to be long and does not improve the judgment."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-10",
+    "text": "A company compares its present model with a candidate from another provider. The judge is the present model. It prefers the answers of the present model in 68% of cases. Three domain experts prefer them in 47% of the same cases. The order was changed at random, and both models write answers of similar length. What should the team do?",
+    "options": [
+      {
+        "text": "Keep the judge, and subtract the 21 points of difference from the result of each future comparison.",
+        "why": "The bias is not a constant. It can change with topic and model, so a fixed correction is not reliable."
+      },
+      {
+        "text": "Keep the judge, and tell it in the prompt that it must not prefer answers that it has written itself.",
+        "why": "The judge does not have to recognise its own text in order to like its own style. An instruction alone gives no proof."
+      },
+      {
+        "text": "Trust the judge, because it has seen many more cases than the three experts who took part.",
+        "why": "More cases do not remove a systematic bias. The judge is measured against the experts, and not the reverse."
+      },
+      {
+        "text": "Use a judge that is related to neither model, and check it against the experts' labels before relying on it.",
+        "correct": true,
+        "why": "With order and length excluded, self-preference is the likely cause. A neutral judge that is checked against experts removes it."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-11",
+    "text": "A team follows the weekly quality score of its assistant. In week 20 the score rose from 81 to 87 without any release. The judge uses a model name that always points to the newest version, and this version changed in week 20. As a test, the team had the judge score 200 stored answers from week 10 again. They also rose by 6 points. What does this mean?",
+    "options": [
+      {
+        "text": "The users ask easier questions; add more difficult cases to the weekly sample to balance the score again.",
+        "why": "The 200 stored answers belong to the same old questions and rose as well."
+      },
+      {
+        "text": "The rise is random variation; wait for four more weeks, and use the average of the scores as the baseline.",
+        "why": "The same rise in stored answers, in the week of the version change, is a clear pattern and no coincidence."
+      },
+      {
+        "text": "The judge has drifted; pin its version, recalibrate it on a fixed labelled set, and rescore the baseline.",
+        "correct": true,
+        "why": "Unchanged answers got higher scores, so the measuring tool changed and not the assistant."
+      },
+      {
+        "text": "The assistant has improved; record 87 as the new baseline, and raise the release target by the same amount.",
+        "why": "The answers from week 10 cannot improve afterwards, so the rise does not come from the assistant."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-12",
+    "text": "A team tests two prompts. Prompt A solved 42 of 50 cases, and prompt B solved 44 of 50 other cases. Each case ran once. When the team repeats A on its cases, the result varies between 39 and 45. The team wants to know if B is really better. Which changes make the comparison interpretable?",
+    "options": [
+      {
+        "text": "Run each case several times with each prompt, and use the solution rate per case.",
+        "correct": true,
+        "why": "A varies by up to six cases from run to run. Repetition separates this variation from the effect of the prompt."
+      },
+      {
+        "text": "Use the best of several runs of each prompt, because it shows what the prompt can achieve.",
+        "why": "The best run rewards luck. Users get a typical run and not the best one."
+      },
+      {
+        "text": "Accept B, because 88% is higher than 84% and both sets have the same size.",
+        "why": "The difference of two cases is smaller than the variation of A alone."
+      },
+      {
+        "text": "Test B on easier cases first, and move to difficult ones only if it does well there.",
+        "why": "This changes the difficulty between the prompts and makes the comparison even less clear."
+      },
+      {
+        "text": "Run both prompts on the same cases, and compare the result case by case.",
+        "correct": true,
+        "why": "With the same cases, a difference cannot come from one set being easier than the other."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-13",
+    "text": "A team wants to know if a new prompt improves its contract assistant. In the test it compares the live setup with a new setup that has the new prompt, a newer model and 10 instead of 5 retrieved passages. The new setup is 6 points better. The team wants to report that the new prompt works. What is the problem, and what should be done?",
+    "options": [
+      {
+        "text": "Three factors changed together; add a run in which only the prompt differs from the live setup.",
+        "correct": true,
+        "why": "The 6 points may come from any of the three changes. Changing only one factor shows the effect of the prompt."
+      },
+      {
+        "text": "Six points may be too few; repeat the same comparison with twice the number of contracts.",
+        "why": "More contracts make the 6 points more certain, but they still do not show which change caused them."
+      },
+      {
+        "text": "The live setup is outdated; use the new setup as the baseline, and test the next prompt against it.",
+        "why": "This gives up the question about the prompt and moves the unknown effect into the baseline."
+      },
+      {
+        "text": "The judge may prefer new answers; let experts score the same two setups, and compare the averages.",
+        "why": "Better scoring is useful, but it cannot separate the effects of three simultaneous changes."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-14",
+    "text": "A budget allows 1,200 model calls to compare configurations A and B. An earlier study shows that about 20% of cases change between right and wrong from run to run. There are 10 business categories, and each needs at least 15 cases. The result must also measure the run-to-run variation of each configuration, to show if a difference is larger than that. Which plan fits?",
+    "options": [
+      {
+        "text": "600 cases, both configurations, 1 run per case and configuration",
+        "why": "The coverage is best, but with a single run nobody can separate the effect from the variation between runs."
+      },
+      {
+        "text": "20 cases, both configurations, 30 runs per case and configuration",
+        "why": "The variation is measured very precisely, but only two cases per category remain."
+      },
+      {
+        "text": "200 cases, 6 runs with B, compared with the average score of A from last year",
+        "why": "All calls go to B. The old score of A may come from other cases and conditions, so no fair comparison is possible."
+      },
+      {
+        "text": "200 cases, both configurations, 3 runs per case and configuration",
+        "correct": true,
+        "why": "This uses 1,200 calls, gives about 20 cases per category, and the repeated runs show the variation within a case."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-15",
+    "text": "An employee asks how many days of remote work are allowed. The assistant answers \"two days\", but the correct number is three. The trace shows:\n\nsearch(\"remote work days\") -> 3 passages\n  1. Remote work policy, version 2023: \"up to two days per week\"\n  2. Remote work policy, version 2023: \"requests go to the manager\"\n  3. Office map\nanswer: \"Two days per week (Remote work policy 2023).\"\n\nThe version from 2025 is in the document store. What is the root cause, and what is the right correction?",
+    "options": [
+      {
+        "text": "Prompt failure: the model did not ask about the year; tell it to ask the employee for the desired version.",
+        "why": "Employees expect the valid rule. They cannot know which versions are in the document store."
+      },
+      {
+        "text": "Model mismatch: the task needs more reasoning; use a larger model that recognises outdated policies.",
+        "why": "The newer version was not among the results, so even a larger model could not have known about it."
+      },
+      {
+        "text": "Retrieval failure: the search returned an old version; index the current one, and filter out the rest.",
+        "correct": true,
+        "why": "The model repeated the passage correctly. The wrong text came from the search, so the index must be corrected."
+      },
+      {
+        "text": "Hallucination: the model invented the number; require an exact quotation from the passage in each answer.",
+        "why": "The number is in the first passage. A quotation would repeat the outdated sentence word for word."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-16",
+    "text": "A user asks for the warranty period of a pump. The trace shows:\n\nsearch(\"warranty pump P-20\") -> 1 passage\n  1. \"The warranty for the P-20 is 24 months from delivery.\"\nanswer: \"The P-20 has a warranty of 36 months from delivery, like most pumps in its class.\"\n\nThe same fault appears in about 2% of the answers. Which diagnosis and correction are right?",
+    "options": [
+      {
+        "text": "Model mismatch; the warranty question needs a larger model with a higher level of reasoning effort.",
+        "why": "Reading one number from one sentence is easy. The fault is the missing tie to the evidence."
+      },
+      {
+        "text": "Hallucination despite correct evidence; require answers to come from the passage, and check each figure against it.",
+        "correct": true,
+        "why": "The passage was right, and the model replaced it with general knowledge. The check catches figures that have no support."
+      },
+      {
+        "text": "Retrieval failure; send ten passages, so that the correct warranty period is confirmed by more documents.",
+        "why": "The search found exactly the right passage. More passages do not address why the model ignored it."
+      },
+      {
+        "text": "Tool error; the search returned only one passage, so it must be repeated until at least three are found.",
+        "why": "One correct passage is a good result. The tool did its job."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-17",
+    "text": "A report says that a region has 500 open orders. The true number is 2,143. The trace shows:\n\norchestrator -> orders-agent: \"Count open orders, region North\"\norders-agent: list_orders(region=North) -> {\"rows\": 500, \"has_more\": true, \"next\": \"p2\"}\norders-agent -> orchestrator: \"There are 500 open orders.\"\norchestrator: \"Region North has 500 open orders.\"\n\nWhere is the root cause?",
+    "options": [
+      {
+        "text": "In the subagent, which took the first page for the complete list and did not follow has_more",
+        "correct": true,
+        "why": "The tool stated that there is more data. The subagent must load all pages or use a tool that returns the total."
+      },
+      {
+        "text": "In the orchestrator, which should have asked the subagent whether the number is really correct",
+        "why": "The orchestrator received a clear statement without any sign of a gap. The fault happened one step earlier."
+      },
+      {
+        "text": "In the tool, which returned a wrong number of rows because of an internal error in the order system",
+        "why": "The tool worked as designed. It returned one page and marked it as incomplete."
+      },
+      {
+        "text": "In the model of the orchestrator, which invented a round number because the exact value was missing",
+        "why": "The number 500 comes from the subagent's message and is not invented."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-18",
+    "text": "An assistant checks if a planned dismissal follows the labour rules. It uses the small model tier. The team investigated the errors:\n\ncorrect rules in the context: 100% of failed cases\nprompt versions tested: 4, results between 57% and 60%\nsmall tier with five examples: 61%\nlarger tier with the original prompt: 93%\n\nFailed cases need the combination of several rules with exceptions. The target is 90%. What is the most probable root cause?",
+    "options": [
+      {
+        "text": "Prompt failure: four versions are too few, so the team should continue until one version reaches 90%.",
+        "why": "All four versions are within three points of each other. This suggests a limit that wording will not remove."
+      },
+      {
+        "text": "Retrieval failure: the rules are present but probably in the wrong order, so the ranking must be improved.",
+        "why": "All necessary rules were in the context, and the larger tier used the same context with success."
+      },
+      {
+        "text": "Hallucination: the model invents exceptions, so each answer needs a quotation from the labour rules.",
+        "why": "The report describes a failure to combine rules, and nothing points to invented ones."
+      },
+      {
+        "text": "Model mismatch: the task needs more reasoning than the small tier provides, so use the larger tier.",
+        "correct": true,
+        "why": "Evidence and prompt were ruled out by tests, and only a change of tier produced a clear improvement."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-19",
+    "text": "A provider of a learning platform looks at cache telemetry for its two largest customers. Both use the same long prefix design with a cache lifetime of 5 minutes:\n\ncustomer | time between requests | cache reads (share of input)\nuniversity | 5-20 seconds | 91%\nschool network | 10-25 minutes | 3%\n\nThe prefix of the school network does not change during the day. Which optimisation fits?",
+    "options": [
+      {
+        "text": "Shorten the prefix of the school network by half, so that a cache is no longer necessary.",
+        "why": "This risks quality by removing content, although the cause is only the interval between requests."
+      },
+      {
+        "text": "Combine both customers in one prefix, so that requests of the university keep the entry alive.",
+        "why": "Their prefixes have different content. Mixing them would increase the input and could expose one customer's content to the other."
+      },
+      {
+        "text": "Use the one-hour cache lifetime for the school network, and check the net saving afterwards.",
+        "correct": true,
+        "why": "Its entries expire before the next request arrives. A lifetime above the interval of 25 minutes makes reads possible."
+      },
+      {
+        "text": "Move the breakpoint of the school network to an earlier position, so that a shorter prefix is cached.",
+        "why": "The position is not the cause, because the prefix is stable. A shorter entry would expire just as early."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-20",
+    "text": "A company's mail assistant works in three steps. The telemetry of one month shows:\n\nstep | model | share of cost | effect\nclassify | small | 5% | 98% correct\ndraft | middle | 22% | meets quality target\nverify | large | 73% | changes 3% of drafts, all of them about refunds\n\nRefund mails are 9% of the volume. Quality must not fall. What should be optimised?",
+    "options": [
+      {
+        "text": "Run the verification with the small model for all mails.",
+        "why": "Nobody has tested whether the small model finds the refund errors, and 91% of the checks remain useless."
+      },
+      {
+        "text": "Run the verification only on mails that deal with a refund.",
+        "correct": true,
+        "why": "All useful corrections happen there. About nine tenths of the most expensive step disappear with no effect on quality."
+      },
+      {
+        "text": "Remove the verification, because it changes only 3% of all drafts.",
+        "why": "These 3% are real corrections of refund mails, so quality would fall in the area with money at stake."
+      },
+      {
+        "text": "Use the small model for drafts, because the verification will correct them.",
+        "why": "This saves on the smaller cost item and gives the expensive step even more to correct."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-21",
+    "text": "A research tool uses high reasoning effort for five types of question. Output tokens, mostly thinking, cause 78% of the cost. The quality floor is 90 points for each type. The test results are:\n\ntype | high effort | medium effort\ndefinitions | 96 | 96\nsummaries | 95 | 94\ncomparisons | 94 | 93\ntimelines | 93 | 92\nforecasts | 92 | 81\n\nWhich setting reduces cost without breaking the quality floor?",
+    "options": [
+      {
+        "text": "Medium effort for definitions, summaries, comparisons and timelines; high effort for forecasts",
+        "correct": true,
+        "why": "Four types stay above 90 with medium effort. Forecasts fall to 81, so they keep high effort."
+      },
+      {
+        "text": "Medium effort for all five types, because the average is still above 90",
+        "why": "The floor applies to each type, and forecasts would miss it by nine points."
+      },
+      {
+        "text": "High effort for all five types, with a limit on the length of each answer",
+        "why": "The cost comes mainly from thinking and not from the length of the final answers."
+      },
+      {
+        "text": "Medium effort for definitions only, because this is the only type with no loss of quality",
+        "why": "This is safe but gives up savings for three types that also stay above the floor."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-22",
+    "text": "A model version will be retired in ten weeks. The team ran its evaluation on the recommended successor. Of 40 categories, 37 are equal or better. Three are worse, because the new version follows old wording such as \"only list urgent items\" more literally. The other settings are equal. What should the team do?",
+    "options": [
+      {
+        "text": "Stay on the present version until the last week, because 37 good categories show that the switch is easy.",
+        "why": "Known faults would then be corrected under time pressure, with no reserve for a surprise."
+      },
+      {
+        "text": "Switch now, and correct the three categories when users report problems with them.",
+        "why": "The faults are already known, so there is no reason to let users find them in production."
+      },
+      {
+        "text": "Ask the provider to extend the date, because a successor must be better in all categories.",
+        "why": "The retirement date is not under the team's control, and a small change of the prompts solves the problem."
+      },
+      {
+        "text": "Revise the prompts for the three categories, run the full evaluation again, and switch step by step before the date.",
+        "correct": true,
+        "why": "The cause is known and lies in the wording. Ten weeks are enough to correct it, prove it and move safely."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-23",
+    "text": "A team tests a new model version. Its automatic suite compares each answer with a stored answer from the old version, character by character. 35% of the cases fail. Experts look at 100 of the failed cases and find that 96 are correct and only phrased differently. The other 4 are real errors. What should the team do before it decides on the migration?",
+    "options": [
+      {
+        "text": "Change the prompt until the new version produces the same sentences as the old one.",
+        "why": "This spends effort on copying old wording, which has no value for the users."
+      },
+      {
+        "text": "Accept the new version, and switch the automatic suite off, because experts have confirmed the result.",
+        "why": "The 4 real errors would be ignored, and later changes would have no protection."
+      },
+      {
+        "text": "Rebuild the baseline with checks for the required content, and analyse the 4 real errors separately.",
+        "correct": true,
+        "why": "The suite measures similarity to the old wording. New criteria show the real quality, and the true regressions stay visible."
+      },
+      {
+        "text": "Reject the new version, because a failure rate of 35% is far above any acceptable limit for a release.",
+        "why": "Most of these failures are correct answers, so the number says little about quality."
+      }
+    ]
+  },
+  {
+    "id": "ap-eva-24",
+    "text": "A clinic network uses a model version that has eleven months until retirement. A newer version is cheaper, but the present cost is not a problem. In the evaluation, the newer version misses 6% of the warnings about drug interactions; the present one misses 1%. The cause is not yet understood. Which response manages the risk best?",
+    "options": [
+      {
+        "text": "Migrate now, and tell physicians that the assistant may miss some of the interactions between drugs.",
+        "why": "A notice does not replace the missing warnings and shifts the risk to the users."
+      },
+      {
+        "text": "Defer the migration, keep the present version pinned, look for the cause, and set a date for the next test.",
+        "correct": true,
+        "why": "A safety-critical regression with no explanation blocks the switch, and eleven months leave time for a planned solution."
+      },
+      {
+        "text": "Migrate now, because an early switch leaves the most time to correct the warnings in daily operation.",
+        "why": "Patients would carry the risk while the team looks for the cause, and nothing forces an early switch."
+      },
+      {
+        "text": "Defer the migration until the retirement date, and use the time for other projects with a higher priority.",
+        "why": "Without work on the cause and a new test, the same problem returns when no time is left."
+      }
+    ]
+  }
+]

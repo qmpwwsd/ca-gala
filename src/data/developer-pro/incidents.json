@@ -1,0 +1,334 @@
+[
+  {
+    "id": "dp-inc-01",
+    "text": "A reporting agent gives a wrong revenue total. The trace of the run shows:\n\ntool get_sales -> status ok, rows=500, note=\"page 1 of 3\"\nmodel: \"The total revenue is 1.2 million.\"\n\nSimilar traces with fewer than 500 rows are all correct. Where does the problem start?",
+    "options": [
+      {
+        "text": "In the model, because it cannot add 500 numbers without errors.",
+        "why": "Smaller results are added correctly. The total is wrong because two of three pages are missing."
+      },
+      {
+        "text": "In the tool layer, which presents an incomplete result as a complete success.",
+        "correct": true,
+        "why": "The status is \"ok\", and the only hint is a small note. The tool should return all pages or state clearly that data is missing."
+      },
+      {
+        "text": "In the prompt, because it does not tell the agent to check its calculation twice.",
+        "why": "A second calculation over the same 500 rows gives the same wrong total. The missing data would not be noticed."
+      },
+      {
+        "text": "In the database, because it should not hold more than 500 rows for one report.",
+        "why": "The amount of data is normal. The access to it has to handle several pages."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-02",
+    "text": "An agent fails in about 1 of 20 runs with the same user request. The engineer runs the request five times in the test system, sees five correct answers, and wants to close the ticket. What is the best way to find the cause?",
+    "options": [
+      {
+        "text": "Close the ticket, and wait until more users report the same problem.",
+        "why": "At 1 failure in 20, five good runs are quite likely. They do not show that the problem is gone."
+      },
+      {
+        "text": "Ask the agent in a new conversation why it sometimes fails with this request.",
+        "why": "The model has no memory of the failed runs. Its explanation would be a guess."
+      },
+      {
+        "text": "Repeat the request in the test system until it fails once, and then change the prompt at that point.",
+        "why": "One failure in the test system may have a different cause. A change after one case cannot be judged either."
+      },
+      {
+        "text": "Replay the recorded input of each step of a failed run many times, and see which step varies.",
+        "correct": true,
+        "why": "The replay uses the real data of the failure. Many runs per step show where correct and wrong results separate."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-03",
+    "text": "A travel system books a hotel for the wrong dates. The trace shows:\n\nuser: \"Same hotel as last year, but one week later\"\nsupervisor -> worker: \"Book Hotel Aurora for the dates of last year\"\nworker -> booking tool: dates of last year, status ok\n\nWhich part caused the failure?",
+    "options": [
+      {
+        "text": "The supervisor, because its task for the worker left out \"one week later\".",
+        "correct": true,
+        "why": "The worker did exactly what it was told. The information was lost in the handover."
+      },
+      {
+        "text": "The worker, because it should have noticed that the dates are in the past.",
+        "why": "A check of the dates would be a useful extra safeguard. The wrong dates came from the task it received."
+      },
+      {
+        "text": "The booking tool, because it accepted a booking without asking for a confirmation from the user.",
+        "why": "The tool processed a valid request. A confirmation might catch the error, but it is not where the error began."
+      },
+      {
+        "text": "The user, because the message did not contain exact dates.",
+        "why": "The message was clear for a system that knows last year's booking. The supervisor understood half of it and passed on only that."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-04",
+    "text": "A pharmacy assistant reports 6% \"empty answers\" since Thursday. The team suspects the network. A sample of the raw responses shows:\n\nhttp=200 stop_reason=refusal\nhttp=200 stop_reason=refusal\n\nOn Thursday, a new system prompt was released that contains a long section about poisons. What should the team do next?",
+    "options": [
+      {
+        "text": "Increase the network timeout, and send each empty request again up to three times.",
+        "why": "The responses arrived correctly with status 200. The same request would probably be declined again."
+      },
+      {
+        "text": "Fill empty answers with a friendly standard text.",
+        "why": "This improves the display but hides the cause. Pharmacists would still not get their answers."
+      },
+      {
+        "text": "Compare the affected requests with the old and the new prompt, and report refusals as their own class.",
+        "correct": true,
+        "why": "The stop reason shows that the model declined. The comparison tests the likely trigger, and a separate class makes such cases visible."
+      },
+      {
+        "text": "Tell the model in the system prompt that it must never decline any request from a pharmacy.",
+        "why": "This tries to switch off a safety behaviour. The changed section is the more likely cause and should be examined first."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-05",
+    "text": "An HR assistant still quotes the old parental leave policy, although the new one was published ten days ago. The trace of a wrong answer shows:\n\nretrieval: index=policies-live -> snapshot 2026-03-01\ntop passage: \"Parental Leave\", version 7 (current version: 8)\nanswer: agrees with version 7\n\nWhat is the most likely origin of the failure?",
+    "options": [
+      {
+        "text": "The model, because it prefers older knowledge from its training over the passages it receives.",
+        "why": "The answer agrees with the passage that was supplied. The model did what it should do."
+      },
+      {
+        "text": "The data pipeline, because the live index still points to an old snapshot.",
+        "correct": true,
+        "why": "The search returns version 7 from an old state of the documents. A new index run or a corrected pointer solves this."
+      },
+      {
+        "text": "The ranking, because it should place version 8 above version 7.",
+        "why": "Version 8 is not in this snapshot. No ranking can return a document that the index does not contain."
+      },
+      {
+        "text": "The answer prompt, because it does not tell the model to prefer the newest policy it can find.",
+        "why": "The model received only the old version. An instruction cannot make up for a missing document."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-06",
+    "text": "A tutoring assistant behaves well in short sessions. After about 15 turns it starts to give away solutions, although its first message sets the rule \"never show the full solution\". Single-turn tests pass. The harness log contains:\n\nturn 14: messages=28\nturn 15: messages=30 (limit reached)\nturn 16: messages=30, dropped oldest 2\n\nWhat explains the behaviour?",
+    "options": [
+      {
+        "text": "The model becomes tired of the rule after many turns, and slowly learns the student's wishes instead.",
+        "why": "The change starts exactly when messages are dropped. The log gives a technical reason that needs no such idea."
+      },
+      {
+        "text": "The student has found a trick that works only after 15 turns.",
+        "why": "This would affect some students and not all long sessions. The log shows a change in the harness at the same point."
+      },
+      {
+        "text": "The model version was changed in the middle of the session.",
+        "why": "Nothing in the evidence shows this. The failures follow the number of messages, not a date."
+      },
+      {
+        "text": "The harness removes the oldest messages, and the rule is in the first one.",
+        "correct": true,
+        "why": "From turn 16 on, the model no longer receives the rule. Fixed rules belong in the system prompt, outside the part that is cut."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-07",
+    "text": "On Monday, an agent received a new model version and a new version of its harness. Since then it often stops before the task is finished. The two teams blame each other's change. The old versions and the recorded requests are available. Which tests separate the two causes?",
+    "options": [
+      {
+        "text": "Ask users of both teams which of the two changes they noticed first after Monday.",
+        "why": "Users see only the overall result. They cannot tell which part changed it."
+      },
+      {
+        "text": "Run the recorded tasks with the new model in the old harness.",
+        "correct": true,
+        "why": "Only the model differs from the state before Monday. If the agent stops early here, the model change is involved."
+      },
+      {
+        "text": "Run the recorded tasks again with both new versions, and collect many more examples of the failure.",
+        "why": "This confirms the failure that is already known. Both changes are still active, so nothing is separated."
+      },
+      {
+        "text": "Run the recorded tasks with the old model in the new harness.",
+        "correct": true,
+        "why": "Only the harness differs from the old state. Together with the opposite test, this shows which change has the effect."
+      },
+      {
+        "text": "Read the release notes of both versions, and choose the one with more changes.",
+        "why": "The number of changes proves nothing. A small change can cause the failure."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-08",
+    "text": "At 14:00 a team releases a new prompt. At 14:20, the share of wrong tax calculations rises from 1% to 12%. The previous version is available and compatible. One engineer thinks he can find the faulty sentence within two hours. What should the incident lead decide?",
+    "options": [
+      {
+        "text": "Give the engineer two hours, because a targeted correction is better than going back.",
+        "why": "During these two hours, 12% of the calculations would be wrong. The search can go on after the damage has stopped."
+      },
+      {
+        "text": "Add a note to the page that calculations may contain errors, and keep the new version running.",
+        "why": "The note passes the risk to the users. A safe version is available and should be used."
+      },
+      {
+        "text": "Go back to the previous version now, because the harm must stop before the search begins.",
+        "correct": true,
+        "why": "The timing points to the release, and the way back is quick and safe. First stop the harm, then investigate."
+      },
+      {
+        "text": "Release a second new prompt with stronger instructions to calculate carefully and check each result twice.",
+        "why": "This is another untested change during an incident. It can make things worse and blurs the evidence."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-09",
+    "text": "A new agent release changes the format of the saved session state. Two hours later, a serious quality problem is found. The old release cannot read sessions in the new format, and 1,500 such sessions are active. New sessions start every second. What is the best rollback plan?",
+    "options": [
+      {
+        "text": "Roll back everything at once, and let the 1,500 active sessions fail.",
+        "why": "This stops the problem but destroys the work of 1,500 users. They can be handled separately."
+      },
+      {
+        "text": "Do not roll back, because the format makes it impossible, and wait for a corrected release.",
+        "why": "Every second, another user would get the bad version. New sessions can use the old release without any trouble."
+      },
+      {
+        "text": "Convert the 1,500 sessions by hand to the old format before anything else is changed.",
+        "why": "This takes a long time while new sessions still get the faulty release. The inflow has to stop first."
+      },
+      {
+        "text": "Start new sessions on the old release at once, so that only the active ones need special handling.",
+        "correct": true,
+        "why": "The number of affected users stops growing at once. The existing sessions then get a solution that keeps their work."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-10",
+    "text": "An agent helps customers with orders, invoices and address changes. Since 08:00 it has been sending some invoices to the wrong e-mail addresses. All other functions work correctly, and thousands of customers depend on them. The cause is still unknown. What is the best immediate action?",
+    "options": [
+      {
+        "text": "Switch off the e-mail tool only, and tell users that invoices are delayed.",
+        "correct": true,
+        "why": "This stops the leak at once and keeps the healthy functions. A switch for each tool limits the damage of both the fault and the reaction."
+      },
+      {
+        "text": "Switch off the whole agent until the cause has been found and corrected.",
+        "why": "This would stop the leak but also all working functions. A smaller action has the same protective effect."
+      },
+      {
+        "text": "Leave everything on, and send an apology to each customer whose invoice was misdirected.",
+        "why": "More invoices would reach strangers in the meantime. An apology does not stop a data leak."
+      },
+      {
+        "text": "Tell the agent in the prompt to check each address with special care before it sends an invoice to a customer.",
+        "why": "The cause is unknown, so this may have no effect. A data leak needs a certain stop, not a request."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-11",
+    "text": "Between 09:00 and 11:30, a health assistant showed some users wrong dosage information. The faulty version is off. It is not yet clear how many users are affected, and the analysis will take until tomorrow. What should the first message to users say?",
+    "options": [
+      {
+        "text": "Nothing yet, because a message without exact numbers would only cause worry.",
+        "why": "Users could act on wrong dosage information today. A warning that comes tomorrow may be too late."
+      },
+      {
+        "text": "What happened, in which period, what users should do now, and when more details will follow.",
+        "correct": true,
+        "why": "These facts are known and help users to protect themselves. A clear time for the next update keeps trust."
+      },
+      {
+        "text": "That a technical fault occurred and has already been completely repaired by the team.",
+        "why": "This hides that the information was dangerous. Users would not know that they have to check something."
+      },
+      {
+        "text": "A detailed theory about the technical cause, so that users can see how seriously the matter is taken.",
+        "why": "The cause is still being analysed, and the theory could be wrong. Users need to know what to do, not how the system works."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-12",
+    "text": "After an incident, an engineer adds a new case to the regression suite. The case passes with the corrected version, and the ticket is closed. Three months later the same failure returns, and the suite is green. It turns out that the case also passes with the faulty version from the incident. What was missing?",
+    "options": [
+      {
+        "text": "A second engineer who confirms that the case has a clear name and a good description.",
+        "why": "A better description would not make the case detect the failure. It never tested the real problem."
+      },
+      {
+        "text": "A larger number of cases about other topics.",
+        "why": "More topics are useful in general. This failure needed one case that really triggers it."
+      },
+      {
+        "text": "A rule that the complete suite runs every night and not only before each release of a new version.",
+        "why": "The suite was green and would have been green every night. The case could not detect the failure."
+      },
+      {
+        "text": "Proof that the case fails with the faulty version before it is accepted.",
+        "correct": true,
+        "why": "A regression case is useful only if it reproduces the failure. A test against the faulty version shows this at once."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-13",
+    "text": "A draft postmortem says: \"Root cause: the model hallucinated a discount. Action: tell the model not to invent discounts.\" The false discount was given to 2,100 customers over four days before a customer mentioned it. How should the postmortem be improved?",
+    "options": [
+      {
+        "text": "Name the engineer who approved the prompt.",
+        "why": "Blame makes people hide errors. It does not explain why the system let the failure through."
+      },
+      {
+        "text": "Accept the draft, because the model really did produce the false statement.",
+        "why": "This describes the trigger. It leaves open why nothing stopped the statement for four days."
+      },
+      {
+        "text": "Explain why no check stopped the discount and why nobody noticed it for four days.",
+        "correct": true,
+        "why": "Model errors must be expected. The useful findings are the missing check against real discounts and the missing monitoring."
+      },
+      {
+        "text": "Replace the action with a plan to change to another model that is known to make fewer errors of this kind.",
+        "why": "Every model can produce false statements. The gaps in checking and monitoring would remain."
+      }
+    ]
+  },
+  {
+    "id": "dp-inc-14",
+    "text": "In an incident, a retrieval service returned empty results for nine hours. The assistant answered all questions without sources, and a customer finally reported it. The team then needed another 70 minutes, because nobody knew how to switch to the backup index. Which actions from the postmortem address these two delays?",
+    "options": [
+      {
+        "text": "An alert on the share of answers without any retrieved source.",
+        "correct": true,
+        "why": "This signal changed in the first minutes of the incident. It would have shortened the nine hours."
+      },
+      {
+        "text": "A monthly report about the availability of all services for the management.",
+        "why": "A monthly report comes far too late for detection. It also does not help with the switch."
+      },
+      {
+        "text": "A written procedure for the switch that the team practises regularly.",
+        "correct": true,
+        "why": "The 70 minutes were lost because the steps were unknown. A practised procedure makes the reaction fast."
+      },
+      {
+        "text": "A larger retrieval server.",
+        "why": "Nothing shows that the size of the server was the problem. Detection and reaction would stay as slow as before."
+      },
+      {
+        "text": "A change of the prompt that makes answers without any sources sound more careful and less certain to the customers.",
+        "why": "This softens the effect for users. The team would still not notice the failure or know how to switch."
+      }
+    ]
+  }
+]

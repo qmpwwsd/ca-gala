@@ -1,25 +1,30 @@
 # Claude certification exam trainer: design
 
-Status: approved by the owner on 2026-12-28.
+Status: approved by the owner on 2026-12-28. Extended the same day at the owner's request: all five certifications, no
+repeated questions, an answer after each question, sections, and a finish page with a main menu.
 
 ## Intent
 
 The owner is preparing for the Anthropic certification exams and wants a very simple local app to practise with.
-Architect Foundations (CCAR-F) and Developer Foundations (CCDV-F) come first.
+It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, CCDV-P and CCAR-P.
 
 ## Goals
 
 - Pick an exam, then a full timed mock or a 10-question practice.
-- Answer and move back and forth; nothing reveals the answer before submission.
+- Every start draws new random questions. Nothing repeats until the bank is used up; then the least-seen come first.
+- **Submit answer** locks one question and shows the right answer with the reasons. Moving on without it is allowed.
+- Question numbers at the bottom are grouped by section: scenario for CCAR-F, domain for the other exams.
+- **Finish exam** opens the results page, which leads back to the main menu.
 - Results: percentage, percentage per domain, and for every question why the right answer is right and why each other
   option is wrong.
-- Question bank: 90 Architect questions (15 for each of the 6 official scenarios) and 70 Developer questions, both
-  following the official domain weights.
+- Question bank: two full mocks without a repeat for each exam. 180 questions for CCAR-F (30 for each of the 6 official
+  scenarios) and 140 for each other exam, all following the official domain weights.
+- Statistics for finished mock exams, saved in the browser: in general and for each certification, with previous results
+  and sections, weakest first. Passed means 80% or more. Practice and mocks without any answer are not saved.
 
 ## Non-goals
 
-- Associate and Professional exams (later: one new question file each).
-- A custom visual design (standard UI-kit components only), accounts, a backend, saved history.
+- A custom visual design (standard UI-kit components only), accounts, a backend.
 - A scaled 100-1,000 score: the formula is not public. The app shows a plain percentage, with 80% as a suggested target.
 
 ## Constraints
@@ -32,20 +37,19 @@ Architect Foundations (CCAR-F) and Developer Foundations (CCDV-F) come first.
 
 ## Exam formats
 
-| | CCAR-F (guide v1.2) | CCDV-F (guide v1.1) |
-|---|---|---|
-| Mock | 60 questions: 4 random scenarios of 6, 15 each | 70 questions |
-| Time | 120 minutes | 120 minutes |
-| Selection | one answer | each question states how many to select |
+| Exam | Guide | Mock | Time |
+|---|---|---|---|
+| CCAO-F | v1.1, Dec 7, 2026 | 70 questions | 120 minutes |
+| CCDV-F | v1.1, Dec 7, 2026 | 70 questions | 120 minutes |
+| CCAR-F | v1.2 | 60 questions: 4 random scenarios of 6, 15 each, one answer | 120 minutes |
+| CCDV-P | v1.0, November 2026 | 70 questions | 120 minutes |
+| CCAR-P | v1.1, Dec 7, 2026 | 70 questions | 120 minutes |
 
-Domain weights:
+Each question states how many answers to select. In the 70-question exams, 10 are unscored; the app scores all of them.
 
-- CCAR-F: Agentic Architecture & Orchestration 27, Tool Design & MCP Integration 18, Claude Code Configuration &
-  Workflows 20, Prompt Engineering & Structured Output 20, Context Management & Reliability 15.
-- CCDV-F: Agents and Workflows 17, Applications and Integration 20, Claude Code 8, Eval, Testing, and Debugging 10,
-  Model Selection and Optimization 12, Prompt and Context Engineering 15, Security and Safety 8, Tools and MCP 10.
+Domain weights and the number of questions per mock are in `src/data/<exam>.js`.
 
-The Architect weights hold across the whole bank. A single mock varies with the four scenarios drawn.
+The CCAR-F weights hold across the whole bank. A single mock varies with the four scenarios drawn.
 
 ## Approaches
 
@@ -67,5 +71,4 @@ Svelte-specific component library. MIT licensed, maintained, build-time only, 0 
 
 ## Sources
 
-- https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+(v1.2).pdf
-- https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf
+The official guide of each exam is linked in `src/data/<exam>.js` and on its card in the app.

@@ -1,0 +1,661 @@
+[
+  {
+    "id": "s-eva-01",
+    "text": "Claude wrote board minutes from a transcript. The project manager compares them with the transcript. The decisions and dates match. One action has no owner in the transcript, because two people spoke at once, and Claude left the owner blank. She was at the meeting and knows who accepted the task. How should she classify the draft?",
+    "options": [
+      {
+        "text": "It needs a revision by Claude, with an instruction to read the transcript again more carefully.",
+        "why": "The transcript does not contain the answer. Another reading can only lead to a guess."
+      },
+      {
+        "text": "It is not usable, because an error in one action means the other items cannot be trusted.",
+        "why": "She compared the other items with the transcript and they match. One known gap does not spoil checked content."
+      },
+      {
+        "text": "It needs a human correction, because only someone who was present can fill in the missing owner.",
+        "correct": true,
+        "why": "The missing fact is not in the source, so Claude cannot supply it. She knows it and can add it herself."
+      },
+      {
+        "text": "Ready to use, because Claude left the owner blank and did not invent a name.",
+        "why": "Leaving the blank was right, but minutes with an open action are not complete. The gap still has to be closed."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-02",
+    "text": "An operations lead asked Claude to summarise a five-section travel policy for new staff. The summary is accurate and easy to read. When she compares it with the policy, she sees that the section on exceptions for medical needs is missing. What is the right judgment?",
+    "options": [
+      {
+        "text": "Not fit for use, so she should write a new summary by hand from the policy text.",
+        "why": "The rest is accurate and clear, and Claude has the source. Starting again by hand wastes good work."
+      },
+      {
+        "text": "Fit for use, because every statement in the summary is accurate and new staff prefer short texts.",
+        "why": "Accuracy is only one criterion. Staff with medical needs would think that no exceptions exist."
+      },
+      {
+        "text": "Fit for use after she adds the sentence \"This summary may not cover all details\".",
+        "why": "A general warning does not tell readers what is missing. The gap is known, so it should be fixed."
+      },
+      {
+        "text": "Not yet fit for use: it is accurate but incomplete, so Claude should add the missing section.",
+        "correct": true,
+        "why": "Completeness is a separate requirement from accuracy. The source holds the missing content, so a revision is enough."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-03",
+    "text": "A sales director asks: \"Why did more customers cancel in the second quarter?\" Claude returns a clear text with correct numbers. It shows how many customers cancelled each month and in which regions. The exit survey, which was also attached, is not mentioned. What is the main weakness of this output?",
+    "options": [
+      {
+        "text": "It is not detailed enough, because it should also list the number of cancellations for each city.",
+        "why": "More detail about where customers left makes the wrong answer longer. The reasons would still be missing."
+      },
+      {
+        "text": "It is not relevant enough, because it shows how many customers left but not why they left.",
+        "correct": true,
+        "why": "The question was about reasons. Correct numbers about size and place do not answer it, and the best source was not used."
+      },
+      {
+        "text": "It is not accurate enough, because cancellations should always be reported as a percentage.",
+        "why": "The numbers are correct. Percentages might help, but they would still not explain the reasons."
+      },
+      {
+        "text": "It is not clear enough, because a director needs charts and not text to understand monthly changes.",
+        "why": "The text is described as clear. A chart of the same numbers would also leave the question open."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-04",
+    "text": "Claude prepared the agenda for a weekly team meeting from a list of topics. The team lead checks it against his list. All topics, times and names are right, and the format is the usual one. A colleague suggests three more rounds with Claude \"to make it perfect\". What should he do?",
+    "options": [
+      {
+        "text": "Run one more round and ask Claude to find weaknesses, since AI output is never finished after one draft.",
+        "why": "Review should depend on requirements, not on a fixed number of rounds. This agenda already meets all of them."
+      },
+      {
+        "text": "Rewrite some sentences by hand, so that the agenda shows clear human work before it goes out.",
+        "why": "Changes made only to show effort add no value. They can even bring in new errors."
+      },
+      {
+        "text": "Send it as it is, because it meets its requirements and an error would have little effect.",
+        "correct": true,
+        "why": "He checked it against the source, and the stakes are low. \"Ready to use\" is a valid result of an evaluation."
+      },
+      {
+        "text": "Ask a second person to approve the agenda, because all AI output needs approval by another person.",
+        "why": "A second approval costs time without lowering a real risk. An error in a weekly agenda is easy to fix."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-05",
+    "text": "An HR coordinator asked Claude for an interview guide for a warehouse role. The questions are friendly and fit the job advert. One question asks whether the candidate plans to have children soon, to discuss shift patterns. The guide follows her prompt completely. How should she evaluate it?",
+    "options": [
+      {
+        "text": "Not acceptable, because Claude added a question that was not named in the prompt.",
+        "why": "New ideas are normal when a guide is drafted. The problem is what this question asks, not that it is new."
+      },
+      {
+        "text": "Not acceptable, because the question fails HR standards on fair hiring, even though the guide follows the prompt.",
+        "correct": true,
+        "why": "Output must meet professional standards as well as the prompt. Questions about family plans can lead to discrimination."
+      },
+      {
+        "text": "Acceptable if interviewers may decide for themselves whether they want to ask this question.",
+        "why": "This moves the problem to each interviewer. The guide would still suggest a question that should not be asked."
+      },
+      {
+        "text": "Acceptable, because the question is linked to shift patterns and is asked in a friendly way.",
+        "why": "A friendly tone does not make the question fair. The need can be met by asking if the candidate can work the shifts."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-06",
+    "text": "A policy analyst checks a summary that Claude wrote of a research paper. The paper says that a new schedule \"was associated with fewer sick days at two sites and needs further study\". The summary says: \"The new schedule reduces sick days.\" All numbers in the summary are right. What should she conclude?",
+    "options": [
+      {
+        "text": "The summary needs more numbers from the paper, so that the statement has better support.",
+        "why": "More numbers would make the claim look stronger. The paper itself does not support a general effect."
+      },
+      {
+        "text": "The summary overstates the finding, so its wording must return to what the paper supports.",
+        "correct": true,
+        "why": "A link at two sites became a general effect. The limits of a finding are part of its content."
+      },
+      {
+        "text": "The paper is too weak to use, so the summary should be thrown away and not corrected.",
+        "why": "A careful paper can still be useful. The fault is in how the summary reports it."
+      },
+      {
+        "text": "The summary is fine, because a summary must simplify, and the numbers are the same as in the paper.",
+        "why": "Simple wording is good, but this wording changes the finding. Correct numbers do not repair a wrong claim."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-07",
+    "text": "A communications team compares two Claude drafts of a notice about a building closure. Four people vote for draft A because it \"reads better\". Draft B names the closure dates, the entrance to use and the contact person, as the brief requires. Draft A leaves out the entrance. How should the team improve the way it judges drafts?",
+    "options": [
+      {
+        "text": "Ask Claude which of the two drafts is better, and follow its choice when the team does not agree.",
+        "why": "This hands over the judgment without fixing the method. The team still has no shared standard."
+      },
+      {
+        "text": "Let more people vote, so that personal taste has less influence on the result.",
+        "why": "More votes still measure taste. Nobody would be asked to check what the brief requires."
+      },
+      {
+        "text": "Check each draft against the points in the brief first, and compare style only after that.",
+        "correct": true,
+        "why": "The notice exists to give practical facts. Fixed criteria stop a smooth text from hiding a missing requirement."
+      },
+      {
+        "text": "Always choose the longer draft, because it is more likely to contain everything that readers need.",
+        "why": "Length is not a sign of completeness. A long draft can miss the entrance as well."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-08",
+    "text": "A consultant uses a research report from Claude. One key sentence says that remote training cuts costs for small firms, with a link to a study. The link opens, and the study is real and comes from a known university. She wants to use the sentence in a client paper. What should she do next?",
+    "options": [
+      {
+        "text": "Look for a second link to the same study, so that the claim rests on more than one source.",
+        "why": "Two links to one study are still one source. The match between claim and content stays unchecked."
+      },
+      {
+        "text": "Read the relevant part of the study and check that it supports this exact claim.",
+        "correct": true,
+        "why": "A real source can be about something else, for example large firms. Only its content can confirm the claim."
+      },
+      {
+        "text": "Ask Claude how sure it is about the sentence, and use it if Claude gives a high value.",
+        "why": "Claude's own confidence is not evidence about the study. The study can be opened and read directly."
+      },
+      {
+        "text": "Use the sentence, because the study exists, the link works and the university is well known.",
+        "why": "These facts show that the source is real. They do not show that it says what the sentence claims."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-09",
+    "text": "A controller reads a report that Claude wrote from a cost spreadsheet. The summary says that costs rose by 18%. A table on page 3 shows a rise of 13%. Both numbers look possible. The report is due today. What should he do first?",
+    "options": [
+      {
+        "text": "Use the 13%, because tables are usually closer to the data than sentences in a summary.",
+        "why": "This is a guess about which error is more likely. The table could be the part that is wrong."
+      },
+      {
+        "text": "Ask Claude to make both numbers the same, so that the report no longer contradicts itself.",
+        "why": "Matching numbers can both be wrong. This removes the warning sign and not the error."
+      },
+      {
+        "text": "Calculate the change from the spreadsheet, correct the report, and check other figures that depend on it.",
+        "correct": true,
+        "why": "The source data can settle the question. One contradiction also suggests that related figures need a look."
+      },
+      {
+        "text": "Remove the percentage from the summary, and leave the table for readers who want the details.",
+        "why": "The table may be wrong as well. Hiding one of the two numbers does not settle which is right."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-10",
+    "text": "A marketing writer gave Claude her interview notes and asked for a customer story. The notes say that the customer's planning \"got a lot faster\". The story says that planning time \"fell by 37% within three months\". The customer is happy to be quoted. What should she do?",
+    "options": [
+      {
+        "text": "Take the number out, or ask the customer for a real figure that can be used in the story.",
+        "correct": true,
+        "why": "The notes support \"a lot faster\" and nothing more. Only the customer can provide a true number."
+      },
+      {
+        "text": "Keep the number and add a footnote saying that the story was written with the help of AI.",
+        "why": "Telling readers about AI does not make a false claim true. The customer would still be linked to an invented result."
+      },
+      {
+        "text": "Write \"about 40%\" instead, so that the statement is less exact and therefore safer.",
+        "why": "A rounded invention is still an invention. Neither the notes nor the customer gave any number."
+      },
+      {
+        "text": "Keep the number, because it fits the customer's statement and makes the story more convincing.",
+        "why": "The number has no source. That it sounds right is exactly why such details slip through."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-11",
+    "text": "A department head asks Claude to turn her notes on eight employees into short performance summaries. She notices that women are often called \"helpful\" and \"supportive\", while men are called \"strategic\", although her notes describe similar results. What is the best response?",
+    "options": [
+      {
+        "text": "Rewrite the summaries on the same criteria for everyone, and compare each statement with her notes.",
+        "correct": true,
+        "why": "The pattern is a sign of bias, because the notes do not support the difference. Equal criteria and evidence correct it."
+      },
+      {
+        "text": "Replace \"helpful\" and \"supportive\" with stronger words in the summaries of the women.",
+        "why": "New adjectives hide the pattern but are not based on evidence. The summaries would still not follow the same criteria."
+      },
+      {
+        "text": "Remove the names before the next run and accept the new result without another comparison.",
+        "why": "Hiding names can help, but the notes may still show gender. Without a comparison she cannot know if the bias is gone."
+      },
+      {
+        "text": "Leave the summaries as they are, because all of the words are positive and nobody is criticised.",
+        "why": "Positive words can still be unequal. \"Strategic\" and \"helpful\" can lead to different decisions about promotion."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-12",
+    "text": "An office manager asks Claude about the legal minimum temperature for offices in her country. Claude gives an exact value. To be safe, she opens a new chat, asks the same question and gets the same value. She plans to put it in a notice to all staff. What is still missing?",
+    "options": [
+      {
+        "text": "A check on the website of the authority that is responsible for workplace rules.",
+        "correct": true,
+        "why": "An official source is independent of Claude and holds the current rule. That is real confirmation."
+      },
+      {
+        "text": "A higher effort level, because a longer thinking process makes a legal value reliable.",
+        "why": "More thinking does not replace a current source. The value would still be unconfirmed."
+      },
+      {
+        "text": "Nothing, because two separate chats have confirmed the value independently of each other.",
+        "why": "The chats are separate, but the model behind them is the same. This is repetition, not independent confirmation."
+      },
+      {
+        "text": "A third chat, because two answers may agree by chance, but three answers are very unlikely to.",
+        "why": "All chats rely on the same model and can repeat the same error. More repetition is not more evidence."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-13",
+    "text": "A researcher must check a ten-page draft from Claude and has only 30 minutes. It mixes text based on her own notes, common knowledge and new material that Claude added. Which items should she verify first?",
+    "options": [
+      {
+        "text": "The paragraph that repeats the goals from her own project notes.",
+        "why": "She knows this content and can recognise a mistake quickly. It carries less risk than new material."
+      },
+      {
+        "text": "The sentence \"Clear communication helps teams to work well together.\"",
+        "why": "This is a general opinion that few people would question. An error here would do little harm."
+      },
+      {
+        "text": "The headings, because readers look at them first and they shape the impression of the document.",
+        "why": "Headings matter for style. They hold few facts that could be invented."
+      },
+      {
+        "text": "The quotation that is attributed to the minister of transport.",
+        "correct": true,
+        "why": "An invented quotation from a real person can do serious harm. It must match an official record word for word."
+      },
+      {
+        "text": "The sentence \"A 2023 survey of 1,204 managers found that 62% changed supplier.\"",
+        "correct": true,
+        "why": "An exact figure from an unnamed survey is a typical invented detail. Readers may repeat it, so it needs a source."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-14",
+    "text": "A product manager asked Claude to look for competitors that offer free repairs. The research report says: \"No competitor offers free repairs.\" She wants to use the sentence in an advertisement. The report links to four general market articles. What is the best view of this claim?",
+    "options": [
+      {
+        "text": "It is proven as soon as Claude has repeated the search and again finds no such offer.",
+        "why": "A second search has the same limit as the first one. Finding nothing twice does not prove that nothing exists."
+      },
+      {
+        "text": "It is safe to use, because Claude searched the web and would have found such an offer.",
+        "why": "A search can miss pages. Finding nothing in four general articles does not prove that nothing exists."
+      },
+      {
+        "text": "It is not proven, so she should check the competitors' own service pages or drop the claim.",
+        "correct": true,
+        "why": "\"Not found\" is different from \"does not exist\". The competitors' own pages are the right evidence for a public claim."
+      },
+      {
+        "text": "It is safe to use if the advertisement also shows the date of the search.",
+        "why": "A date tells readers when she searched. It does not make a weakly supported claim true."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-15",
+    "text": "A team lead used Claude to collect 30 ideas for a team-building day. The list will be used once, in an internal meeting where the team will choose and change ideas. A colleague wants every idea to be fact-checked before the meeting. What review is suitable?",
+    "options": [
+      {
+        "text": "A full check of every idea, because the same review standard should apply to all AI output.",
+        "why": "Review should match the risk. A full check of ideas that the team will change anyway wastes time."
+      },
+      {
+        "text": "A quick look for ideas that are unsuitable, because the list is internal and only starts a discussion.",
+        "correct": true,
+        "why": "The effect of an error is small, and people will judge the ideas in the meeting. A light review fits this use."
+      },
+      {
+        "text": "No look at all, because people in the meeting will notice if something is wrong.",
+        "why": "Even a low-risk list deserves a quick look. An unsuitable idea could embarrass the team lead."
+      },
+      {
+        "text": "A review by a manager from another department, because the author cannot judge her own list fairly.",
+        "why": "An outside review makes sense when the stakes are high. Here it adds delay and no real protection."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-16",
+    "text": "An analyst used Claude for an internal note on market trends. She marked it \"rough, for discussion\", and her team gave it a quick review. Two weeks later the finance director wants to include the same text in a report to investors. What should happen first?",
+    "options": [
+      {
+        "text": "The label \"rough, for discussion\" should stay on the text, so that investors know its status.",
+        "why": "A label does not lower the standard for investor information. The claims still need support."
+      },
+      {
+        "text": "The note should be reviewed again, with every claim checked at the standard for external reports.",
+        "correct": true,
+        "why": "Review depth follows the intended use. Investors may rely on the text, so an error now has much greater consequences."
+      },
+      {
+        "text": "Nothing more, because the team has already reviewed the note and the text has not changed.",
+        "why": "The text is the same, but the use is not. The earlier review was made for a rough internal note."
+      },
+      {
+        "text": "The note should get a better layout and a formal tone that suit a report to investors.",
+        "why": "Layout and tone help readers. They do not show whether the figures and claims are right."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-17",
+    "text": "A project manager used Claude to draft a client report. One paragraph explains how the project will be taxed in another country. She knows that she cannot judge it, so she sends it to the company's tax expert, who has little time. What should she send, so that the review is effective?",
+    "options": [
+      {
+        "text": "The paragraph after Claude has rated it as correct, together with this rating as a help for the expert.",
+        "why": "A rating from Claude is not independent evidence. It could make the expert check less carefully."
+      },
+      {
+        "text": "The final report after it has gone to the client, so that the expert sees the version that counts.",
+        "why": "A review after delivery cannot prevent harm. The client may already have acted on a wrong statement."
+      },
+      {
+        "text": "The whole report with the question \"Is this all right?\", so that the expert can choose what to check.",
+        "why": "The expert would have to search for the critical part. An open question often brings a quick and general \"yes\"."
+      },
+      {
+        "text": "The paragraph, its sources, the note that Claude drafted it, and the exact points she cannot judge.",
+        "correct": true,
+        "why": "The expert sees at once what to check and why. Knowing that AI drafted it tells him to test the facts and not only the wording."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-18",
+    "text": "A cleaning supervisor used Claude to write a 60-line guide for new staff. It covers greetings, break times, storage and how to dilute strong chemicals. The guide will be printed tomorrow. The supervisor has one hour. How should he use it?",
+    "options": [
+      {
+        "text": "Check spelling and layout first, because printed mistakes cannot be corrected later.",
+        "why": "Spelling errors look bad but are not dangerous. They should come after the safety content."
+      },
+      {
+        "text": "Read all 60 lines at the same speed, so that each part gets a fair share of his attention.",
+        "why": "Equal attention ignores the difference in risk. A wrong greeting harms nobody, but a wrong mixture can."
+      },
+      {
+        "text": "Delete the part about chemicals, so that the guide contains nothing that could be dangerous.",
+        "why": "New staff still have to dilute chemicals. Without instructions, they are at greater risk."
+      },
+      {
+        "text": "Check each dilution value against the product safety sheets, and read the rest more quickly.",
+        "correct": true,
+        "why": "The depth of a review should follow the consequence of an error. The chemical values can hurt people."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-19",
+    "text": "A travel company used Claude to translate an emergency leaflet from English into Japanese. Nobody on the team reads Japanese. A colleague asks Claude to translate the Japanese text back into English, and the result looks right. The leaflet will be given to guests. What is needed before printing?",
+    "options": [
+      {
+        "text": "A note on the leaflet which says that it was translated by AI and may contain errors.",
+        "why": "A note does not help a guest who misunderstands an instruction. The text itself must be right."
+      },
+      {
+        "text": "A review by a qualified person who reads Japanese and understands the safety content.",
+        "correct": true,
+        "why": "Guests will act on this text in an emergency. The team cannot judge it, so it needs a competent human reviewer."
+      },
+      {
+        "text": "Nothing else, because translating the text back has shown that the meaning is the same.",
+        "why": "A back-translation can look right while the Japanese is unclear or unnatural. It gives a hint and not a proof."
+      },
+      {
+        "text": "A second back-translation in a new chat, to see if both English versions are the same.",
+        "why": "The same kind of check would have the same blind spots. Nobody would have judged the Japanese text itself."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-20",
+    "text": "A wrong delivery date in a customer letter caused a complaint. The employee who sent it says: \"Claude wrote that part.\" The team has no rule about who checks AI-assisted letters. How should the team lead respond?",
+    "options": [
+      {
+        "text": "Make clear that the sender is accountable, and name who checks facts before a letter goes out.",
+        "correct": true,
+        "why": "People keep responsibility for work they send. A named check turns this principle into a working habit."
+      },
+      {
+        "text": "Ask Claude to add the sentence \"Please check all dates\" at the end of each draft.",
+        "why": "A reminder may help, but it names nobody. Responsibility would remain as unclear as before."
+      },
+      {
+        "text": "Tell customers that letters are written with AI, so that they know dates may be wrong.",
+        "why": "The company is still responsible for its letters. A notice does not excuse a wrong date."
+      },
+      {
+        "text": "Accept the explanation, and stop using Claude for all letters that contain dates.",
+        "why": "This gives a tool the responsibility. A ban also loses the benefit without improving any checks."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-21",
+    "text": "A subscription company used Claude to draft a letter about a price increase. It goes to 8,000 customers. The draft names the new prices and says that the change starts in 14 days. The author works in marketing, and the customer contracts contain rules about notice periods. What must happen before the letter is sent?",
+    "options": [
+      {
+        "text": "The tone is made more positive, so that customers accept the change more easily.",
+        "why": "Tone can be improved, but it is not a condition for sending. It does not correct a wrong price or date."
+      },
+      {
+        "text": "The person responsible for contracts confirms that the notice period is allowed.",
+        "correct": true,
+        "why": "Marketing cannot decide what the contracts permit. This point must go to the person who has that authority."
+      },
+      {
+        "text": "The new prices are compared with the approved price list.",
+        "correct": true,
+        "why": "A wrong price in 8,000 letters is costly and hard to take back. The approved list is the reliable source."
+      },
+      {
+        "text": "The letter is sent to 100 customers first, to see if anybody complains.",
+        "why": "Customers should not be used to find factual errors. Few of them would notice that a notice period is wrong."
+      },
+      {
+        "text": "Claude is asked to rate the letter from 1 to 10 for accuracy.",
+        "why": "A score from Claude is not based on the price list or the contracts. It gives comfort and no evidence."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-22",
+    "text": "Claude has produced a detailed technical report about a network upgrade. The IT manager has checked it, and it is correct. Now 200 shop employees must know what changes for them on Monday. What should he send them?",
+    "options": [
+      {
+        "text": "The full report, because it has been checked and every employee can choose the parts they need.",
+        "why": "Most employees would not find the few facts that matter to them. Correct content can still be wrong for a reader."
+      },
+      {
+        "text": "The full report with a list of technical terms and their meanings at the end.",
+        "why": "A list of terms does not make the text useful for a busy shop team. The report would still be too long and unfocused."
+      },
+      {
+        "text": "The summary from the first page, because summaries are written for all types of readers.",
+        "why": "This summary was written for technical readers. It does not say what shop staff have to do on Monday."
+      },
+      {
+        "text": "A short notice that says what changes on Monday, what to do, and who can help.",
+        "correct": true,
+        "why": "The same facts need a new form for this audience. Shop staff need actions and a contact, not network details."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-23",
+    "text": "A finance officer has a spreadsheet with 4,000 invoices. She needs the exact total of late fees for each department, for a payment that will be made today. Claude can answer directly in the chat or can run code on the file. What should she ask for?",
+    "options": [
+      {
+        "text": "A calculation with code on the uploaded file, and a check of the totals against a few known invoices.",
+        "correct": true,
+        "why": "Code calculates exactly and can be repeated. A small sample shows that the right columns and rules were used."
+      },
+      {
+        "text": "A direct answer in the chat, repeated three times, and then the average of the three results.",
+        "why": "The average of inexact results is not an exact result. Payments need the correct sum."
+      },
+      {
+        "text": "An estimate from the first 200 rows, multiplied to match the full number of invoices.",
+        "why": "An estimate can support a plan. It is not suitable for an exact payment."
+      },
+      {
+        "text": "A direct answer in the chat, with the request to calculate slowly and to show each step.",
+        "why": "A model that writes numbers as text can make small errors over thousands of rows. Visible steps do not make it exact."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-24",
+    "text": "An event team collected 150 registrations as free text in e-mails. Claude has extracted the names, companies and meal choices correctly. Next, the data must go into a registration tool that imports files. In which form should Claude deliver the result?",
+    "options": [
+      {
+        "text": "As a presentation with ten guests on each slide, so that the list can be shown to everyone.",
+        "why": "Slides are made for an audience in a room. They are not a source for a data import."
+      },
+      {
+        "text": "As a clear text with one paragraph for each guest, so that the team can read it easily.",
+        "why": "A person can read this, but the tool cannot import it. Someone would have to type 150 entries."
+      },
+      {
+        "text": "As a table in a PDF, because a PDF looks the same on every computer and cannot change by accident.",
+        "why": "A stable layout helps with printing. An import tool usually needs separate fields that a PDF does not provide."
+      },
+      {
+        "text": "As a CSV file whose columns match the import template of the registration tool.",
+        "correct": true,
+        "why": "The next user of this output is a tool. Structured data with matching columns can be imported without retyping."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-25",
+    "text": "During a call, a manager asks Claude: \"What does 'net 30' mean on this invoice?\" She needs the answer at once and will not use the text again. Which form of output is best?",
+    "options": [
+      {
+        "text": "An artifact with a small payment calculator, so that she can explore different payment terms.",
+        "why": "A reusable tool is too much for one definition. She did not ask to compare payment terms."
+      },
+      {
+        "text": "A Word document with a title, a definition and examples, so that she can store it for later.",
+        "why": "She will not use the text again. Creating and opening a document only delays the answer."
+      },
+      {
+        "text": "A research report with sources, so that the definition is safe to use in the call.",
+        "why": "Payment terms like this are common knowledge. A report takes time she does not have."
+      },
+      {
+        "text": "A short reply in the chat of one or two sentences, with the due date for this invoice.",
+        "correct": true,
+        "why": "The need is small, urgent and used only once. An inline answer gives the meaning without extra steps."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-26",
+    "text": "A training team is building a workshop plan with Claude. Over the next weeks, three people will change it many times, and they want to see the current version next to the conversation. So far, each change produces a full copy of the plan in the chat, and nobody knows which copy is the latest. What should they use?",
+    "options": [
+      {
+        "text": "An artifact, so that the plan is one separate document that they revise in place.",
+        "correct": true,
+        "why": "Artifacts suit content that stands alone and is changed again and again. The current version is always in one place."
+      },
+      {
+        "text": "The same chat, with a version number at the top of each copy, so that people can find the latest one.",
+        "why": "Numbers help a little, but the copies are still spread through the chat. Every change still repeats the whole text."
+      },
+      {
+        "text": "A new chat for each change, so that each chat contains only one version of the plan.",
+        "why": "The versions would then be spread over many chats. It would be even harder to find the current one."
+      },
+      {
+        "text": "A CSV file, because structured data is easier to update than a normal text.",
+        "why": "A workshop plan is mainly text for people. A data format would make it harder to read and edit."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-27",
+    "text": "Every month, an account team turns results from Claude into client presentations. The company has strict brand rules for colours, fonts and slide order, and an approved presentation Skill that contains them. Staff currently copy text from the chat into old slides, and the brand team often rejects the result. How should they produce the slides?",
+    "options": [
+      {
+        "text": "Ask the brand team to correct the slides each month, because they know the rules best.",
+        "why": "This makes a repeated error part of the process. The brand team would do work that a Skill can prevent."
+      },
+      {
+        "text": "Let Claude create the presentation with the approved Skill, and review the result before it is sent.",
+        "correct": true,
+        "why": "The Skill applies the same rules each time and delivers a real file. The team still checks the content."
+      },
+      {
+        "text": "Send the clients the plain text from the chat, so that there are no slides that can break the rules.",
+        "why": "This avoids the brand rules and also loses the format that clients expect."
+      },
+      {
+        "text": "Describe the brand colours in each prompt, and ask Claude for text that can be copied into slides.",
+        "why": "Descriptions in prompts vary from person to person. Copying by hand is where the errors start."
+      }
+    ]
+  },
+  {
+    "id": "s-eva-28",
+    "text": "Claude wrote an 1,800-word article about a new parking system. A manager wants to use it for a three-minute spoken announcement at a staff meeting. The article contains long sentences, two tables and links. Which changes does this new channel need?",
+    "options": [
+      {
+        "text": "Turn all of the sentences into bullet points, so that the manager can show them on a slide.",
+        "why": "The channel is a spoken announcement and not a slide. A long list would also not fit into three minutes."
+      },
+      {
+        "text": "Add more sources, so that listeners can check each statement after the meeting.",
+        "why": "Listeners cannot follow sources in a talk. More of them would make the text longer."
+      },
+      {
+        "text": "Keep both tables and read them out row by row, so that no information is lost.",
+        "why": "Tables are made for the eye. Read aloud, they are slow and hard to remember."
+      },
+      {
+        "text": "Cut the text to the few points that fit into three minutes.",
+        "correct": true,
+        "why": "1,800 words take much longer than three minutes to say. The speaker must choose what staff need most."
+      },
+      {
+        "text": "Rewrite it in short, spoken sentences, and say the key table values in words.",
+        "correct": true,
+        "why": "People who listen cannot go back and read again. Short sentences and spoken numbers are easier to follow."
+      }
+    ]
+  }
+]
