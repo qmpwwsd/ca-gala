@@ -2,24 +2,30 @@
   import { exams } from './data/index.js'
   import { buildSession, scoreSession } from './lib/exam.js'
   import { loadHistory, saveResult } from './lib/history.js'
+  import { clearProgress, loadProgress, saveProgress } from './lib/progress.js'
   import { loadSeen, markSeen } from './lib/seen.js'
   import Exam from './components/Exam.svelte'
   import Results from './components/Results.svelte'
   import Start from './components/Start.svelte'
   import Stats from './components/Stats.svelte'
 
-  let session = $state.raw(null)
-  let answers = $state.raw(null)
-  let saved = $state(null) // true or false after a mock exam, null when there was nothing to save
+  const restored = loadProgress(exams)
+  let session = $state.raw(restored?.session ?? null)
+  let progress = $state.raw(restored?.state) // where the exam screen starts after a page reload
+  let answers = $state.raw(restored?.state.finished ? restored.state.answers : null)
+  let saved = $state(restored?.state.saved ?? null) // true or false after a mock exam, null when there was nothing to save
   let showStats = $state(false)
 
   function start(exam, mode) {
     answers = null
+    progress = undefined
+    const startedAt = Date.now()
     session = {
       exam,
       mode,
+      startedAt,
       questions: buildSession(exam, mode, loadSeen()),
-      deadline: mode === 'mock' ? Date.now() + exam.minutes * 60_000 : null,
+      deadline: mode === 'mock' ? startedAt + exam.minutes * 60_000 : null,
     }
     window.scrollTo(0, 0)
   }
@@ -29,8 +35,11 @@
     saved = null
     if (session.mode === 'mock' && Object.values(given).some((selected) => selected.length > 0)) {
       const score = scoreSession(session.questions, given)
-      saved = saveResult({ examId: session.exam.id, finishedAt: new Date().toISOString(), ...score })
+      // The time can run out while the page is closed.
+      const finishedAt = new Date(Math.min(Date.now(), session.deadline)).toISOString()
+      saved = saveResult({ examId: session.exam.id, startedAt: session.startedAt, finishedAt, ...score })
     }
+    saveProgress(session, { finished: true, answers: given, saved })
     window.scrollTo(0, 0)
   }
 
@@ -40,6 +49,7 @@
   }
 
   function home() {
+    clearProgress()
     session = null
     showStats = false
     window.scrollTo(0, 0)
@@ -52,7 +62,13 @@
   {:else if !session}
     <Start {exams} onstart={start} onstats={openStats} />
   {:else if !answers}
-    <Exam {session} onseen={(ids) => markSeen(ids)} onfinish={finish} />
+    <Exam
+      {session}
+      {progress}
+      onprogress={(state) => saveProgress(session, state)}
+      onseen={(ids) => markSeen(ids)}
+      onfinish={finish}
+    />
   {:else}
     <Results
       {session}

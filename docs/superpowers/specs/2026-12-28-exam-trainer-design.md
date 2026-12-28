@@ -19,6 +19,7 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
   option is wrong.
 - Question bank: two full mocks without a repeat for each exam. 180 questions for CCAR-F (30 for each of the 6 official
   scenarios) and 140 for each other exam, all following the official domain weights.
+- Reloading or closing the page keeps the exam: it reopens at the same question. The mock exam clock keeps running.
 - Statistics for finished mock exams, saved in the browser: in general and for each certification, with previous results
   and sections, weakest first. Passed means 80% or more. Practice and mocks without any answer are not saved.
 

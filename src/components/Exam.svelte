@@ -1,13 +1,15 @@
 <script>
+  import { untrack } from 'svelte'
   import { groupBySection, isCorrect, remainingSeconds, requiredCount } from '../lib/exam.js'
   import OptionReview from './OptionReview.svelte'
 
-  let { session, onseen, onfinish } = $props()
+  let { session, progress, onprogress, onseen, onfinish } = $props()
+  const initial = untrack(() => progress) ?? {}
 
-  let index = $state(0)
-  let answers = $state({})
-  let flagged = $state({})
-  let submitted = $state({})
+  let index = $state(initial.index ?? 0)
+  let answers = $state(initial.answers ?? {})
+  let flagged = $state(initial.flagged ?? {})
+  let submitted = $state(initial.submitted ?? {})
   let now = $state(Date.now())
   let dialog
 
@@ -47,6 +49,8 @@
       : isComplete(q) ? ', answered' : ''
     return `Question ${i + 1}${state}${flagged[q.id] ? ', flagged' : ''}`
   }
+
+  $effect(() => onprogress($state.snapshot({ index, answers, flagged, submitted })))
 
   $effect(() => {
     if (!session.deadline) return

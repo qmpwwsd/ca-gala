@@ -12,8 +12,12 @@ export function loadHistory(storage = globalThis.localStorage) {
   return Array.isArray(history) ? history : []
 }
 
-export const saveResult = (result, storage = globalThis.localStorage) =>
-  writeJson(KEY, [...loadHistory(storage), result], storage)
+export function saveResult(result, storage = globalThis.localStorage) {
+  const history = loadHistory(storage)
+  // The same exam can be open in two tabs and finish in both.
+  if (result.startedAt && history.some((r) => r.startedAt === result.startedAt)) return true
+  return writeJson(KEY, [...history, result], storage)
+}
 
 function totals(results) {
   const percents = results.map((r) => r.percent)

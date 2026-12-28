@@ -17,6 +17,13 @@ describe('saved results', () => {
     expect(saveResult(result('x', 8), store)).toBe(true)
     expect(loadHistory(store).map((r) => r.percent)).toEqual([50, 80])
   })
+  it('saves the same exam only once, even when it is open in two tabs', () => {
+    const store = memory()
+    const sameExam = { ...result('x', 5), startedAt: 1 }
+    saveResult(sameExam, store)
+    expect(saveResult(sameExam, store)).toBe(true)
+    expect(loadHistory(store)).toHaveLength(1)
+  })
   it('starts empty when the stored data is broken', () => {
     expect(loadHistory(memory('{oops'))).toEqual([])
     expect(loadHistory(memory('{"a":1}'))).toEqual([])

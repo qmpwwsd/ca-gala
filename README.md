@@ -30,7 +30,7 @@ least come first. Practice takes from the same bank, so it uses questions up too
 Seen questions and results are kept only in this browser. Clearing its site data deletes both. They belong to the address
 `http://localhost:5173`, so the app always uses that port and stops with an error if it is taken.
 
-Do not reload the page during an exam: progress is not saved.
+You can reload or close the page during an exam and continue later. The mock exam clock keeps running meanwhile.
 
 ## Questions
 
