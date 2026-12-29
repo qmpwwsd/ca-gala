@@ -29,6 +29,7 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
 - **Pause** (mock only) stops the timer and hides the questions until **Resume**. A pause survives closing the browser.
 - Statistics for finished mock exams, saved in the browser: in general and for each certification, with previous results
   and sections, weakest first. Passed means 720 or more. Practice and mocks without any answer are not saved.
+  **Finish without statistics** ends a mock without saving it, and **Remove** deletes one saved result after a confirmation.
 
 ## Non-goals
 

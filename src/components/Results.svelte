@@ -35,6 +35,8 @@
 {/if}
 {#if saved !== null}
   <p class="mt-1 text-sm">{saved ? 'Saved to your statistics.' : 'This result could not be saved in the browser.'}</p>
+{:else if session.mode === 'mock'}
+  <p class="mt-1 text-sm">Not saved to your statistics.</p>
 {/if}
 
 <div class="mt-4 flex gap-2">

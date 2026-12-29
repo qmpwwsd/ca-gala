@@ -16,6 +16,11 @@ export function saveResult(result, storage = globalThis.localStorage) {
   return writeJson(KEY, [...history, result], storage)
 }
 
+export function removeResult({ examId, finishedAt }, storage = globalThis.localStorage) {
+  const kept = loadHistory(storage).filter((r) => r.examId !== examId || r.finishedAt !== finishedAt)
+  return writeJson(KEY, kept, storage)
+}
+
 function totals(results) {
   const scores = results.map((r) => r.scaled)
   const count = results.length

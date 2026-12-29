@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadHistory, saveResult, summarize } from '../src/lib/history.js'
+import { loadHistory, removeResult, saveResult, summarize } from '../src/lib/history.js'
 
 const memory = (value = null) => ({ getItem: () => value, setItem: (_, next) => (value = next) })
 const result = (examId, correct, domains = { a: { correct, total: 10 } }, finishedAt = '2026-12-28T10:00:00.000Z') => ({
@@ -23,6 +23,14 @@ describe('saved results', () => {
     saveResult(sameExam, store)
     expect(saveResult(sameExam, store)).toBe(true)
     expect(loadHistory(store)).toHaveLength(1)
+  })
+  it('removes only the chosen result', () => {
+    const store = memory()
+    const [first, second] = ['2026-12-28T10:00:00.000Z', '2026-12-29T10:00:00.000Z']
+    const other = result('y', 7, undefined, first)
+    for (const r of [result('x', 5, undefined, first), result('x', 8, undefined, second), other]) saveResult(r, store)
+    expect(removeResult(result('x', 5, undefined, first), store)).toBe(true)
+    expect(loadHistory(store)).toEqual([result('x', 8, undefined, second), other])
   })
   it('starts empty when the stored data is broken', () => {
     expect(loadHistory(memory('{oops'))).toEqual([])

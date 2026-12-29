@@ -37,9 +37,9 @@
     onseen([question.id])
   }
 
-  function finish() {
+  function finish(save = true) {
     onseen(questions.filter((q) => !submitted[q.id]).map((q) => q.id))
-    onfinish($state.snapshot(answers), deadline)
+    onfinish($state.snapshot(answers), deadline, save)
   }
 
   function togglePause() {
@@ -217,9 +217,12 @@
           : `Not fully answered: ${incomplete} of ${questions.length}. Missing answers earn no points.`}
       </p>
     {/key}
-    <div class="modal-action">
+    <div class="modal-action flex-wrap">
       <form method="dialog"><button class="btn">Keep working</button></form>
-      <button class="btn btn-primary" onclick={finish}>Finish exam</button>
+      {#if session.mode === 'mock'}
+        <button class="btn" onclick={() => finish(false)}>Finish without statistics</button>
+      {/if}
+      <button class="btn btn-primary" onclick={() => finish()}>Finish exam</button>
     </div>
   </div>
 </dialog>

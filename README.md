@@ -31,7 +31,8 @@ The browser opens by itself. You need Node.js 22.12 or newer.
   domain's official weight divided by the number of questions in that domain. Anthropic does not publish how it converts
   answers to a score; here each weighted percent is 10 points, so the real score can differ.
 - **Statistics:** previous mock results, in general and for each certification, with your weakest sections first. Passed
-  means 720 or more. Practice is not counted, and neither is a mock finished without any answer.
+  means 720 or more. Practice is not counted, and neither is a mock finished without any answer or
+  with **Finish without statistics**. **Remove** deletes one previous result.
 
 Each start draws new random questions. Four full mocks of an exam in a row never share a question; after that, the ones
 you saw least come first. Practice takes from the same bank, so it uses questions up too.

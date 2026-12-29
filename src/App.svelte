@@ -1,7 +1,7 @@
 <script>
   import { exams } from './data/index.js'
   import { buildSession, scoreSession } from './lib/exam.js'
-  import { loadHistory, saveResult } from './lib/history.js'
+  import { loadHistory, removeResult, saveResult } from './lib/history.js'
   import { clearProgress, loadProgress, saveProgress } from './lib/progress.js'
   import { loadSeen, markSeen } from './lib/seen.js'
   import Exam from './components/Exam.svelte'
@@ -15,6 +15,7 @@
   let answers = $state.raw(restored?.state.finished ? restored.state.answers : null)
   let saved = $state(restored?.state.saved ?? null) // true or false after a mock exam, null when there was nothing to save
   let showStats = $state(false)
+  let history = $state.raw([])
 
   function start(exam, mode) {
     answers = null
@@ -30,10 +31,10 @@
     window.scrollTo(0, 0)
   }
 
-  function finish(given, deadline) {
+  function finish(given, deadline, save) {
     answers = given
     saved = null
-    if (session.mode === 'mock' && Object.values(given).some((selected) => selected.length > 0)) {
+    if (save && session.mode === 'mock' && Object.values(given).some((selected) => selected.length > 0)) {
       const score = scoreSession(session.questions, given)
       // The time can run out while the page is closed.
       const finishedAt = new Date(Math.min(Date.now(), deadline)).toISOString()
@@ -44,8 +45,14 @@
   }
 
   function openStats() {
+    history = loadHistory()
     showStats = true
     window.scrollTo(0, 0)
+  }
+
+  function remove(result) {
+    removeResult(result)
+    history = loadHistory()
   }
 
   function home() {
@@ -58,7 +65,7 @@
 
 <main class="mx-auto min-h-screen max-w-4xl p-4 sm:p-8">
   {#if showStats}
-    <Stats {exams} history={loadHistory()} onhome={home} />
+    <Stats {exams} {history} onremove={remove} onhome={home} />
   {:else if !session}
     <Start {exams} onstart={start} onstats={openStats} />
   {:else if !answers}
