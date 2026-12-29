@@ -10,11 +10,11 @@ export default {
   mockSize: 60,
   scenariosPerMock: 4,
   domains: {
-    agents: { name: 'Agentic Architecture & Orchestration', weight: 27 },
-    tools: { name: 'Tool Design & MCP Integration', weight: 18 },
-    'claude-code': { name: 'Claude Code Configuration & Workflows', weight: 20 },
-    prompts: { name: 'Prompt Engineering & Structured Output', weight: 20 },
-    context: { name: 'Context Management & Reliability', weight: 15 },
+    agents: { name: 'Agentic Architecture & Orchestration', weight: 27, mock: 16 },
+    tools: { name: 'Tool Design & MCP Integration', weight: 18, mock: 11 },
+    'claude-code': { name: 'Claude Code Configuration & Workflows', weight: 20, mock: 12 },
+    prompts: { name: 'Prompt Engineering & Structured Output', weight: 20, mock: 12 },
+    context: { name: 'Context Management & Reliability', weight: 15, mock: 9 },
   },
   scenarios: {
     support: {

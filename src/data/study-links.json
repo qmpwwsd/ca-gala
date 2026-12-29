@@ -1,0 +1,2967 @@
+{
+ "pages": {
+  "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge": "Claude Academy: Knowledge",
+  "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability": "Claude Academy: Steerability",
+  "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory": "Claude Academy: Working Memory",
+  "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation": "Claude Academy: A closer look at Delegation",
+  "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description": "Claude Academy: A closer look at Description",
+  "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence": "Claude Academy: A closer look at Diligence",
+  "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment": "Claude Academy: A closer look at Discernment",
+  "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework": "Claude Academy: The 4D Framework",
+  "https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist": "Claude Academy: Organizational checklist",
+  "https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started": "Claude Academy: Some practical ways to get started",
+  "https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like": "Claude Academy: What a strong human-agent team looks like",
+  "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk": "Anthropic: Building agents with the Claude Agent SDK",
+  "https://code.claude.com/docs/en/agent-sdk/agent-loop": "Claude Code Docs: How the agent loop works",
+  "https://code.claude.com/docs/en/agent-sdk/cost-tracking": "Claude Code Docs: Track cost and usage",
+  "https://code.claude.com/docs/en/agent-sdk/custom-tools": "Claude Code Docs: Give Claude custom tools",
+  "https://code.claude.com/docs/en/agent-sdk/hooks": "Claude Code Docs: Intercept and control agent behavior with hooks",
+  "https://code.claude.com/docs/en/agent-sdk/hosting": "Claude Code Docs: Hosting the Agent SDK",
+  "https://code.claude.com/docs/en/agent-sdk/mcp": "Claude Code Docs: Connect to external tools with MCP",
+  "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts": "Claude Code Docs: Modifying system prompts",
+  "https://code.claude.com/docs/en/agent-sdk/observability": "Claude Code Docs: Observability with OpenTelemetry",
+  "https://code.claude.com/docs/en/agent-sdk/overview": "Claude Code Docs: Agent SDK overview",
+  "https://code.claude.com/docs/en/agent-sdk/permissions": "Claude Code Docs: Configure permissions",
+  "https://code.claude.com/docs/en/agent-sdk/secure-deployment": "Claude Code Docs: Securely deploying AI agents",
+  "https://code.claude.com/docs/en/agent-sdk/session-storage": "Claude Code Docs: Persist sessions to external storage",
+  "https://code.claude.com/docs/en/agent-sdk/sessions": "Claude Code Docs: Work with sessions",
+  "https://code.claude.com/docs/en/agent-sdk/structured-outputs": "Claude Code Docs: Get structured output from agents",
+  "https://code.claude.com/docs/en/agent-sdk/subagents": "Claude Code Docs: Subagents in the SDK",
+  "https://code.claude.com/docs/en/agent-sdk/tool-search": "Claude Code Docs: Scale to many tools with tool search",
+  "https://code.claude.com/docs/en/agent-sdk/user-input": "Claude Code Docs: Handle approvals and user input",
+  "https://code.claude.com/docs/en/agent-teams": "Claude Code Docs: Orchestrate teams of Claude Code sessions",
+  "https://code.claude.com/docs/en/agents": "Claude Code Docs: Run agents in parallel",
+  "https://code.claude.com/docs/en/approvals": "Claude Code Docs: Claude Approvals",
+  "https://code.claude.com/docs/en/approvals-github-rules": "Claude Code Docs: Claude Approvals and your GitHub rules",
+  "https://code.claude.com/docs/en/approvals-setup": "Claude Code Docs: Set up Claude Approvals",
+  "https://code.claude.com/docs/en/best-practices": "Claude Code Docs: Best practices for Claude Code",
+  "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits": "Claude Code Docs: Claude apps gateway spend limits",
+  "https://code.claude.com/docs/en/claude-code-on-the-web": "Claude Code Docs: Use Claude Code in the cloud",
+  "https://code.claude.com/docs/en/cli-reference": "Claude Code Docs: CLI reference",
+  "https://code.claude.com/docs/en/code-review": "Claude Code Docs: Code Review",
+  "https://code.claude.com/docs/en/code-review-customize": "Claude Code Docs: Customize Code Review",
+  "https://code.claude.com/docs/en/code-review-local": "Claude Code Docs: Review locally with /code-review",
+  "https://code.claude.com/docs/en/code-review-pull-requests": "Claude Code Docs: Read and request reviews on a pull request",
+  "https://code.claude.com/docs/en/common-workflows": "Claude Code Docs: Common workflows",
+  "https://code.claude.com/docs/en/context-window": "Claude Code Docs: Explore the context window",
+  "https://code.claude.com/docs/en/costs": "Claude Code Docs: Manage costs effectively",
+  "https://code.claude.com/docs/en/debug-your-config": "Claude Code Docs: Debug your configuration",
+  "https://code.claude.com/docs/en/features-overview": "Claude Code Docs: Extend Claude Code",
+  "https://code.claude.com/docs/en/github-actions": "Claude Code Docs: Claude Code GitHub Actions",
+  "https://code.claude.com/docs/en/goal": "Claude Code Docs: Keep Claude working toward a goal",
+  "https://code.claude.com/docs/en/headless": "Claude Code Docs: Run Claude Code programmatically",
+  "https://code.claude.com/docs/en/hooks": "Claude Code Docs: Hooks reference",
+  "https://code.claude.com/docs/en/hooks-guide": "Claude Code Docs: Automate actions with hooks",
+  "https://code.claude.com/docs/en/large-codebases": "Claude Code Docs: Set up Claude Code in a monorepo or large codebase",
+  "https://code.claude.com/docs/en/llm-gateway-protocol": "Claude Code Docs: Claude Code gateway compatibility guide",
+  "https://code.claude.com/docs/en/llm-gateway-rollout": "Claude Code Docs: Roll out an LLM gateway for your organization",
+  "https://code.claude.com/docs/en/managed-mcp": "Claude Code Docs: Control MCP server access for your organization",
+  "https://code.claude.com/docs/en/managed-settings": "Claude Code Docs: Deploy managed settings",
+  "https://code.claude.com/docs/en/mcp": "Claude Code Docs: Connect Claude Code to tools via MCP",
+  "https://code.claude.com/docs/en/memory": "Claude Code Docs: How Claude remembers your project",
+  "https://code.claude.com/docs/en/model-config": "Claude Code Docs: Model configuration",
+  "https://code.claude.com/docs/en/monitoring-usage": "Claude Code Docs: Monitoring",
+  "https://code.claude.com/docs/en/permission-modes": "Claude Code Docs: Choose a permission mode",
+  "https://code.claude.com/docs/en/permissions": "Claude Code Docs: Configure permissions",
+  "https://code.claude.com/docs/en/platforms": "Claude Code Docs: Platforms and integrations",
+  "https://code.claude.com/docs/en/plugins/components": "Claude Code Docs: Add components to a plugin",
+  "https://code.claude.com/docs/en/plugins/create-marketplace": "Claude Code Docs: Create a marketplace",
+  "https://code.claude.com/docs/en/plugins/host-marketplace": "Claude Code Docs: Host and maintain a marketplace",
+  "https://code.claude.com/docs/en/plugins/org": "Claude Code Docs: Manage Claude Code plugins for your organization",
+  "https://code.claude.com/docs/en/plugins/overview": "Claude Code Docs: Plugins overview",
+  "https://code.claude.com/docs/en/routines": "Claude Code Docs: Automate work with scheduled tasks",
+  "https://code.claude.com/docs/en/sandbox-environments": "Claude Code Docs: Choose a sandbox environment",
+  "https://code.claude.com/docs/en/sandboxing": "Claude Code Docs: Bash sandboxing overview",
+  "https://code.claude.com/docs/en/sessions": "Claude Code Docs: Manage sessions",
+  "https://code.claude.com/docs/en/settings-reference": "Claude Code Docs: All settings",
+  "https://code.claude.com/docs/en/skills": "Claude Code Docs: Extend Claude with skills",
+  "https://code.claude.com/docs/en/sub-agents": "Claude Code Docs: Create custom subagents",
+  "https://code.claude.com/docs/en/tools-reference": "Claude Code Docs: Tools reference",
+  "https://code.claude.com/docs/en/worktrees": "Claude Code Docs: Run parallel sessions with worktrees",
+  "https://modelcontextprotocol.io/docs/develop/build-server": "MCP Docs: Build an MCP server",
+  "https://modelcontextprotocol.io/docs/getting-started/intro": "MCP Docs: What is the Model Context Protocol (MCP)?",
+  "https://modelcontextprotocol.io/docs/learn/architecture": "MCP Docs: Architecture overview",
+  "https://modelcontextprotocol.io/docs/learn/server-concepts": "MCP Docs: Understanding MCP servers",
+  "https://modelcontextprotocol.io/docs/tutorials/security/authorization": "MCP Docs: Understanding Authorization in MCP",
+  "https://modelcontextprotocol.io/docs/tutorials/security/local-server-security": "MCP Docs: Local Server Security",
+  "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices": "MCP Docs: Security Best Practices",
+  "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations": "MCP Docs: Authorization Security Considerations",
+  "https://modelcontextprotocol.io/specification/2026-07-28/basic/index": "MCP Docs: Overview",
+  "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio": "MCP Docs: stdio",
+  "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http": "MCP Docs: Streamable HTTP",
+  "https://modelcontextprotocol.io/specification/2026-07-28/server/resources": "MCP Docs: Resources",
+  "https://modelcontextprotocol.io/specification/2026-07-28/server/tools": "MCP Docs: Tools",
+  "https://platform.claude.com/docs/en/about-claude/glossary": "Claude Docs: Glossary",
+  "https://platform.claude.com/docs/en/about-claude/model-deprecations": "Claude Docs: Model deprecations",
+  "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model": "Claude Docs: Choosing the right model",
+  "https://platform.claude.com/docs/en/about-claude/models/migration-guide": "Claude Docs: Migration guides",
+  "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions": "Claude Docs: Model IDs and versioning",
+  "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence": "Claude Docs: Optimizing for cost and intelligence",
+  "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation": "Claude Docs: Content moderation",
+  "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat": "Claude Docs: Customer support agent",
+  "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing": "Claude Docs: Ticket routing",
+  "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices": "Claude Docs: Skill authoring best practices",
+  "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise": "Claude Docs: Skills for enterprise",
+  "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview": "Claude Docs: Agent Skills",
+  "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector": "Claude Docs: MCP connector",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool": "Claude Docs: Code execution tool",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools": "Claude Docs: Define tools",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming": "Claude Docs: Fine-grained tool streaming",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely": "Claude Docs: Handle async tool output safely",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls": "Claude Docs: Handle tool calls",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works": "Claude Docs: How tool use works",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context": "Claude Docs: Manage tool context",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool": "Claude Docs: Memory tool",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use": "Claude Docs: Parallel tool use",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling": "Claude Docs: Programmatic tool calling",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools": "Claude Docs: Server tools",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use": "Claude Docs: Strict tool use",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool": "Claude Docs: Tool search tool",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching": "Claude Docs: Tool use with prompt caching",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool": "Claude Docs: Web fetch tool",
+  "https://platform.claude.com/docs/en/api/errors": "Claude Docs: Claude API errors",
+  "https://platform.claude.com/docs/en/api/rate-limits": "Claude Docs: Rate limits",
+  "https://platform.claude.com/docs/en/build-with-claude/batch-processing": "Claude Docs: Batch processing",
+  "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics": "Claude Docs: Cache diagnostics",
+  "https://platform.claude.com/docs/en/build-with-claude/citations": "Claude Docs: Citations",
+  "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock": "Claude Docs: Claude in Amazon Bedrock (bedrock-mantle)",
+  "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns": "Claude Docs: Compaction that keeps recent turns",
+  "https://platform.claude.com/docs/en/build-with-claude/context-editing": "Claude Docs: Context editing",
+  "https://platform.claude.com/docs/en/build-with-claude/context-windows": "Claude Docs: Context windows",
+  "https://platform.claude.com/docs/en/build-with-claude/effort": "Claude Docs: Effort",
+  "https://platform.claude.com/docs/en/build-with-claude/files": "Claude Docs: Files API",
+  "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons": "Claude Docs: Stop reasons and fallback",
+  "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages": "Claude Docs: Mid-conversation system messages and tool changes",
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": "Claude Docs: Prompt caching",
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": "Claude Docs: Prompting best practices",
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5": "Claude Docs: Prompting Claude Sonnet 5",
+  "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback": "Claude Docs: Refusals and fallback",
+  "https://platform.claude.com/docs/en/build-with-claude/search-results": "Claude Docs: Search results",
+  "https://platform.claude.com/docs/en/build-with-claude/streaming": "Claude Docs: Streaming messages",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs": "Claude Docs: Structured outputs",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content": "Claude Docs: Classifying content with structured outputs",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules": "Claude Docs: Structured outputs schema rules",
+  "https://platform.claude.com/docs/en/build-with-claude/task-budgets": "Claude Docs: Task budgets",
+  "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive": "Claude Docs: Adaptive thinking",
+  "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use": "Claude Docs: Thinking with tool use",
+  "https://platform.claude.com/docs/en/build-with-claude/token-counting": "Claude Docs: Token counting",
+  "https://platform.claude.com/docs/en/build-with-claude/vision": "Claude Docs: Vision",
+  "https://platform.claude.com/docs/en/build-with-claude/working-with-messages": "Claude Docs: Using the Messages API",
+  "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention": "Claude Docs: API and data retention",
+  "https://platform.claude.com/docs/en/manage-claude/api-keys": "Claude Docs: Developer API keys",
+  "https://platform.claude.com/docs/en/manage-claude/data-residency": "Claude Docs: Data residency",
+  "https://platform.claude.com/docs/en/manage-claude/wif-reference": "Claude Docs: WIF reference",
+  "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation": "Claude Docs: Workload Identity Federation",
+  "https://platform.claude.com/docs/en/manage-claude/workspaces": "Claude Docs: Workspaces",
+  "https://platform.claude.com/docs/en/managed-agents/agent-setup": "Claude Docs: Define your agent",
+  "https://platform.claude.com/docs/en/managed-agents/budgets": "Claude Docs: Session budgets",
+  "https://platform.claude.com/docs/en/managed-agents/memory": "Claude Docs: Using agent memory",
+  "https://platform.claude.com/docs/en/managed-agents/overview": "Claude Docs: Claude Managed Agents overview",
+  "https://platform.claude.com/docs/en/managed-agents/permission-policies": "Claude Docs: Permission policies",
+  "https://platform.claude.com/docs/en/managed-agents/secure-deployment": "Claude Docs: Secure your Managed Agents deployment",
+  "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity": "Claude Docs: Agent identity and credentials",
+  "https://platform.claude.com/docs/en/managed-agents/webhooks": "Claude Docs: Subscribe to webhooks",
+  "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide": "Claude Docs: Claude Opus 5.6 migration guide",
+  "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests": "Claude Docs: Define success criteria and build evaluations",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals": "Claude Docs: Streaming refusals",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency": "Claude Docs: Increase output consistency",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks": "Claude Docs: Mitigate jailbreaks and prompt injections",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations": "Claude Docs: Reduce hallucinations",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency": "Claude Docs: Reducing latency",
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak": "Claude Docs: Reduce prompt leak",
+  "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors": "Claude Help Center: Use Google Workspace connectors",
+  "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features": "Claude Help Center: Use Claude's personalization features",
+  "https://support.claude.com/en/articles/10684626-enable-and-use-web-search": "Claude Help Center: Enable and use web search",
+  "https://support.claude.com/en/articles/11088861-use-research-on-claude": "Claude Help Center: Use research on Claude",
+  "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research": "Claude Help Center: When should I use web search, extended thinking, and research?",
+  "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp": "Claude Help Center: Get started with custom connectors using remote MCP",
+  "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities": "Claude Help Center: Use connectors to extend Claude's capabilities",
+  "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects": "Claude Help Center: Retrieval augmented generation (RAG) for projects",
+  "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work": "Claude Help Center: How do usage and length limits work?",
+  "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context": "Claude Help Center: Use Claude’s chat search and memory to build on previous context",
+  "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude": "Claude Help Center: Create and edit files with Claude",
+  "https://support.claude.com/en/articles/12260368-use-incognito-chats": "Claude Help Center: Use incognito chats",
+  "https://support.claude.com/en/articles/12512176-what-are-skills": "Claude Help Center: What are skills?",
+  "https://support.claude.com/en/articles/12512180-use-skills-in-claude": "Claude Help Center: Use skills in Claude",
+  "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills": "Claude Help Center: How to create custom skills",
+  "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely": "Claude Help Center: Use Claude Cowork safely",
+  "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people": "Claude Help Center: Share a chat with specific people",
+  "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them": "Claude Help Center: What are artifacts and how do I use them?",
+  "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer": "Claude Help Center: My prompt isn’t giving me a helpful answer.",
+  "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data": "Claude Help Center: How up-to-date is Claude's training data?",
+  "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy": "Claude Help Center: I’m planning to launch a product using the Claude API. What steps should I take to ensure I’m not violating Anthropic’s Usage Policy?",
+  "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on": "Claude Help Center: Claude is providing incorrect or misleading responses. What’s going on?",
+  "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings": "Claude Help Center: Change the model, effort, and thinking settings",
+  "https://support.claude.com/en/articles/9517075-what-are-projects": "Claude Help Center: What are projects?",
+  "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects": "Claude Help Center: How can I create and manage projects?",
+  "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing": "Claude Help Center: Manage project visibility and sharing",
+  "https://www.anthropic.com/legal/aup": "Anthropic: Usage Policy",
+  "https://www.anthropic.com/research/advanced-tool-use": "Anthropic: Introducing advanced tool use for Claude",
+  "https://www.anthropic.com/research/building-effective-agents": "Anthropic: Building effective AI agents",
+  "https://www.anthropic.com/research/claude-code-sandboxing": "Anthropic: Making Claude Code safer with sandboxing",
+  "https://www.anthropic.com/research/code-execution-with-mcp": "Anthropic: Code execution with MCP for efficient agents",
+  "https://www.anthropic.com/research/contextual-retrieval": "Anthropic: Contextual retrieval in AI systems",
+  "https://www.anthropic.com/research/demystifying-evals-for-ai-agents": "Anthropic: Demystifying evals for AI agents",
+  "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents": "Anthropic: Effective context engineering for AI agents",
+  "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents": "Anthropic: Effective harnesses for long-running agents",
+  "https://www.anthropic.com/research/multi-agent-research-system": "Anthropic: How we built our multi-agent research system",
+  "https://www.anthropic.com/research/writing-tools-for-agents": "Anthropic: Writing effective tools for AI agents"
+ },
+ "questions": {
+  "s-cap-01": [
+   "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+   "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+  ],
+  "s-cap-02": [
+   "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+   "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+  ],
+  "s-cap-03": [
+   "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+  ],
+  "s-cap-04": [
+   "https://support.claude.com/en/articles/12512176-what-are-skills",
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-cap-05": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-cap-06": [
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+   "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+  ],
+  "s-cap-07": [
+   "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+   "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+  ],
+  "s-cap-08": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  ],
+  "s-cap-09": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+  ],
+  "s-cap-10": [
+   "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "s-cap-11": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-cap-12": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+  ],
+  "s-cap-13": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  ],
+  "s-cap-14": [
+   "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  ],
+  "s-cap-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "s-cap-16": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-cap-17": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+   "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
+  ],
+  "s-cap-18": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cap-19": [
+   "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cap-20": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-wfl-01": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-wfl-02": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+  ],
+  "s-wfl-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-wfl-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-wfl-05": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ],
+  "s-wfl-06": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-wfl-07": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-wfl-08": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  ],
+  "s-wfl-09": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework"
+  ],
+  "s-wfl-10": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-wfl-11": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-wfl-12": [
+   "https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  ],
+  "s-wfl-13": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  ],
+  "s-wfl-14": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-wfl-15": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects",
+   "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+  ],
+  "s-wfl-16": [
+   "https://support.claude.com/en/articles/12512176-what-are-skills",
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-wfl-17": [
+   "https://support.claude.com/en/articles/12512176-what-are-skills",
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-wfl-18": [
+   "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  ],
+  "s-wfl-19": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-wfl-20": [
+   "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+   "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+  ],
+  "s-wfl-21": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-wfl-22": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+  ],
+  "s-wfl-23": [
+   "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+   "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data"
+  ],
+  "s-wfl-24": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-wfl-25": [
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy",
+   "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+  ],
+  "s-wfl-26": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-01": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-02": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-pro-05": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-pro-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-07": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-pro-09": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-pro-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-11": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-13": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-14": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-pro-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-pro-16": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-17": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+  ],
+  "s-pro-18": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-19": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-pro-20": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "s-pro-21": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge"
+  ],
+  "s-pro-22": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-cfg-01": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects",
+   "https://support.claude.com/en/articles/12512176-what-are-skills"
+  ],
+  "s-cfg-02": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects",
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cfg-03": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cfg-04": [
+   "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-cfg-05": [
+   "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+  ],
+  "s-cfg-06": [
+   "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-cfg-07": [
+   "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+   "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+  ],
+  "s-cfg-08": [
+   "https://support.claude.com/en/articles/9517075-what-are-projects"
+  ],
+  "s-cfg-09": [
+   "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+   "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  ],
+  "s-cfg-10": [
+   "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+  ],
+  "s-cfg-11": [
+   "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-cfg-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-cfg-13": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-cfg-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability"
+  ],
+  "s-cfg-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "s-cfg-16": [
+   "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+   "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
+  ],
+  "s-cfg-17": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cfg-18": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-cfg-19": [
+   "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-cfg-20": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
+  ],
+  "s-gov-01": [
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "s-gov-02": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "s-gov-03": [
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "s-gov-04": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+   "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+  ],
+  "s-gov-05": [
+   "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+   "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  ],
+  "s-gov-06": [
+   "https://www.anthropic.com/legal/aup",
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-gov-07": [
+   "https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started"
+  ],
+  "s-gov-08": [
+   "https://www.anthropic.com/legal/aup",
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-gov-09": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-10": [
+   "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+  ],
+  "s-gov-11": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "s-gov-12": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-13": [
+   "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  ],
+  "s-gov-14": [
+   "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
+  ],
+  "s-gov-15": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "s-gov-16": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "s-gov-17": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-18": [
+   "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-19": [
+   "https://www.anthropic.com/legal/aup",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-gov-20": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-gov-21": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-22": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-23": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-gov-24": [
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "s-eva-01": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+  ],
+  "s-eva-02": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-eva-03": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "s-eva-04": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  ],
+  "s-eva-05": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  ],
+  "s-eva-06": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-eva-07": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  ],
+  "s-eva-08": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+  ],
+  "s-eva-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-eva-10": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-eva-11": [
+   "https://www.anthropic.com/legal/aup",
+   "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge"
+  ],
+  "s-eva-12": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-eva-13": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+  ],
+  "s-eva-14": [
+   "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "s-eva-15": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-eva-16": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+  ],
+  "s-eva-17": [
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-eva-18": [
+   "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "s-eva-19": [
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-eva-20": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+  ],
+  "s-eva-21": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+   "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
+  ],
+  "s-eva-22": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "s-eva-23": [
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ],
+  "s-eva-24": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ],
+  "s-eva-25": [
+   "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+  ],
+  "s-eva-26": [
+   "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+  ],
+  "s-eva-27": [
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+   "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+  ],
+  "s-eva-28": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-mod-01": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "d-mod-02": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+  ],
+  "d-mod-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "d-mod-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/effort",
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "d-mod-05": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  ],
+  "d-mod-06": [
+   "https://platform.claude.com/docs/en/about-claude/models/migration-guide",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-mod-07": [
+   "https://platform.claude.com/docs/en/about-claude/glossary"
+  ],
+  "d-mod-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "d-tl-01": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  ],
+  "d-tl-02": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "d-tl-03": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "d-tl-04": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+   "https://modelcontextprotocol.io/docs/develop/build-server"
+  ],
+  "d-tl-05": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+   "https://modelcontextprotocol.io/docs/tutorials/security/authorization"
+  ],
+  "d-tl-06": [
+   "https://modelcontextprotocol.io/docs/learn/server-concepts",
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/resources"
+  ],
+  "d-tl-07": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "d-evl-08": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-10": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-11": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "d-evl-13": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-evl-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "d-agt-13": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "d-agt-14": [
+   "https://code.claude.com/docs/en/sub-agents",
+   "https://code.claude.com/docs/en/agents"
+  ],
+  "d-agt-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-agt-16": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "d-agt-17": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "d-agt-18": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "d-agt-19": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "d-agt-20": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "d-agt-21": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions"
+  ],
+  "d-agt-22": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-agt-23": [
+   "https://code.claude.com/docs/en/agent-teams"
+  ],
+  "d-agt-24": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://code.claude.com/docs/en/goal"
+  ],
+  "d-sec-01": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "d-sec-02": [
+   "https://platform.claude.com/docs/en/manage-claude/api-keys"
+  ],
+  "d-sec-03": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "d-sec-04": [
+   "https://platform.claude.com/docs/en/manage-claude/workspaces",
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "d-sec-05": [
+   "https://platform.claude.com/docs/en/manage-claude/api-keys"
+  ],
+  "d-sec-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/files"
+  ],
+  "d-cc-07": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "d-cc-08": [
+   "https://code.claude.com/docs/en/claude-code-on-the-web",
+   "https://code.claude.com/docs/en/platforms"
+  ],
+  "d-cc-09": [
+   "https://code.claude.com/docs/en/headless",
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "d-cc-10": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "d-cc-11": [
+   "https://code.claude.com/docs/en/skills",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  ],
+  "d-cc-12": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "d-evl-01": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-02": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-03": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-evl-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/streaming"
+  ],
+  "d-evl-05": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "d-evl-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-evl-07": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-agt-01": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "d-agt-02": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "d-agt-03": [
+   "https://platform.claude.com/docs/en/managed-agents/overview",
+   "https://code.claude.com/docs/en/agent-sdk/overview"
+  ],
+  "d-agt-04": [
+   "https://code.claude.com/docs/en/agent-sdk/overview",
+   "https://platform.claude.com/docs/en/managed-agents/overview"
+  ],
+  "d-agt-05": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "d-agt-06": [
+   "https://code.claude.com/docs/en/agent-sdk/permissions"
+  ],
+  "d-agt-07": [
+   "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+  ],
+  "d-agt-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "d-agt-09": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://code.claude.com/docs/en/context-window"
+  ],
+  "d-agt-10": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "d-agt-11": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "d-agt-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+  ],
+  "d-tl-08": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "https://code.claude.com/docs/en/agent-sdk/user-input"
+  ],
+  "d-tl-09": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
+  ],
+  "d-tl-10": [
+   "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+  ],
+  "d-tl-11": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://modelcontextprotocol.io/docs/tutorials/security/authorization"
+  ],
+  "d-tl-12": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "d-tl-13": [
+   "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "https://modelcontextprotocol.io/docs/learn/architecture"
+  ],
+  "d-tl-14": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context"
+  ],
+  "d-prm-01": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+  ],
+  "d-prm-02": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://code.claude.com/docs/en/sessions"
+  ],
+  "d-prm-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "d-prm-05": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "d-prm-07": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "d-prm-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  ],
+  "d-prm-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "d-prm-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/citations",
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "d-cc-01": [
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "d-cc-02": [
+   "https://code.claude.com/docs/en/headless"
+  ],
+  "d-cc-03": [
+   "https://code.claude.com/docs/en/permission-modes"
+  ],
+  "d-cc-04": [
+   "https://code.claude.com/docs/en/plugins/overview",
+   "https://code.claude.com/docs/en/plugins/create-marketplace"
+  ],
+  "d-cc-05": [
+   "https://code.claude.com/docs/en/hooks-guide",
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "d-cc-06": [
+   "https://code.claude.com/docs/en/sessions"
+  ],
+  "d-app-01": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "d-app-02": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  ],
+  "d-app-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/streaming",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming"
+  ],
+  "d-app-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/streaming",
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "d-app-05": [
+   "https://platform.claude.com/docs/en/api/errors",
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "d-app-06": [
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "d-app-07": [
+   "https://platform.claude.com/docs/en/build-with-claude/files"
+  ],
+  "d-app-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "d-app-09": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "d-app-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-app-11": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak"
+  ],
+  "d-app-12": [
+   "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
+  ],
+  "d-app-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-app-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use"
+  ],
+  "d-sec-07": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+   "https://code.claude.com/docs/en/sandboxing"
+  ],
+  "d-sec-08": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "d-sec-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "d-sec-10": [
+   "https://code.claude.com/docs/en/sandboxing",
+   "https://code.claude.com/docs/en/sandbox-environments"
+  ],
+  "d-sec-11": [
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "d-sec-12": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "d-app-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
+  ],
+  "d-app-16": [
+   "https://platform.claude.com/docs/en/build-with-claude/vision"
+  ],
+  "d-app-17": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "d-app-18": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-app-19": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "d-app-20": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "d-app-21": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "d-app-22": [
+   "https://code.claude.com/docs/en/memory",
+   "https://code.claude.com/docs/en/headless"
+  ],
+  "d-app-23": [
+   "https://code.claude.com/docs/en/plugins/org",
+   "https://code.claude.com/docs/en/settings-reference"
+  ],
+  "d-app-24": [
+   "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+   "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+  ],
+  "d-app-25": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "d-app-26": [
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "d-app-27": [
+   "https://platform.claude.com/docs/en/api/errors",
+   "https://platform.claude.com/docs/en/build-with-claude/streaming"
+  ],
+  "d-app-28": [
+   "https://platform.claude.com/docs/en/build-with-claude/files"
+  ],
+  "d-mod-09": [
+   "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+  ],
+  "d-mod-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive"
+  ],
+  "d-mod-11": [
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "d-mod-12": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "d-mod-13": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "d-mod-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-mod-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "d-mod-16": [
+   "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+   "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+  ],
+  "d-prm-11": [
+   "https://code.claude.com/docs/en/context-window",
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "d-prm-12": [
+   "https://code.claude.com/docs/en/context-window",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-13": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "d-prm-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-16": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-17": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "d-prm-18": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "d-prm-19": [
+   "https://www.anthropic.com/research/contextual-retrieval",
+   "https://platform.claude.com/docs/en/build-with-claude/search-results"
+  ],
+  "d-prm-20": [
+   "https://platform.claude.com/docs/en/build-with-claude/search-results",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "dp-orc-01": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-orc-02": [
+   "https://code.claude.com/docs/en/agent-teams"
+  ],
+  "dp-orc-03": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-orc-04": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely"
+  ],
+  "dp-orc-05": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-orc-06": [
+   "https://www.anthropic.com/research/claude-code-sandboxing",
+   "https://code.claude.com/docs/en/agent-sdk/user-input"
+  ],
+  "dp-orc-07": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "dp-orc-08": [
+   "https://code.claude.com/docs/en/agent-sdk/session-storage"
+  ],
+  "dp-orc-09": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-orc-10": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "dp-orc-11": [
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "dp-orc-12": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+  ],
+  "dp-orc-13": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "dp-orc-14": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "dp-orc-15": [
+   "https://code.claude.com/docs/en/agent-sdk/overview"
+  ],
+  "dp-orc-16": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "dp-orc-17": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-orc-18": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "dp-orc-19": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+  ],
+  "dp-orc-20": [
+   "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+  ],
+  "dp-orc-21": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+  ],
+  "dp-orc-22": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+   "https://www.anthropic.com/research/code-execution-with-mcp"
+  ],
+  "dp-orc-23": [
+   "https://code.claude.com/docs/en/context-window",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "dp-orc-24": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+  ],
+  "dp-cst-01": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "dp-cst-02": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "dp-cst-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "dp-cst-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "dp-cst-05": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "dp-cst-06": [
+   "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits",
+   "https://platform.claude.com/docs/en/managed-agents/budgets"
+  ],
+  "dp-cst-07": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  ],
+  "dp-cst-08": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  ],
+  "dp-cst-09": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  ],
+  "dp-cst-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "dp-cst-11": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "dp-cst-12": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  ],
+  "dp-sec-01": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "dp-sec-02": [
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "dp-sec-03": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "dp-sec-04": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "dp-sec-05": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely"
+  ],
+  "dp-sec-06": [
+   "https://platform.claude.com/docs/en/managed-agents/memory"
+  ],
+  "dp-sec-07": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/local-server-security"
+  ],
+  "dp-sec-08": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
+  ],
+  "dp-sec-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "dp-sec-10": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "dp-sec-11": [
+   "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+   "https://platform.claude.com/docs/en/manage-claude/wif-reference"
+  ],
+  "dp-sec-12": [
+   "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity"
+  ],
+  "dp-sec-13": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "dp-sec-14": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "dp-sec-15": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "dp-sec-16": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "dp-inc-01": [
+   "https://www.anthropic.com/research/writing-tools-for-agents",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "dp-inc-02": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-inc-03": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-inc-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+   "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+  ],
+  "dp-inc-05": [],
+  "dp-inc-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+  ],
+  "dp-inc-07": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-inc-08": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
+  ],
+  "dp-inc-09": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-inc-10": [
+   "https://code.claude.com/docs/en/agent-sdk/permissions"
+  ],
+  "dp-inc-11": [],
+  "dp-inc-12": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-inc-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-inc-14": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-obs-01": [
+   "https://code.claude.com/docs/en/agent-sdk/observability",
+   "https://code.claude.com/docs/en/monitoring-usage"
+  ],
+  "dp-obs-02": [
+   "https://code.claude.com/docs/en/agent-sdk/observability"
+  ],
+  "dp-obs-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "dp-obs-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/citations"
+  ],
+  "dp-obs-05": [
+   "https://code.claude.com/docs/en/monitoring-usage"
+  ],
+  "dp-obs-06": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "dp-obs-07": [],
+  "dp-obs-08": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-obs-09": [
+   "https://code.claude.com/docs/en/agent-sdk/cost-tracking",
+   "https://code.claude.com/docs/en/monitoring-usage"
+  ],
+  "dp-obs-10": [],
+  "dp-obs-11": [],
+  "dp-obs-12": [],
+  "dp-obs-13": [],
+  "dp-obs-14": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-obs-15": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "dp-obs-16": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-int-01": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+   "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  ],
+  "dp-int-02": [
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "dp-int-03": [
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "dp-int-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+  ],
+  "dp-int-05": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+   "https://platform.claude.com/docs/en/build-with-claude/streaming"
+  ],
+  "dp-int-06": [],
+  "dp-int-07": [],
+  "dp-int-08": [
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "dp-int-09": [
+   "https://platform.claude.com/docs/en/api/rate-limits",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "dp-int-10": [
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "dp-int-11": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "dp-int-12": [],
+  "dp-int-13": [
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "dp-int-14": [
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "dp-int-15": [],
+  "dp-int-16": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+  ],
+  "dp-int-17": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/index"
+  ],
+  "dp-int-18": [
+   "https://platform.claude.com/docs/en/managed-agents/agent-setup"
+  ],
+  "dp-int-19": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "dp-int-20": [
+   "https://code.claude.com/docs/en/llm-gateway-protocol"
+  ],
+  "dp-int-21": [
+   "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-int-22": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "dp-int-23": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "dp-int-24": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "dp-int-25": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "dp-int-26": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "dp-int-27": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "dp-int-28": [
+   "https://platform.claude.com/docs/en/build-with-claude/citations",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "dp-eva-01": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "dp-eva-02": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-03": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-05": [
+   "https://www.anthropic.com/research/contextual-retrieval",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-06": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "dp-eva-07": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-08": [
+   "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-09": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "dp-eva-10": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-11": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-12": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-14": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "dp-eva-15": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-eva-16": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "dp-flt-01": [
+   "https://code.claude.com/docs/en/agent-teams",
+   "https://code.claude.com/docs/en/worktrees"
+  ],
+  "dp-flt-02": [],
+  "dp-flt-03": [
+   "https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist"
+  ],
+  "dp-flt-04": [
+   "https://code.claude.com/docs/en/approvals-setup"
+  ],
+  "dp-flt-05": [
+   "https://code.claude.com/docs/en/approvals-setup",
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "dp-flt-06": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "dp-flt-07": [
+   "https://code.claude.com/docs/en/approvals"
+  ],
+  "dp-flt-08": [
+   "https://code.claude.com/docs/en/goal",
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "dp-flt-09": [],
+  "dp-flt-10": [
+   "https://code.claude.com/docs/en/routines",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "dp-flt-11": [
+   "https://code.claude.com/docs/en/managed-mcp"
+  ],
+  "dp-flt-12": [
+   "https://code.claude.com/docs/en/managed-settings",
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "dp-flt-13": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+   "https://code.claude.com/docs/en/plugins/org"
+  ],
+  "dp-flt-14": [
+   "https://code.claude.com/docs/en/llm-gateway-rollout",
+   "https://code.claude.com/docs/en/managed-settings"
+  ],
+  "ap-mod-01": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  ],
+  "ap-mod-02": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
+  ],
+  "ap-mod-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-mod-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-mod-05": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-mod-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "ap-mod-07": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ],
+  "ap-mod-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-mod-09": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "ap-mod-10": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "ap-mod-11": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+  ],
+  "ap-mod-12": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
+  ],
+  "ap-mod-13": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "ap-mod-14": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+  ],
+  "ap-mod-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/effort",
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "ap-mod-16": [
+   "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+  ],
+  "ap-mod-17": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+  ],
+  "ap-mod-18": [
+   "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "ap-stk-01": [],
+  "ap-stk-02": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "ap-stk-03": [],
+  "ap-stk-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "ap-stk-05": [
+   "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+  ],
+  "ap-stk-06": [],
+  "ap-stk-07": [],
+  "ap-stk-08": [
+   "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  ],
+  "ap-stk-09": [
+   "https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist"
+  ],
+  "ap-stk-10": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-gov-01": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+  ],
+  "ap-gov-02": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "ap-gov-03": [],
+  "ap-gov-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "ap-gov-05": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
+  ],
+  "ap-gov-06": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-gov-07": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/local-server-security"
+  ],
+  "ap-gov-08": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-gov-09": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/local-server-security"
+  ],
+  "ap-gov-10": [
+   "https://platform.claude.com/docs/en/manage-claude/workspaces",
+   "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "ap-gov-11": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-gov-12": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-gov-13": [
+   "https://www.anthropic.com/research/claude-code-sandboxing",
+   "https://platform.claude.com/docs/en/managed-agents/permission-policies"
+  ],
+  "ap-gov-14": [
+   "https://code.claude.com/docs/en/agent-sdk/user-input",
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "ap-gov-15": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "ap-gov-16": [
+   "https://code.claude.com/docs/en/agent-sdk/hosting"
+  ],
+  "ap-gov-17": [
+   "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+  ],
+  "ap-gov-18": [
+   "https://platform.claude.com/docs/en/manage-claude/data-residency"
+  ],
+  "ap-gov-19": [
+   "https://www.anthropic.com/research/code-execution-with-mcp",
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "ap-gov-20": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-gov-21": [
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "ap-gov-22": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-int-01": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-int-02": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "ap-int-03": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+   "https://www.anthropic.com/research/code-execution-with-mcp"
+  ],
+  "ap-int-04": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "ap-int-05": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+  ],
+  "ap-int-06": [
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "ap-int-07": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"
+  ],
+  "ap-int-08": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"
+  ],
+  "ap-int-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  ],
+  "ap-int-10": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "ap-int-11": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  ],
+  "ap-int-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "ap-int-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-int-14": [
+   "https://code.claude.com/docs/en/agent-sdk/observability",
+   "https://modelcontextprotocol.io/specification/2026-07-28/basic/index"
+  ],
+  "ap-int-15": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-int-16": [
+   "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+  ],
+  "ap-int-17": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "ap-int-18": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "ap-int-19": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "ap-int-20": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "ap-int-21": [],
+  "ap-int-22": [
+   "https://modelcontextprotocol.io/docs/getting-started/intro"
+  ],
+  "ap-int-23": [],
+  "ap-int-24": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "ap-int-25": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+  ],
+  "ap-int-26": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "ap-int-27": [
+   "https://platform.claude.com/docs/en/api/rate-limits",
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "ap-int-28": [
+   "https://platform.claude.com/docs/en/managed-agents/webhooks"
+  ],
+  "ap-int-29": [
+   "https://code.claude.com/docs/en/model-config",
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "ap-int-30": [
+   "https://platform.claude.com/docs/en/api/errors"
+  ],
+  "ap-ena-01": [
+   "https://code.claude.com/docs/en/plugins/components"
+  ],
+  "ap-ena-02": [
+   "https://code.claude.com/docs/en/plugins/org",
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "ap-ena-03": [
+   "https://code.claude.com/docs/en/plugins/org",
+   "https://code.claude.com/docs/en/managed-settings"
+  ],
+  "ap-ena-04": [
+   "https://code.claude.com/docs/en/plugins/host-marketplace"
+  ],
+  "ap-ena-05": [
+   "https://code.claude.com/docs/en/permission-modes"
+  ],
+  "ap-ena-06": [
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "ap-ena-07": [
+   "https://code.claude.com/docs/en/sandbox-environments"
+  ],
+  "ap-ena-08": [
+   "https://code.claude.com/docs/en/approvals-github-rules",
+   "https://code.claude.com/docs/en/code-review"
+  ],
+  "ap-ena-09": [],
+  "ap-ena-10": [
+   "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  ],
+  "ap-des-01": [
+   "https://www.anthropic.com/legal/aup",
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "ap-des-02": [
+   "https://www.anthropic.com/legal/aup",
+   "https://www.anthropic.com/research/claude-code-sandboxing"
+  ],
+  "ap-des-03": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "ap-des-04": [
+   "https://www.anthropic.com/legal/aup"
+  ],
+  "ap-des-05": [
+   "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+  ],
+  "ap-des-06": [],
+  "ap-des-07": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "ap-des-08": [
+   "https://platform.claude.com/docs/en/managed-agents/memory"
+  ],
+  "ap-des-09": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
+  ],
+  "ap-des-10": [
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+  ],
+  "ap-des-11": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "ap-des-12": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "ap-des-13": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "ap-des-14": [
+   "https://www.anthropic.com/research/multi-agent-research-system",
+   "https://code.claude.com/docs/en/agent-teams"
+  ],
+  "ap-des-15": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "ap-des-16": [
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "ap-des-17": [
+   "https://www.anthropic.com/research/multi-agent-research-system",
+   "https://code.claude.com/docs/en/agent-sdk/observability"
+  ],
+  "ap-des-18": [],
+  "ap-des-19": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "ap-des-20": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+  ],
+  "ap-des-21": [],
+  "ap-des-22": [
+   "https://code.claude.com/docs/en/agent-sdk/overview",
+   "https://platform.claude.com/docs/en/managed-agents/overview"
+  ],
+  "ap-des-23": [
+   "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+  ],
+  "ap-des-24": [
+   "https://platform.claude.com/docs/en/manage-claude/data-residency"
+  ],
+  "ap-des-25": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+  ],
+  "ap-des-26": [
+   "https://code.claude.com/docs/en/agent-sdk/hosting",
+   "https://code.claude.com/docs/en/agent-sdk/session-storage"
+  ],
+  "ap-eva-01": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-02": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-03": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+  ],
+  "ap-eva-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-eva-05": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
+  ],
+  "ap-eva-06": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-eva-07": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-eva-08": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-09": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-eva-10": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "ap-eva-11": [
+   "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-12": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-13": [],
+  "ap-eva-14": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-15": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "ap-eva-16": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "ap-eva-17": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "ap-eva-18": [
+   "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  ],
+  "ap-eva-19": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  ],
+  "ap-eva-20": [
+   "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  ],
+  "ap-eva-21": [
+   "https://platform.claude.com/docs/en/build-with-claude/effort"
+  ],
+  "ap-eva-22": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+   "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  ],
+  "ap-eva-23": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "ap-eva-24": [
+   "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  ],
+  "a-dev-31": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "a-dev-32": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-dev-33": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-dev-34": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-dev-35": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-dev-36": [
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-dev-37": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-dev-38": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-dev-39": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "a-dev-40": [
+   "https://code.claude.com/docs/en/agent-sdk/tool-search",
+   "https://www.anthropic.com/research/advanced-tool-use"
+  ],
+  "a-dev-41": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-dev-42": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-dev-43": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-dev-44": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-ci-01": [
+   "https://code.claude.com/docs/en/headless",
+   "https://code.claude.com/docs/en/agent-sdk/structured-outputs"
+  ],
+  "a-ci-02": [
+   "https://code.claude.com/docs/en/cli-reference"
+  ],
+  "a-ci-03": [
+   "https://code.claude.com/docs/en/github-actions",
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-ci-04": [
+   "https://code.claude.com/docs/en/code-review-pull-requests"
+  ],
+  "a-ci-05": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-ci-06": [
+   "https://code.claude.com/docs/en/cli-reference",
+   "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts"
+  ],
+  "a-ci-07": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-ci-08": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-ci-09": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-ci-10": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-ci-11": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "a-ci-12": [],
+  "a-ci-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "https://code.claude.com/docs/en/code-review"
+  ],
+  "a-ci-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+  ],
+  "a-ci-15": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-dev-01": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions",
+   "https://code.claude.com/docs/en/sessions"
+  ],
+  "a-dev-02": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-dev-03": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-dev-04": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-dev-05": [
+   "https://code.claude.com/docs/en/hooks-guide",
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-dev-06": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+   "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+  ],
+  "a-dev-07": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-08": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-09": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-10": [
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-dev-11": [
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-dev-12": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "https://code.claude.com/docs/en/agent-sdk/custom-tools"
+  ],
+  "a-dev-13": [
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-dev-14": [
+   "https://code.claude.com/docs/en/debug-your-config",
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-dev-15": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-dev-16": [
+   "https://code.claude.com/docs/en/sessions"
+  ],
+  "a-dev-17": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions",
+   "https://code.claude.com/docs/en/worktrees"
+  ],
+  "a-dev-18": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-dev-19": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk"
+  ],
+  "a-dev-20": [
+   "https://code.claude.com/docs/en/features-overview",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "a-dev-21": [
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "a-dev-22": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-23": [
+   "https://code.claude.com/docs/en/common-workflows"
+  ],
+  "a-dev-24": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-25": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-dev-26": [
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-dev-27": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-dev-28": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "a-dev-29": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-dev-30": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-gen-01": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-02": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-03": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-04": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-gen-05": [
+   "https://code.claude.com/docs/en/common-workflows",
+   "https://code.claude.com/docs/en/permission-modes"
+  ],
+  "a-gen-06": [
+   "https://code.claude.com/docs/en/features-overview"
+  ],
+  "a-gen-07": [
+   "https://code.claude.com/docs/en/features-overview",
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "a-gen-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-gen-09": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-gen-10": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-gen-11": [
+   "https://code.claude.com/docs/en/sub-agents",
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-gen-12": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://code.claude.com/docs/en/context-window"
+  ],
+  "a-gen-13": [
+   "https://www.anthropic.com/research/multi-agent-research-system",
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "a-gen-14": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-gen-15": [
+   "https://code.claude.com/docs/en/costs"
+  ],
+  "a-res-01": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-res-02": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-03": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-res-04": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-05": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-06": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-07": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-08": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-res-09": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions"
+  ],
+  "a-res-10": [
+   "https://www.anthropic.com/research/writing-tools-for-agents",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-res-11": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-res-12": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-res-13": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-res-14": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+   "https://modelcontextprotocol.io/docs/learn/server-concepts"
+  ],
+  "a-res-15": [
+   "https://www.anthropic.com/research/multi-agent-research-system",
+   "https://platform.claude.com/docs/en/build-with-claude/citations"
+  ],
+  "a-sup-01": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "a-sup-02": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-sup-03": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "a-sup-04": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-sup-05": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
+  ],
+  "a-sup-06": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-sup-07": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-sup-08": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions"
+  ],
+  "a-sup-09": [
+   "https://code.claude.com/docs/en/features-overview",
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "a-sup-10": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-sup-11": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "a-sup-12": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-sup-13": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-sup-14": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-sup-15": [],
+  "a-sup-16": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-sup-17": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "https://code.claude.com/docs/en/agent-sdk/custom-tools"
+  ],
+  "a-sup-18": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-sup-19": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-sup-20": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-sup-21": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://code.claude.com/docs/en/hooks"
+  ],
+  "a-sup-22": [],
+  "a-sup-23": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-sup-24": [
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "a-sup-25": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-sup-26": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-sup-27": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-sup-28": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-sup-29": [],
+  "a-sup-30": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-01": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+  ],
+  "a-ext-02": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-ext-03": [
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+  ],
+  "a-ext-04": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://code.claude.com/docs/en/agent-sdk/structured-outputs"
+  ],
+  "a-ext-05": [
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+   "https://code.claude.com/docs/en/agent-sdk/structured-outputs"
+  ],
+  "a-ext-06": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content"
+  ],
+  "a-ext-07": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-08": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-ext-09": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-ext-10": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-ext-11": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "a-ext-12": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "a-ext-13": [
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "a-ext-14": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-15": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+  ],
+  "a-res-16": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-17": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-res-18": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-res-19": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  ],
+  "a-res-20": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-21": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-res-22": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "a-res-23": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-24": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-res-25": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-res-26": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-res-27": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-28": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-res-29": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-res-30": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-ci-16": [
+   "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+   "https://code.claude.com/docs/en/headless"
+  ],
+  "a-ci-17": [
+   "https://code.claude.com/docs/en/memory",
+   "https://code.claude.com/docs/en/github-actions"
+  ],
+  "a-ci-18": [
+   "https://code.claude.com/docs/en/headless",
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "a-ci-19": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-ci-20": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-ci-21": [
+   "https://code.claude.com/docs/en/headless",
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-ci-22": [
+   "https://code.claude.com/docs/en/headless",
+   "https://code.claude.com/docs/en/agent-sdk/structured-outputs"
+  ],
+  "a-ci-23": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://code.claude.com/docs/en/code-review"
+  ],
+  "a-ci-24": [
+   "https://code.claude.com/docs/en/code-review-customize",
+   "https://code.claude.com/docs/en/code-review-local"
+  ],
+  "a-ci-25": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ci-26": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "a-ci-27": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-ci-28": [],
+  "a-ci-29": [
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk"
+  ],
+  "a-ci-30": [
+   "https://code.claude.com/docs/en/code-review-customize"
+  ],
+  "a-gen-31": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-gen-32": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-gen-33": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-gen-34": [
+   "https://code.claude.com/docs/en/agent-sdk/mcp",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-gen-35": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-gen-36": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-gen-37": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-gen-38": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+  ],
+  "a-gen-39": [
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-gen-40": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-gen-41": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-31": [
+   "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  ],
+  "a-ext-32": [
+   "https://www.anthropic.com/research/contextual-retrieval",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-ext-33": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "a-ext-34": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  ],
+  "a-ext-35": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ext-36": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-ext-37": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-ext-38": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ext-39": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ext-40": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions"
+  ],
+  "a-ext-41": [
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-ext-42": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-ext-43": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-ext-44": [
+   "https://modelcontextprotocol.io/docs/learn/architecture",
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-ext-45": [
+   "https://modelcontextprotocol.io/docs/learn/server-concepts",
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/resources"
+  ],
+  "a-ext-46": [
+   "https://code.claude.com/docs/en/tools-reference"
+  ],
+  "a-ext-47": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-ext-48": [
+   "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "a-ext-49": [
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "a-ext-50": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-ext-16": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+  ],
+  "a-ext-17": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-ext-18": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "a-ext-19": [
+   "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-ext-20": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-21": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-22": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-ext-23": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ext-24": [
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+  ],
+  "a-ext-25": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-ext-26": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "a-ext-27": [
+   "https://www.anthropic.com/research/multi-agent-research-system",
+   "https://platform.claude.com/docs/en/build-with-claude/citations"
+  ],
+  "a-ext-28": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://www.anthropic.com/research/writing-tools-for-agents"
+  ],
+  "a-ext-29": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-ext-30": [
+   "https://www.anthropic.com/research/contextual-retrieval"
+  ],
+  "a-ci-31": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-ci-32": [
+   "https://www.anthropic.com/research/building-effective-agents",
+   "https://code.claude.com/docs/en/code-review"
+  ],
+  "a-ci-33": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents"
+  ],
+  "a-ci-34": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ci-35": [
+   "https://code.claude.com/docs/en/agent-sdk/hooks"
+  ],
+  "a-ci-36": [
+   "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "a-ci-37": [
+   "https://code.claude.com/docs/en/agent-sdk/sessions",
+   "https://code.claude.com/docs/en/agent-sdk/session-storage"
+  ],
+  "a-ci-38": [
+   "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "a-ci-39": [
+   "https://code.claude.com/docs/en/cli-reference",
+   "https://code.claude.com/docs/en/mcp"
+  ],
+  "a-ci-40": [
+   "https://code.claude.com/docs/en/tools-reference",
+   "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk"
+  ],
+  "a-ci-41": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-ci-42": [
+   "https://code.claude.com/docs/en/permissions",
+   "https://code.claude.com/docs/en/agent-sdk/tool-search"
+  ],
+  "a-ci-43": [
+   "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+  ],
+  "a-ci-44": [
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-ci-45": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  ],
+  "a-ci-46": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-16": [
+   "https://code.claude.com/docs/en/memory",
+   "https://code.claude.com/docs/en/large-codebases"
+  ],
+  "a-gen-17": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-18": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-gen-19": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-gen-20": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-gen-21": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-gen-22": [
+   "https://code.claude.com/docs/en/permission-modes"
+  ],
+  "a-gen-23": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-gen-24": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-gen-25": [
+   "https://code.claude.com/docs/en/memory",
+   "https://code.claude.com/docs/en/context-window"
+  ],
+  "a-gen-26": [
+   "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  ],
+  "a-gen-27": [
+   "https://code.claude.com/docs/en/sub-agents",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-gen-28": [
+   "https://code.claude.com/docs/en/best-practices",
+   "https://code.claude.com/docs/en/sessions"
+  ],
+  "a-gen-29": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "a-gen-30": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "a-res-31": [
+   "https://code.claude.com/docs/en/memory",
+   "https://code.claude.com/docs/en/large-codebases"
+  ],
+  "a-res-32": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-res-33": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-res-34": [
+   "https://code.claude.com/docs/en/features-overview",
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-res-35": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-res-36": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-res-37": [
+   "https://code.claude.com/docs/en/headless"
+  ],
+  "a-res-38": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "a-res-39": [
+   "https://www.anthropic.com/research/multi-agent-research-system"
+  ],
+  "a-res-40": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "a-res-41": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  ],
+  "a-res-42": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-res-43": [
+   "https://code.claude.com/docs/en/code-review"
+  ],
+  "a-res-44": [
+   "https://code.claude.com/docs/en/agent-sdk/user-input"
+  ],
+  "a-sup-31": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-sup-32": [
+   "https://code.claude.com/docs/en/skills"
+  ],
+  "a-sup-33": [
+   "https://code.claude.com/docs/en/memory"
+  ],
+  "a-sup-34": [
+   "https://code.claude.com/docs/en/permission-modes",
+   "https://code.claude.com/docs/en/common-workflows"
+  ],
+  "a-sup-35": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-sup-36": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-sup-37": [
+   "https://code.claude.com/docs/en/cli-reference"
+  ],
+  "a-sup-38": [
+   "https://code.claude.com/docs/en/permissions"
+  ],
+  "a-sup-39": [
+   "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+  ],
+  "a-sup-40": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-sup-41": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  ],
+  "a-sup-42": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "a-sup-43": [
+   "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  ],
+  "a-sup-44": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "a-sup-45": [
+   "https://modelcontextprotocol.io/docs/learn/architecture",
+   "https://modelcontextprotocol.io/docs/learn/server-concepts"
+  ]
+ }
+}

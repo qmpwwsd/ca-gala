@@ -13,6 +13,7 @@ const question = (id, extra = {}) => ({
 const scenarioExam = {
   mockSize: 4,
   scenariosPerMock: 2,
+  domains: { a: { name: 'A', mock: 4 } },
   scenarios: { s1: { title: 'S1' }, s2: { title: 'S2' }, s3: { title: 'S3' } },
   questions: ['s1', 's2', 's3'].flatMap((scenario) =>
     [1, 2, 3, 4].map((n) => question(`${scenario}-${n}`, { scenario })),

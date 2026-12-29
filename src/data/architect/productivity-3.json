@@ -1,0 +1,338 @@
+[
+ {
+  "id": "a-dev-31",
+  "domain": "agents",
+  "text": "Your assistant calls the Messages API with the server-side web search tool to look up library documentation. On long questions, some responses end with stop_reason \"pause_turn\" and no final answer. Your loop treats this as finished. What should it do?",
+  "options": [
+   {
+    "text": "Send the assistant content back in a new request so that Claude continues.",
+    "correct": true,
+    "why": "\"pause_turn\" means that the server tool loop stopped at its limit, and returning the content lets the turn go on."
+   },
+   {
+    "text": "Run the web search in your own code and return a tool_result.",
+    "why": "The server runs this tool itself, so your code has no tool call to execute."
+   },
+   {
+    "text": "Start the question again with a shorter prompt and no history.",
+    "why": "This throws away the searches already done and can stop at the same point."
+   },
+   {
+    "text": "Show the text received so far as the final answer.",
+    "why": "The turn is not complete, so the engineer would get a partial result."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-32",
+  "domain": "claude-code",
+  "text": "Your assistant's repository has a CLAUDE.md file in the folder mcp-servers/. A developer starts Claude Code at the repository root, runs /memory and does not see that file. He wants to report it as broken. What should you tell him?",
+  "options": [
+   {
+    "text": "It loads once Claude works with files in that folder, so this is expected.",
+    "correct": true,
+    "why": "A CLAUDE.md in a subdirectory below the starting folder is loaded on demand, when Claude reads files there."
+   },
+   {
+    "text": "The file must be moved into ~/.claude/ so that Claude Code can find it.",
+    "why": "User memory applies to all projects of one person and would not be shared with the team."
+   },
+   {
+    "text": "Only the CLAUDE.md at the root is ever read, so the content must be moved there.",
+    "why": "Subdirectory files are supported; they are just not loaded at launch."
+   },
+   {
+    "text": "He must list the file in .claude/settings.json before it is used.",
+    "why": "Memory files are discovered by their location and need no registration."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-33",
+  "domain": "prompts",
+  "text": "The assistant adds comments to legacy code. The prompt says \"Add helpful comments where needed\". Engineers complain that most comments repeat what the line does, while odd workarounds stay unexplained. What should you change?",
+  "options": [
+   {
+    "text": "State what to comment, such as workarounds and business rules, and what to skip.",
+    "correct": true,
+    "why": "Explicit categories tell the model what counts as helpful, which the vague phrase does not."
+   },
+   {
+    "text": "Tell the assistant to be selective and to add a comment only when it is very sure that the comment helps.",
+    "why": "A call for confidence gives no criterion, so the model still has to guess what helps."
+   },
+   {
+    "text": "Limit the assistant to a fixed number of comments in each file.",
+    "why": "A quota reduces volume but does not move the comments to the places that need them."
+   },
+   {
+    "text": "Ask the assistant to read each file twice before it writes its first comment.",
+    "why": "More reading does not tell the model which kinds of comment the team wants."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-34",
+  "domain": "prompts",
+  "text": "The assistant has Grep, a documentation search tool and a git history tool. All are well described. For questions such as \"Why do we retry here?\", it picks a different source each time and often stops too early. Which addition to the prompt helps most?",
+  "options": [
+   {
+    "text": "A few ambiguous questions, each with the chosen tool order and the reason for it.",
+    "correct": true,
+    "why": "Examples with reasons show how to judge unclear requests, and the model can apply that judgment to new ones."
+   },
+   {
+    "text": "A rule that every question starting with \"why\" must use only the git history tool.",
+    "why": "The reason may be in documentation or a code comment, so a keyword rule misses it."
+   },
+   {
+    "text": "An instruction to choose the most appropriate tool carefully and to keep looking when unsure.",
+    "why": "The assistant already tries to choose well; this adds no information about how to decide."
+   },
+   {
+    "text": "A long list of past engineer questions, each followed only by the name of one tool.",
+    "why": "Without reasons the model tends to match surface wording and does not learn when to try a second source."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-35",
+  "domain": "prompts",
+  "text": "In your own application, every task must begin with the tool classify_task, which records the task type before any exploration. Claude sometimes starts with a file search instead. Your model supports forced tool use. What should you do?",
+  "options": [
+   {
+    "text": "Force classify_task with tool_choice in the first request, then return to \"auto\".",
+    "correct": true,
+    "why": "Naming the tool in tool_choice guarantees that it is called first, and \"auto\" lets the model choose freely afterwards."
+   },
+   {
+    "text": "Set tool_choice to \"any\" in the first request so that a tool call is certain.",
+    "why": "\"any\" guarantees some tool call, but the model may still choose the file search."
+   },
+   {
+    "text": "Force classify_task with tool_choice in every request of the loop.",
+    "why": "The model would then be made to classify again and again and could never explore."
+   },
+   {
+    "text": "Put classify_task first in the tools list and keep tool_choice at \"auto\".",
+    "why": "The order of the list does not guarantee which tool is called, or that any tool is called."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-36",
+  "domain": "prompts",
+  "text": "The assistant generates a function that copies records from an old format to a new one. The code compiles and matches the requested signature, but in some runs two fields of the same type are swapped. Your loop retries only on compile errors. What should you add?",
+  "options": [
+   {
+    "text": "Run a test with sample records and return the differences to Claude for a fix.",
+    "correct": true,
+    "why": "Swapped fields are a semantic error that a compiler cannot see; a data test finds it and gives specific feedback."
+   },
+   {
+    "text": "Turn on the strictest compiler settings and treat every warning as an error.",
+    "why": "Both fields have the same type, so no compiler setting can tell that they are swapped."
+   },
+   {
+    "text": "Require the output as a tool call with a strict schema that has one field for the code.",
+    "why": "A schema guarantees the shape of the response, not that the code inside it is correct."
+   },
+   {
+    "text": "Generate the function again from the start whenever an engineer doubts the result.",
+    "why": "A blind new run depends on someone noticing and may swap the fields again."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-37",
+  "domain": "prompts",
+  "text": "A nightly Message Batches job summarises 4,000 modules. Good summaries need the list of callers of each module. Your code can find the callers with a script. How should you design the job?",
+  "options": [
+   {
+    "text": "Collect the callers with the script first and put them into each request.",
+    "correct": true,
+    "why": "A batch request cannot run your tools in the middle, so the needed context must be part of the request."
+   },
+   {
+    "text": "Define a find_callers tool in each request and let Claude call it during the batch.",
+    "why": "Your code cannot answer a tool call while the batch is processing the request."
+   },
+   {
+    "text": "Send the summaries first and the callers as a second request with the same custom_id.",
+    "why": "Requests are independent, and a shared identifier does not join them."
+   },
+   {
+    "text": "Ask Claude in each request to infer the callers from the module name and its code.",
+    "why": "The callers are facts from other files, so the model would have to guess them."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-38",
+  "domain": "prompts",
+  "text": "A second Claude instance reviews code that the assistant generated. To give it context, you pass it the complete generation conversation, including all reasoning. It approves almost everything, yet engineers find design mistakes. What should you change?",
+  "options": [
+   {
+    "text": "Give the reviewer only the requirements and the code, without the generation history.",
+    "correct": true,
+    "why": "Without the generator's reasoning, the reviewer judges the code on its own and is more likely to question the decisions."
+   },
+   {
+    "text": "Keep the full history and tell the reviewer to be highly critical of every decision it reads there.",
+    "why": "The reviewer still follows the same chain of reasoning that led to the mistakes."
+   },
+   {
+    "text": "Let the generating session review its own code with extended thinking instead.",
+    "why": "A session that made the decisions is even less likely to question them."
+   },
+   {
+    "text": "Ask the reviewer to report its confidence together with its overall approval.",
+    "why": "A confidence value does not remove the bias that the shared history creates."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-39",
+  "domain": "context",
+  "text": "You call the Messages API from your own chat interface. An engineer asks how the order module works and then writes \"And who calls it?\". The assistant replies that it does not know what \"it\" refers to. Each request contains the system prompt and the latest message. What is wrong?",
+  "options": [
+   {
+    "text": "The requests must include the earlier messages and responses of the conversation.",
+    "correct": true,
+    "why": "The API keeps no conversation state, so the model only knows what each request contains."
+   },
+   {
+    "text": "The system prompt must tell the assistant to remember the previous question.",
+    "why": "An instruction cannot bring back content that was never sent."
+   },
+   {
+    "text": "The assistant needs a larger output limit so that it can keep the topic in mind.",
+    "why": "The output limit controls the length of one reply, not what is remembered between requests."
+   },
+   {
+    "text": "Each request should set the same session identifier so that the API can join them.",
+    "why": "The Messages API does not join requests by an identifier; your application must send the history."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-40",
+  "domain": "context",
+  "text": "You connected eleven MCP servers so that the assistant can handle any request. All tool definitions are loaded up front, and a typical task uses two of the servers. Long tasks now run out of context early, and much of it is filled by tool definitions before the first step. What is the best change?",
+  "options": [
+   {
+    "text": "Load only the tools that each task needs, for example by searching them on demand.",
+    "correct": true,
+    "why": "Tool definitions occupy context whether they are used or not, so loading fewer of them leaves room for the work."
+   },
+   {
+    "text": "Compact the conversation at the start of every task to remove the unused definitions.",
+    "why": "Compaction summarises the conversation history; the tool definitions are sent again with each request."
+   },
+   {
+    "text": "Shorten every tool description to a few words and keep all servers connected.",
+    "why": "Short descriptions make tool selection unreliable, and all the schemas are still loaded."
+   },
+   {
+    "text": "Tell the assistant in the system prompt to ignore servers that are not relevant.",
+    "why": "Ignored definitions still take up the same space in the context."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-41",
+  "domain": "context",
+  "text": "An engineer asks the assistant to fix a test that fails now and then. After five different changes the test still fails at the same rate, and the assistant has no new idea about the cause. What should it do?",
+  "options": [
+   {
+    "text": "Stop and report what it tried, what it observed and what it still needs to know.",
+    "correct": true,
+    "why": "Lack of meaningful progress is a reason to hand back to a human, with a summary that saves them from repeating the work."
+   },
+   {
+    "text": "Add a retry around the test so that it passes, and report the task as done.",
+    "why": "This hides the fault and tells the engineer something that is not true."
+   },
+   {
+    "text": "Continue with further variations of the five changes until the test passes several times in a row.",
+    "why": "Without a new idea about the cause, more variations only use time and context."
+   },
+   {
+    "text": "Reply that the test cannot be fixed, without the details of the failed attempts.",
+    "why": "The engineer loses everything that was learned and cannot judge whether it is really unfixable."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-42",
+  "domain": "context",
+  "text": "Your prompt says: \"Ask the engineer if your confidence is below 7 out of 10.\" The assistant asks about trivial naming choices, but deletes a folder that it wrongly believed to be unused. What should replace the rule?",
+  "options": [
+   {
+    "text": "Concrete criteria for when to ask and when to proceed, with examples of both.",
+    "correct": true,
+    "why": "Criteria tied to the situation, such as irreversible actions or unclear requirements, do not depend on how sure the model feels."
+   },
+   {
+    "text": "A higher threshold, so that the assistant asks whenever its confidence is below 9.",
+    "why": "The model was confident about the wrong deletion, and a higher number mainly adds trivial questions."
+   },
+   {
+    "text": "A second score for risk, with a question when the sum of both scores is low.",
+    "why": "Another self-rated number is just as poorly tied to the real situation."
+   },
+   {
+    "text": "An instruction to be careful and to ask whenever something seems important.",
+    "why": "\"Careful\" and \"important\" are vague, so behaviour stays unpredictable."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-43",
+  "domain": "context",
+  "text": "Your team's policy lets the assistant apply patch-level dependency updates on its own. A security fix is only available in a new major version with breaking changes. The policy says nothing about major updates. What should the assistant do?",
+  "options": [
+   {
+    "text": "Present the case to an engineer and wait for a decision.",
+    "correct": true,
+    "why": "The policy is silent on this case, and a breaking change is not a decision the assistant may take for the team."
+   },
+   {
+    "text": "Apply the major update at once, because security fixes are always urgent.",
+    "why": "Urgency does not grant permission, and breaking changes can stop the product from working."
+   },
+   {
+    "text": "Skip the update without a note, because only patch updates are allowed.",
+    "why": "The team would not learn that a security fix is waiting."
+   },
+   {
+    "text": "Apply it if the assistant rates its own confidence in the update as high.",
+    "why": "Self-rated confidence does not fill a gap in the policy."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-44",
+  "domain": "context",
+  "text": "You keep the assistant's history short by sending only the last 20 messages. In long tasks some requests are now rejected, because the history starts with a tool result whose tool call was cut off. What should you change?",
+  "options": [
+   {
+    "text": "Trim at boundaries that keep each tool call together with its result.",
+    "correct": true,
+    "why": "A tool result must follow the call that it answers, so the pair has to be kept or removed together."
+   },
+   {
+    "text": "Remove all tool results from the history and keep only the text messages.",
+    "why": "Tool calls would then have no results, and the model would lose what it found."
+   },
+   {
+    "text": "Send the rejected request again until the API accepts it.",
+    "why": "The same invalid history is rejected every time."
+   },
+   {
+    "text": "Lower the window to 10 messages so that fewer pairs are affected.",
+    "why": "A smaller window still cuts between a call and its result."
+   }
+  ]
+ }
+]

@@ -1,5 +1,7 @@
 <script>
-  let { question, selected } = $props()
+  import StudyLinks from './StudyLinks.svelte'
+
+  let { exam, question, selected } = $props()
 </script>
 
 <ul class="mt-2 grid gap-2">
@@ -19,3 +21,4 @@
     </li>
   {/each}
 </ul>
+<StudyLinks {exam} {question} />

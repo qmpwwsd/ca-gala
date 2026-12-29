@@ -1,0 +1,482 @@
+[
+ {
+  "id": "a-ext-31",
+  "domain": "agents",
+  "text": "Your extraction agent runs a loop and must end each document by calling save_record. The loop stops correctly when stop_reason is \"end_turn\". For some damaged scans, Claude ends its turn with a remark and no record, and the pipeline counts the document as done. What should you change?",
+  "options": [
+   {
+    "text": "After the loop, check in code that a record was saved.",
+    "correct": true,
+    "why": "\"end_turn\" says only that the model finished its turn. The code has to verify that the required result exists."
+   },
+   {
+    "text": "Keep the loop running after \"end_turn\" until save_record is called.",
+    "why": "The model has finished, and pushing on without new information can produce an invented record for an unreadable scan."
+   },
+   {
+    "text": "Search the closing remark for words such as \"cannot\" to detect failures.",
+    "why": "Free text varies too much to steer a pipeline. The presence of a saved record is an exact signal."
+   },
+   {
+    "text": "End the loop as soon as a response contains text.",
+    "why": "That would stop earlier, often before the record is saved, and would still count the document as done."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-32",
+  "domain": "agents",
+  "text": "A coordinator splits long contracts into blocks of 20 pages, one for each extraction subagent. Clauses that cross a block boundary are often extracted twice or only in part. What should the coordinator change?",
+  "options": [
+   {
+    "text": "Divide the contract along its section boundaries, not by page count.",
+    "correct": true,
+    "why": "Each subagent then receives whole clauses, so none is cut in two or claimed by two agents."
+   },
+   {
+    "text": "Ask each subagent to guess the missing part of a clause that is cut off.",
+    "why": "Guessing invents contract text, which is worse than a visible gap."
+   },
+   {
+    "text": "Give every subagent the whole contract and ask it to extract everything.",
+    "why": "This repeats the same work in every agent and produces many duplicates."
+   },
+   {
+    "text": "Remove duplicate results afterwards by comparing their exact wording.",
+    "why": "Partial clauses differ in wording from complete ones, and missing parts are not restored."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-33",
+  "domain": "agents",
+  "text": "A coordinator has a verification subagent check extracted contract data. It passes the record and the extracting agent's explanation of each value. The verifier approves almost everything, including values that do not occur in the contract. What should the coordinator pass instead?",
+  "options": [
+   {
+    "text": "The record and the contract text, without the extractor's explanation.",
+    "correct": true,
+    "why": "The verifier needs the source to check against, and without the explanation it judges the values on its own."
+   },
+   {
+    "text": "The record, the explanation and the extractor's confidence for each value.",
+    "why": "More material from the extractor adds more persuasion, and there is still no source to compare with."
+   },
+   {
+    "text": "The whole conversation history of the coordinator and the extractor.",
+    "why": "This carries the extractor's reasoning along and adds much unrelated text."
+   },
+   {
+    "text": "The record alone, with an instruction to reject doubtful values.",
+    "why": "Without the source, the verifier can only judge whether a value looks plausible."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-34",
+  "domain": "agents",
+  "text": "Your subagents read documents sent by unknown outside parties. One document contained text telling the reader to change the supplier's bank account, and the subagent called the update tool. How should you define the reading subagent?",
+  "options": [
+   {
+    "text": "Give it read-only tools and let other code make changes.",
+    "correct": true,
+    "why": "An agent that cannot write is unable to act on instructions hidden in a document. Changes are made later by controlled code."
+   },
+   {
+    "text": "Add to its system prompt that text in documents must never be treated as an instruction.",
+    "why": "This helps but can be bypassed. A write tool stays within reach of a manipulated model."
+   },
+   {
+    "text": "Scan each document for suspicious phrases before the subagent reads it.",
+    "why": "Attackers can phrase a request in countless ways, so a filter will miss some of them."
+   },
+   {
+    "text": "Ask the subagent to confirm each update in a second turn.",
+    "why": "The same manipulated context answers the confirmation, so it is not an independent control."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-35",
+  "domain": "agents",
+  "text": "Suppliers often send one PDF that holds several invoices and a credit note. Your agent treats each file as one document, so usually only the first invoice is extracted. What should the workflow do?",
+  "options": [
+   {
+    "text": "Split the file into its separate documents and extract each one.",
+    "correct": true,
+    "why": "Each item gets its own result while shared facts such as the supplier stay available. No document is silently lost."
+   },
+   {
+    "text": "Change the schema so that every field takes a list of values.",
+    "why": "Separate lists lose which number, date and total belong to the same invoice."
+   },
+   {
+    "text": "Tell the agent to choose the most important invoice in each file.",
+    "why": "All invoices must be processed. Choosing one keeps the current loss."
+   },
+   {
+    "text": "Ask suppliers to send one document per file and reject all other files.",
+    "why": "This pushes the problem to outside parties and blocks valid documents that the workflow could handle."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-36",
+  "domain": "agents",
+  "text": "One agent serves many client companies and saves results with save_record(client_id, data). The client of each job is known to your code. Twice, a company name inside a document led the agent to save under the wrong client. It must never happen again. What should you do?",
+  "options": [
+   {
+    "text": "Use a hook to block any client_id that differs from the job.",
+    "correct": true,
+    "why": "The rule is checked in code on every call, so nothing written in a document can change its outcome."
+   },
+   {
+    "text": "State the client of the job at the top of the system prompt.",
+    "why": "This lowers the risk, but the model can still pass another identifier."
+   },
+   {
+    "text": "Give examples of documents that mention other companies.",
+    "why": "Examples improve behaviour in likely cases and give no guarantee for the next unusual document."
+   },
+   {
+    "text": "Review the saved records each night and move the wrong ones.",
+    "why": "By then one client's data has already been stored under another. The rule requires prevention."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-37",
+  "domain": "agents",
+  "text": "An agent may post a record to the ERP system only after validate_record has passed for it. A gate in code checks that validate_record was called. Records that failed validation still reach the ERP system. How should you change the gate?",
+  "options": [
+   {
+    "text": "Allow the post only if the latest validation of that record passed.",
+    "correct": true,
+    "why": "The prerequisite is a successful check, not the mere fact that a check ran."
+   },
+   {
+    "text": "Tell the agent in the system prompt never to post a record that failed.",
+    "why": "A prompt rule can be broken, and the gate exists to enforce this in code."
+   },
+   {
+    "text": "Require two calls of validate_record before a record may be posted.",
+    "why": "Calling a failing check twice still says nothing about whether it passed."
+   },
+   {
+    "text": "Allow the post if any validation in the session has passed.",
+    "why": "A success for another record says nothing about this one."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-38",
+  "domain": "agents",
+  "text": "For each payment you have a purchase order, a delivery note and an invoice. You must report every difference in items and quantities. A single prompt with all three often mixes up which document a value came from. Which workflow fits best?",
+  "options": [
+   {
+    "text": "Extract each document on its own, then compare the three results.",
+    "correct": true,
+    "why": "The steps are known in advance. Focused extraction keeps values attached to their source, and the comparison works on clean data."
+   },
+   {
+    "text": "Let a coordinator decide for each payment which of the three documents to read.",
+    "why": "All three are always needed, so a dynamic choice adds risk without benefit."
+   },
+   {
+    "text": "Keep the single prompt and ask Claude to check its answer twice.",
+    "why": "The second check happens in the same crowded context where the values were mixed up."
+   },
+   {
+    "text": "Extract from the invoice only, and ask whether the other two documents agree with it.",
+    "why": "A yes-or-no check against the invoice easily overlooks items that appear only on the order or the delivery note."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-39",
+  "domain": "agents",
+  "text": "One prompt handles eight kinds of document and contains all the rules for each. Every time you improve the rules for one kind, results for another get worse. The kind is easy to recognise from the first page. How should you restructure the system?",
+  "options": [
+   {
+    "text": "Classify the document first, then use a prompt for that kind.",
+    "correct": true,
+    "why": "A short chain lets each step focus on one job, and a change to one prompt cannot disturb the others."
+   },
+   {
+    "text": "Move the rules that matter most to the top of the single prompt.",
+    "why": "All rules still share one prompt, so changes keep affecting each other."
+   },
+   {
+    "text": "Start eight subagents on every document and keep the result with the most filled fields.",
+    "why": "This does the work eight times, and a wrong prompt may fill fields with invented values."
+   },
+   {
+    "text": "Add a sentence that tells Claude to apply only the rules for the current kind.",
+    "why": "The other rules remain in the context, so the interference is reduced at best."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-40",
+  "domain": "agents",
+  "text": "You use saved agent sessions while you build the extractor. In which case is resuming a session better than starting a new one with a short summary?",
+  "options": [
+   {
+    "text": "Yesterday you analysed 40 sample layouts, and the samples and the schema are unchanged.",
+    "correct": true,
+    "why": "The earlier findings and tool results are still valid, so resuming keeps them without repeating the work."
+   },
+   {
+    "text": "Last month's session read sample files that have since been replaced by new ones.",
+    "why": "Its stored results describe files that no longer exist, so it may reason from wrong facts."
+   },
+   {
+    "text": "A session holds many outputs of a parser that you rewrote this morning.",
+    "why": "Those outputs are outdated and would mislead the agent. A summary of what still holds is safer."
+   },
+   {
+    "text": "A long session was about another client's documents, and you now start on a new one.",
+    "why": "That history is irrelevant to the new work and only takes space."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-41",
+  "domain": "tools",
+  "text": "Your MCP tool process_document can extract values, write a summary or check a claim against the text, depending on how Claude words its request. Callers that want a check often get a summary. What is the best redesign?",
+  "options": [
+   {
+    "text": "Split it into three tools, each with its own input and output.",
+    "correct": true,
+    "why": "Each purpose gets a clear contract, so Claude chooses by name and description and knows what will come back."
+   },
+   {
+    "text": "Keep the tool and list the three uses in one longer description.",
+    "why": "One tool would still guess the intent from free wording, and the output would still vary."
+   },
+   {
+    "text": "Have the tool return a summary, extracted values and a check on every call.",
+    "why": "This floods the context with results that nobody asked for, and a check needs a claim as input."
+   },
+   {
+    "text": "Instruct Claude in the system prompt to word its requests carefully.",
+    "why": "The behaviour would still depend on phrasing, which is the fragile part."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-42",
+  "domain": "tools",
+  "text": "The MCP tool save_record rejects a document whose invoice number is already in the database and returns \"Save failed\". The agent then adds a suffix to the number and saves again, creating false records. What should the tool return?",
+  "options": [
+   {
+    "text": "An error saying this invoice already exists, marked as not retryable.",
+    "correct": true,
+    "why": "The agent learns that this is a business rule and not a fault to work around, so it can report a duplicate."
+   },
+   {
+    "text": "A success result, without saving anything.",
+    "why": "The agent and downstream systems would believe that the record was stored, and the duplicate would go unnoticed."
+   },
+   {
+    "text": "An error saying the service is busy, marked as retryable.",
+    "why": "This invites more attempts that can never succeed and describes the cause falsely."
+   },
+   {
+    "text": "The same message, plus the internal database error code.",
+    "why": "A code without an explanation does not tell the agent that changing the number is wrong."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-43",
+  "domain": "tools",
+  "text": "A coordinator has a mapping subagent that turns extracted data into your format. It often needs to check whether a supplier number exists, and each time it returns to the coordinator, which asks a database subagent. This adds several seconds per document. Writing to the database must stay with the database subagent. What should you do?",
+  "options": [
+   {
+    "text": "Give it one read-only lookup for supplier numbers.",
+    "correct": true,
+    "why": "A narrow tool covers the frequent simple need without the round trip, and other database work stays where it belongs."
+   },
+   {
+    "text": "Give the mapping subagent all the database tools.",
+    "why": "This removes the round trip but lets it write, and extra tools make wrong choices more likely."
+   },
+   {
+    "text": "Let the mapping subagent skip the check and have the database subagent correct errors later.",
+    "why": "Wrong supplier numbers would flow through the mapping and need rework."
+   },
+   {
+    "text": "Put the complete supplier table into each prompt of the mapping subagent.",
+    "why": "A large table costs context on every document and can be out of date."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-44",
+  "domain": "tools",
+  "text": "On your machine, the extraction agent sometimes saves results into a scratch database. You added an experimental MCP server to your user configuration that has its own save_record tool. The project server in .mcp.json has a tool with the same purpose. Why does this happen?",
+  "options": [
+   {
+    "text": "Tools from all configured servers are offered together.",
+    "correct": true,
+    "why": "Your personal server joins the project server in every session. Remove it from this project's use or make the tools clearly different."
+   },
+   {
+    "text": "A server in the user configuration replaces every server in the project file.",
+    "why": "The project server is still in use, since only some results go to the scratch database."
+   },
+   {
+    "text": "Project servers load only after the first failed call to a user server.",
+    "why": "Servers are connected and their tools discovered at the start, not as a fallback after errors."
+   },
+   {
+    "text": "The committed .mcp.json file also applies your user settings to your colleagues.",
+    "why": "Your user configuration stays on your machine. The problem appears there, where both servers are present."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-45",
+  "domain": "tools",
+  "text": "Your agent must map values to the codes of a downstream system. It does not know which code lists exist, so it calls a search tool again and again with guessed names. The lists change a few times a year. How can the MCP server help?",
+  "options": [
+   {
+    "text": "Expose a catalogue of the code lists as an MCP resource.",
+    "correct": true,
+    "why": "A resource shows the agent what is available before it searches, which removes the exploratory calls."
+   },
+   {
+    "text": "Allow the search tool to accept several guessed names in one call.",
+    "why": "There are fewer calls, but the agent still does not know what exists."
+   },
+   {
+    "text": "Copy every code of every list into the system prompt.",
+    "why": "This fills the context with entries that are mostly unused and must be updated by hand."
+   },
+   {
+    "text": "Return a longer error message when a guessed name is not found.",
+    "why": "The agent still learns only by guessing wrongly, one call at a time."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-46",
+  "domain": "tools",
+  "text": "Your repository has 200 files named *.schema.json in many folders. You must find those that define a property called \"vat_id\". What should Claude Code use?",
+  "options": [
+   {
+    "text": "Grep for \"vat_id\", limited to files that match *.schema.json.",
+    "correct": true,
+    "why": "The question is about file content, and the file filter keeps other matches out."
+   },
+   {
+    "text": "Glob for **/*vat_id*.schema.json.",
+    "why": "Glob matches file paths only. A property name inside a schema does not appear in the file name."
+   },
+   {
+    "text": "Read all 200 files and note which ones contain the property.",
+    "why": "This loads far more content than needed, when a content search returns the matches directly."
+   },
+   {
+    "text": "Glob for **/*.schema.json and then Read the newest files.",
+    "why": "The age of a file says nothing about whether it defines the property."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-47",
+  "domain": "claude-code",
+  "text": "You are about to add support for scanned medical claim forms, a kind of document you have never handled. You do not know which failure cases matter, such as partial pages or repeated submissions. How should you start with Claude Code?",
+  "options": [
+   {
+    "text": "Ask Claude to interview you about requirements and failure cases first.",
+    "correct": true,
+    "why": "Questions from Claude bring up considerations that you may not have thought of, before they are built into code."
+   },
+   {
+    "text": "Ask Claude to implement the parser now and list the failure cases afterwards.",
+    "why": "Design choices would already be fixed in code when the important cases appear."
+   },
+   {
+    "text": "Give Claude examples from your invoice parser and ask it to reuse the design.",
+    "why": "Invoices do not show what is special about claim forms, so the same gaps remain."
+   },
+   {
+    "text": "Write a detailed specification yourself and tell Claude not to ask questions.",
+    "why": "You cannot specify cases that you do not know about, and this blocks the chance to find them."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-48",
+  "domain": "claude-code",
+  "text": "Your project's CLAUDE.md asks Claude to run the schema validator after every change to a schema file. Claude usually does, but sometimes skips it, and broken schemas get committed. The validator must run every time. What should you use?",
+  "options": [
+   {
+    "text": "A hook that runs the validator after each edit of a schema file.",
+    "correct": true,
+    "why": "A hook is executed by Claude Code itself on the matching event, so it does not depend on the model remembering."
+   },
+   {
+    "text": "The same instruction in capital letters at the top of CLAUDE.md.",
+    "why": "Emphasis may raise the rate but it remains a request that the model can skip."
+   },
+   {
+    "text": "A skill that describes how and when to validate schemas.",
+    "why": "A skill is loaded when it is judged relevant, so the validator could still be left out."
+   },
+   {
+    "text": "A permission rule that allows the validator command without asking.",
+    "why": "An allow rule lets the command run without a prompt. It does not make anything run it."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-49",
+  "domain": "claude-code",
+  "text": "Claude Code in your project may run the script that publishes a schema to the production registry. Your team wants a person to confirm each run, even when that person has broader allow rules of their own. Where should this go?",
+  "options": [
+   {
+    "text": "In an ask permission rule for the script in the committed .claude/settings.json.",
+    "correct": true,
+    "why": "An ask rule makes Claude Code prompt for confirmation, and it takes precedence over allow rules. The committed file reaches the whole team."
+   },
+   {
+    "text": "In a CLAUDE.md line that tells Claude to ask before it publishes.",
+    "why": "This is guidance that Claude usually follows, not an enforced confirmation."
+   },
+   {
+    "text": "In a deny permission rule for the script in the committed .claude/settings.json.",
+    "why": "A deny rule blocks the script completely, but the team wants it to run after confirmation."
+   },
+   {
+    "text": "In an allow permission rule for the script in the committed .claude/settings.json.",
+    "why": "An allow rule lets the script run without any prompt, which is the opposite of the goal."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-50",
+  "domain": "claude-code",
+  "text": "Claude writes dates as \"2026-03-04\" in some extraction tests and as \"04.03.2026\" in others. Your root CLAUDE.md asks for ISO dates. A CLAUDE.md in the tests folder, written by a former colleague, asks for the local form. The team wants ISO dates everywhere. What should you do?",
+  "options": [
+   {
+    "text": "Remove the outdated rule from the file in the tests folder.",
+    "correct": true,
+    "why": "Both files are loaded as context, and when they disagree Claude may follow either one. Only removing the conflict settles it."
+   },
+   {
+    "text": "Repeat the ISO rule several times in the root file.",
+    "why": "The opposite instruction is still loaded, so the result remains uncertain."
+   },
+   {
+    "text": "Rely on the root file, which always overrides files in subfolders.",
+    "why": "CLAUDE.md files are added to the context together. No strict override resolves a contradiction."
+   },
+   {
+    "text": "Correct the dates by hand whenever a review finds them.",
+    "why": "The cause stays in place and new tests will keep mixing the two forms."
+   }
+  ]
+ }
+]

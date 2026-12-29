@@ -69,7 +69,7 @@
         <p class="text-sm">Scenario: {session.exam.scenarios[question.scenario].title}</p>
       {/if}
       <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
-      <OptionReview {question} {selected} />
+      <OptionReview exam={session.exam} {question} {selected} />
     </div>
   </article>
 {/each}

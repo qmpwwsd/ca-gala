@@ -1,0 +1,338 @@
+[
+ {
+  "id": "a-res-31",
+  "domain": "claude-code",
+  "text": "The research system is one folder in a large monorepo. When a developer works there, Claude Code also loads another team's CLAUDE.md from a parent folder, and its rules get in the way. She may not edit that file and wants to skip it on her machine only. What should she do?",
+  "options": [
+   {
+    "text": "List the file under claudeMdExcludes in .claude/settings.local.json.",
+    "correct": true,
+    "why": "This setting skips chosen CLAUDE.md files, and the local settings file keeps the choice on her machine."
+   },
+   {
+    "text": "Write in her own CLAUDE.md that Claude must ignore the other team's rules.",
+    "why": "Both files would still load, and two conflicting instructions give unreliable behaviour."
+   },
+   {
+    "text": "Add a deny rule for reading that file to the committed .claude/settings.json.",
+    "why": "A permission rule limits tool calls and is not how memory files are excluded; committing it also affects colleagues."
+   },
+   {
+    "text": "Create an empty CLAUDE.md in the research folder to override the parent file.",
+    "why": "Memory files are combined, so an empty file does not replace the one above it."
+   }
+  ]
+ },
+ {
+  "id": "a-res-32",
+  "domain": "claude-code",
+  "text": "One developer wants Claude Code to explain its changes in German and in great detail. She wants this in all her projects. Her colleagues on the research system want the normal behaviour. Where should she write the instruction?",
+  "options": [
+   {
+    "text": "In ~/.claude/CLAUDE.md in her home directory.",
+    "correct": true,
+    "why": "User-level memory applies to all of her projects and is not shared with anyone."
+   },
+   {
+    "text": "In the CLAUDE.md at the root of the research repository, with her name next to the instruction.",
+    "why": "The committed file is loaded for every colleague, and only for this one project."
+   },
+   {
+    "text": "In a file in the repository's .claude/rules/ directory.",
+    "why": "Project rules are shared through version control and do not follow her to other projects."
+   },
+   {
+    "text": "In a CLAUDE.md inside the folder where she works most.",
+    "why": "It would apply only to work in that folder and would reach colleagues who work there too."
+   }
+  ]
+ },
+ {
+  "id": "a-res-33",
+  "domain": "claude-code",
+  "text": "A rule file in .claude/rules/, scoped to subagents/**/*.py, says that every subagent must return sources with its findings. Developers often design a new subagent in chat before any file is opened, and Claude then leaves sources out. What should you do?",
+  "options": [
+   {
+    "text": "Put the requirement where it loads in every session, such as CLAUDE.md.",
+    "correct": true,
+    "why": "A path-scoped rule loads only when a matching file is touched, but this requirement is needed earlier."
+   },
+   {
+    "text": "Widen the pattern to subagents/**/* so that it matches more files.",
+    "why": "A wider pattern still needs a file to be opened before the rule loads."
+   },
+   {
+    "text": "Add a second copy of the rule file with the same pattern.",
+    "why": "A copy loads under the same conditions as the original."
+   },
+   {
+    "text": "Move the rule into a skill about subagent design.",
+    "why": "A skill loads only when it is invoked or judged relevant, so it can still be missed."
+   }
+  ]
+ },
+ {
+  "id": "a-res-34",
+  "domain": "claude-code",
+  "text": "Your citation format must be followed in every change that touches report text. It is written in a skill named citation-format. Claude often edits report code without loading the skill, and the format breaks. Where should the rule go?",
+  "options": [
+   {
+    "text": "Into the project's CLAUDE.md, which is loaded in every session.",
+    "correct": true,
+    "why": "A universal standard belongs in always-loaded memory, not in an on-demand skill."
+   },
+   {
+    "text": "Into the same skill with context: fork in its frontmatter.",
+    "why": "Forking runs the skill in a separate context and does not make it load more often."
+   },
+   {
+    "text": "Into a command in .claude/commands/ that developers run after each change.",
+    "why": "A manual step is easy to forget and acts after the code is written."
+   },
+   {
+    "text": "Into a second skill with a longer name that mentions reports.",
+    "why": "A skill still loads only on demand, whatever its name is."
+   }
+  ]
+ },
+ {
+  "id": "a-res-35",
+  "domain": "claude-code",
+  "text": "The team has a /verify-claim command in .claude/commands/. Developers type the claim after the command name. The instructions must use that exact text inside the search query and again in the output file. How should the command file refer to it?",
+  "options": [
+   {
+    "text": "With the $ARGUMENTS placeholder at both places.",
+    "correct": true,
+    "why": "Claude Code replaces $ARGUMENTS with the text typed after the command name, wherever the placeholder stands."
+   },
+   {
+    "text": "With an argument-hint line in the frontmatter that is named claim.",
+    "why": "The hint only shows the developer what to type; it does not insert the text into the instructions."
+   },
+   {
+    "text": "With the words <claim> at both places, explained at the top of the file.",
+    "why": "Plain text in angle brackets is not substituted, so Claude receives the literal words."
+   },
+   {
+    "text": "With context: fork, so that the command receives what the developer typed.",
+    "why": "Forking runs the command in a separate context and does not insert arguments into the text."
+   }
+  ]
+ },
+ {
+  "id": "a-res-36",
+  "domain": "claude-code",
+  "text": "Your report-style skill has a SKILL.md of 900 lines. Most of them are long examples for four report types, and one run needs the examples of only one type. All of them enter the context each time. What should you change?",
+  "options": [
+   {
+    "text": "Move the examples into separate files that SKILL.md points to for each type.",
+    "correct": true,
+    "why": "SKILL.md stays short, and Claude reads the supporting file for the type only when it needs it."
+   },
+   {
+    "text": "Move the whole skill into CLAUDE.md so that it is always available.",
+    "why": "All 900 lines would then load in every session, even without any report work."
+   },
+   {
+    "text": "Add context: fork so that the skill no longer uses any context.",
+    "why": "The forked run still loads the full skill; it only keeps it out of the main conversation."
+   },
+   {
+    "text": "Add an argument-hint that names the four report types.",
+    "why": "A hint helps the developer type the command and does not reduce what is loaded."
+   }
+  ]
+ },
+ {
+  "id": "a-res-37",
+  "domain": "claude-code",
+  "text": "A CI job runs your research evaluation with claude -p. The team wants a record of the estimated cost of each run, so that expensive changes are noticed. What is the simplest way to get this?",
+  "options": [
+   {
+    "text": "Run it with --output-format json and store the reported cost estimate.",
+    "correct": true,
+    "why": "The JSON result of a non-interactive run includes an estimate of the total cost, which the job can save for each run. The actual bill can differ."
+   },
+   {
+    "text": "Ask Claude in the prompt to estimate its cost at the end of the answer.",
+    "why": "The model does not meter its own spending, so the figure would be a guess."
+   },
+   {
+    "text": "Set --max-budget-usd and record that value for every run.",
+    "why": "This is an upper limit and not what the run actually cost."
+   },
+   {
+    "text": "Count the lines of the text output and multiply by a fixed rate.",
+    "why": "The visible output says little about everything the run read and processed."
+   }
+  ]
+ },
+ {
+  "id": "a-res-38",
+  "domain": "prompts",
+  "text": "The synthesis subagent decides whether two findings are the same or conflict. It handles identical numbers well, but not rounding, different years or different definitions. New kinds of case keep appearing. What should you add to its prompt?",
+  "options": [
+   {
+    "text": "A few varied borderline examples, each with the decision and its reason.",
+    "correct": true,
+    "why": "Reasoned examples of unclear cases teach the judgment, which then applies to cases that were not shown."
+   },
+   {
+    "text": "A rule for every case seen so far, extended whenever a new one appears.",
+    "why": "A list of fixed cases does not help with the next new one."
+   },
+   {
+    "text": "Many examples of findings with identical numbers.",
+    "why": "These are the cases that already work."
+   },
+   {
+    "text": "An instruction to be careful and consistent when comparing findings.",
+    "why": "This does not say what makes two findings different."
+   }
+  ]
+ },
+ {
+  "id": "a-res-39",
+  "domain": "prompts",
+  "text": "The search subagent is told to \"use high-quality sources\". In one run it cites a shop's advertising page, and in another it rejects an official statistics office because its site looks old. What should you change?",
+  "options": [
+   {
+    "text": "State which kinds of source count, which do not, and why.",
+    "correct": true,
+    "why": "Concrete categories replace a vague quality word that the model reads differently each time."
+   },
+   {
+    "text": "Tell the subagent to use only sources that it is highly confident about.",
+    "why": "Confidence gives no criterion, and the subagent may trust an advertisement."
+   },
+   {
+    "text": "Ask the subagent for more sources per topic so that good ones are included.",
+    "why": "More sources also bring more weak ones and do not define quality."
+   },
+   {
+    "text": "Let the report writer drop the sources that it finds unconvincing.",
+    "why": "The writer would face the same undefined standard later in the pipeline."
+   }
+  ]
+ },
+ {
+  "id": "a-res-40",
+  "domain": "prompts",
+  "text": "Your coordinator offers Claude one tool, submit_findings, and forces its use. The tool is called correctly, but your code reads the findings from the reply's text and usually gets nothing. What should the code do?",
+  "options": [
+   {
+    "text": "Read the findings from the input of the tool_use block.",
+    "correct": true,
+    "why": "With tool use, the structured data arrives as the arguments of the tool call, already shaped by its schema."
+   },
+   {
+    "text": "Ask Claude in the prompt to repeat the findings as JSON in its text.",
+    "why": "This brings back free-text JSON with its parsing errors and duplicates data that is already there."
+   },
+   {
+    "text": "Return an empty tool result and read the text of the next reply.",
+    "why": "The next reply reacts to the result and is not a reliable copy of the data."
+   },
+   {
+    "text": "Change tool_choice to \"auto\" so that Claude writes text as well.",
+    "why": "Claude might then skip the tool, and the structured data would be lost."
+   }
+  ]
+ },
+ {
+  "id": "a-res-41",
+  "domain": "prompts",
+  "text": "The analysis returns a claim and a source for each finding, in a valid schema. Spot checks show that some sources do not say what the claim says. The documents are available to your code. Which validation loop fits best?",
+  "options": [
+   {
+    "text": "Require a supporting quote, check it in code, and send failures back with the error.",
+    "correct": true,
+    "why": "Code can verify that the quote exists in the document, and the specific error lets the model correct the finding or drop it."
+   },
+   {
+    "text": "Validate the output against the schema a second time and retry when it fails.",
+    "why": "The output already matches the schema; the fault is in the meaning, which the schema cannot test."
+   },
+   {
+    "text": "Ask the subagent for a confidence score and accept every finding above 0.8.",
+    "why": "A self-reported score is not a check against the document."
+   },
+   {
+    "text": "Retry each finding five times and keep the version that appears most often.",
+    "why": "Repetition can reproduce the same misreading and never compares it with the source."
+   }
+  ]
+ },
+ {
+  "id": "a-res-42",
+  "domain": "prompts",
+  "text": "A large monthly study runs in three steps: summarise papers, compare the summaries, then check the comparisons. Each step needs the results of the one before and is sent as a separate batch with the Message Batches API. The study is now due within 48 hours of the start. What must you consider?",
+  "options": [
+   {
+    "text": "The chain can take up to 72 hours, so this design cannot guarantee the date.",
+    "correct": true,
+    "why": "Each batch may take up to 24 hours, and the three waits add up, so the design has to change."
+   },
+   {
+    "text": "Batches finish within 24 hours in total, so the three steps fit the deadline.",
+    "why": "The window applies to each batch, not to a chain of batches."
+   },
+   {
+    "text": "All three steps can go into one batch, which keeps them in order and on time.",
+    "why": "Requests in a batch are processed independently, so one cannot use the result of another."
+   },
+   {
+    "text": "Polling every few minutes starts the next step sooner, which guarantees the date.",
+    "why": "Polling shortens the gap between steps but does not limit how long a batch takes."
+   }
+  ]
+ },
+ {
+  "id": "a-res-43",
+  "domain": "prompts",
+  "text": "A reviewer instance checks each report. To cut false alarms, you run it three times and keep only issues found at least twice. False alarms fell, but real errors that only one run noticed now reach customers. What is a better design?",
+  "options": [
+   {
+    "text": "Collect all issues, then verify each one against the sources in a further pass.",
+    "correct": true,
+    "why": "Checking each issue against evidence removes false alarms without discarding real problems that were seen once."
+   },
+   {
+    "text": "Keep only the issues that all three runs found, to be even stricter.",
+    "why": "This discards still more of the real errors that are noticed only sometimes."
+   },
+   {
+    "text": "Run the reviewer once and publish every issue without a further check.",
+    "why": "This brings back the false alarms that you wanted to remove."
+   },
+   {
+    "text": "Let the report writer decide which of the single-run issues are real.",
+    "why": "The writer keeps its own reasoning and is likely to defend its text."
+   }
+  ]
+ },
+ {
+  "id": "a-res-44",
+  "domain": "context",
+  "text": "A user asks the research system for \"a report on Mercury\". Nothing else says whether the planet, the metal or a company with that name is meant. A full run takes 30 minutes. What should the coordinator do?",
+  "options": [
+   {
+    "text": "Ask the user which meaning is intended before it delegates.",
+    "correct": true,
+    "why": "A short question resolves a real ambiguity before expensive work starts in the wrong direction."
+   },
+   {
+    "text": "Choose the meaning with the most search results and start the run.",
+    "why": "Popularity is a heuristic and says nothing about what this user wants."
+   },
+   {
+    "text": "Research all meanings in full and join them into one report.",
+    "why": "Most of the time and cost would go into material that the user does not need."
+   },
+   {
+    "text": "Start with the planet and change course if the user complains.",
+    "why": "A guess wastes a whole run when it is wrong."
+   }
+  ]
+ }
+]

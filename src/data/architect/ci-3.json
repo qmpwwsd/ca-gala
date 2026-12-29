@@ -1,0 +1,386 @@
+[
+ {
+  "id": "a-ci-31",
+  "domain": "agents",
+  "text": "Your team's review bot calls the Messages API with a read_file tool. When Claude requests a file, the bot sends the file content back as an ordinary text message that begins \"Here is the file\". The API rejects the next request, saying that a tool_use block has no matching result. How should the bot return the file?",
+  "options": [
+   {
+    "text": "As text again, but with the name of the tool and the file path written at the start of the message.",
+    "why": "Naming the tool in prose does not link the message to the call. The request still has a tool call without a result."
+   },
+   {
+    "text": "As an assistant message, so that Claude treats the file content as something it already knows.",
+    "why": "Tool results come back from your application in a user message. Writing them as Claude's own words misstates who produced them."
+   },
+   {
+    "text": "As a tool_result block that refers to the ID of that tool call, in the next user message.",
+    "correct": true,
+    "why": "The API pairs each tool call with its result through the ID. A plain text message gives the content but leaves the call unanswered."
+   },
+   {
+    "text": "In the system prompt, after removing the tool call from the history.",
+    "why": "This hides the fact that Claude asked for the file and breaks the record of the loop. The history should keep the call and its result."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-32",
+  "domain": "agents",
+  "text": "A review coordinator starts subagents for security, tests and performance. Each subagent posts its comments directly to the pull request. Developers now see the same line reported twice, and sometimes two comments that demand opposite changes. How should you restructure the review?",
+  "options": [
+   {
+    "text": "Let each subagent read the existing pull request comments before it posts.",
+    "why": "The subagents run at the same time, so they often read before the others have written. Nobody is responsible for resolving a contradiction."
+   },
+   {
+    "text": "Return all findings to the coordinator, which merges them and posts once.",
+    "correct": true,
+    "why": "The coordinator is the one place that sees every result. It can remove duplicates and resolve contradictions before a developer reads anything."
+   },
+   {
+    "text": "Run the subagents one after another, and give each the full conversation of the one before it.",
+    "why": "This makes the run slow and passes on much irrelevant context. It builds a chain in which no component owns the combined result."
+   },
+   {
+    "text": "Add to each subagent prompt: \"Do not repeat or contradict what other reviewers say.\"",
+    "why": "A subagent has its own isolated context and cannot see what the others say. It has no way to follow this instruction."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-33",
+  "domain": "agents",
+  "text": "In your Agent SDK review pipeline, a coordinator uses a subagent defined to inspect test quality. Twice, this subagent rewrote failing tests while reviewing, and the pipeline committed the changes. Its AgentDefinition has a description and a prompt, and no list of tools. What is the most reliable fix?",
+  "options": [
+   {
+    "text": "Add to the subagent prompt that it is a reviewer and must never modify any file.",
+    "why": "This lowers the chance of an edit but does not prevent it. The write tools remain available to the subagent."
+   },
+   {
+    "text": "Change the description to say that the subagent only reads code.",
+    "why": "The description tells the coordinator when to use the subagent. It does not limit what the subagent can do."
+   },
+   {
+    "text": "Have the coordinator check the changed files after each review and undo the edits.",
+    "why": "This repairs damage after it happens and depends on another model step. Removing the write tools prevents the edits in the first place."
+   },
+   {
+    "text": "Set the tools field of the definition to Read, Grep and Glob.",
+    "correct": true,
+    "why": "Without a tools field, a subagent inherits the tools available to subagents, including those that write. Listing only read tools removes the ability to change files."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-34",
+  "domain": "agents",
+  "text": "You added a gate so that your pipeline agent cannot approve a pull request without a security scan. The gate checks that the agent's approve_change call contains scan_passed: true. A pull request whose scan had failed was approved yesterday. What should you change?",
+  "options": [
+   {
+    "text": "Describe the scan_passed field in more detail and tell the agent to set it only after reading the scan report.",
+    "why": "The value is still written by the model. A better description lowers the error rate but guarantees nothing."
+   },
+   {
+    "text": "Have the gate read the scan status for the commit from the scanner itself.",
+    "correct": true,
+    "why": "A gate is only as reliable as its source. Reading the real result removes the model's claim from the decision."
+   },
+   {
+    "text": "Require the agent to quote a line from the scan report as a second argument.",
+    "why": "The model also writes the quote, and code would have to trust it. It may be wrong or taken from another scan."
+   },
+   {
+    "text": "Add a second agent that reviews each approval before it is sent.",
+    "why": "A second model judgment is still probabilistic. The scan result is a fact that code can look up."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-35",
+  "domain": "agents",
+  "text": "Your pipeline agent posts comments with a post_comment tool. It reads build logs, and once it quoted a log line that contained an access token. Policy says that no token may ever appear in a comment. Where should you enforce this?",
+  "options": [
+   {
+    "text": "In a PostToolUse hook on post_comment that deletes any comment found to contain a token.",
+    "why": "The comment is already published when this hook runs. People and notification systems may have seen the token."
+   },
+   {
+    "text": "In the system prompt, with examples of what tokens look like.",
+    "why": "Instructions are followed most of the time, not always. A rule that may never be broken needs a check in code."
+   },
+   {
+    "text": "In a PreToolUse hook that inspects the text of every post_comment call and blocks any text that contains a token.",
+    "correct": true,
+    "why": "This hook sees the outgoing text before the tool runs and can block it. The rule is then applied to every comment, whatever the source of the token."
+   },
+   {
+    "text": "In a later pipeline job that scans the pull request every hour and removes leaked values.",
+    "why": "This leaves the token visible for up to an hour. It detects a leak and does not prevent one."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-36",
+  "domain": "agents",
+  "text": "You automate two jobs. Pull request review always covers the same three aspects: correctness, security and tests. The second job investigates nightly build failures, whose causes range from flaky tests to expired certificates. A colleague wants one fixed four-step prompt chain for each job. What is the better design?",
+  "options": [
+   {
+    "text": "Use fixed chains for both, and add a step to the failure chain for every new cause that appears.",
+    "why": "The chain keeps growing and still misses the next unknown cause. Most steps are irrelevant to any one failure."
+   },
+   {
+    "text": "Chain the review steps, and let the investigation choose each step from findings.",
+    "correct": true,
+    "why": "The review is predictable, so a fixed chain gives consistent coverage. The investigation is open-ended, and its next step depends on what was just found."
+   },
+   {
+    "text": "Let the agent plan both jobs freely, so that each run adapts to its input.",
+    "why": "The review gains nothing from a new plan each time. It may skip one of the three aspects that must always be covered."
+   },
+   {
+    "text": "Use one single prompt per job that lists all aspects and all known failure causes.",
+    "why": "One large prompt spreads attention over many things at once. It also cannot react to intermediate findings."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-37",
+  "domain": "agents",
+  "text": "Your Agent SDK job investigates a failing build and ends with a question for the developer. The developer replies hours later, and a new job starts on a fresh CI runner. It calls resume with the saved session ID, but the agent knows nothing about the investigation. What should you change?",
+  "options": [
+   {
+    "text": "Use fork_session with the same ID, so that the new job gets its own copy of the first investigation.",
+    "why": "Forking branches from a transcript that must be present. On a fresh runner there is nothing to fork."
+   },
+   {
+    "text": "Ask the agent in the reply job to recall the earlier session by its ID.",
+    "why": "The ID is not a memory that the model can look up. Only the stored transcript carries the earlier conversation."
+   },
+   {
+    "text": "Raise the turn limit of the first job so that it can wait for the developer's answer.",
+    "why": "A turn limit caps agent steps and does not keep a job waiting for a person. Holding a runner for hours would also be wasteful."
+   },
+   {
+    "text": "Save the session file as an artifact and restore it before resuming.",
+    "correct": true,
+    "why": "Session transcripts are stored on the machine that created them. The new runner needs that file, or a shared session store, before the ID means anything. Passing the saved findings into a new session also works."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-38",
+  "domain": "tools",
+  "text": "Your pipeline posts review comments through an MCP tool. Sometimes the call times out after the server may already have created the comment. The tool returns \"Request failed\", the agent calls it again, and developers see duplicates. What should the tool report for a timeout?",
+  "options": [
+   {
+    "text": "That the error is transient and can be retried immediately.",
+    "why": "For a read this would be fine. For a write that may have succeeded, an immediate retry produces the duplicate."
+   },
+   {
+    "text": "That the call succeeded, so that the agent does not try again.",
+    "why": "If the comment was not created, a finding is silently lost. The tool must not claim what it does not know."
+   },
+   {
+    "text": "That the error is permanent and that the agent should drop the comment.",
+    "why": "Nothing shows that posting is impossible. A real finding could be discarded."
+   },
+   {
+    "text": "That the outcome is unknown, and that existing comments must be checked before a retry.",
+    "correct": true,
+    "why": "A timeout during a write does not show whether the write happened. Saying so lets the agent verify first and avoid a second copy."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-39",
+  "domain": "tools",
+  "text": "Your review job runs on a self-hosted runner that several teams share. The runner's user configuration lists other teams' MCP servers, and last week the review called a tool of one of them. The job must use only the servers in your own configuration file. What should you pass?",
+  "options": [
+   {
+    "text": "--mcp-config with your file, and no other new flag.",
+    "why": "This adds your servers to those already configured. The other teams' servers are still loaded."
+   },
+   {
+    "text": "--allowedTools with the names of your server's tools.",
+    "why": "This flag lists tools that run without a permission prompt. It does not stop other servers from being loaded."
+   },
+   {
+    "text": "--mcp-config with your file, together with --strict-mcp-config.",
+    "correct": true,
+    "why": "The strict flag makes Claude Code ignore servers from other configuration sources. Only the servers in the file you pass are loaded."
+   },
+   {
+    "text": "--append-system-prompt telling Claude to ignore other teams' tools.",
+    "why": "An instruction leaves the tools available and may not be followed. The requirement is about what gets loaded."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-40",
+  "domain": "tools",
+  "text": "A review job must check the callers of a changed function named get. A Grep for \"get(\" returns thousands of matches across the repository, almost all for unrelated methods. The function is defined in one module. What should the job do next?",
+  "options": [
+   {
+    "text": "Find the files that import the module, then search those for the calls.",
+    "correct": true,
+    "why": "The import statement separates this function from others with the same name. It narrows the search to files that can actually call it."
+   },
+   {
+    "text": "Read every file that appears in the thousands of matches.",
+    "why": "This fills the context with mostly unrelated code. The budget may run out before the real callers are reached."
+   },
+   {
+    "text": "Use Glob to find files with \"get\" in their names.",
+    "why": "File names say little about which functions a file calls. Most callers would be missed."
+   },
+   {
+    "text": "Review only the first fifty matches and state that the rest are probably unrelated.",
+    "why": "The order of matches says nothing about relevance. Broken callers may sit anywhere in the list."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-41",
+  "domain": "tools",
+  "text": "An MCP tool named get_coverage is described as \"Returns test coverage\". It returns the figure for the whole repository. Review comments now claim that changed lines are 85% covered, even when the new code has no tests at all. What is the best fix?",
+  "options": [
+   {
+    "text": "Tell Claude in the prompt to be careful whenever it mentions coverage figures.",
+    "why": "Care does not tell Claude what the number means. It has no way to learn the scope from this advice."
+   },
+   {
+    "text": "State in the description that the figure covers the whole repository, not the change.",
+    "correct": true,
+    "why": "Claude interpreted the number from a description that did not say what it measures. Stating the scope prevents the wrong claim."
+   },
+   {
+    "text": "Round the figure to the nearest ten, so that comments sound less exact.",
+    "why": "A rounded figure is still about the wrong thing. The claim about changed lines stays false."
+   },
+   {
+    "text": "Force a call to get_coverage at the start of every review.",
+    "why": "More calls return the same repository-wide figure. The misreading would happen every time."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-42",
+  "domain": "context",
+  "text": "A CI job connects Claude Code to a company MCP server with 70 tools, of which the review uses two. Tool search is turned off for this job, so all 70 tool definitions are loaded into the context. On large pull requests, the run has little room left and loses details of earlier files. You may change the job's configuration but not the server. What should you do?",
+  "options": [
+   {
+    "text": "Make only the two needed tools available to this job.",
+    "correct": true,
+    "why": "Tool definitions that are loaded take up context. Keeping unused tools out of the run, for example with deny rules for them, leaves that room for the code under review."
+   },
+   {
+    "text": "Tell Claude in the prompt not to use the other 68 tools.",
+    "why": "An instruction changes what Claude calls, not what is made available to it. It does nothing to free the room those tools take."
+   },
+   {
+    "text": "Run the review twice and combine the findings of the two runs in a final step.",
+    "why": "Each run has the same overhead and the same limit. The cost doubles and the cause stays."
+   },
+   {
+    "text": "Ask Claude to summarise each file in one line before it reviews the next.",
+    "why": "A one-line summary drops the details that the review needs. It does not address the unused tools."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-43",
+  "domain": "context",
+  "text": "A developer replies \"Why is this a problem?\" under an automated review comment. A new job sends Claude only the reply text. The answer is a general lecture that does not mention the developer's code. What should the job send?",
+  "options": [
+   {
+    "text": "The reply, with an instruction to answer about this repository.",
+    "why": "The instruction does not supply the finding or the code. Claude can only guess what \"this\" means."
+   },
+   {
+    "text": "The reply and a list of the file names in the pull request.",
+    "why": "File names do not show the code or what was said about it. The answer would still be general."
+   },
+   {
+    "text": "The reply, with an instruction to keep the answer short and specific.",
+    "why": "A shorter guess is still a guess. The missing material is the problem."
+   },
+   {
+    "text": "The original comment, the code it refers to and the whole thread, with the reply.",
+    "correct": true,
+    "why": "Each request is independent, so Claude knows only what it receives. With the finding, the code and the thread it can answer the actual question."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-44",
+  "domain": "context",
+  "text": "A nightly audit runs as one long session over 120 modules. Reports for late modules describe \"typical patterns\" and name classes that do not exist there, while reports for early modules are precise. Each module can be judged by itself. What should you change?",
+  "options": [
+   {
+    "text": "Audit the modules in a different order every night, so that the weak reports are not always about the same modules.",
+    "why": "This spreads the poor quality around. Late modules in any order still suffer from the crowded context."
+   },
+   {
+    "text": "Audit each module in a fresh subagent that returns structured findings.",
+    "correct": true,
+    "why": "Each module gets a clean context, so quality does not fall with position. Only the compact findings accumulate in the coordinator."
+   },
+   {
+    "text": "Add to the prompt that every class named in a report must really exist.",
+    "why": "The model has already lost precise track of what it read. An instruction does not restore that information."
+   },
+   {
+    "text": "Ask for shorter reports for the second half of the modules.",
+    "why": "The reports are a small part of the context compared with the code that was read. Shorter output does not remove the accumulated exploration."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-45",
+  "domain": "context",
+  "text": "Your pipeline applies lint fixes automatically when Claude rates them with high confidence. The threshold was checked on labelled fixes from your Python services, where it works well. The same job will now run on a newly added Go codebase. What should you do before automatic fixes are enabled there?",
+  "options": [
+   {
+    "text": "Keep the threshold, because it has already proved itself on many Python fixes.",
+    "why": "The evidence comes from a different kind of code. It does not show how often a confident Go fix is wrong."
+   },
+   {
+    "text": "Label a sample of Go fixes and check how accurate each confidence level is.",
+    "correct": true,
+    "why": "A threshold is calibrated for the data it was checked on. Accuracy at the same confidence level can differ for another language."
+   },
+   {
+    "text": "Ask Claude to be more cautious when it works on Go.",
+    "why": "This shifts the scores in an unmeasured way. Nobody would know what a given level means."
+   },
+   {
+    "text": "Raise the threshold for Go by a safe margin and enable automatic fixes at once.",
+    "why": "A guessed margin may be far too small or block almost everything. Only labelled results can show which."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-46",
+  "domain": "context",
+  "text": "The review finds that a request timeout of 60 seconds breaks one guideline file, which allows 30, but satisfies another, which allows 90. Neither file says which one wins. Across runs, the comment picks one or the other. What should the review do?",
+  "options": [
+   {
+    "text": "Always apply the stricter limit and report a violation without mentioning the other file.",
+    "why": "This invents a precedence rule that nobody wrote. Developers cannot see that the guidelines disagree."
+   },
+   {
+    "text": "Run the review three times and post the answer that appears most often.",
+    "why": "A majority vote hides the conflict behind a chance result. It does not make either rule correct."
+   },
+   {
+    "text": "Report both limits with their sources and ask the team to settle them.",
+    "correct": true,
+    "why": "The conflict is in the sources, so the reader needs to see both. Only the team can decide which rule applies."
+   },
+   {
+    "text": "Skip timeout findings without saying why.",
+    "why": "A real question then disappears silently. The guidelines stay in conflict."
+   }
+  ]
+ }
+]

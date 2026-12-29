@@ -1,0 +1,266 @@
+[
+  {
+    "id": "a-gen-31",
+    "domain": "agents",
+    "text": "A test fails about once in twenty runs, and nobody knows why. The cause could be timing, shared state, test order or an external call. You want Claude Code to investigate. How should the work be broken down?",
+    "options": [
+      {
+        "text": "Let each finding decide the next step as causes are ruled out.",
+        "correct": true,
+        "why": "The path is unknown in advance. An investigation that creates its next subtask from what it just found can follow the real cause."
+      },
+      {
+        "text": "Fix a list of four checks before the work starts, and run every one in order.",
+        "why": "A fixed chain suits predictable work. Here an early finding may make later checks useless or call for a check that is not on the list."
+      },
+      {
+        "text": "Start by adding a retry around the failing test, and investigate only if it still fails.",
+        "why": "A retry hides the symptom. The defect stays in the code and nothing is learned about it."
+      },
+      {
+        "text": "Have Claude list the most likely cause from the test name and fix that one.",
+        "why": "A guess without evidence may change correct code. A rare failure also makes it hard to see that the guess was wrong."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-32",
+    "domain": "agents",
+    "text": "You ask Claude Code to rename the business concept \"client\" to \"account\" everywhere, using subagents. It assigns one subagent to each folder under src/. All report success, but database migrations, configuration files and API documentation still say \"client\". What caused this?",
+    "options": [
+      {
+        "text": "The split covered only part of the places where the concept appears.",
+        "correct": true,
+        "why": "Every subagent did its own slice correctly, but nobody was given the rest. The task should be divided only after a search of the whole repository."
+      },
+      {
+        "text": "The subagents did not share their conversation history with each other.",
+        "why": "Subagents have separate contexts, but sharing history would not make any of them edit folders that none was assigned."
+      },
+      {
+        "text": "Each subagent was given too many files and ran out of context.",
+        "why": "Overloaded agents would leave gaps inside their own folders. The missed places are all outside the assigned folders."
+      },
+      {
+        "text": "The subagents ran in parallel when they should have run one after another.",
+        "why": "Order does not change the scope. A sequence with the same assignments would miss the same files."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-33",
+    "domain": "tools",
+    "text": "Your team MCP server has a tool, generate_client, that builds typed client code. Its description says: \"Generates an API client from a service definition.\" It supports REST services only. Claude keeps calling it for GraphQL services and then tries to repair the broken output. What should you change?",
+    "options": [
+      {
+        "text": "State in the description that it supports REST only, not GraphQL.",
+        "correct": true,
+        "why": "The description is what Claude uses to choose a tool. Naming the limit and the alternative stops the wrong call before it happens."
+      },
+      {
+        "text": "Add a note in each GraphQL folder that says to check the output of this tool.",
+        "why": "This accepts the wrong call and only asks for repair afterwards. The tool description still claims to handle any service."
+      },
+      {
+        "text": "Rename the tool to generate_typed_api_client_from_definition.",
+        "why": "The longer name repeats what the tool does but still says nothing about GraphQL."
+      },
+      {
+        "text": "Have the tool return an empty file for GraphQL services.",
+        "why": "Claude would learn nothing about why the result is empty and might call the tool again."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-34",
+    "domain": "tools",
+    "text": "To help with debugging, your team gave Claude Code an in-house MCP tool, run_sql, that accepts any statement against the shared development database. Developers only need to look at rows and table definitions. Last week a debugging session deleted test data that others relied on. What is the best change?",
+    "options": [
+      {
+        "text": "Replace it with a tool that can only read rows and table definitions.",
+        "correct": true,
+        "why": "The tool then offers exactly what the task needs, so a write is impossible whatever the model decides."
+      },
+      {
+        "text": "Add to the tool description that it must be used for reading only.",
+        "why": "A description guides the model but does not stop a write. The tool would still execute any statement."
+      },
+      {
+        "text": "Tell Claude in CLAUDE.md to ask before it changes any data.",
+        "why": "This depends on the model following the instruction every time, while the capability to delete remains."
+      },
+      {
+        "text": "Have the tool log each statement so that the team can review it later.",
+        "why": "A log helps to explain a deletion after it happened. It does not prevent the next one."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-35",
+    "domain": "tools",
+    "text": "Your repository has React components in many folders. Each test sits next to its component, as Button.tsx and Button.test.tsx. You want Claude Code to find the components that have no test file. What is the most efficient way?",
+    "options": [
+      {
+        "text": "Glob for component files and for test files, then compare the two lists.",
+        "correct": true,
+        "why": "The question is about which file names exist. Two pattern searches answer it without loading any file content."
+      },
+      {
+        "text": "Grep every component for the word \"test\".",
+        "why": "A component without a test need not contain that word, and one with a test need not either. The information is in the file names."
+      },
+      {
+        "text": "Read each component and ask whether it looks tested.",
+        "why": "Source code does not show whether a test file exists. Reading everything also fills the context."
+      },
+      {
+        "text": "Grep the test files for import statements and treat every other file as untested.",
+        "why": "This depends on how each test imports its subject and takes more work. The naming rule already gives the answer."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-36",
+    "domain": "prompts",
+    "text": "Your /refactor command says: \"Clean up this module and improve its quality.\" Results vary widely. Some runs rename public functions or change error behaviour, which breaks callers. How should you rewrite the command?",
+    "options": [
+      {
+        "text": "Name the changes that are wanted and those that are off limits.",
+        "correct": true,
+        "why": "Explicit categories replace a vague goal. Claude then knows that public names and behaviour must stay as they are."
+      },
+      {
+        "text": "Ask Claude to be careful and to change as little as possible.",
+        "why": "\"Careful\" and \"little\" do not say which changes are acceptable, so runs will still differ."
+      },
+      {
+        "text": "Ask Claude to report how confident it is in every change.",
+        "why": "Claude can be confident in a rename that still breaks callers. Confidence does not define what is allowed."
+      },
+      {
+        "text": "Limit the command to files under a certain length.",
+        "why": "A small file can also hold public functions. The limit does not address which changes break callers."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-37",
+    "domain": "prompts",
+    "text": "Your /commit-message command contains instructions and three example messages. Last month you added the instruction that each message must start with the ticket number. Most messages still come without it, and none of the examples has one. What should you change?",
+    "options": [
+      {
+        "text": "Update the examples so that they show the ticket number.",
+        "correct": true,
+        "why": "Examples strongly shape the output. Here they contradict the new instruction, so both must show the same format."
+      },
+      {
+        "text": "Repeat the new instruction at the end of the command in capital letters.",
+        "why": "The examples would still demonstrate messages without a number."
+      },
+      {
+        "text": "Add more instructions that explain why ticket numbers matter.",
+        "why": "The reason helps little while every demonstrated message leaves the number out."
+      },
+      {
+        "text": "Run the command twice and keep the message that has the number.",
+        "why": "This costs an extra run and may produce two messages without a number."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-38",
+    "domain": "prompts",
+    "text": "A script gets a plan for a new module from Claude through a tool with a strict JSON schema. A colleague says that the script therefore needs no further checks. Which problem does the schema actually rule out?",
+    "options": [
+      {
+        "text": "A file entry that lacks the required \"path\" field.",
+        "correct": true,
+        "why": "This is a matter of structure, which a strict schema enforces."
+      },
+      {
+        "text": "A file path that points outside the module folder.",
+        "why": "The value is a valid string, so it satisfies the schema although it is wrong. The script must check it."
+      },
+      {
+        "text": "Two entries that describe the same file.",
+        "why": "Each entry can be well formed. Whether they duplicate each other is a question of content."
+      },
+      {
+        "text": "An import of a library that the project does not use.",
+        "why": "The schema cannot know which libraries the project has, so this needs a separate check."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-39",
+    "domain": "prompts",
+    "text": "A script has Claude generate TypeScript code, runs the type checker and sends the errors back until the check passes. It now always passes, but Claude often gets there by adding \"// @ts-ignore\" or the type \"any\". What should you change?",
+    "options": [
+      {
+        "text": "Reject new suppressions in the validation step, and report them back as errors.",
+        "correct": true,
+        "why": "The loop rewards whatever passes the validator. Checking for suppressions in code removes the shortcut and tells Claude what to repair instead."
+      },
+      {
+        "text": "Stop sending the error messages, and only say that the check failed.",
+        "why": "Less detail makes real corrections harder and does not forbid suppressions."
+      },
+      {
+        "text": "Raise the number of allowed retries.",
+        "why": "The loop already succeeds, often by the shortcut. More attempts do not change what counts as success."
+      },
+      {
+        "text": "Remove the type check and rely on code review.",
+        "why": "This drops an automatic safeguard and moves the errors to people or to production."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-40",
+    "domain": "prompts",
+    "text": "For each of 500 services, a script first needs a short design and then code that follows that design. A colleague puts both requests for every service into one batch with the Message Batches API. The code often ignores the design. What should you change?",
+    "options": [
+      {
+        "text": "Submit the designs first, then a second batch that includes them.",
+        "correct": true,
+        "why": "Requests in a batch are processed independently, so one cannot use the output of another. The second step needs the first result in its input."
+      },
+      {
+        "text": "Place each design request directly before its code request in the batch.",
+        "why": "The order in a batch does not make one request see the result of another."
+      },
+      {
+        "text": "Give both requests of a service the same custom_id prefix.",
+        "why": "An id helps your code to match results. It passes nothing from one request to the other."
+      },
+      {
+        "text": "Tell the code request to wait for the design request to finish.",
+        "why": "A request cannot wait for or read another request of the same batch."
+      }
+    ]
+  },
+  {
+    "id": "a-gen-41",
+    "domain": "prompts",
+    "text": "In one session, Claude wrote a date function from your description and then wrote its tests. All tests pass. Users find that the function treats the end date as excluded, although you meant it to be included, and the tests expect the same. How can you catch such errors better?",
+    "options": [
+      {
+        "text": "Have a fresh instance write the tests from the requirements alone.",
+        "correct": true,
+        "why": "An independent instance does not share the first reading of the description, so its tests can contradict the code."
+      },
+      {
+        "text": "Ask the same session to write more tests.",
+        "why": "The session would repeat its own interpretation in every new test."
+      },
+      {
+        "text": "Ask the same session to review its tests critically before finishing.",
+        "why": "Its reasoning still holds the same assumption, so it is unlikely to question it."
+      },
+      {
+        "text": "Require full line coverage for the function.",
+        "why": "Coverage shows which lines ran. It does not show that the expected results are right."
+      }
+    ]
+  }
+]

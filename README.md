@@ -19,7 +19,9 @@ The browser opens by itself. You need Node.js 22.12 or newer.
 
 - **Mock exam:** full length with a 120-minute timer. It submits itself when the time runs out.
 - **Practice 10:** ten random questions without a timer.
-- **Submit answer:** shows at once why the right answer is right and why the others are wrong.
+- **Submit answer:** shows at once why the right answer is right and why the others are wrong, with links to the official
+  pages where you can study the topic. If no page explains it, the link opens the official exam guide.
+- **Real weights:** every mock gives each domain its share from the official exam guide.
 - **Finish exam:** opens the results with every answer explained. **Main menu** takes you back.
 - **Points:** a question is worth 1 point. When it asks for two answers, each right one earns 0.5. The official guides do
   not say how the real exam scores a half-right answer.

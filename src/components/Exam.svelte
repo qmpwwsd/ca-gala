@@ -108,7 +108,7 @@
     {#if submitted[question.id]}
       {#key question.id}
         <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
-        <OptionReview {question} {selected} />
+        <OptionReview exam={session.exam} {question} {selected} />
       {/key}
     {:else}
       {#key question.id}

@@ -1,13 +1,7 @@
-const PRACTICE_SIZE = 10
+import { pickScenarioMock } from './scenario-mock.js'
+import { shuffle } from './shuffle.js'
 
-function shuffle(items, random) {
-  const result = [...items]
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
-  }
-  return result
-}
+const PRACTICE_SIZE = 10
 
 // Least-seen questions first, in random order among equals, so nothing repeats until the bank is used up.
 function draw(pool, count, seen, random) {
@@ -18,10 +12,8 @@ function draw(pool, count, seen, random) {
 
 function pickMock(exam, seen, random) {
   if (exam.scenariosPerMock) {
-    const perScenario = exam.mockSize / exam.scenariosPerMock
-    return shuffle(Object.keys(exam.scenarios), random)
-      .slice(0, exam.scenariosPerMock)
-      .flatMap((id) => draw(exam.questions.filter((q) => q.scenario === id), perScenario, seen, random))
+    const scenarios = shuffle(Object.keys(exam.scenarios), random).slice(0, exam.scenariosPerMock)
+    return pickScenarioMock(exam, scenarios, seen, random)
   }
   return Object.entries(exam.domains).flatMap(([id, { mock }]) =>
     draw(exam.questions.filter((q) => q.domain === id), mock, seen, random),

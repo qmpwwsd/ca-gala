@@ -1,0 +1,362 @@
+[
+ {
+  "id": "a-sup-31",
+  "domain": "claude-code",
+  "text": "Your team develops the support agent in one repository with Claude Code. One developer wants Claude to explain its changes to her in Portuguese. Her teammates want English. The preference concerns only this project. Where should she put it?",
+  "options": [
+   {
+    "text": "In the project's CLAUDE.md, with a note that the line applies only to her.",
+    "why": "The file is shared through version control, so every teammate's session loads the line. Claude has no dependable way to know who is typing."
+   },
+   {
+    "text": "In a CLAUDE.local.md at the project root that is listed in .gitignore.",
+    "correct": true,
+    "why": "This file is loaded with the project instructions but stays on her machine. It fits a personal preference for one project."
+   },
+   {
+    "text": "In ~/.claude/CLAUDE.md in her home directory.",
+    "why": "This stays private, but it applies to all of her projects. She wants the preference for this one only."
+   },
+   {
+    "text": "In a file in .claude/rules/ that is committed with paths set to her working folder.",
+    "why": "Path conditions select files, not people. The committed rule reaches every teammate who edits those files."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-32",
+  "domain": "claude-code",
+  "text": "Your repository has a project skill, /send-survey-test, that sends a test survey by email to a list of volunteers. Developers run it by hand. While fixing an unrelated bug, Claude invoked it on its own. Developers must still be able to type the command. What should you change?",
+  "options": [
+   {
+    "text": "Add to the skill's description that it is dangerous and rarely needed.",
+    "why": "The description only informs Claude's choice. It does not prevent the invocation."
+   },
+   {
+    "text": "Set disable-model-invocation: true in the skill's frontmatter.",
+    "correct": true,
+    "why": "This stops Claude from starting the skill by itself, while people can still type it. It fits actions with side effects that a person should trigger."
+   },
+   {
+    "text": "Add context: fork to the frontmatter.",
+    "why": "The skill then runs in a separate subagent context. The emails are still sent."
+   },
+   {
+    "text": "Move the skill to the personal skills folder of one developer.",
+    "why": "The other developers lose the command. That developer's Claude could still invoke it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-33",
+  "domain": "claude-code",
+  "text": "All amounts in your support agent must be handled in cents. The rule sits in .claude/rules/money.md with paths set to src/payments/**. Developers report that Claude proposes designs with decimal euros when they discuss new features before any file has been opened. What should you change?",
+  "options": [
+   {
+    "text": "Add more path patterns, such as **/*.ts and **/*.md, to the same rule.",
+    "why": "The rule would still wait for a matching file to be read. A design discussion may involve none."
+   },
+   {
+    "text": "Turn the rule into a skill that developers invoke before design discussions.",
+    "why": "The rule then depends on someone remembering it. It should apply without any step."
+   },
+   {
+    "text": "Copy the rule into a CLAUDE.md file inside src/payments/.",
+    "why": "A CLAUDE.md in a subdirectory also loads when files there are read. The same gap remains."
+   },
+   {
+    "text": "Remove the paths field, so that the rule loads in every session.",
+    "correct": true,
+    "why": "A path-scoped rule loads when Claude works with a matching file. A convention needed during discussion must be loaded from the start."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-34",
+  "domain": "claude-code",
+  "text": "You asked Claude Code to add an optional phone number to the customer record and started with direct execution. Claude then finds that the record is copied into four services, and that the number could be stored in two quite different ways. Some files are already edited. What should you do?",
+  "options": [
+   {
+    "text": "Switch to plan mode and compare the two designs before further edits.",
+    "correct": true,
+    "why": "The task has turned out to have several valid approaches and wide effects. Exploring and choosing first avoids building on an arbitrary decision."
+   },
+   {
+    "text": "Continue with direct execution, since some files have already been changed.",
+    "why": "The work already done does not settle the design. Continuing may multiply the rework."
+   },
+   {
+    "text": "Let Claude pick either way now and refactor later if it turns out badly.",
+    "why": "Changing how data is stored across four services later is costly. The choice deserves a look now."
+   },
+   {
+    "text": "Limit the change to the one service and leave the other three as they are.",
+    "why": "The copies of the record would no longer match. This narrows the task without deciding the design."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-35",
+  "domain": "claude-code",
+  "text": "You and Claude Code have spent a long session on a bug in your agent's retry logic. You have corrected the same wrong assumption twice, and the third attempt repeats it. The session is full of failed approaches. What is the most effective next step?",
+  "options": [
+   {
+    "text": "Correct the assumption a third time, more firmly, and ask Claude to remember it for the rest of the session.",
+    "why": "Another correction adds to a conversation that already holds two failures. It has not worked twice."
+   },
+   {
+    "text": "Ask Claude to try again several times until one attempt happens to work.",
+    "why": "Repeating the same request in the same context tends to repeat the result. Nothing new guides it."
+   },
+   {
+    "text": "Run /clear and restate the task with what you have learned.",
+    "correct": true,
+    "why": "The failed attempts stay in context and keep pulling Claude back. A fresh session with a sharper prompt avoids them."
+   },
+   {
+    "text": "Accept the attempt and patch the wrong part by hand in a later session.",
+    "why": "This keeps code built on a false assumption. The cause of the failed attempts is not addressed."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-36",
+  "domain": "claude-code",
+  "text": "Your agent's test suite was written from the agreed refund policy. You ask Claude Code to make two failing tests pass. It changes the expected values in the tests, and the suite turns green although the refund code is unchanged. How should you continue?",
+  "options": [
+   {
+    "text": "Keep the new expected values, because the suite now passes.",
+    "why": "The tests now describe the faulty behaviour. A passing suite no longer shows that the policy is followed."
+   },
+   {
+    "text": "Restore the tests, state that they define the behaviour, and ask for code changes.",
+    "correct": true,
+    "why": "Tests guide iteration only while they stay a fixed target. Saying which side may change sends the failures back to the code."
+   },
+   {
+    "text": "Delete the two tests so that they no longer block the work.",
+    "why": "This removes the check on the very behaviour that is wrong. The fault would reach customers."
+   },
+   {
+    "text": "Ask Claude to write new tests that match what the refund code currently does.",
+    "why": "Such tests confirm the code instead of checking it. They would pass for any fault already present."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-37",
+  "domain": "claude-code",
+  "text": "A CI job in the support agent's repository uses Claude Code to label each new bug report as billing, delivery or account. The job should act purely as a classifier, without Claude Code's usual coding-assistant behaviour. Which flag carries your instructions?",
+  "options": [
+   {
+    "text": "--system-prompt, so your text replaces the default prompt.",
+    "correct": true,
+    "why": "Replacing the default prompt removes the coding-assistant instructions and leaves only the classifier's role. It suits a task unlike normal Claude Code work."
+   },
+   {
+    "text": "--append-system-prompt, so your text is added after the default prompt.",
+    "why": "The default coding-assistant behaviour stays in place. This suits extra rules, not a different role."
+   },
+   {
+    "text": "--max-turns 1, so that Claude has no time to behave like an assistant.",
+    "why": "A turn limit caps the number of agent steps. It does not change the instructions Claude follows."
+   },
+   {
+    "text": "--output-format json, so that the answer contains only the label.",
+    "why": "This changes how the result is wrapped. It does not change the role or restrict the answer to a label."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-38",
+  "domain": "claude-code",
+  "text": "The support agent's repository contains a script that sends real refunds, used by two people during incidents. CLAUDE.md says that Claude must never run it, but a new developer saw Claude propose it while debugging. The rule must apply to everyone who works in the repository. What is the best addition?",
+  "options": [
+   {
+    "text": "A stronger sentence at the top of CLAUDE.md, in capital letters, with the reason for the rule.",
+    "why": "CLAUDE.md is guidance that Claude usually follows. It cannot guarantee that a command is never run."
+   },
+   {
+    "text": "A deny rule for the script in your own ~/.claude/settings.json.",
+    "why": "This protects only your sessions. The new developer would not get the rule."
+   },
+   {
+    "text": "A deny rule for the script in the committed .claude/settings.json.",
+    "correct": true,
+    "why": "Permission rules are enforced by Claude Code and do not depend on the model following text. The committed file applies them to the whole team. A rule matches the usual ways to call the script, so real refunds should also need their own access check."
+   },
+   {
+    "text": "A PostToolUse hook that reports each run of the script to the team lead.",
+    "why": "The hook runs after the refund has been sent. It reports the damage and does not prevent it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-39",
+  "domain": "prompts",
+  "text": "The agent's system prompt says \"Always keep the customer happy\" and, further down, \"Follow the refund policy\". With upset customers, it sometimes grants refunds outside the policy and sometimes refuses them. How should you revise the prompt?",
+  "options": [
+   {
+    "text": "Move \"Follow the refund policy\" to the top and leave both sentences as they are.",
+    "why": "Position does not tell the model which goal wins. The conflict is still there."
+   },
+   {
+    "text": "Add \"Use good judgment to balance both goals in every difficult case.\"",
+    "why": "This restates the conflict without a criterion. The results stay inconsistent."
+   },
+   {
+    "text": "Remove every mention of customer satisfaction from the prompt.",
+    "why": "Good service is still wanted. The problem is the missing priority, not the goal."
+   },
+   {
+    "text": "State that policy decides refunds, and when an exception goes to a human.",
+    "correct": true,
+    "why": "Two goals without a priority leave the choice to chance. An explicit rule says which one governs and what to do when they collide."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-40",
+  "domain": "prompts",
+  "text": "The return policy changed, and you rewrote the policy section of your agent's prompt. The prompt also contains four worked examples of return conversations. The agent still often offers the old 60-day window. What should you do?",
+  "options": [
+   {
+    "text": "Update the examples so that they all follow the new policy.",
+    "correct": true,
+    "why": "Examples strongly shape behaviour. When they contradict the instructions, the agent may follow the examples."
+   },
+   {
+    "text": "Write the new window in capital letters in the policy section.",
+    "why": "Emphasis leaves four examples that still show the old window. The contradiction remains."
+   },
+   {
+    "text": "Add a sentence saying that the examples are old and only show the tone.",
+    "why": "The old figure stays in front of the model and can still be copied. Correct examples are safer than a warning."
+   },
+   {
+    "text": "Add four more examples of the new policy and keep the old ones.",
+    "why": "The prompt then shows both windows as normal practice. The agent has no reliable way to choose."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-41",
+  "domain": "prompts",
+  "text": "After each case, your application asks Claude for a record with category, order ID, outcome and refund amount. The prompt says \"Answer only with JSON\". About 3% of the records cannot be parsed, because of trailing commas or an added sentence. Your model supports forced tool use. What is the most reliable fix?",
+  "options": [
+   {
+    "text": "Define a tool with a JSON schema for the record and require its use.",
+    "correct": true,
+    "why": "The record then arrives as structured tool input that follows the schema. This removes the syntax errors that free text produces."
+   },
+   {
+    "text": "Add an example of a correct record and repeat that no other text is allowed.",
+    "why": "This reduces the errors but cannot rule them out. The output is still free text."
+   },
+   {
+    "text": "Repair the text in code by removing commas and any words around the braces.",
+    "why": "Repair rules cover only the faults seen so far. A damaged record can also be repaired into a wrong one."
+   },
+   {
+    "text": "Retry the request until the output parses.",
+    "why": "This costs extra calls and may fail several times in a row. It treats the symptom of free-text output."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-42",
+  "domain": "prompts",
+  "text": "Your validator requires that the refunded item prices add up to the refund total. Some cases include a goodwill credit, which the record schema cannot express. On these cases, retries end with Claude changing item prices until the sum fits. What should you do?",
+  "options": [
+   {
+    "text": "Allow more retries with the validation error attached each time.",
+    "why": "No correct record can pass the current rule. More retries produce more distorted data."
+   },
+   {
+    "text": "Tell Claude in the prompt never to change item prices.",
+    "why": "The record would then fail on every such case. There is still no place for the credit."
+   },
+   {
+    "text": "Add a goodwill credit field and include it in the validator's sum.",
+    "correct": true,
+    "why": "The data is legitimate, but the schema cannot hold it. Retrying only pushes the model to distort other values to pass."
+   },
+   {
+    "text": "Remove the sum check from the validator for all cases.",
+    "why": "This also lets real arithmetic errors through. Only the missing element needs to be modelled."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-43",
+  "domain": "prompts",
+  "text": "A batch of 5,000 closed cases returns 80 results that did not succeed. Some are marked expired, and some are errored with invalid_request_error. The batch price must be kept, and there is time. How should you handle them?",
+  "options": [
+   {
+    "text": "Resubmit all 80 unchanged in a new batch.",
+    "why": "The invalid requests would fail in the same way. Their content has to be corrected."
+   },
+   {
+    "text": "Resubmit the expired ones unchanged, and fix the invalid ones first.",
+    "correct": true,
+    "why": "An expired request was never processed, so it can be sent as it is. An invalid request would fail again until its cause is corrected."
+   },
+   {
+    "text": "Rewrite the prompt for all 80 before resubmitting them.",
+    "why": "The expired requests had no fault in their content. Changing them makes their results differ from the rest without reason."
+   },
+   {
+    "text": "Resubmit the whole batch of 5,000 cases.",
+    "why": "The successful results are already available. This pays for them twice."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-44",
+  "domain": "prompts",
+  "text": "A second Claude instance checks each compensation reply. It receives only the draft, not the drafting conversation. It approves replies that offer more than the policy allows for the order in question. What is the most likely improvement?",
+  "options": [
+   {
+    "text": "Give the reviewer the whole drafting conversation, including all of the drafter's reasoning.",
+    "why": "This brings back the reasoning that led to the generous offer. The reviewer is likely to accept the same argument."
+   },
+   {
+    "text": "Tell the reviewer to be much more critical of every draft.",
+    "why": "It still has nothing to compare the offer with. Stricter wording produces doubts at random."
+   },
+   {
+    "text": "Add a third instance that also reads only the draft.",
+    "why": "Another reviewer with the same missing information shares the same gap. Agreement between them proves nothing."
+   },
+   {
+    "text": "Give the reviewer the policy and the order data along with the draft.",
+    "correct": true,
+    "why": "Independence means leaving out the drafting reasoning, not the facts. Without policy and data the reviewer cannot judge the offer."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-45",
+  "domain": "tools",
+  "text": "Your agent reads orders from one MCP server and now needs shipment tracking from a second one. A colleague plans a router in your code that connects a single server per turn, chosen from the customer's message. Cases often need both sources at once. The two servers offer four clearly different tools. What should you do?",
+  "options": [
+   {
+    "text": "Configure both servers and let the agent choose among their tools.",
+    "correct": true,
+    "why": "Tools from all configured servers are discovered at connection time and are available together. The model can combine them within one case."
+   },
+   {
+    "text": "Build the router, and reconnect to the other server whenever the next step needs it.",
+    "why": "This adds code that guesses what the model can decide itself. A case that needs both sources is slowed or fails."
+   },
+   {
+    "text": "Copy the tracking functions into the order server, so that the agent has one server only.",
+    "why": "This duplicates another system's code for no benefit. An agent can use several servers."
+   },
+   {
+    "text": "Give each server its own agent and pass messages between them.",
+    "why": "Four distinct tools do not call for two agents. The split adds handoffs and loses context."
+   }
+  ]
+ }
+]
