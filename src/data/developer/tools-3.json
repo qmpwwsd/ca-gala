@@ -1,0 +1,334 @@
+[
+ {
+  "id": "d-tl-15",
+  "text": "An assistant connects to a CRM server and a helpdesk server. Both offer a tool called search with the description \"Search records\". Claude often searches the helpdesk when the user asks about sales contacts. You control both servers. What should you do?",
+  "options": [
+   {
+    "text": "Give the tools names and descriptions that state the service and record type",
+    "correct": true,
+    "why": "Distinct names such as a CRM contact search tell Claude which tool covers which data."
+   },
+   {
+    "text": "Force one of the two tools with tool_choice on every request of the user",
+    "why": "A forced tool is wrong for every question that belongs to the other system."
+   },
+   {
+    "text": "Add more optional parameters to both tools so that searches are more exact",
+    "why": "Parameters do not tell Claude which system holds sales contacts."
+   },
+   {
+    "text": "Return merged results from both systems whenever either one of the two search tools is called",
+    "why": "This fills the context with irrelevant records."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-16",
+  "text": "A log search tool returns every matching line. A broad query can return 50,000 lines, which floods the context and derails the agent. Engineers sometimes do need to look further than the first matches. How should the tool be changed?",
+  "options": [
+   {
+    "text": "Cut the output silently after the first 100 lines",
+    "why": "Claude would believe it saw all matches and could not ask for the rest."
+   },
+   {
+    "text": "Reject any query that would match more than 100 lines",
+    "why": "Broad exploratory searches would fail without showing anything."
+   },
+   {
+    "text": "Ask Claude in the system prompt to always write queries narrow enough to match only a few lines",
+    "why": "Claude cannot know in advance how many lines a query will match."
+   },
+   {
+    "text": "Return a limited page with filters, the total count and a way to get more",
+    "correct": true,
+    "why": "Pagination and filtering keep results small and tell Claude how to narrow or continue."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-17",
+  "text": "A scheduling agent's tools identify rooms and people only by 36-character UUIDs. The agent often mixes them up or passes an ID that does not exist. It also cannot explain its choices to users. Which change helps most?",
+  "options": [
+   {
+    "text": "Ask Claude to copy each identifier twice and compare the two copies",
+    "why": "This adds tokens and does not make the identifiers meaningful."
+   },
+   {
+    "text": "Shorten the user's request so that fewer identifiers appear in the context",
+    "why": "The identifiers come from the tool results, not from the request."
+   },
+   {
+    "text": "Return readable names with the results and accept simple identifiers",
+    "correct": true,
+    "why": "Meaningful names are easier for Claude to reason about than random strings and reduce invented values."
+   },
+   {
+    "text": "Use strict schema validation so that every ID has 36 characters",
+    "why": "A well-formed UUID can still belong to the wrong room or to nothing."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-18",
+  "text": "A tool creates purchase orders in an external system. Sometimes the call times out although the order was created. The agent then calls the tool again, and the supplier receives two orders. What should the tool implementation do?",
+  "options": [
+   {
+    "text": "State in the tool description that Claude must never call the tool a second time for one order",
+    "why": "A real failure does need a retry, and instructions do not guarantee behaviour."
+   },
+   {
+    "text": "Return success on every timeout so that the agent does not retry",
+    "why": "Orders that were never created would then be reported as placed."
+   },
+   {
+    "text": "Raise the timeout so high that slow calls are never cut off",
+    "why": "This makes duplicates rarer but cannot prevent them when a connection drops."
+   },
+   {
+    "text": "Send a unique key per intended order so that a repeat is not executed twice",
+    "correct": true,
+    "why": "An idempotency key makes a retry safe whether or not the first attempt succeeded."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-19",
+  "text": "Lawyers use several host applications. An MCP server should offer a standard contract review request with fields for the party and the contract type. A lawyer should choose it deliberately, for example from a slash menu, and the model should not start it on its own. Which MCP primitive fits?",
+  "options": [
+   {
+    "text": "A tool, because the request takes the party and contract type as arguments",
+    "why": "Tools are chosen by the model, but the lawyer must choose this one."
+   },
+   {
+    "text": "A resource, because the request text is stored on the server",
+    "why": "Resources provide data as context and are not parameterised actions for a user to start."
+   },
+   {
+    "text": "A prompt, which the user selects and fills in with arguments",
+    "correct": true,
+    "why": "MCP prompts are user-controlled templates with arguments."
+   },
+   {
+    "text": "Server instructions, so that the model is told when to run a contract review",
+    "why": "Instructions guide the model and give the lawyer nothing to pick and fill in."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-20",
+  "text": "A team wants everyone who clones a repository to get the same remote MCP server configuration in Claude Code. Each developer has a personal access token, which must not be committed. What is the right setup?",
+  "options": [
+   {
+    "text": "Let each developer add the server at user scope by following a wiki page",
+    "why": "The configuration is not shared by the repository and drifts between developers."
+   },
+   {
+    "text": "Commit a project .mcp.json that reads the token from an environment variable",
+    "correct": true,
+    "why": "Project scope shares the configuration, and variable expansion keeps each token outside the file."
+   },
+   {
+    "text": "Commit a project .mcp.json that contains one shared token for the whole team",
+    "why": "This puts a secret into version control and loses individual accountability."
+   },
+   {
+    "text": "Write the server's address and the login steps into the project's CLAUDE.md",
+    "why": "CLAUDE.md gives instructions but does not configure any server."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-21",
+  "text": "You are building a remote MCP server with OAuth that calls a company billing API on behalf of users. A reviewer finds that the server accepts any token and forwards it unchanged to the billing API. Which corrections are needed?",
+  "options": [
+   {
+    "text": "Accept only tokens that were issued for this MCP server",
+    "correct": true,
+    "why": "Validating the audience stops tokens meant for other services from being accepted."
+   },
+   {
+    "text": "Use a separate token for the billing API instead of forwarding the client's",
+    "correct": true,
+    "why": "Token passthrough bypasses the server's controls, so the server needs its own downstream credential."
+   },
+   {
+    "text": "Forward the client's token but also write it to the audit log for every single request",
+    "why": "This keeps the passthrough and additionally leaks secrets into logs."
+   },
+   {
+    "text": "Switch the server to stdio so that no token is sent over the network",
+    "why": "A remote multi-user server needs HTTP, and this does not fix token handling."
+   },
+   {
+    "text": "Ask clients to send the token in a tool argument instead of a header",
+    "why": "Tool arguments pass through the model's context, which exposes the secret."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-22",
+  "text": "A backend uses the MCP connector of the Messages API with a remote server. Tool calls work, but the server's resources, such as product sheets, never become available to Claude. The backend needs them. What should the developer do?",
+  "options": [
+   {
+    "text": "Add a second mcp_toolset for the same server that lists the resources",
+    "why": "A toolset configures tools only."
+   },
+   {
+    "text": "Ask Claude in the system prompt to read the resources before answering",
+    "why": "No instruction can give Claude access to something the connector does not pass on."
+   },
+   {
+    "text": "Run an MCP client in the backend that reads the resources and adds them",
+    "correct": true,
+    "why": "The connector supports tool calls only, so other primitives need the application's own MCP client."
+   },
+   {
+    "text": "Change the server from HTTP to stdio so that resources are included",
+    "why": "The connector needs a server reachable over HTTP and cannot use stdio at all."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-23",
+  "text": "An application connects to a vendor's remote MCP server through the MCP connector. The server requires OAuth and offers 30 tools, among them delete and export tools. The application should only look up orders and shipments. Which settings are needed?",
+  "options": [
+   {
+    "text": "Pass an access token for the server in authorization_token",
+    "correct": true,
+    "why": "The application obtains the OAuth token and supplies it with the server definition."
+   },
+   {
+    "text": "In the mcp_toolset, disable tools by default and enable the two lookup tools",
+    "correct": true,
+    "why": "This allowlist means Claude only gets the tools the application needs, even if the server adds more."
+   },
+   {
+    "text": "In the system prompt, forbid the use of every delete and export tool",
+    "why": "The tools remain callable, and new ones would not be covered by the list."
+   },
+   {
+    "text": "Put the vendor's OAuth password into the system prompt so that Claude can log in",
+    "why": "Secrets in the context can leak, and Claude does not perform the login."
+   },
+   {
+    "text": "Enable all tools and set tool_choice to auto",
+    "why": "Claude could then call the destructive tools."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-24",
+  "text": "Users of a finance app upload spreadsheets and ask for totals, trends and charts. Claude's mental arithmetic on large tables is sometimes wrong. The team does not want to run any execution infrastructure itself. Which capability fits best?",
+  "options": [
+   {
+    "text": "A custom tool that runs Claude's Python code on the team's own servers",
+    "why": "This works but requires the infrastructure the team wants to avoid."
+   },
+   {
+    "text": "The code execution tool, which runs code in an Anthropic-hosted sandbox",
+    "correct": true,
+    "why": "Claude can compute exactly and draw charts, and Anthropic runs the environment."
+   },
+   {
+    "text": "A skill that explains how to add up columns carefully",
+    "why": "Instructions do not give Claude a way to execute calculations."
+   },
+   {
+    "text": "The web search tool, so that Claude can look up calculation methods",
+    "why": "The problem is executing arithmetic, not finding a method."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-25",
+  "text": "Analysts want Claude to query the live sales warehouse and to apply the company's own procedure for judging a weak quarter. The procedure is a multi-step text that finance staff revise often. Which combination fits?",
+  "options": [
+   {
+    "text": "An MCP server for warehouse access and a skill that holds the procedure",
+    "correct": true,
+    "why": "MCP connects to the live system, while a skill packages know-how that non-developers can maintain."
+   },
+   {
+    "text": "A skill that contains a weekly export of the warehouse together with the procedure",
+    "why": "The data would be stale and large inside the skill."
+   },
+   {
+    "text": "An MCP server whose tool descriptions contain the whole procedure",
+    "why": "Long procedures in descriptions load all the time and need a developer to change."
+   },
+   {
+    "text": "A system prompt with the database password and the procedure",
+    "why": "This exposes a credential and gives no controlled way to query."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-26",
+  "text": "A developer's Messages API agent must view and change configuration files on the company's own server. She does not want to design the editing interface and its schema herself. Which option fits?",
+  "options": [
+   {
+    "text": "The code execution tool, which edits files in Anthropic's sandbox",
+    "why": "Its sandbox does not contain the files on the company's server."
+   },
+   {
+    "text": "A skill that describes how good configuration edits look",
+    "why": "A skill gives guidance but no access to the server's files."
+   },
+   {
+    "text": "The text editor tool, with her application carrying out each file operation",
+    "correct": true,
+    "why": "Its schema is defined by Anthropic, and her code executes the operations on her own server."
+   },
+   {
+    "text": "The web fetch tool pointed at the configuration files",
+    "why": "Web fetch reads web content and cannot edit local files."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-27",
+  "text": "To find which of 200 employees exceeded a travel budget, an agent calls an expense tool once per person. Every raw record passes through the model's context, which is slow and expensive. Only the final list matters. Which technique helps most?",
+  "options": [
+   {
+    "text": "Tool search, so that the expense tool is loaded only when it is needed",
+    "why": "The cost comes from the results, not from the definition of one tool."
+   },
+   {
+    "text": "Prompt caching, so that the raw expense records no longer take up any room in the context",
+    "why": "Caching lowers the price of repeated input but the content still occupies the context."
+   },
+   {
+    "text": "A forced tool_choice, so that Claude calls the expense tool right away",
+    "why": "This does not reduce the number of calls or what enters the context."
+   },
+   {
+    "text": "Programmatic tool calling, where code calls the tool and filters the results",
+    "correct": true,
+    "why": "The intermediate results stay in the code environment and only the outcome reaches the context."
+   }
+  ]
+ },
+ {
+  "id": "d-tl-28",
+  "text": "A developer's single web application needs Claude to read the status of a parcel from one internal function in the same codebase. No other application will use it. What should she build?",
+  "options": [
+   {
+    "text": "An MCP server, so that the function follows an open protocol and is ready for any future client",
+    "why": "A separate server adds deployment and security work with no second client to benefit."
+   },
+   {
+    "text": "A custom tool defined in the request and executed by the application's code",
+    "correct": true,
+    "why": "A direct tool is the simplest way when one application owns both the function and its use."
+   },
+   {
+    "text": "A skill that explains how the parcel function works",
+    "why": "An explanation does not let Claude call the function."
+   },
+   {
+    "text": "A hosted server tool that calls the function for her",
+    "why": "Server tools are fixed Anthropic capabilities and cannot run her internal function."
+   }
+  ]
+ }
+]

@@ -1,0 +1,574 @@
+[
+ {
+  "id": "dp-orc-25",
+  "text": "A market research system lets a lead agent create subagents with one-line tasks such as \"Research the battery supply chain\". Traces show that three subagents often run the same searches, nobody covers recycling, and the lead receives reports in very different shapes. The team cannot list the subtasks in advance, because they depend on the question. What should you change?",
+  "options": [
+   {
+    "text": "Require the lead to give each subagent an objective, clear boundaries, the sources to use and an output format.",
+    "correct": true,
+    "why": "Duplicated work, gaps and uneven reports come from vague delegation. A complete brief divides the work while the lead still chooses the subtasks."
+   },
+   {
+    "text": "Give all subagents the full conversation of the lead, so that each one knows the whole question and can decide what to cover.",
+    "why": "Knowing the question does not divide it, so several subagents can still choose the same part. It also fills each context with material they do not need."
+   },
+   {
+    "text": "Replace the lead's decomposition with a fixed list of five research areas that every question is split into.",
+    "why": "The subtasks depend on the question, so a fixed list will miss areas and waste workers on irrelevant ones."
+   },
+   {
+    "text": "Add a final agent that removes duplicate findings and reformats the reports.",
+    "why": "This cleans up the output but the duplicate searches are still paid for and the missing topic stays missing."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-26",
+  "text": "A research assistant uses a lead agent with parallel subagents. It does well on broad comparisons, but for a question such as \"When was this standard last revised?\" it often starts eight subagents and takes two minutes. Both kinds of question arrive through the same endpoint, and users will not label them. What is the best change?",
+  "options": [
+   {
+    "text": "Give the lead explicit rules that relate the number of subagents and tool calls to the complexity of the question.",
+    "correct": true,
+    "why": "Agents judge effort poorly without guidance. Scaling rules in the lead's instructions keep simple lookups small and still allow wide fan-out for broad questions."
+   },
+   {
+    "text": "Always start exactly three subagents for every question, because that is a reasonable middle value between a simple lookup and a broad comparison.",
+    "why": "Three is too many for a single lookup and too few for some broad comparisons. A fixed number ignores the difference that causes the problem."
+   },
+   {
+    "text": "Remove the subagents and let one agent handle every question.",
+    "why": "Broad comparisons work well today and profit from parallel work. Removing it trades one group of users for another."
+   },
+   {
+    "text": "Set a hard time limit of 20 seconds for every request and return what has been found.",
+    "why": "Simple questions might pass, but broad comparisons would be cut off. A limit does not teach the lead how much work a question needs."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-27",
+  "text": "A compliance system sends one worker per vendor to check a sanctions database. During a database outage, several workers answered \"no matches found\", and the supervisor reported those vendors as clear. The workers' tool calls had returned timeouts. A wrong \"clear\" result has legal consequences. Which change addresses the problem most reliably?",
+  "options": [
+   {
+    "text": "Require each worker result to carry a status set from the tool outcome, and report a vendor as clear only after a completed check.",
+    "correct": true,
+    "why": "\"Checked and found nothing\" and \"could not check\" must be different values. Setting the status from the actual tool outcome stops a failure from turning into a clean result."
+   },
+   {
+    "text": "Extend every worker prompt with an instruction to describe in its free-text answer any technical problems it had while checking the vendor, however small they seemed.",
+    "why": "This depends on the model remembering to mention it and on the supervisor reading it correctly. A legal decision needs a status that code can check."
+   },
+   {
+    "text": "Let the supervisor ask every worker whether it is sure before it writes the report.",
+    "why": "A worker that already treated a timeout as no match is likely to confirm it. The extra question adds cost but no evidence."
+   },
+   {
+    "text": "Run each vendor check three times and use the majority answer.",
+    "why": "During an outage all three runs can fail in the same way and agree on the wrong result."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-28",
+  "text": "A supervisor builds a small web service with three workers that start at the same time: one designs the database schema, one writes the API and one writes tests. In most runs the API and the tests use table and field names that do not exist in the final schema. Total run time matters, but a broken build is worse. What should you change?",
+  "options": [
+   {
+    "text": "Run the schema worker first, then start the API and test workers in parallel with the finished schema as input.",
+    "correct": true,
+    "why": "The other two tasks depend on the schema. Ordering that one dependency and keeping the rest parallel removes the guessing with little extra time."
+   },
+   {
+    "text": "Run all three workers one after another, each reading the full history of the workers before it.",
+    "why": "This works but also serialises the API and test work, which only need the schema, not each other's history."
+   },
+   {
+    "text": "Keep all three parallel and add a fourth worker that renames fields until the parts fit together.",
+    "why": "The workers still invent incompatible designs, and repairing them afterwards is slow and error-prone."
+   },
+   {
+    "text": "Tell all three workers to use common and predictable names for tables and fields.",
+    "why": "Naming advice does not create a shared contract. Three independent guesses will still differ."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-29",
+  "text": "During an incident, an operations agent must find which of 40 log files shows the first failure, and then plan the repair with the on-call engineer. Reading the logs fills most of the context window, and later in the conversation the agent loses details of the repair plan. The plan needs only the file, the time and a few key lines. What is the best design?",
+  "options": [
+   {
+    "text": "Let a subagent search the logs in its own context and return only the file, the time and the key lines.",
+    "correct": true,
+    "why": "The search is bulky and its result is small. A separate context keeps the raw logs away from the planning conversation."
+   },
+   {
+    "text": "Let the main agent read all 40 logs itself, write nothing down, and then clear the whole conversation before the repair planning with the engineer starts.",
+    "why": "Clearing everything also removes what the engineer and the agent have already agreed. The logs need to be kept out, not the conversation."
+   },
+   {
+    "text": "Move to a model with a larger context window and keep the same single loop.",
+    "why": "More room delays the problem, but the raw logs are still paid for on every turn and still crowd out the plan."
+   },
+   {
+    "text": "Ask the engineer to paste only the relevant log lines into the conversation.",
+    "why": "Finding the relevant lines is the task the agent was asked to do, and this moves that work back to a person during an incident."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-30",
+  "text": "An agent built on the Agent SDK prepares contract terminations. Each one needs approval from a legal manager, who may answer the next day. Worker processes are recycled every hour, and today a pending request is lost when that happens. When a manager rejects a draft, the agent currently just ends. Which changes fix the approval flow?",
+  "options": [
+   {
+    "text": "Defer the tool call with a PreToolUse hook, let the process exit, and resume the session after the decision arrives.",
+    "correct": true,
+    "why": "A deferred call keeps the pending action in the session, so no process has to stay alive while the manager is away."
+   },
+   {
+    "text": "Return a rejection to the agent with the manager's reason, so that it can revise the draft and ask again.",
+    "correct": true,
+    "why": "A rejection with a reason is useful input. The agent can correct the draft instead of ending with nothing."
+   },
+   {
+    "text": "Keep the approval callback waiting in memory, raise the recycle interval of the workers to 24 hours and remind the manager by e-mail until a decision arrives.",
+    "why": "A restart or crash still loses the request, and an answer can take longer than a day. The waiting state should not live in a process."
+   },
+   {
+    "text": "Approve the termination automatically after four hours and tell the manager afterwards.",
+    "why": "A termination is consequential, and silence is not consent. This removes the control exactly when nobody is looking."
+   },
+   {
+    "text": "Ask the manager once at the start of the session to approve all terminations the agent may prepare.",
+    "why": "A blanket approval is given before any draft exists, so the manager reviews nothing."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-31",
+  "text": "An agent books freight through an old carrier API. The API does not accept an idempotency key, but it lets you search bookings by your own order reference. A worker sometimes dies after sending a booking and before recording the result, and the resumed run books a second truck. What should the booking tool do?",
+  "options": [
+   {
+    "text": "Record the intent before sending, and on resume search the carrier for the order reference before booking again.",
+    "correct": true,
+    "why": "The outcome of the interrupted call is unknown. The carrier's records are the only proof, so the tool must check them before it repeats the action."
+   },
+   {
+    "text": "Record the booking as done just before sending the request to the carrier, so that any resumed run sees the record and skips the booking step entirely.",
+    "why": "If the worker dies before the request leaves, the run believes a truck is booked when none is."
+   },
+   {
+    "text": "Send a random idempotency key with each booking so that the carrier can ignore repeats.",
+    "why": "The carrier does not accept such a key, and a new random value would not identify a repeat anyway."
+   },
+   {
+    "text": "Tell the agent in its instructions never to book the same order twice.",
+    "why": "The resumed run has no record of the first booking, so the instruction cannot be followed."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-32",
+  "text": "An agent builds an application with about 80 features over many sessions, each starting with an empty context. Two problems appear: a new session spends a long time working out what was done, and after about half of the features a session declares the project complete. Which design addresses both?",
+  "options": [
+   {
+    "text": "Create a feature list with pass status and a progress log at the start, and have each session update them after a small step.",
+    "correct": true,
+    "why": "The list defines what complete means and the log tells a new session where to start. Both survive every context reset."
+   },
+   {
+    "text": "Resume one single session for the whole project, rely on automatic compaction to keep it within the window, and ask at the end whether every feature is finished.",
+    "why": "Summaries can lose which features are unfinished, and compaction alone gives no explicit definition of complete."
+   },
+   {
+    "text": "Give each new session the original request again and ask it to inspect the whole code base first.",
+    "why": "Inspecting everything is the slow start you want to remove, and existing code can easily look finished to a session without a list."
+   },
+   {
+    "text": "Ask each session to work on as many features as possible before its context is full.",
+    "why": "Sessions that run out of context mid-feature leave half-done work that the next one must reconstruct."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-33",
+  "text": "A tax assistant on Claude Managed Agents serves many client firms and uses memory stores. It needs each firm's preferences from earlier sessions and the provider's current filing rules. In a test, a preference of one firm appeared in another firm's session, and one session changed a filing rule after reading a client document. How should memory be arranged?",
+  "options": [
+   {
+    "text": "Attach to each session a read-write memory store that belongs only to the firm of that session.",
+    "correct": true,
+    "why": "A store per firm keeps preferences from crossing between clients and still lets them persist between sessions."
+   },
+   {
+    "text": "Attach the filing rules as a separate store with read-only access, shared by all sessions.",
+    "correct": true,
+    "why": "Reference material that agents must not change belongs in a read-only store, so a manipulated session cannot rewrite it for everyone."
+   },
+   {
+    "text": "Keep one read-write store and tell the agent to label each entry with the firm it belongs to.",
+    "why": "Every session can still read and change every entry. Labels are a convention, not isolation."
+   },
+   {
+    "text": "Keep preferences and rules in one store per firm, with read-write access to both.",
+    "why": "Sessions could still change the rules, and each firm's copy of them would drift apart."
+   },
+   {
+    "text": "Turn memory off and ask each firm to repeat its preferences at the start of every session.",
+    "why": "This removes the cross-session memory the product needs, instead of scoping it correctly."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-34",
+  "text": "A refactoring service uses the Agent SDK with file checkpointing, so that users can undo a run. A user rewinds a run, and files changed with the editing tools are restored, but hundreds of files that the agent changed with a shell command (sed) stay modified. Users must be able to undo a whole run. What should you do?",
+  "options": [
+   {
+    "text": "Take a snapshot of the working tree, for example a Git commit, before each run and restore that on undo.",
+    "correct": true,
+    "why": "File checkpointing tracks changes made by the editing tools, not by shell commands. A snapshot of the tree covers every kind of change."
+   },
+   {
+    "text": "Call the rewind function once for every prompt of the run, starting with the newest one and working backwards until the first prompt of the run is reached.",
+    "why": "No checkpoint holds the earlier content of files changed only by shell commands, however many times you rewind."
+   },
+   {
+    "text": "Resume the session and replay the conversation up to the first prompt.",
+    "why": "Resuming restores the conversation history, not the files on disk."
+   },
+   {
+    "text": "Fork the session before each run, so that the original files stay as they were.",
+    "why": "A fork copies the conversation only. Both branches work on the same files."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-35",
+  "text": "Agent SDK workers mirror session transcripts to a shared session store. Resuming works between workers of the old pool. Workers of a new pool can reach the store but report that the session does not exist. In the old pool each job is checked out to /work/repo; in the new pool to /srv/jobs/<job-id>/repo. What is the fix?",
+  "options": [
+   {
+    "text": "Run resumed jobs from the same working directory path as the original run.",
+    "correct": true,
+    "why": "The key used to look up a session in the store is derived from the working directory, so a different path looks up a different key."
+   },
+   {
+    "text": "Copy the transcript of every session to the local disk of all workers in the new pool.",
+    "why": "The transcript is already reachable in the store. The lookup fails because of the key, not because the data is missing."
+   },
+   {
+    "text": "Start a new session on the new pool and tell the agent the old session ID in the prompt.",
+    "why": "An ID in a prompt does not load any history. The agent would start without what it did before."
+   },
+   {
+    "text": "Fork the session instead of resuming it, so that the new worker receives its own copy.",
+    "why": "A fork must first find the original session, which fails for the same reason."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-36",
+  "text": "An analyst has spent an hour with an Agent SDK assistant loading and discussing a set of annual reports. She now wants to try a very different valuation method, without losing the current line of work and without repeating the hour of analysis. Neither approach writes files. What should the application do?",
+  "options": [
+   {
+    "text": "Fork the session, try the new method in the fork, and keep the original session for the current approach.",
+    "correct": true,
+    "why": "A fork starts with a copy of the history and leaves the original unchanged, which is what exploring an alternative needs."
+   },
+   {
+    "text": "Resume the same session, ask the assistant to set the current method aside for a while, and later ask it to return to where the first approach stopped.",
+    "why": "The new work is added to the original history, so the two lines of reasoning mix and the original is no longer clean."
+   },
+   {
+    "text": "Start a new session with the same system prompt and ask for the new method.",
+    "why": "A new session has none of the loaded reports or discussion, so the hour of work must be repeated."
+   },
+   {
+    "text": "Compact the current session and continue with the new method from the summary.",
+    "why": "The current line of work is replaced by a summary that now develops in another direction."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-37",
+  "text": "A team wants to offer report jobs that run for up to several hours, continue after the user closes the browser, and execute code in an isolated environment. They have two engineers and no wish to build or operate an agent loop, a sandbox or session storage. They accept a hosted service. What should they build on?",
+  "options": [
+   {
+    "text": "Claude Managed Agents, which supplies the harness, the sandbox and persistent sessions.",
+    "correct": true,
+    "why": "It is made for long-running and asynchronous work and runs the loop and infrastructure that the team does not want to operate."
+   },
+   {
+    "text": "The Messages API with a loop of their own that runs tools in containers they manage.",
+    "why": "This gives fine control, but the team would have to build and operate exactly the parts it wants to avoid."
+   },
+   {
+    "text": "The Agent SDK in a web service of their own, with transcripts and sandboxes handled by the team.",
+    "why": "The SDK provides the loop, but hosting, isolation and session storage remain the team's job."
+   },
+   {
+    "text": "The Message Batches API, with one batch request for each report job.",
+    "why": "A batch request is not an agent that works for hours with tools and code execution. It processes independent requests."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-38",
+  "text": "One large prompt answers billing questions, technical faults and contract cancellations. Each time the team improves it for technical faults, billing answers get worse in evaluations. The three request types are easy to tell apart, and each needs different instructions and tools. No request needs more than one type. What should the team change?",
+  "options": [
+   {
+    "text": "Classify each request first and send it to a separate prompt with its own tools for that type.",
+    "correct": true,
+    "why": "Routing separates the concerns, so each prompt can be improved and tested without affecting the others."
+   },
+   {
+    "text": "Turn the system into a supervisor that runs all three specialists on every request and merges their answers.",
+    "why": "Only one type applies to each request. Running all three triples the cost and adds a merge step that can go wrong."
+   },
+   {
+    "text": "Add more examples for all three types to the single prompt until the scores stop falling.",
+    "why": "The types still compete for the same instructions, so the prompt grows and each change remains risky."
+   },
+   {
+    "text": "Replace the prompt with one autonomous agent that decides for itself how to treat each request.",
+    "why": "The categories are clear and known in advance, so open-ended autonomy adds variance without solving the coupling."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-39",
+  "text": "A pipeline reviews each database migration script for steps that would destroy data. A single review call catches 8 of 10 planted problems, and different runs miss different ones. A miss is very expensive, a false alarm costs a few minutes of a developer, and only about 20 scripts arrive per day. Which design fits?",
+  "options": [
+   {
+    "text": "Run several independent reviews in parallel and flag the script if any of them reports a problem.",
+    "correct": true,
+    "why": "Misses differ between runs, so independent reviews cover each other. Flagging on any finding favours recall, which the costs justify."
+   },
+   {
+    "text": "Run several independent reviews in parallel and flag the script only if most of them report the same problem, so that developers see few false alarms.",
+    "why": "A majority vote reduces false alarms but drops problems that only one run found, which is the expensive error here."
+   },
+   {
+    "text": "Split each script into single statements and review every statement in its own call.",
+    "why": "Destructive effects often depend on several statements together, so this hides the context the review needs."
+   },
+   {
+    "text": "Let one review call check its own result a second time in the same conversation.",
+    "why": "The second pass starts from the first answer and tends to repeat its blind spots. It is not independent."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-40",
+  "text": "A platform group wants to make an agent framework mandatory for all teams. In the pilot, teams built agents quickly, but when one gave wrong answers they could not see which prompt and tool results the model had received. What should the group require before the framework becomes the standard?",
+  "options": [
+   {
+    "text": "That every team can inspect the exact requests and responses the framework exchanges with the model.",
+    "correct": true,
+    "why": "Abstractions that hide prompts and responses make failures hard to diagnose. A standard must keep what is under the hood visible."
+   },
+   {
+    "text": "That every team uses the same default prompts of the framework, so that failures look alike.",
+    "why": "Uniform prompts that nobody can see are just as hard to debug, and teams have different tasks."
+   },
+   {
+    "text": "That every agent is rebuilt as a multi-agent system, so that each part is smaller and simpler.",
+    "why": "More agents add more hidden exchanges. It does not show what any of them received."
+   },
+   {
+    "text": "That each team writes a longer system prompt that asks the agent to explain its mistakes.",
+    "why": "The model's own explanation is not the record of what it was sent, and it can be wrong."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-41",
+  "text": "A team compares its invoice-matching workflow with an agent on 1,000 real cases.\n\ndesign   | correct | cost per case | p95 latency\nworkflow | 93%     | $0.03         | 4 s\nagent    | 94%     | $0.40         | 38 s\n\nThe limit for latency is 10 s. A code check can tell reliably whether a match is correct. Failed matches go to a queue that is worked next morning. Which decisions does this evidence support?",
+  "options": [
+   {
+    "text": "Keep the workflow as the default path for all incoming invoices.",
+    "correct": true,
+    "why": "The agent adds little quality at a much higher cost and breaks the latency limit, so it is not the better default."
+   },
+   {
+    "text": "Test the agent only on the cases that fail the check, as a background step before the manual queue.",
+    "correct": true,
+    "why": "Failures are known reliably and are not urgent, so the slower agent could add value exactly there at limited cost."
+   },
+   {
+    "text": "Move all traffic to the agent, because it has the higher share of correct matches.",
+    "why": "One point of accuracy does not justify more than ten times the cost and a broken latency limit."
+   },
+   {
+    "text": "Run both designs on every invoice and show the user whichever answers first.",
+    "why": "The workflow almost always answers first, so the agent's cost is paid for no benefit."
+   },
+   {
+    "text": "Replace the code check with the agent's judgment on whether a workflow match is right.",
+    "why": "A reliable deterministic check already exists. Replacing it with a model judgment adds cost and uncertainty."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-42",
+  "text": "Seven agents of different teams follow the company's procedure for handling personal data requests. Each team pasted the 9-page procedure with its forms and a validation script into its system prompt. Most conversations never need it, and last month three copies were out of date. What is the best standard to adopt?",
+  "options": [
+   {
+    "text": "Package the procedure, forms and script as one versioned Agent Skill that each agent loads when a task needs it.",
+    "correct": true,
+    "why": "A Skill is a single reusable package that loads on demand, which solves both the drift between copies and the wasted context."
+   },
+   {
+    "text": "Keep the text in each system prompt and ask the teams to update their copies every quarter.",
+    "why": "The copies will drift again, and every conversation keeps paying for material it rarely uses."
+   },
+   {
+    "text": "Maintain one very large shared system prompt that contains all company procedures with their forms and scripts, and require every agent of every team to use it.",
+    "why": "A single giant prompt puts even more unused material into every request and mixes unrelated owners."
+   },
+   {
+    "text": "Create one dedicated privacy agent and let users of the other agents start a new chat with it.",
+    "why": "It moves the burden to users and breaks their task, when the agents only need the same instructions available."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-43",
+  "text": "A procurement agent uses context editing to clear old tool results. Its long web search results may be dropped, but results from the tool that returns the approved supplier list must remain, because the agent checks every later order against it and the list may change if fetched again. What should you configure?",
+  "options": [
+   {
+    "text": "Exclude the supplier list tool from clearing, so that only other tool results are removed.",
+    "correct": true,
+    "why": "The clearing strategy can exempt named tools. The important result stays while bulky search results are still cleared."
+   },
+   {
+    "text": "Raise the trigger threshold so far that clearing starts only near the end of the context window.",
+    "why": "This delays clearing and raises cost on every turn, and the list is still removed once clearing begins."
+   },
+   {
+    "text": "Turn context editing off and rely on a larger context window.",
+    "why": "The search results then stay in every request. The problem is to clear selectively, not to stop clearing."
+   },
+   {
+    "text": "Tell the agent in the system prompt that it must not forget the supplier list.",
+    "why": "Clearing happens before the model reads the prompt. An instruction cannot bring back removed content."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-44",
+  "text": "A support engineering agent has a get_logs tool that returns a service's full log for a day, often more than 100,000 tokens. One call is enough to push out earlier parts of the investigation. The agent usually needs only errors around a given time. What is the best change?",
+  "options": [
+   {
+    "text": "Give the tool filters for time and severity, pagination and a modest default size.",
+    "correct": true,
+    "why": "The tool can return just what is needed, so the excess never enters the context. A sensible default protects calls without filters."
+   },
+   {
+    "text": "Let the full log enter the context and compact the conversation right after each call.",
+    "why": "The huge result is still sent and paid for, and compaction may drop the earlier investigation that you want to keep."
+   },
+   {
+    "text": "Cut every log result to the first 2,000 tokens before returning it.",
+    "why": "The errors of interest can be anywhere in the day, so a blind cut often returns the wrong part without saying so."
+   },
+   {
+    "text": "Ask the agent in its instructions to call the log tool only when it is certain it needs it.",
+    "why": "The agent does need logs, and each necessary call still returns the whole day."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-45",
+  "text": "A research agent reads many live web pages over several hours. Context editing clears old tool results to stay within limits. The pages often change or disappear, and the final report sometimes misses facts that the agent had found early on. Clearing must stay on for cost reasons. What should you add?",
+  "options": [
+   {
+    "text": "A memory tool, with the instruction to record key facts and their sources as the research proceeds.",
+    "correct": true,
+    "why": "Notes outside the context survive clearing. The agent keeps the facts without keeping or re-fetching the raw pages."
+   },
+   {
+    "text": "An instruction to fetch each important page again before writing the report.",
+    "why": "Pages that changed or disappeared cannot be recovered this way, and the agent may not know which pages mattered."
+   },
+   {
+    "text": "A higher max_tokens value for the final report, so that all facts fit into it.",
+    "why": "The missing facts are no longer in the context. More output space does not restore them."
+   },
+   {
+    "text": "A second pass that asks the agent to remember everything it read before the report is written.",
+    "why": "The model cannot recall content that was removed from its input and may invent it."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-46",
+  "text": "A team turns on server-side compaction. Their client keeps the history itself and, after each response, appends only the text blocks as the assistant message. The logs show that compaction runs again on nearly every later request and the input keeps growing. What is wrong?",
+  "options": [
+   {
+    "text": "The client drops the compaction block, so the API never sees the summary that replaces the old turns.",
+    "correct": true,
+    "why": "The whole response content, including the compaction block, must be sent back. Only then does the API drop what came before it."
+   },
+   {
+    "text": "The trigger threshold is set too high for conversations of this length.",
+    "why": "Compaction is already running, so the threshold is being reached. The problem is that its result is lost."
+   },
+   {
+    "text": "Compaction and a client that keeps its own history cannot be used together.",
+    "why": "They work together when the client appends the full response content to its history."
+   },
+   {
+    "text": "The summary that the API writes is too long to help, so the client should ask in the system prompt for a much shorter one that keeps only the decisions.",
+    "why": "A shorter summary would be discarded in the same way, because the client does not send it back."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-47",
+  "text": "An agent with 180 tools uses a tool search with deferred loading. For requests such as \"send the customer their last bill\", it often reports that no suitable tool exists. The right tool is called fin_doc_dispatch_v2 and is described as \"Dispatches a FinDoc\". What should you change?",
+  "options": [
+   {
+    "text": "Rewrite names and descriptions of the tools with clear terms that match how users describe the task.",
+    "correct": true,
+    "why": "The search can only match on names, descriptions and arguments. Words like invoice, bill and send make the tool discoverable."
+   },
+   {
+    "text": "Load all 180 tools up front, so that the model can never miss one.",
+    "why": "This brings back the context cost and confusion that tool search removed, although only the metadata is at fault."
+   },
+   {
+    "text": "Add to the system prompt that a suitable tool always exists and must be used.",
+    "why": "Pressure does not improve the search match and can push the model to call a wrong tool."
+   },
+   {
+    "text": "Move to a larger model that is better at guessing what internal tool names mean.",
+    "why": "A tool that the search does not return is never shown to the model, however capable it is."
+   }
+  ]
+ },
+ {
+  "id": "dp-orc-48",
+  "text": "A long-running agent has 40 tools. To keep it focused, the application removes and adds tool definitions as the work moves from planning to execution. Cache writes jump at every phase change. Some tools must still be impossible to run during planning. Which changes meet both needs?",
+  "options": [
+   {
+    "text": "Send the same tool definitions in the same order for the whole session.",
+    "correct": true,
+    "why": "Tools are at the start of the cached prefix, so changing them invalidates the whole cache. A stable list keeps it."
+   },
+   {
+    "text": "Reject calls to execution tools in the application while the agent is in the planning phase.",
+    "correct": true,
+    "why": "Enforcement in code blocks the calls without touching the cached prefix, and it does not depend on the model."
+   },
+   {
+    "text": "Place a cache breakpoint after the tool definitions that change with each phase.",
+    "why": "A breakpoint does not make changed content cacheable. A different prefix still has to be written again."
+   },
+   {
+    "text": "Move the list of allowed tools into the top-level system prompt and rewrite it at each phase change.",
+    "why": "Editing the system prompt invalidates the cached system and message content, so the writes continue."
+   },
+   {
+    "text": "Start a new session with a smaller tool set whenever the phase changes.",
+    "why": "A new session loses the history and writes a new cache each time."
+   }
+  ]
+ }
+]

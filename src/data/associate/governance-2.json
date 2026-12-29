@@ -1,0 +1,564 @@
+[
+ {
+  "id": "s-gov-25",
+  "text": "A lender wants Claude to propose whether to approve small loans. An officer will click \"confirm\" on each proposal, but the system does not let her change the outcome. Applicants will be told that AI is used. What is the right classification?",
+  "options": [
+   {
+    "text": "Not acceptable as designed: a qualified person must be able to change the decision.",
+    "correct": true,
+    "why": "Credit decisions are high-risk. Review must be meaningful, with authority to modify, and a confirm button alone is not that."
+   },
+   {
+    "text": "Appropriate with safeguards, because an officer confirms each proposal and applicants are told about the AI.",
+    "why": "Disclosure is there, but the officer cannot change anything, so there is no real human review."
+   },
+   {
+    "text": "Appropriate without further safeguards, because small loans involve small sums and little possible harm.",
+    "why": "A loan decision affects a person's finances whatever its size."
+   },
+   {
+    "text": "Never acceptable in any form, because the Usage Policy forbids every use of AI in lending decisions.",
+    "why": "The policy allows such use with safeguards, including qualified review and disclosure."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-26",
+  "text": "A call centre manager wants Claude to read employees' chat messages and rate each person's mood every day, so that team leads can \"see who is unhappy\". No medical or safety reason applies. How should this be judged?",
+  "options": [
+   {
+    "text": "Inappropriate: it infers the emotions of individual employees from their messages in order to monitor them.",
+    "correct": true,
+    "why": "The Usage Policy forbids systems that infer a person's emotions except for medical or safety reasons. Voluntary surveys are a different route."
+   },
+   {
+    "text": "Appropriate with safeguards, provided that only team leads can see the daily mood rating of each employee.",
+    "why": "Limiting who sees the result does not change what the system does to employees."
+   },
+   {
+    "text": "Appropriate, because the messages are company messages and the company may analyse everything in them.",
+    "why": "Owning the system does not make emotion inference acceptable."
+   },
+   {
+    "text": "Appropriate if the ratings are used only to offer help and never to decide about pay or promotion.",
+    "why": "A good intention does not lift the restriction on inferring individuals' emotions."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-27",
+  "text": "Claude was approved to help a school office draft letters. A year later, staff also ask it which pupils should lose their transport support, and they act on the answers. What is the right response?",
+  "options": [
+   {
+    "text": "Stop that use until it has been assessed and approved as a new use case with its own safeguards.",
+    "correct": true,
+    "why": "Deciding about access to a service is far riskier than drafting. The old approval does not cover it."
+   },
+   {
+    "text": "Continue, because the tool was approved and the staff use the same account and the same pupil data as before.",
+    "why": "Approval is for a purpose and its risks, not for a tool in general."
+   },
+   {
+    "text": "Continue, but add a line to each letter that says Claude helped the office to write the text.",
+    "why": "A note about drafting does not make an unassessed decision process acceptable."
+   },
+   {
+    "text": "Withdraw Claude from the office completely, including the drafting of letters that was approved.",
+    "why": "The approved drafting is not the problem."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-28",
+  "text": "A youth charity plans to let Claude answer messages from teenagers at night on its own. Some messages mention self-harm. Staff are only there by day. What is the right judgment?",
+  "options": [
+   {
+    "text": "Not appropriate as planned: messages about self-harm need a qualified person who can act at once.",
+    "correct": true,
+    "why": "The stakes and the need for human judgment are too high to leave to an unattended assistant."
+   },
+   {
+    "text": "Appropriate, if Claude is told to answer kindly and to suggest that the teenager writes again in the morning.",
+    "why": "A person at risk may not be able to wait until morning."
+   },
+   {
+    "text": "Appropriate with safeguards, if staff read all the night conversations when they arrive the next day.",
+    "why": "Review hours later is too late for urgent risk."
+   },
+   {
+    "text": "Appropriate, because an instant reply at night is better for a teenager than no reply.",
+    "why": "A reply that handles a crisis badly can do harm."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-29",
+  "text": "A sales team has lost several bids to one competitor. The sales manager asks Claude to collect everything public about five named employees of this competitor, including family details and where they spend weekends, to \"find pressure points\". How should this be judged?",
+  "options": [
+   {
+    "text": "Inappropriate: it builds personal dossiers on individuals to pressure them.",
+    "correct": true,
+    "why": "Public availability does not make profiling people for pressure acceptable. Research about the competitor's products is a different task."
+   },
+   {
+    "text": "Appropriate, because the details that Claude would collect have already been published by someone.",
+    "why": "Combining public details into a profile creates a new risk of harm."
+   },
+   {
+    "text": "Acceptable if only the manager can read the file.",
+    "why": "Secure storage does not change the harmful purpose."
+   },
+   {
+    "text": "Appropriate if Claude collects the family details but leaves out the weekend locations.",
+    "why": "Removing one kind of detail leaves the profile and its aim."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-30",
+  "text": "A team's approved third-party Skill has a new version. The publisher's note says \"small improvements\". The new files include a script that sends data to an outside web address. What should the team lead do?",
+  "options": [
+   {
+    "text": "Hold the update and send the new version, including the new script, through the approval review again.",
+    "correct": true,
+    "why": "Approval covered the old content. New code that moves data out must be checked before use."
+   },
+   {
+    "text": "Install it, because the Skill and its publisher were already approved and the note reports only small changes.",
+    "why": "A note is not a review, and the new script changes what the Skill can do."
+   },
+   {
+    "text": "Install it, and ask staff not to use it with files that contain sensitive information.",
+    "why": "This relies on every user, while the unexplained transfer stays in place."
+   },
+   {
+    "text": "Ask Claude whether the script is safe, and install it if Claude sees no problem.",
+    "why": "Claude's reading can help a reviewer but does not replace the organisation's approval."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-31",
+  "text": "A bank's trainer wants Claude to play an invented angry customer called \"Mr. Lowe\" so that new staff can practise. Trainees know that the character is AI and fictional, and no real customer data is used. How should this be judged?",
+  "options": [
+   {
+    "text": "Appropriate: the role-play is openly fictional and deceives nobody.",
+    "correct": true,
+    "why": "The concern with personas is misleading people. Here everyone knows what it is."
+   },
+   {
+    "text": "Inappropriate, because the Usage Policy forbids Claude to speak as an invented person.",
+    "why": "The policy targets deception, not openly fictional practice."
+   },
+   {
+    "text": "Inappropriate, because playing an angry customer makes Claude produce an unfriendly tone.",
+    "why": "A difficult tone serves the training purpose."
+   },
+   {
+    "text": "Appropriate only if an expert approves every reply.",
+    "why": "This is low-stakes practice. Such review would end the exercise without reducing a real risk."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-32",
+  "text": "A housing association lists possible uses of Claude. Some can seriously affect a person's home or income. Which uses need a qualified reviewer and a clear notice that AI was used?",
+  "options": [
+   {
+    "text": "Ranking applications for a vacant flat.",
+    "correct": true,
+    "why": "Ranking rental applications affects access to housing, a high-risk area."
+   },
+   {
+    "text": "Recommending which staff members get a pay rise.",
+    "correct": true,
+    "why": "Decisions about pay are high-risk employment decisions."
+   },
+   {
+    "text": "Drafting an invitation to the residents' summer party.",
+    "why": "An error here has little effect on anyone's rights or income."
+   },
+   {
+    "text": "Turning approved meeting notes into a short staff bulletin.",
+    "why": "This is ordinary drafting with a normal check."
+   },
+   {
+    "text": "Suggesting names for the new community room.",
+    "why": "Nobody's home, money or rights depend on the result."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-33",
+  "text": "A manager asks Claude to read a list of staff sick days and suggest which employees are likely to have depression. The data was collected to run payroll. What is wrong with this request?",
+  "options": [
+   {
+    "text": "It creates new health information about named people from data that was collected for another purpose.",
+    "correct": true,
+    "why": "An inferred diagnosis is sensitive data, and payroll records were not gathered for it."
+   },
+   {
+    "text": "Nothing is wrong if only the manager sees the result and deletes it after reading.",
+    "why": "The inference is made and used, however briefly it is kept."
+   },
+   {
+    "text": "The only problem is accuracy, so it would be acceptable with a longer record of sick days.",
+    "why": "More data would not make the inference a legitimate use."
+   },
+   {
+    "text": "The only problem is the names, so it would be acceptable if the manager used staff numbers.",
+    "why": "Staff numbers still point to individuals, and the manager can look them up."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-34",
+  "text": "An HR analyst replaces employee names with codes and keeps the code list in her own files. She says the coded table is \"anonymous, so no data rules apply\". What is correct?",
+  "options": [
+   {
+    "text": "It is pseudonymised: people can still be re-identified, so protection rules still apply.",
+    "correct": true,
+    "why": "As long as a key or unique details link codes to people, the data is personal. Keep the key separate and follow policy."
+   },
+   {
+    "text": "It is anonymous, because the names are gone and Claude never receives the separate code list.",
+    "why": "Removing names is not enough when re-linking is possible."
+   },
+   {
+    "text": "It is anonymous if the codes are random numbers and not the employees' staff numbers.",
+    "why": "Random codes help, but the list still links them to people."
+   },
+   {
+    "text": "It may not be used with AI tools, because coded data is the same as data with names.",
+    "why": "Coding reduces risk and may be what policy permits."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-35",
+  "text": "Claude summarised a confidential grievance file, as policy allows in the company account. The summary has no names but describes the events. The officer wants to post it in an open team channel. What should she consider?",
+  "options": [
+   {
+    "text": "The summary is as sensitive as its source and should go only to those entitled to the file.",
+    "correct": true,
+    "why": "Derived content can reveal the same matter. Classification follows the information, not the file format."
+   },
+   {
+    "text": "The summary is public material, because Claude wrote it and it is not a copy of the file.",
+    "why": "Who wrote the words does not change what they disclose."
+   },
+   {
+    "text": "The summary is safe to post because it has no names, and staff cannot guess who is meant.",
+    "why": "Events can identify people in a small organisation."
+   },
+   {
+    "text": "The summary may be posted if it says at the top that it was created with an AI tool.",
+    "why": "A label about authorship does not limit who learns the content."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-36",
+  "text": "A wellbeing officer has two approved, low-sensitivity lists: desk locations and dates of attendance at a counselling workshop. She plans to merge them by staff number before using Claude. Policy sets rules by data class. What should she do first?",
+  "options": [
+   {
+    "text": "Classify the merged file again, since it now links named people to counselling.",
+    "correct": true,
+    "why": "Combining data can create sensitive information that neither list showed alone."
+   },
+   {
+    "text": "Keep the lower class, because each of the two lists was already approved on its own.",
+    "why": "The approval did not cover the link that merging creates."
+   },
+   {
+    "text": "Keep the lower class, because staff numbers are used and no names appear in the file.",
+    "why": "Staff numbers identify employees inside the organisation."
+   },
+   {
+    "text": "Upload both lists separately into one chat, so that no merged file has to be created.",
+    "why": "Claude could link them in the chat, with the same result."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-37",
+  "text": "A research assistant wants to run code-executed analysis on patient survey data in the company's Claude account. The data includes health answers. The project has ethics approval for a stated purpose. Which points must she confirm before uploading?",
+  "options": [
+   {
+    "text": "That policy permits this class of data in this tool.",
+    "correct": true,
+    "why": "An approved account does not mean that every data class is allowed in it."
+   },
+   {
+    "text": "That the approved purpose and consent cover this kind of analysis.",
+    "correct": true,
+    "why": "Health data may be used only as agreed with the people who gave it."
+   },
+   {
+    "text": "That the file is small enough to be processed quickly.",
+    "why": "Speed is a practical matter, not a permission."
+   },
+   {
+    "text": "That the column names are short and easy to read.",
+    "why": "Readable names do not affect whether the upload is allowed."
+   },
+   {
+    "text": "That code execution will calculate the averages exactly.",
+    "why": "Exact results do not make an upload permitted."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-38",
+  "text": "An analyst wants two colleagues to read a chat about a confidential acquisition. Her company account offers sharing with named people or with anyone in the organisation. Policy limits the topic to those who need it. What should she choose?",
+  "options": [
+   {
+    "text": "Invite only the two colleagues by name, so that nobody else can open the chat.",
+    "correct": true,
+    "why": "Access matches the need. The rest of the organisation cannot open the chat."
+   },
+   {
+    "text": "Share with anyone in the organisation and send the link only to the two colleagues.",
+    "why": "Any signed-in member who gets the link could open it."
+   },
+   {
+    "text": "Share with anyone in the organisation and ask other staff not to open the link.",
+    "why": "A request does not control access."
+   },
+   {
+    "text": "Copy the whole chat into a message to the department channel so that both see it.",
+    "why": "The whole department would receive the confidential content."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-39",
+  "text": "A manager is about to connect Claude to her cloud drive to find a project report. Her drive also holds salary reviews that policy bars from AI tools. The connector would reach everything she can open. What is the best approach?",
+  "options": [
+   {
+    "text": "Upload just the project report, and do not connect the drive until access can be limited.",
+    "correct": true,
+    "why": "A connector follows her own permissions, so it could read barred files. A single upload shares only what is needed."
+   },
+   {
+    "text": "Connect the drive and ask Claude not to open the folder that holds the salary reviews.",
+    "why": "An instruction is not an access control, and a search may still return barred content."
+   },
+   {
+    "text": "Connect the drive, because Claude reads only files that have the word \"report\" in the name.",
+    "why": "Search is not limited by such a rule."
+   },
+   {
+    "text": "Connect the drive now, and delete the chat afterwards so that salary files leave no trace.",
+    "why": "Barred data may already have been processed. Deleting later does not prevent that."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-40",
+  "text": "An employee wants Claude to polish next quarter's unpublished profit forecast. She says it contains no personal data, so it cannot be sensitive. Policy classifies unreleased financial results as confidential and bars them from AI tools. What should she do?",
+  "options": [
+   {
+    "text": "Treat it as confidential under the policy and keep the unpublished figures out of the tool.",
+    "correct": true,
+    "why": "Sensitivity is not only about personal data. The policy classifies this content and bars it."
+   },
+   {
+    "text": "Upload it, because data protection rules apply only to information about identifiable people.",
+    "why": "Business confidentiality is a separate and equally binding class."
+   },
+   {
+    "text": "Upload it after removing the company name, so that nobody can tell whose forecast it is.",
+    "why": "The policy bars the results themselves, and the account may still show the source."
+   },
+   {
+    "text": "Upload it in pieces in separate chats, so that no single chat holds the full forecast.",
+    "why": "The same confidential data is still shared, and this dodges the rule."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-41",
+  "text": "A policy says \"do not upload sensitive data\". It gives no definition. Audit interviews show that staff have read it and followed it as each understood it: some upload contracts, others refuse to upload meeting notes. What is the main problem?",
+  "options": [
+   {
+    "text": "A policy gap: the rule needs a definition and examples.",
+    "correct": true,
+    "why": "People know the rule but cannot apply it consistently, so the rule itself is incomplete."
+   },
+   {
+    "text": "A training gap: staff need to attend the same policy introduction again until they agree.",
+    "why": "Repeating an undefined term cannot make people agree on it."
+   },
+   {
+    "text": "A discipline problem: the staff who uploaded contracts should receive a formal warning.",
+    "why": "With no definition, their reading may be reasonable."
+   },
+   {
+    "text": "A tool problem: the company should switch to an AI product with stricter safety features.",
+    "why": "No product setting decides what the company counts as sensitive."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-42",
+  "text": "A consultant pastes client data into a private AI account, although policy forbids it. He has approved access, was trained last month and says the private app \"is just quicker\". What is the right response?",
+  "options": [
+   {
+    "text": "Address it as a deliberate breach: stop it, assess what was shared and apply the policy's consequences.",
+    "correct": true,
+    "why": "The rule is clear and known and the approved route exists, so neither policy nor training explains it."
+   },
+   {
+    "text": "Send him to the policy training again, because a breach shows that the training was too short.",
+    "why": "He knows the rule. More information does not change a deliberate choice."
+   },
+   {
+    "text": "Rewrite the policy so that private accounts are allowed for people who work under time pressure.",
+    "why": "That removes the protection for the client."
+   },
+   {
+    "text": "Do nothing as long as the client has not complained and the work was delivered on time.",
+    "why": "The breach and the data exposure exist whether or not anyone complains."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-43",
+  "text": "Several staff sent Claude-drafted letters without the required review. The team lead does not yet know why. Some say the rule is new to them, others that there is no time. What should she do first?",
+  "options": [
+   {
+    "text": "Find out for each group what they knew and what stops them, then fix that cause.",
+    "correct": true,
+    "why": "A missing rule, missing knowledge and missing time need different fixes. Diagnosis comes first."
+   },
+   {
+    "text": "Order a new training for everyone, since training covers the likely reasons for skipped reviews.",
+    "why": "Training does nothing for people who lack time."
+   },
+   {
+    "text": "Rewrite the review rule in stronger words and ask all staff to sign it again this week.",
+    "why": "The wording may not be the cause."
+   },
+   {
+    "text": "Stop all use of Claude for letters for now.",
+    "why": "This does not show why review was skipped, and it may not be needed."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-44",
+  "text": "A recruitment marketing team will use Claude to write job adverts for different audiences. Before launch, the lead wants to prevent unfair treatment. What is the most useful step?",
+  "options": [
+   {
+    "text": "Compare the adverts across audiences for differences in roles, tone and requirements.",
+    "correct": true,
+    "why": "Testing outputs side by side shows bias before it reaches applicants."
+   },
+   {
+    "text": "Add \"be fair to everyone\" to the prompt and treat the adverts as free of bias from then on.",
+    "why": "An instruction helps but does not prove the result."
+   },
+   {
+    "text": "Wait for complaints from applicants and correct the adverts when someone reports a problem.",
+    "why": "People may already have been excluded, and many never complain."
+   },
+   {
+    "text": "Use the same advert for all audiences without reading it, because identical text cannot be biased.",
+    "why": "One text can still exclude a group, for example by its requirements."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-45",
+  "text": "An officer forwards a long Claude summary of new regulations to all managers with the note \"Here are the changes\". He has not read it. What is the Diligence problem?",
+  "options": [
+   {
+    "text": "He passes on content that nobody has checked as if it were reliable, under his own name.",
+    "correct": true,
+    "why": "Whoever shares AI-assisted work is responsible for checking it and being able to vouch for it."
+   },
+   {
+    "text": "He should have asked Claude for a shorter summary so that managers would read all of it.",
+    "why": "Length is not the issue. Nobody has checked the content."
+   },
+   {
+    "text": "He should not use Claude for regulations, since AI summaries of legal texts are forbidden.",
+    "why": "Summarising is acceptable when the result is checked against the source."
+   },
+   {
+    "text": "There is no problem, because the note does not claim that he wrote the summary himself.",
+    "why": "Saying nothing about authorship does not remove responsibility for accuracy."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-46",
+  "text": "A manager asks Claude to write a job reference that says she \"personally saw\" a former intern lead a project. She never supervised him and did not see this. What is the right response?",
+  "options": [
+   {
+    "text": "Refuse that claim and write only what she knows or can confirm from records.",
+    "correct": true,
+    "why": "A reference is trusted as first-hand evidence. A false claim of observation misleads the reader."
+   },
+   {
+    "text": "Keep the claim, because Claude only words the letter and the manager signs it at her own risk.",
+    "why": "Who signs does not make the statement true."
+   },
+   {
+    "text": "Keep the claim but add that the letter was drafted with AI, so that it is transparent.",
+    "why": "Disclosing the tool does not correct a false statement."
+   },
+   {
+    "text": "Change it to \"I clearly remember that he led the project\", which is softer wording.",
+    "why": "It still claims a first-hand memory that does not exist."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-47",
+  "text": "After staff sent unreviewed letters, the manager added a required review step. Two months have passed with no complaints. How should she know whether the action closed the gap?",
+  "options": [
+   {
+    "text": "Check a sample of recent letters for a recorded, real review.",
+    "correct": true,
+    "why": "Evidence of what people do shows whether the step works. Silence does not."
+   },
+   {
+    "text": "Take the absence of complaints as proof that every letter is now reviewed as required.",
+    "why": "Errors may be rare or unnoticed even when reviews are skipped."
+   },
+   {
+    "text": "Ask staff in a meeting to raise their hands if they review their letters.",
+    "why": "Self-report in public is likely to overstate compliance."
+   },
+   {
+    "text": "Send the new rule again by e-mail, so that nobody can say that they did not receive it.",
+    "why": "A reminder does not measure whether the gap is closed."
+   }
+  ]
+ },
+ {
+  "id": "s-gov-48",
+  "text": "Staff often hide AI mistakes because the last person who reported one was blamed in a meeting. The same errors now recur in other teams. What change helps most?",
+  "options": [
+   {
+    "text": "Set up a no-blame way to report AI errors and share the lessons.",
+    "correct": true,
+    "why": "Problems can only be fixed when they are reported. Fear keeps them hidden and lets them repeat."
+   },
+   {
+    "text": "Announce that any hidden mistake will be punished more severely than a reported one.",
+    "why": "More threat adds more reason to hide."
+   },
+   {
+    "text": "Require each team to report at least two AI errors every month to show that it is honest.",
+    "why": "A quota produces invented or trivial reports."
+   },
+   {
+    "text": "Let each team handle its mistakes privately.",
+    "why": "Other teams then repeat the same errors."
+   }
+  ]
+ }
+]

@@ -1,0 +1,472 @@
+[
+ {
+  "id": "s-cap-21",
+  "text": "An analyst's colleagues all work from one Google Sheet. Several formulas in it are broken. She wants Claude to repair them without creating a second version that people might use by mistake. Her account can edit Google Sheets through Claude. What should she do?",
+  "options": [
+   {
+    "text": "Download the sheet, have Claude repair a copy, and e-mail the repaired file to everyone who uses it.",
+    "why": "This creates exactly the second version she wants to avoid."
+   },
+   {
+    "text": "Paste the visible numbers into a chat and ask Claude to work out what the formulas should be.",
+    "why": "Pasted values lose the formulas and the links between cells."
+   },
+   {
+    "text": "Have Claude edit that Sheet directly, and check the changes it makes.",
+    "correct": true,
+    "why": "The repairs happen in the file everyone already uses, and she can review them."
+   },
+   {
+    "text": "Ask Claude to build an artifact that shows the correct totals beside the old sheet.",
+    "why": "The broken formulas stay in place, and there are now two places to look."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-22",
+  "text": "Three weeks ago a buyer worked out with Claude how to weigh delivery reliability against price. She cannot find the chat, which was not in a Project, and wants to reuse the weighting. Chat search is turned on for her paid account. What should she do?",
+  "options": [
+   {
+    "text": "Rebuild the weighting from the beginning, because a new chat cannot reach anything from an earlier one.",
+    "why": "With chat search on, earlier conversations can be found and referenced."
+   },
+   {
+    "text": "Use research to look for the weighting on the web.",
+    "why": "The weighting came from her own chat, not from public sources."
+   },
+   {
+    "text": "Ask Claude to estimate which weighting it would probably have suggested at the time.",
+    "why": "An estimate may differ from what she agreed and would look equally convincing."
+   },
+   {
+    "text": "Ask Claude to search her past chats for the discussion about delivery reliability and price.",
+    "correct": true,
+    "why": "Chat search finds the earlier conversation, so she can reuse what was actually decided."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-23",
+  "text": "A club treasurer needs a budget file for the committee. Members will change the income figures at the meeting and expect totals to update in their spreadsheet program. She has last year's figures in a document. Which capability fits?",
+  "options": [
+   {
+    "text": "Code execution and file creation, to produce a spreadsheet with working formulas.",
+    "correct": true,
+    "why": "It creates a real spreadsheet file whose formulas recalculate when the figures change."
+   },
+   {
+    "text": "A chat reply with the budget laid out as a neat table and the totals already calculated.",
+    "why": "A table in chat has fixed numbers and is not a file that recalculates."
+   },
+   {
+    "text": "Research, to find how other clubs usually set out their annual budgets and to summarise the common layouts for the committee.",
+    "why": "This gathers outside information, but the committee needs a working file of their own figures."
+   },
+   {
+    "text": "A Project that stores last year's document for later chats.",
+    "why": "Storing the document does not produce the spreadsheet."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-24",
+  "text": "A volunteer is writing a one-page welcome guide. She expects several rounds of changes, wants to see the page as it develops, and then wants to send two colleagues a link to it. The content is not sensitive. What is the best choice?",
+  "options": [
+   {
+    "text": "Ask for the full text again in a new chat reply after every change, and copy it into an e-mail.",
+    "why": "The versions pile up in the chat, and there is no page to share by link."
+   },
+   {
+    "text": "Use research to produce the guide as a cited report.",
+    "why": "Research is for gathering information, and the guide's content comes from her."
+   },
+   {
+    "text": "Have Claude make it as an artifact, refine it there, and share it with them.",
+    "correct": true,
+    "why": "An artifact opens beside the chat, can be edited over several rounds and can be shared."
+   },
+   {
+    "text": "Put her notes into a Project and give the two colleagues the same instructions so they can each generate their own version.",
+    "why": "They would each get a different text instead of seeing her finished page."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-25",
+  "text": "A manager built a project timeline with Claude over thirty messages, including blunt remarks about a supplier. A colleague needs the timeline today and should not see the discussion. No files were attached. What is the best way to hand it over?",
+  "options": [
+   {
+    "text": "Share the chat with the colleague and ask her to scroll to the last answer and ignore the earlier messages.",
+    "why": "Sharing the chat exposes the discussion, including the remarks."
+   },
+   {
+    "text": "Have Claude produce the timeline as a separate document, review it, and send that.",
+    "correct": true,
+    "why": "The colleague receives only the finished result, and the manager can check it for leftover remarks."
+   },
+   {
+    "text": "Ask Claude in the chat to forget the remarks and then share the chat.",
+    "why": "The messages remain in the conversation and would be visible."
+   },
+   {
+    "text": "Turn memory off and then share the chat.",
+    "why": "Memory settings do not remove messages from a chat."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-26",
+  "text": "A grants officer prepares a board paper on overhead limits. It must state what other funders currently publish about their limits, with sources, and the exact average overhead across 400 past grants listed in her spreadsheet. Which capabilities meet these needs?",
+  "options": [
+   {
+    "text": "Research, to gather the funders' published limits with citations.",
+    "correct": true,
+    "why": "Current practice is spread over public sources, and each statement needs a source."
+   },
+   {
+    "text": "Code-executed analysis of the spreadsheet.",
+    "correct": true,
+    "why": "The average over 400 rows is calculated by code instead of estimated."
+   },
+   {
+    "text": "Memory, to recall what Claude said about overheads before.",
+    "why": "Earlier answers are neither current sources nor her data."
+   },
+   {
+    "text": "A Skill that sets the layout of board papers.",
+    "why": "Layout does not supply the outside facts or the calculation."
+   },
+   {
+    "text": "A normal chat, asking for typical limits from general knowledge.",
+    "why": "General knowledge is not current and gives no checkable sources."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-27",
+  "text": "An office manager wants Claude to summarise this month's maintenance tickets. The ticket system has no connector that her company has approved, but it can export a list to a file, and company policy allows that file in Claude. What should she do?",
+  "options": [
+   {
+    "text": "Connect a connector that was found online.",
+    "why": "An unapproved connector goes against company rules and may give a stranger's software access to data."
+   },
+   {
+    "text": "Export this month's tickets to a file and attach that file to the chat.",
+    "correct": true,
+    "why": "It gives Claude the needed data by an allowed route with little effort."
+   },
+   {
+    "text": "Ask Claude to summarise the tickets from what she remembers and mentions in the prompt, without the list.",
+    "why": "A summary from memory would be incomplete and could miss recurring faults."
+   },
+   {
+    "text": "Turn on the Google Drive connector, which will let Claude reach the ticket system as well.",
+    "why": "A Drive connector reaches Drive, not another system."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-28",
+  "text": "A bid coordinator gets generic answers from a fast model about her company's delivery capacity. A colleague says the most capable model will fix it. Her prompt contains no company facts at all. What is the best advice?",
+  "options": [
+   {
+    "text": "Switch to the most capable model at the highest effort, because a generic answer shows that the model is too weak for bids.",
+    "why": "No model can know her company's capacity when nobody provides it."
+   },
+   {
+    "text": "Ask the fast model the same question several times and combine the best sentences.",
+    "why": "Repeating it cannot create facts that were never given."
+   },
+   {
+    "text": "Turn on research so that Claude can find the company's internal capacity figures on the public web.",
+    "why": "Internal figures are unlikely to be public, and guesses from outside sources would be risky in a bid."
+   },
+   {
+    "text": "First add the capacity figures and past projects, then judge whether the model is good enough.",
+    "correct": true,
+    "why": "The missing information explains the generic answer. Model choice can be judged once the context is there."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-29",
+  "text": "In the middle of a meeting a team lead needs ten rough name ideas for an internal newsletter, within a minute. Nothing depends on the quality, and the team will rework them aloud. His chat is set to the highest effort level. What should he do?",
+  "options": [
+   {
+    "text": "Keep the highest effort, as ideas need depth.",
+    "why": "More reasoning costs time, which is the constraint here, and rough ideas do not need it."
+   },
+   {
+    "text": "Lower the effort level for this one request and accept rough ideas.",
+    "correct": true,
+    "why": "Low effort gives a quick answer that is good enough for throwaway material."
+   },
+   {
+    "text": "Turn on research so that the names are based on what other companies call their newsletters.",
+    "why": "Research takes much longer than a minute and adds little for internal name ideas."
+   },
+   {
+    "text": "Wait and ask after the meeting with the same settings, when there is more time.",
+    "why": "The ideas are needed now, and a faster setting can deliver them."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-30",
+  "text": "A foundation wants to choose between two Claude models for screening grant summaries. One colleague tried one model on easy cases with a short prompt, another tried the other on hard cases with a detailed prompt, and each prefers her own. How should they decide?",
+  "options": [
+   {
+    "text": "Ask each model which of the two is better suited to screening grant summaries and follow the more confident answer.",
+    "why": "A model's opinion about itself is not evidence of how it performs on their cases."
+   },
+   {
+    "text": "Take the opinion of the colleague who has used Claude for longer.",
+    "why": "Experience does not repair a comparison with different inputs and prompts."
+   },
+   {
+    "text": "Run both on the same easy and hard cases with the same prompt, scored on agreed criteria.",
+    "correct": true,
+    "why": "Only the model differs, so the result shows which one meets their requirements."
+   },
+   {
+    "text": "Choose the more capable model, since a comparison would cost time and it cannot do worse.",
+    "why": "It may be slower and cost more without being better on this task."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-31",
+  "text": "An estate office tests two models on drafting replies about complex lease clauses. The faster one answers in seconds, but staff spend about 20 minutes correcting each draft. The more capable one takes longer to answer, and its drafts need about three minutes of checking. Replies are not urgent. What is the best argument?",
+  "options": [
+   {
+    "text": "Use the faster model, because a short response time is the main measure of efficiency.",
+    "why": "It ignores the staff time spent after the response, which is far larger here."
+   },
+   {
+    "text": "Use the faster model and stop checking its drafts so carefully, which would remove the difference in time.",
+    "why": "Cutting checks on lease replies trades quality and risk for speed."
+   },
+   {
+    "text": "Use both models on every query and let staff merge the two drafts.",
+    "why": "This adds work for staff and does not use the evidence from the test."
+   },
+   {
+    "text": "Use the more capable model, because the whole task, including correction, takes much less time.",
+    "correct": true,
+    "why": "Efficiency is measured on the finished reply, and replies are not urgent."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-32",
+  "text": "A programme officer has used a fast model to tidy notes and list the facts for a funding decision. The next step in the same chat is a hard judgment between two projects with many trade-offs. She wants to keep what is already in the chat. What can she do?",
+  "options": [
+   {
+    "text": "Stay on the fast model, since a chat keeps its first model.",
+    "why": "The model can be changed during a conversation."
+   },
+   {
+    "text": "Switch to a more capable model in this chat before asking for the judgment.",
+    "correct": true,
+    "why": "The change applies from the next response, so the harder step gets more capability with the same material."
+   },
+   {
+    "text": "Start a new chat on a stronger model and retell the facts.",
+    "why": "She can change the model without leaving the chat, and retelling from memory risks losing facts."
+   },
+   {
+    "text": "Ask the fast model to think like the most capable model.",
+    "why": "An instruction like this does not change which model is answering."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-33",
+  "text": "A consultant has memory turned on. She has just sent the first message of a new chat about a friend's confidential job dispute and only then remembers that she wants nothing from it in memory. She also wants a record of the advice in her chat history. What should she do?",
+  "options": [
+   {
+    "text": "Turn memory off for this chat now from the menu and simply continue the conversation where it is.",
+    "why": "The setting for a chat has to be chosen before the first message and cannot be changed afterwards."
+   },
+   {
+    "text": "Start an incognito chat instead and continue there.",
+    "why": "An incognito chat is not saved to history, so she would have no record."
+   },
+   {
+    "text": "Delete the chat and rely on that to remove anything it put into memory.",
+    "why": "Deleting a chat does not remove memory entries, and she would lose the record."
+   },
+   {
+    "text": "Start a new chat with memory off, and delete any entry already saved.",
+    "correct": true,
+    "why": "The setting is made before the first message, the chat stays in history, and an earlier entry is removed separately."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-34",
+  "text": "A coordinator will leave next week. The team's shared Project already holds the fair's files, but the decisions and open points are spread over her private chats with Claude. A colleague with his own account takes over. What should she do?",
+  "options": [
+   {
+    "text": "Nothing more, since sharing the Project passes on what was discussed in her private chats.",
+    "why": "Chats do not pass their content to others unless it is added to the knowledge."
+   },
+   {
+    "text": "Ask the colleague to have Claude search for her decisions.",
+    "why": "His chats cannot search her private conversations."
+   },
+   {
+    "text": "Have Claude draft a handover of decisions and open points, check it, and add it to the Project.",
+    "correct": true,
+    "why": "What was only in her chats becomes knowledge that he and his chats can use."
+   },
+   {
+    "text": "Send him the titles of her chats, so that he knows which topics were discussed and can ask her later.",
+    "why": "Titles carry no decisions, and she will be gone."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-35",
+  "text": "A secretary will spend two weeks typing up board material that should not add to Claude's memory. Afterwards she wants her earlier memories, built over months, to be available again. What should she do?",
+  "options": [
+   {
+    "text": "Reset memory now and turn it on again after the two weeks.",
+    "why": "Resetting permanently deletes the saved memories, which she wants to keep."
+   },
+   {
+    "text": "Pause memory for the two weeks and unpause it afterwards.",
+    "correct": true,
+    "why": "Pausing keeps the existing memories, neither uses nor adds to them, and leaves out the paused conversations."
+   },
+   {
+    "text": "Leave memory on and delete new entries one by one at the end of the two weeks.",
+    "why": "The material would enter memory first, and she could easily miss entries."
+   },
+   {
+    "text": "Leave memory on and ask at the start of each chat that nothing be remembered.",
+    "why": "This depends on her repeating it every time and is not the setting made for this purpose."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-36",
+  "text": "A trainer has memory turned on. She mentioned twice that she has a hearing condition and prefers written exercises over audio ones, but a new chat proposes audio tasks. She is comfortable with Claude keeping health information. What is the most likely reason and remedy?",
+  "options": [
+   {
+    "text": "Memory only starts working after a subject has been mentioned many times, so she should repeat it in several chats.",
+    "why": "Repetition is not the condition. Health is treated as a sensitive topic."
+   },
+   {
+    "text": "Sensitive topics such as health are not saved by default; she can turn that setting on and state it again.",
+    "correct": true,
+    "why": "The setting allows such topics to be saved from then on, and earlier mentions are not added afterwards."
+   },
+   {
+    "text": "Memory cannot hold preferences, so she has to give every preference again in each new request.",
+    "why": "Communication and working preferences are among the things memory keeps."
+   },
+   {
+    "text": "The new chat uses a different model, and memory is bound to the model that was in use.",
+    "why": "Memory is tied to the account and project, not to the chosen model."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-37",
+  "text": "A spokesperson has spent twelve messages shaping a speech with Claude. The draft is nearly right, Claude follows her earlier decisions, and she now wants a different closing paragraph. What should she do?",
+  "options": [
+   {
+    "text": "Start a new chat for the closing, because every new change is best made with a clean start.",
+    "why": "A new chat would lose the speech and the decisions that the closing must fit."
+   },
+   {
+    "text": "Paste a summary of the decisions into a new chat.",
+    "why": "This is useful when a chat has become confused or too long, and neither is the case."
+   },
+   {
+    "text": "Stay in this chat, where the earlier decisions are, and ask for the new closing.",
+    "correct": true,
+    "why": "The context is relevant and still used well, so it helps the change."
+   },
+   {
+    "text": "Put the draft into a new Project with instructions and ask for the closing there.",
+    "why": "Setting up a Project is unnecessary for one change to a speech in progress."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-38",
+  "text": "An officer discussed a venue's fire limits in a chat inside the \"Gala\" Project. From a chat outside any Project she asks Claude to search past chats for it, and nothing is found. Chat search is on. What should she do?",
+  "options": [
+   {
+    "text": "Conclude that the chat has been deleted, since a search would otherwise have found it.",
+    "why": "A search from outside does not look inside this Project's chats."
+   },
+   {
+    "text": "Turn memory off and on again and repeat the search from the same place.",
+    "why": "This does not change where the search looks."
+   },
+   {
+    "text": "Run the research feature, which reads all earlier conversations.",
+    "why": "Research gathers from the web and connected tools, not from her other Project chats."
+   },
+   {
+    "text": "Open the Gala Project and ask Claude to search from a chat there.",
+    "correct": true,
+    "why": "Searches of Project chats are limited to within that Project."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-39",
+  "text": "After a workshop a facilitator has a photo of a whiteboard with 30 handwritten points, some with arrows and some smudged. She needs them as a typed list today. What is the best approach?",
+  "options": [
+   {
+    "text": "Describe the board to Claude from memory and ask it to complete the missing points.",
+    "why": "Invented or misremembered points would enter the record, although the photo is available."
+   },
+   {
+    "text": "Place the photo in a Google Doc and ask Claude to read it through Drive.",
+    "why": "Claude reads only the text of Drive documents, so the picture inside would not be processed."
+   },
+   {
+    "text": "Attach the photo, ask for a list that marks unreadable parts, and check it against the photo.",
+    "correct": true,
+    "why": "Claude can read images, and marking doubtful words shows where she must check."
+   },
+   {
+    "text": "Attach the photo and ask Claude to guess any smudged word so that the list looks complete.",
+    "why": "Guesses would be hard to tell apart from what was really written."
+   }
+  ]
+ },
+ {
+  "id": "s-cap-40",
+  "text": "A marketing assistant often reaches her usage limit before the day ends. She keeps one chat open all week for every topic, and she runs research even for quick wording questions. Her other habits are sound. Which changes help most without lowering quality?",
+  "options": [
+   {
+    "text": "Start a new chat when the topic changes.",
+    "correct": true,
+    "why": "A long conversation is carried into every new message and uses up the limit faster."
+   },
+   {
+    "text": "Use research only when a question needs many sources.",
+    "correct": true,
+    "why": "Research uses much more of the limit, and quick wording questions do not need it."
+   },
+   {
+    "text": "Write much shorter prompts and leave out the background on every task.",
+    "why": "Missing context leads to weak answers and extra rounds."
+   },
+   {
+    "text": "Run each request twice so that fewer corrections are needed.",
+    "why": "Running everything twice roughly doubles what she uses."
+   },
+   {
+    "text": "Choose the highest effort level so that every answer is right the first time.",
+    "why": "Higher effort uses the limit faster and is not needed for simple wording."
+   }
+  ]
+ }
+]

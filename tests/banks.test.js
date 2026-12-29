@@ -4,6 +4,8 @@ import { buildSession, requiredCount } from '../src/lib/exam.js'
 import { pickScenarioMock } from '../src/lib/scenario-mock.js'
 
 const architect = exams.find((exam) => exam.code === 'CCAR-F')
+// Each bank must last for this many full mocks before a question comes back.
+const MOCKS = 4
 const countBy = (questions, key) =>
   questions.reduce((counts, q) => ({ ...counts, [q[key]]: (counts[q[key]] ?? 0) + 1 }), {})
 
@@ -13,21 +15,14 @@ describe('architect foundations bank', () => {
   const weights = Object.fromEntries(Object.entries(architect.domains).map(([id, { mock }]) => [id, mock]))
 
   it('has 15 possible sets of four scenarios', () => expect(sets).toHaveLength(15))
-  it.each(sets.map((set) => [set.join(', '), set]))('follows the official weights twice without a repeat: %s', (_, set) => {
+  it.each(sets.map((set) => [set.join(', '), set]))('follows the official weights in every mock without a repeat: %s', (_, set) => {
     const seen = {}
-    for (const round of [1, 2]) {
+    for (let round = 1; round <= MOCKS; round++) {
       const mock = pickScenarioMock(architect, set, seen, Math.random)
       expect(countBy(mock, 'domain')).toEqual(weights)
       expect(countBy(mock, 'scenario')).toEqual(Object.fromEntries(set.map((id) => [id, 15])))
       for (const { id } of mock) seen[id] = (seen[id] ?? 0) + 1
       expect(Object.keys(seen)).toHaveLength(round * 60)
-    }
-  })
-  it('repeats nothing in two mocks with any scenarios', () => {
-    for (let run = 0; run < 50; run++) {
-      const first = buildSession(architect, 'mock')
-      const second = buildSession(architect, 'mock', Object.fromEntries(first.map((q) => [q.id, 1])))
-      expect(new Set([...first, ...second].map((q) => q.id)).size).toBe(120)
     }
   })
   it('has exactly one right answer everywhere', () =>
@@ -48,10 +43,18 @@ describe.each(exams)('$code weights', (exam) => {
 })
 
 describe.each(exams.filter((exam) => !exam.scenarios))('$code bank', ({ domains, questions }) => {
-  it('has enough questions in each domain for two mocks', () =>
+  it('has enough questions in each domain for four mocks', () =>
     expect(countBy(questions, 'domain')).toEqual(
-      Object.fromEntries(Object.entries(domains).map(([id, { mock }]) => [id, mock * 2])),
+      Object.fromEntries(Object.entries(domains).map(([id, { mock }]) => [id, mock * MOCKS])),
     ))
+})
+
+it.each(exams)('$code repeats nothing in four mocks in a row', (exam) => {
+  for (let run = 0; run < 20; run++) {
+    const seen = {}
+    for (let round = 0; round < MOCKS; round++) for (const { id } of buildSession(exam, 'mock', seen)) seen[id] = 1
+    expect(Object.keys(seen)).toHaveLength(exam.mockSize * MOCKS)
+  }
 })
 
 it('uses each question id in one exam only', () => {

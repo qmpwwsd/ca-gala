@@ -1,0 +1,380 @@
+[
+ {
+  "id": "d-mod-17",
+  "text": "A long-running chat starts to show answers that stop in the middle. The stop reason is model_context_window_exceeded, although max_tokens was not reached. What should the application do?",
+  "options": [
+   {
+    "text": "Retry the identical request with exponential backoff until one of the answers finishes completely",
+    "why": "The same history fills the same window again."
+   },
+   {
+    "text": "Treat the answer as cut off and reduce the history before continuing",
+    "correct": true,
+    "why": "The input and the output filled the window, so the history must be compacted or trimmed to make room."
+   },
+   {
+    "text": "Raise max_tokens so that the answer has more room to finish",
+    "why": "The limit hit is the window, and a higher output limit adds no space in it."
+   },
+   {
+    "text": "Show the answer as complete, because no error code was returned",
+    "why": "The text ends early, so users would act on a partial answer."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-18",
+  "text": "A service asks Claude for text messages of at most 160 characters. Most fit, but a few run to about 175, even though the prompt states the limit twice. Longer messages are rejected by the carrier. What is the best design?",
+  "options": [
+   {
+    "text": "Set max_tokens to 160 so that no message can exceed the limit",
+    "why": "Tokens are not characters, and a token limit would cut messages off in the middle."
+   },
+   {
+    "text": "Count the characters in code and ask for a shorter version when needed",
+    "correct": true,
+    "why": "The model works in tokens and cannot count characters exactly, so a hard limit needs a check in code."
+   },
+   {
+    "text": "State the limit a third time in capital letters",
+    "why": "Stronger wording does not give the model exact character counting."
+   },
+   {
+    "text": "Cut every message after its first 160 characters before it is sent",
+    "why": "Customers would receive messages that stop in the middle of a sentence."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-19",
+  "text": "A team sets temperature to 0 for a data extraction step. After moving to a newer model, the API rejects these requests with a 400 error that names this parameter. Consistent results still matter. What should the team do?",
+  "options": [
+   {
+    "text": "Stay on the old model for good, since its output was fully deterministic",
+    "why": "Temperature 0 never guaranteed identical output, and old models are eventually retired."
+   },
+   {
+    "text": "Replace it with top_p set to a very small value",
+    "why": "The other sampling parameters are rejected on these models as well."
+   },
+   {
+    "text": "Remove the parameter and secure consistency with clear rules, a schema and evaluations",
+    "correct": true,
+    "why": "Newer models do not accept sampling parameters, so consistency has to come from the prompt, the format and testing."
+   },
+   {
+    "text": "Retry each rejected request with exponential backoff and jitter until the API accepts the same parameter",
+    "why": "An invalid parameter fails every time."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-20",
+  "text": "A feature shows users only short answers of about 50 words. The usage data reports well over 1,000 output tokens per request. Adaptive thinking is on and the thinking text is not displayed. What explains the difference?",
+  "options": [
+   {
+    "text": "The usage field adds the outputs of all earlier turns",
+    "why": "The output count of a response covers that response."
+   },
+   {
+    "text": "Thinking tokens are billed as output tokens even when not displayed",
+    "correct": true,
+    "why": "Hiding the text changes what you see, not what the model generates."
+   },
+   {
+    "text": "The system prompt is counted a second time as output and added to the total of each response",
+    "why": "The system prompt is input and is reported as input tokens."
+   },
+   {
+    "text": "Short words are billed with a minimum of 1,000 tokens",
+    "why": "There is no minimum charge of this kind for output."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-21",
+  "text": "One model serves two request types in an application: quick rewording of single sentences and rare analysis of difficult incident reports. A global low effort setting makes the analyses shallow. A global high setting makes rewording slow. What is the best change?",
+  "options": [
+   {
+    "text": "Set the effort level according to the type of request",
+    "correct": true,
+    "why": "Effort is a per-request setting, so each task can get the depth it needs."
+   },
+   {
+    "text": "Use medium effort for both types as a compromise",
+    "why": "Rewording stays slower than needed and analysis still lacks depth."
+   },
+   {
+    "text": "Ask in the prompt for rewording requests to be answered quickly",
+    "why": "An instruction is a weaker control than the setting made for this purpose."
+   },
+   {
+    "text": "Keep high effort and lower max_tokens for rewording",
+    "why": "A lower limit can cut the answer off without making the model work less."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-22",
+  "text": "An application checks whether a request fits the context window by counting only the text of the chat messages. Requests still overflow. The requests also carry tool definitions and attached scans. Which TWO items must be added to the estimate?",
+  "options": [
+   {
+    "text": "The HTTP headers of the request",
+    "why": "Headers are transport data and are not tokens read by the model."
+   },
+   {
+    "text": "The custom_id values of earlier batches",
+    "why": "These identifiers belong to batch bookkeeping and are not part of this prompt."
+   },
+   {
+    "text": "The attached images and documents",
+    "correct": true,
+    "why": "Images and documents are converted into tokens and often take much space."
+   },
+   {
+    "text": "The request logs stored by the application",
+    "why": "Logs on your server are not sent to the model."
+   },
+   {
+    "text": "The definitions of the available tools",
+    "correct": true,
+    "why": "Tool definitions are part of the input and take space in the window."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-23",
+  "text": "An assistant writes long technical explanations that users read as they appear. Only the large model meets the quality target. Its full answer takes 20 seconds, but its first text arrives after about a second. The team requires visible text within two seconds. What should they do?",
+  "options": [
+   {
+    "text": "Use the small model, because its full answer is ready much sooner",
+    "why": "It fails the quality target, and the requirement is about first visible text, not total time."
+   },
+   {
+    "text": "Cut max_tokens until the large model finishes within two seconds",
+    "why": "The explanations would be cut off and lose the quality that was required."
+   },
+   {
+    "text": "Use the large model and stream the response",
+    "correct": true,
+    "why": "It meets the quality target, and streaming puts its first text on screen within the limit."
+   },
+   {
+    "text": "Use the large model and wait for the complete answer before showing it",
+    "why": "Users would then see nothing for about 20 seconds."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-24",
+  "text": "A service drafts answers on medication interactions, and a pharmacist checks every draft. The cheaper model misses critical interactions in the evaluation even after several prompt revisions. The larger model finds them. Missing one is unacceptable, and volume is low. What should the team do?",
+  "options": [
+   {
+    "text": "Use the cheaper model at random for half of the requests",
+    "why": "Half of the drafts then carry the known risk."
+   },
+   {
+    "text": "Use the larger model and keep the pharmacist check",
+    "correct": true,
+    "why": "Quality on the critical cases is the binding requirement, and low volume keeps the extra cost small."
+   },
+   {
+    "text": "Use the cheaper model and rely on the pharmacist to notice gaps",
+    "why": "A reviewer can easily overlook what a draft leaves out."
+   },
+   {
+    "text": "Remove the critical cases from the evaluation and use the cheaper one",
+    "why": "This hides the failure without changing it."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-25",
+  "text": "A company receives notice that the model used by a stable internal tool is deprecated and has a retirement date in a few months. A manager says that nothing needs to change because the tool works. What is the correct advice?",
+  "options": [
+   {
+    "text": "Test a replacement with the evaluations and switch before that date",
+    "correct": true,
+    "why": "After retirement, requests to the model fail, and testing first leaves time to adapt the prompts."
+   },
+   {
+    "text": "Keep the model ID, because pinned versions stay available forever",
+    "why": "Pinning fixes the behaviour of an ID, not how long the model is offered."
+   },
+   {
+    "text": "Change the model ID on the last day without testing it first",
+    "why": "A new model can behave differently, so an untested switch is risky."
+   },
+   {
+    "text": "Wait for the first failed request and then change the model ID",
+    "why": "This causes an outage and forces an untested change under pressure."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-26",
+  "text": "A team plans one release that moves to a new model, rewrites the system prompt and adds two tools. A colleague expects that any change in quality will be hard to explain. How should the team plan the work?",
+  "options": [
+   {
+    "text": "Run the evaluations once before the work and not again",
+    "why": "The old results say nothing about the changed system."
+   },
+   {
+    "text": "Test the new model with the old prompt and release the rest untested",
+    "why": "The new prompt and tools can also change behaviour and need measurement."
+   },
+   {
+    "text": "Introduce the changes in steps and run the evaluations after each",
+    "correct": true,
+    "why": "Each difference in results can then be traced to one change and fixed or reverted."
+   },
+   {
+    "text": "Release everything together and watch the user complaints",
+    "why": "Complaints arrive late and do not say which of the three changes caused them."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-27",
+  "text": "A team upgrades the model. All regression tests pass, because they check that required facts appear. In production, answers are now three times as long and no longer fit the mobile screen. What should the team change for this and future releases?",
+  "options": [
+   {
+    "text": "Cut every answer in the app after a fixed number of characters",
+    "why": "Users then lose the end of the answer, which may hold the key fact."
+   },
+   {
+    "text": "Add length checks to the regression set and state the limit in the prompt",
+    "correct": true,
+    "why": "Behaviour can change between releases, so every property the product depends on must be specified and tested."
+   },
+   {
+    "text": "Skip upgrades until a model is released that behaves exactly like the one used in production now",
+    "why": "No new model is identical, and the old one will not be offered forever."
+   },
+   {
+    "text": "Add more required facts to each test case",
+    "why": "Fact checks still pass for long answers."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-28",
+  "text": "A service turns meeting notes into reports. The usage data shows 1,500 input tokens and 9,000 output tokens per request, and output costs five times as much per token. Readers say that the reports repeat the notes at length. Which change lowers the cost most?",
+  "options": [
+   {
+    "text": "Ask for a shorter report with a defined structure and check the quality",
+    "correct": true,
+    "why": "Output is almost all of the cost, and the readers do not value the repetition."
+   },
+   {
+    "text": "Shorten the meeting notes before they are sent",
+    "why": "This trims the small input part and can lose facts."
+   },
+   {
+    "text": "Cache the instructions at the start of each request",
+    "why": "Caching affects only input, which is a very small part of this bill."
+   },
+   {
+    "text": "Lower max_tokens to 3,000 and keep the prompt as it is, so that the reports can never grow longer",
+    "why": "The model is not asked to write less, so reports are cut off."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-29",
+  "text": "A coding agent marks only the last block of the conversation for caching. Turns that add a few blocks reuse the cache. Turns in which the agent adds more than 30 blocks, with text, tool calls and results in turn, pay the full price again, although nothing earlier changed. What should the team do?",
+  "options": [
+   {
+    "text": "Remove the tool results from the history after each turn",
+    "why": "Changing earlier content breaks the cached prefix and loses information."
+   },
+   {
+    "text": "Move the only breakpoint to the first block of the system prompt",
+    "why": "Then only that first block is cached and the growing history is paid in full."
+   },
+   {
+    "text": "Add an earlier breakpoint so that each lookup can still reach a previous write",
+    "correct": true,
+    "why": "The lookup searches only 20 positions back from a breakpoint, so a long turn needs an additional one in between."
+   },
+   {
+    "text": "Switch from the five minute lifetime to the one hour lifetime so that older entries of long turns survive",
+    "why": "The entry has not expired; the lookup does not reach back far enough."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-30",
+  "text": "A job sends 40 questions about the same long report at the same moment, with the report marked for caching. The usage data shows 40 cache writes and no reads. The questions could start a few seconds apart. What is the fix?",
+  "options": [
+   {
+    "text": "Place the question before the report in each request",
+    "why": "Each request then starts differently, so no prefix can be shared."
+   },
+   {
+    "text": "Give each of the 40 requests its own cache breakpoint on the question",
+    "why": "Breakpoints on differing questions do not make the report available any earlier."
+   },
+   {
+    "text": "Send the 40 requests from separate API keys to spread the load",
+    "why": "Splitting the requests does not let one of them read what another has not yet written."
+   },
+   {
+    "text": "Send one request first and start the others once its response has begun",
+    "correct": true,
+    "why": "A cache entry can be read only after the request that writes it has begun to respond."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-31",
+  "text": "A developer marks a short system prompt of a few hundred tokens with cache_control. There is no error, but both cache fields in the usage data stay at zero. The prompt is identical in every request and requests are frequent. What is the most likely cause?",
+  "options": [
+   {
+    "text": "Caching must first be enabled by the support team",
+    "why": "Caching is used through the request itself, without any activation."
+   },
+   {
+    "text": "System prompts cannot be cached, only messages can",
+    "why": "System prompts are a common target for caching."
+   },
+   {
+    "text": "The prompt is shorter than the minimum cacheable length of the model",
+    "correct": true,
+    "why": "Shorter prompts are processed without caching and without an error."
+   },
+   {
+    "text": "Frequent requests keep overwriting the entry before it is read",
+    "why": "Identical requests reuse an entry and refresh it."
+   }
+  ]
+ },
+ {
+  "id": "d-mod-32",
+  "text": "Every night a job grades 20,000 essays with the same long grading guide. The job starts in the evening and teachers need the grades two days later. The grading criteria must not change. Which TWO changes lower the cost most?",
+  "options": [
+   {
+    "text": "Put all 20,000 essays into one request",
+    "why": "They do not fit reliably into one request, and one failure would lose all grades."
+   },
+   {
+    "text": "Shorten the grading guide to its headings",
+    "why": "This changes the grading criteria, which must stay the same."
+   },
+   {
+    "text": "Cache the grading guide that all requests share",
+    "correct": true,
+    "why": "The long shared prefix is then read from the cache at a much lower price where hits occur."
+   },
+   {
+    "text": "Submit the essays through the Message Batches API",
+    "correct": true,
+    "why": "The work is not urgent, and batch requests are billed at a lower price."
+   },
+   {
+    "text": "Stream each response as it is generated",
+    "why": "Streaming changes how results arrive and not what they cost."
+   }
+  ]
+ }
+]

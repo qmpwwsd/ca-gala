@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "a-sup-46",
+  "domain": "agents",
+  "text": "Your support service handles many customers in one working directory. For each follow-up message the code starts a query with \"continue\" set to true. A customer received an answer that referred to another customer's order. What should the code do instead?",
+  "options": [
+   {
+    "text": "Fork the most recent session for every incoming follow-up message.",
+    "why": "A fork of the wrong history still carries another customer's data."
+   },
+   {
+    "text": "Tell the agent in the system prompt to ignore details about other customers.",
+    "why": "The other data would still be in context, and an instruction is no isolation."
+   },
+   {
+    "text": "Store each conversation's session ID and resume that session.",
+    "correct": true,
+    "why": "Continue picks the most recent session in the directory, whoever it belongs to. Resuming by ID returns to the right conversation."
+   },
+   {
+    "text": "Call get_customer first in every follow-up so the right account is loaded.",
+    "why": "The wrong history is still loaded next to the fresh data."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-47",
+  "domain": "agents",
+  "text": "Your refund gate keeps one variable, \"customer verified\", in the server process. A hook sets it after get_customer succeeds. Under load, a refund went through in a conversation where nobody had been verified. What is the fix?",
+  "options": [
+   {
+    "text": "Reset the shared flag every few minutes to limit how long it stays set.",
+    "why": "Another conversation can still use it inside that window."
+   },
+   {
+    "text": "Set the shared flag from PreToolUse so that it is set earlier.",
+    "why": "It stays shared, and an attempted lookup would now count as verified."
+   },
+   {
+    "text": "Add a prompt rule to verify the customer before each refund.",
+    "why": "The gate exists because a prompt rule alone is not enough."
+   },
+   {
+    "text": "Keep the verification state separately for each session.",
+    "correct": true,
+    "why": "A shared flag set by one conversation opens the gate for all. State must be keyed to the session that earned it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-48",
+  "domain": "agents",
+  "text": "A PostToolUse hook checks every process_refund call and returns an error to Claude when the amount exceeds $500. Finance still finds large refunds in the payment system. What should you change?",
+  "options": [
+   {
+    "text": "Do the check in a PreToolUse hook and deny the call.",
+    "correct": true,
+    "why": "PostToolUse runs after the tool has succeeded, so the money has already moved. Only a check before the call prevents it."
+   },
+   {
+    "text": "Make the error message in the PostToolUse hook more forceful and specific.",
+    "why": "No wording can undo a refund that has already been executed."
+   },
+   {
+    "text": "Have the PostToolUse hook replace the tool output with a failure notice.",
+    "why": "This changes what Claude reads, not what the payment system did."
+   },
+   {
+    "text": "Add a second PostToolUse hook that logs large refunds for review.",
+    "why": "Logging detects the breach but does not stop it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-49",
+  "domain": "agents",
+  "text": "You added a PreToolUse hook with the matcher \"process_refund\" to block large refunds. The tool comes from an MCP server registered as \"billing\", and the hook never fires. What should you change?",
+  "options": [
+   {
+    "text": "Move the same matcher to a PostToolUse hook so that it sees the call.",
+    "why": "The matcher would still not equal the tool name, and a later hook cannot block."
+   },
+   {
+    "text": "Match the full tool name, mcp__billing__process_refund.",
+    "correct": true,
+    "why": "MCP tools are named with the server key in front, so the matcher must target that full name."
+   },
+   {
+    "text": "Set the matcher to the server name, billing, alone.",
+    "why": "A bare server name is not the name of the tool being called."
+   },
+   {
+    "text": "Register the refund rule inside the description of the tool.",
+    "why": "A description guides the model and enforces nothing."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-50",
+  "domain": "agents",
+  "text": "A PreToolUse hook should block refunds above $500. The process_refund tool takes its amount in cents, and the hook compares that number with 500. Customers cannot get a $20 refund. What is the right fix?",
+  "options": [
+   {
+    "text": "Raise the limit in the hook to 5,000 so that normal refunds can pass again.",
+    "why": "In cents that is $50, so allowed refunds between $50 and $500 would still be blocked."
+   },
+   {
+    "text": "Tell the agent to pass dollar amounts to process_refund from now on.",
+    "why": "The tool would then refund one hundredth of the intended sum."
+   },
+   {
+    "text": "Move the limit into the system prompt, where amounts are read in context.",
+    "why": "This gives up the guarantee to work around a simple bug."
+   },
+   {
+    "text": "Convert the amount to dollars in the hook before comparing it with the limit.",
+    "correct": true,
+    "why": "The hook receives the tool input as the tool defines it, so the code must compare like with like."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-51",
+  "domain": "agents",
+  "text": "Your canUseTool callback asks a supervisor to approve each process_refund call. process_refund is also listed in allowedTools. Refunds are now paid without the supervisor ever being asked. Why, and what is the fix?",
+  "options": [
+   {
+    "text": "The callback runs only for built-in tools; wrap the refund in Bash.",
+    "why": "The callback handles custom and MCP tools too, and a shell wrapper would be less safe."
+   },
+   {
+    "text": "The callback runs after execution; move the refund approval into the prompt.",
+    "why": "canUseTool decides before the tool runs, and a prompt cannot enforce approval."
+   },
+   {
+    "text": "The default mode skips callbacks; switch to bypassPermissions.",
+    "why": "Bypass mode approves even more calls before the callback is consulted."
+   },
+   {
+    "text": "The allow entry approves the call first; remove the tool from allowedTools.",
+    "correct": true,
+    "why": "A call approved by an earlier step never reaches the callback. Without the allow entry it falls through to canUseTool."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-52",
+  "domain": "agents",
+  "text": "Your hook blocks every tool until get_customer has verified the caller. Some callers cannot be verified, for example after losing access to their email. The agent then loops on get_customer and the case goes nowhere. What should you change?",
+  "options": [
+   {
+    "text": "Remove the gate after two failed attempts so that the caller can be helped.",
+    "why": "This lets an unverified caller reach account actions, which the gate exists to stop."
+   },
+   {
+    "text": "Raise the turn limit so that the agent has more attempts to verify the caller.",
+    "why": "More attempts with the same data do not verify a caller who lacks access."
+   },
+   {
+    "text": "Keep the account tools gated, but leave escalate_to_human always available.",
+    "correct": true,
+    "why": "The gate should block actions that need a verified identity. It must not block the path that handles callers who fail verification."
+   },
+   {
+    "text": "Tell the agent in the prompt to apologise and end the chat when a lookup fails.",
+    "why": "The caller is left with no route to a solution."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-53",
+  "domain": "agents",
+  "text": "Human agents complain about your escalation notes. A note stated \"item arrived damaged, refund due\", but this was only the customer's claim, and the warehouse record showed an intact handover. How should the note be structured?",
+  "options": [
+   {
+    "text": "Leave out customer statements and include only tool results.",
+    "why": "The claim is the reason for the case, so the human needs it."
+   },
+   {
+    "text": "Separate what the tools confirmed from what the customer claims.",
+    "correct": true,
+    "why": "The human can then see what still needs checking instead of treating a claim as established."
+   },
+   {
+    "text": "Attach the whole conversation instead of writing a summary.",
+    "why": "Human agents would have to read everything to find what matters."
+   },
+   {
+    "text": "State a single confidence score for the note as a whole.",
+    "why": "One score does not show which statement is unverified."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-54",
+  "domain": "agents",
+  "text": "lookup_order returns is_error for one order number, and Claude calls it again with the same number until the run is cut off. The customer gets no reply. What should your loop add?",
+  "options": [
+   {
+    "text": "A success result with empty data after the second failure, to end the retries.",
+    "why": "This tells Claude the order has no data, which is false."
+   },
+   {
+    "text": "A higher overall turn limit so that a later attempt may succeed.",
+    "why": "The same call with the same input is likely to keep failing."
+   },
+   {
+    "text": "A retry limit per failing call, after which the case is escalated.",
+    "correct": true,
+    "why": "Claude may retry after an error, so the application must bound retries and give the customer a way forward."
+   },
+   {
+    "text": "A rule that ends the run silently on the first tool error.",
+    "why": "Many errors can be corrected, and silence leaves the customer without help."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-55",
+  "domain": "agents",
+  "text": "In your own support loop, the first request lists all four tools. To save tokens, the requests that carry tool results leave the list out. Cases that need a second lookup now end with Claude saying it cannot check. What is the fix?",
+  "options": [
+   {
+    "text": "Repeat the names of the tools in the text of each tool result.",
+    "why": "A name in text does not define a tool that Claude can call."
+   },
+   {
+    "text": "Ask for all lookups in the first response by changing the system prompt.",
+    "why": "The second lookup often depends on what the first one returned."
+   },
+   {
+    "text": "Start a new conversation with tools whenever another lookup is needed.",
+    "why": "This drops the context of the case for a problem solved by one parameter."
+   },
+   {
+    "text": "Send the tool definitions with every request of the loop.",
+    "correct": true,
+    "why": "Each request stands on its own. Claude can only call a tool that the current request defines."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-56",
+  "domain": "agents",
+  "text": "Your gate opens process_refund once get_customer has been called and has returned without error. For a common name it returned three accounts, and the agent refunded an order on one of them. What should the gate require?",
+  "options": [
+   {
+    "text": "A single verified customer ID in the result.",
+    "correct": true,
+    "why": "A successful call is not the same as an identified customer. The prerequisite must test what the step was meant to establish."
+   },
+   {
+    "text": "Two calls to get_customer before any refund is allowed.",
+    "why": "Repeating an ambiguous lookup still does not identify one customer."
+   },
+   {
+    "text": "The first account in the list to be treated as verified.",
+    "why": "This picks a customer arbitrarily."
+   },
+   {
+    "text": "A prompt instruction to choose the most likely account.",
+    "why": "A heuristic choice before moving money risks refunding the wrong person."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-57",
+  "domain": "agents",
+  "text": "Your chat application starts one single-shot query() call for each customer message and accepts no input until that run has finished. Customers sometimes write \"Stop, I gave you the wrong order!\" while the agent is still working. By the time the application reads this, the refund for the wrong order is booked. How should you change the application?",
+  "options": [
+   {
+    "text": "Hold the session open with streaming input, and interrupt the current response when such a message arrives.",
+    "correct": true,
+    "why": "Streaming input keeps the session open while the agent runs, so the application can stop the response partway and then send the correction."
+   },
+   {
+    "text": "Start a second query that resumes the same session as soon as the new message arrives.",
+    "why": "This does not stop the first run. It keeps working with the wrong order and can still book the refund."
+   },
+   {
+    "text": "Lower the turn limit, so that each run ends sooner and the next message is read earlier.",
+    "why": "A lower limit cuts off normal cases too, and a refund can still be booked within the first few turns."
+   },
+   {
+    "text": "Tell the agent in its system prompt to check for new customer messages before each refund.",
+    "why": "The running agent cannot see a message that the application has not delivered, so the instruction has nothing to act on."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-58",
+  "domain": "agents",
+  "text": "One prompt both drafts the reply and checks it against a long list of forbidden promises. Forbidden promises still slip through, especially in long replies. A short extra delay is acceptable. What is the best change?",
+  "options": [
+   {
+    "text": "Move the list to the end of the drafting prompt and repeat it.",
+    "why": "The same call still has to write and police itself at once."
+   },
+   {
+    "text": "Ask the drafting call to rate its own reply from 1 to 10.",
+    "why": "A self-rating does not identify which promise is forbidden."
+   },
+   {
+    "text": "Check the draft in a separate model call before it is sent.",
+    "correct": true,
+    "why": "A call that only reviews gives the rules its full attention, without also writing."
+   },
+   {
+    "text": "Shorten every reply to two sentences to limit the risk.",
+    "why": "This hurts answers and a short reply can still contain a forbidden promise."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-59",
+  "domain": "agents",
+  "text": "Your single agent with four tools resolves most cases well. A colleague proposes a coordinator with one subagent per tool \"to make it more professional\". Cases are short, sequential, and share the same customer details. What do you advise?",
+  "options": [
+   {
+    "text": "Adopt the design, since each tool then has an isolated context.",
+    "why": "Each step needs the same customer details, so isolation gets in the way."
+   },
+   {
+    "text": "Adopt it and run all four subagents in parallel on every case.",
+    "why": "The steps depend on each other, and most cases do not need all four."
+   },
+   {
+    "text": "Adopt it for refunds only, so that refunds become safer.",
+    "why": "Safety comes from enforced checks, not from placing a tool in a subagent."
+   },
+   {
+    "text": "Keep the single agent until there is a measured problem that subagents solve.",
+    "correct": true,
+    "why": "Short sequential work with shared context gains nothing from splitting and pays in cost, latency and handovers."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-60",
+  "domain": "agents",
+  "text": "Your return policy differs for each country, and the country is known when a session starts. One policy subagent carries the rules of all 30 countries in its prompt and sometimes applies the wrong ones. What is the best design?",
+  "options": [
+   {
+    "text": "Build the subagent definition at session start with only that country's rules.",
+    "correct": true,
+    "why": "Definitions can be created from runtime data, so the subagent never sees rules that do not apply."
+   },
+   {
+    "text": "Keep all the rules and list the countries in the description of the subagent.",
+    "why": "The description affects when it is called. The prompt still mixes 30 rule sets."
+   },
+   {
+    "text": "Define 30 subagents and let the main agent choose the right one each time.",
+    "why": "The choice is known in code already, so leaving it to the model adds a way to fail."
+   },
+   {
+    "text": "Keep all the rules and repeat the country name at the top and end of the prompt.",
+    "why": "Emphasis lowers the error rate but keeps the confusing material in view."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-61",
+  "domain": "agents",
+  "text": "A dispute runs over several weeks. You start a fresh session for each contact and pass a summary of earlier ones. Twice the agent offered a remedy that the customer had already refused. What must the summary include?",
+  "options": [
+   {
+    "text": "Every raw tool result from all previous contacts.",
+    "why": "Old results may be stale and bury what matters."
+   },
+   {
+    "text": "Decisions so far, including offers made and their outcome.",
+    "correct": true,
+    "why": "A new session knows only what it is given, so settled points and refusals must be carried forward."
+   },
+   {
+    "text": "Only the customer ID, so that data can be fetched again.",
+    "why": "Fetched account data may not record what was offered and refused."
+   },
+   {
+    "text": "A note that the dispute has been open for several weeks.",
+    "why": "Duration says nothing about what was already decided."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-62",
+  "domain": "agents",
+  "text": "process_refund sometimes times out although the payment system completes the refund. The agent then calls it again, and some customers are paid twice. What should enforce a safe retry?",
+  "options": [
+   {
+    "text": "A prompt rule never to call process_refund twice in one conversation.",
+    "why": "It is not guaranteed, and it also blocks legitimate retries and separate refunds."
+   },
+   {
+    "text": "An automatic retry in the tool until a call returns without timeout.",
+    "why": "Blind retries are exactly what pays a customer twice."
+   },
+   {
+    "text": "Code that checks the refund status before allowing another attempt.",
+    "correct": true,
+    "why": "After a timeout the outcome is unknown. A programmatic status check prevents a second payment."
+   },
+   {
+    "text": "A longer customer message explaining that refunds can be delayed.",
+    "why": "Words to the customer do not prevent a duplicate payment."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-63",
+  "domain": "agents",
+  "text": "Ongoing incidents, such as a courier strike, change several times a day. Every customer message should be answered with the current incident list in view, without relying on the agent to remember to look it up. What should you use?",
+  "options": [
+   {
+    "text": "A tool named get_incidents that the agent may call when relevant.",
+    "why": "The agent decides whether to call it, so it can be skipped."
+   },
+   {
+    "text": "A list written into the system prompt when the service is deployed.",
+    "why": "It goes stale as soon as the incidents change."
+   },
+   {
+    "text": "A PostToolUse hook on lookup_order that appends the list.",
+    "why": "It runs only when that tool is called, so many messages would miss it."
+   },
+   {
+    "text": "A UserPromptSubmit hook that adds the current list as context.",
+    "correct": true,
+    "why": "The hook runs on every submitted message and injects fresh data deterministically."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-64",
+  "domain": "tools",
+  "text": "Two tools on your support server do nearly the same thing: get_order_status returns the status of an order, and lookup_order returns the order with its status, items and dates. The agent picks between them inconsistently, sometimes calling both. Nothing else uses get_order_status. What should you do?",
+  "options": [
+   {
+    "text": "Remove get_order_status and let lookup_order cover that need, with a description that says so.",
+    "correct": true,
+    "why": "With one tool for one job there is no ambiguous choice left to make."
+   },
+   {
+    "text": "Rename get_order_status to get_order_status_quick and keep both descriptions as they are.",
+    "why": "The overlap remains, and \"quick\" does not say when to use which."
+   },
+   {
+    "text": "Keep both and add a system prompt rule that lists which customer phrases map to which tool.",
+    "why": "A keyword list is brittle and works around an overlap that can simply be removed."
+   },
+   {
+    "text": "Force lookup_order with tool_choice on every turn so that the other tool is never picked.",
+    "why": "The agent could not use any other tool or reply to the customer."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-65",
+  "domain": "tools",
+  "text": "process_refund requires order_id and amount. Every refund in your shop is for the full price of the returned item, which the order system knows. The agent sometimes passes a wrong amount from the conversation. What is the best change?",
+  "options": [
+   {
+    "text": "Ask the agent in the description to copy the amount very carefully.",
+    "why": "It can still take the wrong figure."
+   },
+   {
+    "text": "Have the customer type the amount and pass it on unchanged.",
+    "why": "Customers can be wrong or dishonest."
+   },
+   {
+    "text": "Make amount a string so that a currency symbol can be included.",
+    "why": "The format is not the problem."
+   },
+   {
+    "text": "Replace amount with the item ID and let the server look up the price.",
+    "correct": true,
+    "why": "The model no longer supplies a value that the system already holds."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-66",
+  "domain": "tools",
+  "text": "You added an MCP tool, create_return_label, to your support agent. In test conversations no label is ever created. Today you changed the server code, the agent's system prompt and its permission rules, so any of them could be the cause. What is the best next step to find out where the fault lies?",
+  "options": [
+   {
+    "text": "Call the tool directly from the MCP Inspector with a known valid order.",
+    "correct": true,
+    "why": "The Inspector talks to the server without the agent. If the call works there, the server is fine and you can look at the prompt and the permissions."
+   },
+   {
+    "text": "Rewrite the tool description with more detail and examples, then repeat the conversations.",
+    "why": "This assumes that Claude does not choose the tool. Nothing shows that yet, and a broken server would look the same."
+   },
+   {
+    "text": "Set tool_choice so that Claude is forced to call create_return_label, then repeat the conversations.",
+    "why": "A forced call still passes through the agent, its permissions and the server together, so a failure would not show which part is broken."
+   },
+   {
+    "text": "Allow all tools without permission checks in the agent, then repeat the conversations.",
+    "why": "This tests only one of the three suspects through the whole system, and it removes the protection of tools such as process_refund."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-67",
+  "domain": "tools",
+  "text": "process_refund first books the refund and then sends a confirmation email. When only the email fails, the tool returns isError with \"Operation failed\". The agent then tries the refund again. What should the tool return in that case?",
+  "options": [
+   {
+    "text": "An error marked as retryable, so that the agent repeats the call until the email goes out too.",
+    "why": "Repeating the call risks a second refund."
+   },
+   {
+    "text": "A success result stating that the refund was booked and the email was not sent.",
+    "correct": true,
+    "why": "The agent knows the money is handled and can tell the customer or resend the email without refunding twice."
+   },
+   {
+    "text": "A success result that mentions only the refund and leaves out the email problem.",
+    "why": "The customer would be told to expect a message that never arrives."
+   },
+   {
+    "text": "A non-retryable error saying that the whole refund operation could not be completed.",
+    "why": "The refund did happen, so the agent would give the customer false information."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-68",
+  "domain": "tools",
+  "text": "When the billing database refuses a connection, your MCP tool sets isError, marks the failure as retryable and returns the raw exception: the host name, the SQL statement and a stack trace. The agent retries correctly. But when the retry fails too, it has quoted parts of this text to customers. What should the tool return as the message?",
+  "options": [
+   {
+    "text": "A plain sentence about what is unavailable, plus a reference number for the server log.",
+    "correct": true,
+    "why": "The agent gets what it needs to act and to explain the delay. Your engineers can still find the technical details, which no longer reach the conversation."
+   },
+   {
+    "text": "Only \"Operation failed\", so that nothing internal can appear in a reply to a customer.",
+    "why": "This hides the internals but also what is unavailable, so the agent cannot explain the situation or choose a sensible next step."
+   },
+   {
+    "text": "The same exception text, preceded by a note that it is confidential and must not be shown to customers.",
+    "why": "The internals would still enter the context, and the agent may still repeat them. Data that it does not need should not be sent to it."
+   },
+   {
+    "text": "A normal result with empty billing data, so that the agent has no error text to quote.",
+    "why": "An outage would then look like a customer without any billing records, and the agent would give false information."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-69",
+  "domain": "tools",
+  "text": "When the carrier service is down, get_tracking returns a normal result whose text is \"ERR 503\". The agent told one customer that 503 was the parcel's current status. What should the tool do?",
+  "options": [
+   {
+    "text": "Keep the normal result and add the word \"ERROR\" in front of the code.",
+    "why": "It still looks like tracking data with an odd value."
+   },
+   {
+    "text": "Return an empty result until the carrier service is reachable again.",
+    "why": "The agent would conclude the parcel has no tracking events."
+   },
+   {
+    "text": "Return the last status of any recent parcel so the agent has something.",
+    "why": "It gives the customer false information."
+   },
+   {
+    "text": "Set isError and say that tracking is temporarily unavailable.",
+    "correct": true,
+    "why": "The flag marks a failure, and the words tell the agent what it can do and say."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-70",
+  "domain": "tools",
+  "text": "One of your two MCP servers, the one for shipment tracking, sometimes fails to connect at start-up. The agent then runs without it and tells customers what it assumes about their parcels. What should your application do?",
+  "options": [
+   {
+    "text": "Add a system prompt line telling the agent never to assume anything.",
+    "why": "The agent still has no tracking tool and may not know why."
+   },
+   {
+    "text": "Set tool_choice to \"any\" so that a tool is called for every message.",
+    "why": "It would call some other tool, not the missing one."
+   },
+   {
+    "text": "Restart the whole application once every hour as a precaution.",
+    "why": "It does not detect a failed connection when it happens."
+   },
+   {
+    "text": "Check server status at session start and handle a failed one explicitly.",
+    "correct": true,
+    "why": "The application learns that tracking is missing and can retry, warn or hand over before guessing happens."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-71",
+  "domain": "tools",
+  "text": "Your support agent has 19 tools for returns, billing and account changes, and often picks the wrong one. All 19 are needed somewhere, and each case belongs clearly to one of the three areas. What should you do?",
+  "options": [
+   {
+    "text": "Delete the 12 least used tools and keep the other seven for all cases.",
+    "why": "The stem says all of them are needed."
+   },
+   {
+    "text": "Set tool_choice to \"any\" so that the agent always picks some tool.",
+    "why": "This forces a call without making the right one more likely."
+   },
+   {
+    "text": "Merge all 19 into one tool with a free-text action parameter.",
+    "why": "The choice moves into an ambiguous parameter."
+   },
+   {
+    "text": "Route each case to a subagent that holds only its area's tools.",
+    "correct": true,
+    "why": "Every choice is made among a few relevant tools, and nothing is lost."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-72",
+  "domain": "tools",
+  "text": "Your support agent runs on 30 hosts. On each host it starts its own local copy of your billing MCP server over stdio, and each copy needs the password of the billing database. Security now requires that this password exists in one place only. The tools themselves work well. What should you change?",
+  "options": [
+   {
+    "text": "Run the server once as a remote HTTP service that all agents connect to.",
+    "correct": true,
+    "why": "A remote server can serve many clients. The database password stays with that one service, and the agents only need access to the service."
+   },
+   {
+    "text": "Reference the password in .mcp.json as ${BILLING_DB_PASSWORD}.",
+    "why": "This keeps the password out of the committed file. Every host still needs the real value in its environment."
+   },
+   {
+    "text": "Move the tools into an in-process SDK MCP server inside the agent application.",
+    "why": "The application runs on all 30 hosts, so each of them would still need the database password."
+   },
+   {
+    "text": "Move the server entry from the project configuration to the user configuration on each host.",
+    "why": "The scope decides who sees the server entry. The server would still run locally on every host with the password."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-73",
+  "domain": "context",
+  "text": "A customer writes: \"This is the second time my parcel arrived damaged, and I am really fed up!\" They have not asked for a person. A replacement for a damaged item is within the agent's authority. What should the agent do?",
+  "options": [
+   {
+    "text": "Escalate at once, since angry customers need a human.",
+    "why": "Anger alone does not make the case complex or outside the agent's authority."
+   },
+   {
+    "text": "Explain that damage is usually the carrier's fault and ask the customer to stay calm.",
+    "why": "It dismisses the complaint and delays the fix."
+   },
+   {
+    "text": "Ask the customer to rate how upset they are from one to ten before deciding what to do.",
+    "why": "A rating adds nothing to a case that already has a clear remedy."
+   },
+   {
+    "text": "Acknowledge the frustration and offer to arrange the replacement right away.",
+    "correct": true,
+    "why": "The case is within its power, so it can be solved directly while taking the feeling seriously."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-74",
+  "domain": "context",
+  "text": "A customer's replacement cannot be booked: the stock system has rejected every attempt for a reason the agent cannot resolve, and no other tool books replacements. The customer is waiting. What should the agent do?",
+  "options": [
+   {
+    "text": "Keep retrying the booking until the system eventually accepts it.",
+    "why": "Attempts already show that repeating does not help."
+   },
+   {
+    "text": "Tell the customer the replacement is booked and fix it later.",
+    "why": "It states something that did not happen."
+   },
+   {
+    "text": "Offer a refund instead and process it without asking anyone.",
+    "why": "It changes what the customer asked for without consent."
+   },
+   {
+    "text": "Escalate, stating what was attempted and what failed.",
+    "correct": true,
+    "why": "The agent cannot make further progress, and staff can act without starting over."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-75",
+  "domain": "context",
+  "text": "A customer asked about a delayed delivery and said they might prefer to deal with a person. The agent acknowledged this, explained that it could rebook the delivery right away, and offered to do so. The customer replies: \"No. I want to talk to a human.\" What should the agent do now?",
+  "options": [
+   {
+    "text": "Rebook the delivery first and then ask whether a person is still wanted.",
+    "why": "It acts against a clear wish and delays the handoff."
+   },
+   {
+    "text": "Explain once more, in more detail, why the agent can solve this faster than a person.",
+    "why": "Arguing after a repeated request frustrates the customer."
+   },
+   {
+    "text": "End the conversation and give the customer the general phone number to call.",
+    "why": "The customer would have to start over, and the case would not be handed to anyone."
+   },
+   {
+    "text": "Hand the case over now, with a summary of what has been discussed.",
+    "correct": true,
+    "why": "The customer has repeated the preference after an offer of help, so it should be honoured."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-76",
+  "domain": "context",
+  "text": "In one conversation a customer deals with three orders: one to return, one delayed and one charged twice. After many turns, the agent tells the customer that the delayed order will be refunded, which applies to the double-charged one. What should the application keep?",
+  "options": [
+   {
+    "text": "A structured entry per order with its number, issue, amounts and status, sent with each request.",
+    "correct": true,
+    "why": "Facts stay attached to the right order even as the conversation grows."
+   },
+   {
+    "text": "A single summary paragraph of the conversation that is refreshed every few turns.",
+    "why": "A blended paragraph is where details move from one order to another."
+   },
+   {
+    "text": "Only the order number mentioned last, so that the agent cannot confuse them.",
+    "why": "The customer goes back to the other orders."
+   },
+   {
+    "text": "The full raw output of every order lookup, repeated at the end of the conversation.",
+    "why": "The bulk of unused fields makes the relevant facts harder to find."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-77",
+  "domain": "claude-code",
+  "text": "Your company wants one instruction about handling customer data to apply in every repository on all developer laptops, and developers must not be able to exclude it. How should it be delivered?",
+  "options": [
+   {
+    "text": "As a managed CLAUDE.md file deployed to each machine.",
+    "correct": true,
+    "why": "Organization-managed instructions apply to all users of the machine and cannot be excluded by a developer's settings."
+   },
+   {
+    "text": "As a CLAUDE.md file committed to each repository.",
+    "why": "Each repository would need its own copy, and a developer can exclude project files locally."
+   },
+   {
+    "text": "As a line that each developer adds to ~/.claude/CLAUDE.md.",
+    "why": "It depends on every developer adding and keeping it."
+   },
+   {
+    "text": "As an @import of a shared network file in each project's CLAUDE.md.",
+    "why": "It still lives in project files, which can be missed in a repository or excluded."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-78",
+  "domain": "claude-code",
+  "text": "Developers of the support agent run a /ticket-history skill many times a day. Each run stops to ask permission for the same two git commands that the skill always needs. What should you add to the skill's frontmatter?",
+  "options": [
+   {
+    "text": "An argument-hint that names those two commands.",
+    "why": "A hint is help text for the person typing and has no effect on permissions."
+   },
+   {
+    "text": "An allowed-tools entry that names those two commands.",
+    "correct": true,
+    "why": "The field declares the tools for the skill, so these commands run without a prompt while nothing broader is opened."
+   },
+   {
+    "text": "A description that says the two commands are safe to run.",
+    "why": "The description helps Claude choose the skill. It does not grant anything."
+   },
+   {
+    "text": "context: fork, so that the commands run in a subagent.",
+    "why": "A forked context isolates output. It does not by itself approve commands."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-79",
+  "domain": "claude-code",
+  "text": "In the support agent repository, developers have an allow rule for Bash(npm test *). Claude proposes \"npm test && ./scripts/reset-db.sh\", and Claude Code asks for approval. A developer says the rule is broken. What should you tell him?",
+  "options": [
+   {
+    "text": "Allow rules apply only to commands without arguments, so the whole command is unknown.",
+    "why": "The pattern with a trailing wildcard does allow arguments."
+   },
+   {
+    "text": "The rule stops working when a command contains a path to a script.",
+    "why": "A script path does not disable rules. The second command is simply not covered."
+   },
+   {
+    "text": "Each part of a compound command needs its own permission, and only the first part is allowed.",
+    "correct": true,
+    "why": "An allow rule for one command does not extend to commands chained after it."
+   },
+   {
+    "text": "Permission rules are ignored whenever Claude writes the command itself.",
+    "why": "Permission rules apply precisely to the commands that Claude wants to run."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-80",
+  "domain": "claude-code",
+  "text": "In plan mode, Claude proposes a sound six-step plan for a change to ticket routing. You want to remove one step and reorder two others yourself, without another round of description. What is the most direct way?",
+  "options": [
+   {
+    "text": "Approve the plan and undo the unwanted step after it has been carried out.",
+    "why": "This performs work that you already know you do not want."
+   },
+   {
+    "text": "Leave plan mode and type the six steps again from memory.",
+    "why": "This loses the detail of the plan and risks mistakes."
+   },
+   {
+    "text": "Add the preferred order to CLAUDE.md and approve the plan unchanged.",
+    "why": "A permanent instruction file is the wrong place for a one-time plan change."
+   },
+   {
+    "text": "Open the proposed plan in your editor, edit it and then approve it.",
+    "correct": true,
+    "why": "Claude Code lets you edit the plan text directly before Claude proceeds with it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-81",
+  "domain": "claude-code",
+  "text": "A /draft-reply skill should be able to read ticket files and write a draft, but it must not run shell commands while it is active, even if a developer's settings allow them. Which frontmatter expresses this?",
+  "options": [
+   {
+    "text": "disallowed-tools: Bash",
+    "correct": true,
+    "why": "The field denies calls to the listed tools while the skill is active."
+   },
+   {
+    "text": "argument-hint: \"[ticket-id] (no shell)\"",
+    "why": "A hint is text shown to the person typing. It restricts nothing."
+   },
+   {
+    "text": "user-invocable: false",
+    "why": "This controls who can start the skill, not which tools it may use."
+   },
+   {
+    "text": "context: fork",
+    "why": "A forked context isolates the conversation but does not by itself forbid shell commands."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-82",
+  "domain": "claude-code",
+  "text": "The refund module's folder is owned by one team and is copied as a whole into other repositories. It has conventions that apply only to files inside it, and they should travel with the folder. Where should the conventions live?",
+  "options": [
+   {
+    "text": "In a rule file in the repository's root .claude/rules/ with a path pattern for the folder.",
+    "why": "The rule would stay behind when the folder is copied elsewhere."
+   },
+   {
+    "text": "In a CLAUDE.md file inside the refund folder.",
+    "correct": true,
+    "why": "The file sits with the code, moves with the folder and loads when Claude works on files there."
+   },
+   {
+    "text": "In the root CLAUDE.md under a heading for refunds.",
+    "why": "It would load for all work and would not travel with the folder."
+   },
+   {
+    "text": "In the personal ~/.claude/CLAUDE.md of each member of the owning team.",
+    "why": "It is not part of the folder and others would not get it."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-83",
+  "domain": "claude-code",
+  "text": "Customers report that the support agent sometimes issues a refund twice. You have no reproduction yet. Which request to Claude Code is most likely to lead to a real fix?",
+  "options": [
+   {
+    "text": "Ask Claude to fix the double refund bug as quickly as possible.",
+    "why": "With no location and no check, Claude can change something plausible that is not the cause."
+   },
+   {
+    "text": "Ask Claude to add a delay between refund calls.",
+    "why": "This guesses a cause and may only make the fault rarer."
+   },
+   {
+    "text": "Describe the symptom, point to the refund code, and ask for a failing test that reproduces it before any fix.",
+    "correct": true,
+    "why": "A failing test confirms the fault, gives Claude something to investigate, and shows later that the fix works."
+   },
+   {
+    "text": "Ask Claude to review the whole repository for anything that looks risky around payments and to improve all of it in one large change.",
+    "why": "A broad cleanup spreads changes and gives no evidence about the reported fault."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-84",
+  "domain": "claude-code",
+  "text": "Your personal preference is to see a short comment above every SQL query that you edit with Claude Code, in the support agent and in all your other projects. It should load only when SQL files are involved, and colleagues should not get it. Where should you put it?",
+  "options": [
+   {
+    "text": "In a rule file under .claude/rules/ in each project, with the same pattern.",
+    "why": "Project rules are shared with colleagues and must be repeated in each repository."
+   },
+   {
+    "text": "In ~/.claude/CLAUDE.md.",
+    "why": "It is private and global, but it loads in every session, not only for SQL files."
+   },
+   {
+    "text": "In a CLAUDE.local.md in each project.",
+    "why": "It is private but must be copied into each project and is not limited to SQL files."
+   },
+   {
+    "text": "In a rule file under ~/.claude/rules/ with a paths pattern for SQL files.",
+    "correct": true,
+    "why": "User-level rules apply to all your projects, stay private and can be scoped by path."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-85",
+  "domain": "prompts",
+  "text": "A second instance checks draft replies before they are sent. Its instruction is \"Flag replies that could cause problems.\" It flags about half of all replies, including any that mention money. Which criterion is best?",
+  "options": [
+   {
+    "text": "Flag replies that mention refunds, credits or prices.",
+    "why": "Most billing replies mention these correctly, so the false alarms stay."
+   },
+   {
+    "text": "Flag replies only when you are highly confident that they are a serious problem.",
+    "why": "The reviewer still has no definition of a problem."
+   },
+   {
+    "text": "Flag a reply if it promises an amount, date or action that no tool result or policy text supports.",
+    "correct": true,
+    "why": "This is a checkable condition aimed at the real risk, and correct mentions of money pass."
+   },
+   {
+    "text": "Flag replies that sound uncertain or that are longer than usual.",
+    "why": "Tone and length do not show whether a promise is backed."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-86",
+  "domain": "prompts",
+  "text": "A customer writes \"Cancel it.\" Sometimes the agent asks which order, even when only one is open. Sometimes it cancels the newest of three open orders without asking. What should you add to the prompt?",
+  "options": [
+   {
+    "text": "A few examples with one and with several matching orders, showing when to act or ask and why.",
+    "correct": true,
+    "why": "The examples show the deciding factor, so the agent can apply it to other vague requests."
+   },
+   {
+    "text": "A rule to ask for confirmation of the order number before any action.",
+    "why": "This keeps annoying customers who have one open order and have nothing to choose."
+   },
+   {
+    "text": "A rule to act on the most recent open order unless the customer names another one, because that is usually the order that is meant.",
+    "why": "This is the behaviour that cancels the wrong order."
+   },
+   {
+    "text": "A description of each tool that says it must be used with care.",
+    "why": "Care is not a condition for choosing between asking and acting."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-87",
+  "domain": "prompts",
+  "text": "To make the agent use its tools, a developer set tool_choice to {\"type\": \"any\"} on every request. Now a customer's \"Thanks, that's all\" leads to a pointless order lookup. What should you change?",
+  "options": [
+   {
+    "text": "Force a tool named no_action for every message that looks like a goodbye.",
+    "why": "Your code would have to detect goodbyes first, and other messages that need no tool remain."
+   },
+   {
+    "text": "Use tool_choice auto, and describe in the prompt when a tool is needed.",
+    "correct": true,
+    "why": "Auto lets Claude reply in text when that is the right answer, and still call tools when needed."
+   },
+   {
+    "text": "Keep \"any\", and add to each tool description that it must not be used for goodbyes.",
+    "why": "With \"any\", Claude must still call one of the tools."
+   },
+   {
+    "text": "Keep \"any\", and discard tool calls that follow short messages.",
+    "why": "Short messages can be real requests, and Claude still cannot answer in plain text."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-88",
+  "domain": "prompts",
+  "text": "Your agent's replies now also go out as SMS messages, which show formatting characters as plain symbols. The prompt says: \"Do not use markdown. Do not use lists. Do not use headings.\" Many replies still contain asterisks and bullet points. What should you try next in the prompt?",
+  "options": [
+   {
+    "text": "Describe the wanted form: \"Reply in two or three plain sentences, as in a text message.\"",
+    "correct": true,
+    "why": "It is more effective to say what the output should look like than to list what is forbidden. Claude then has a clear target."
+   },
+   {
+    "text": "Extend the list of bans: \"Do not use bold, italics, tables, links or numbered steps.\"",
+    "why": "A longer list of bans still does not say what a good reply looks like, and it keeps formatting as the topic."
+   },
+   {
+    "text": "Repeat the three bans in capital letters at the beginning and at the end of the prompt.",
+    "why": "The bans are already clear. More emphasis adds pressure, but no description of the form that you want."
+   },
+   {
+    "text": "Ask for a short reply: \"Keep every answer as brief as possible.\"",
+    "why": "Brief replies can still contain bullet points and asterisks, and important details may be lost."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-89",
+  "domain": "prompts",
+  "text": "A weekly batch makes two requests for each closed case, one for a summary and one for a quality score. You use the case ID as custom_id, and the batch is rejected. How should you build the requests?",
+  "options": [
+   {
+    "text": "Give each request its own custom_id that contains the case ID and the task.",
+    "correct": true,
+    "why": "A custom_id must be unique within a batch, and this form still lets you map each result to its case and task."
+   },
+   {
+    "text": "Keep the case ID, and rely on the order of the results to tell the two apart.",
+    "why": "The repeated ID remains, and results can come back in any order."
+   },
+   {
+    "text": "Use a random custom_id for each request, and discard it after submission.",
+    "why": "Without a stored mapping you cannot tell which case a result belongs to."
+   },
+   {
+    "text": "Join all cases into one request, so that only a single custom_id is needed.",
+    "why": "One huge request mixes the cases, and one failure loses all of them."
+   }
+  ]
+ },
+ {
+  "id": "a-sup-90",
+  "domain": "prompts",
+  "text": "One Claude instance grades a long chat transcript on policy compliance, factual accuracy and tone in a single pass. When the tone is friendly, it also tends to pass accuracy errors. What is the best change?",
+  "options": [
+   {
+    "text": "Grade each criterion in its own pass, with its own definition and the data it needs.",
+    "correct": true,
+    "why": "Separate passes keep one impression from colouring the others and give each check full attention."
+   },
+   {
+    "text": "Ask the grader to weigh accuracy as more important than tone in its single pass.",
+    "why": "Weights change the total score, not whether the errors are noticed."
+   },
+   {
+    "text": "Run the single pass three times, and average the scores.",
+    "why": "The same influence is present in each run, so averaging keeps the bias."
+   },
+   {
+    "text": "Ask the agent that held the chat to grade its own accuracy.",
+    "why": "It shares the mistaken beliefs that produced the errors."
+   }
+  ]
+ }
+]

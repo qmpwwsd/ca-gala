@@ -1,0 +1,707 @@
+[
+ {
+  "id": "ap-int-31",
+  "text": "A security team builds a pipeline with the Claude Agent SDK. The main agent may edit code and run shell commands. It delegates review to a subagent defined like this:\n\ndescription: \"Reviews a diff for security flaws\"\nprompt: \"Read the changed files and report findings. Do not modify anything.\"\n(no tools field)\n\nAn audit requires that the reviewer cannot change the repository. Which change meets the requirement?",
+  "options": [
+   {
+    "text": "Give the subagent definition a tools list that holds only read and search tools.",
+    "correct": true,
+    "why": "Without a tools field the subagent inherits every tool available to subagents, so an explicit read-only list is what removes its ability to write."
+   },
+   {
+    "text": "Rewrite the prompt so that it forbids edits and shell commands in stronger terms.",
+    "why": "A prompt guides behaviour but removes no capability, so the audit requirement still rests on the model obeying."
+   },
+   {
+    "text": "Run the review subagent on a different model from the main agent.",
+    "why": "The model choice changes quality and cost, not which tools the subagent may call."
+   },
+   {
+    "text": "Have the main agent check the repository for changes after each review.",
+    "why": "This detects a change after it happened; the reviewer can still make one."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-32",
+  "text": "An HR analytics agent answers questions such as \"What is the average overtime per department?\" Its tool returns about 20,000 payroll rows with names, and all of them enter the model context. Privacy staff require that individual rows never reach the model, and the context cost is high. Analysts keep asking new kinds of aggregate questions. Which design fits best?",
+  "options": [
+   {
+    "text": "Run model-written code in a sandbox that releases only aggregates over a minimum group size.",
+    "correct": true,
+    "why": "The sandbox, not the model, enforces what leaves it, so rows never enter the context, and code can still express new kinds of aggregates."
+   },
+   {
+    "text": "Tell the model to use the rows only for calculations and never to repeat a name.",
+    "why": "The rows still enter the context, which breaks the privacy requirement and saves no tokens."
+   },
+   {
+    "text": "Cache the payroll rows as a prompt prefix so that later questions reuse them.",
+    "why": "Caching lowers the price of repeated tokens but the rows are still given to the model."
+   },
+   {
+    "text": "Build one fixed report tool for each question that analysts asked last month.",
+    "why": "It keeps rows out, but cannot answer the new kinds of questions that analysts keep asking."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-33",
+  "text": "A company's remote MCP server for its ERP asks every client to sign in once with the scope erp:*, which covers reading, posting journal entries and administration. Most sessions only read reports; a few users sometimes post entries. Security wants a stolen token to do as little harm as possible without blocking those users. What should the architect specify?",
+  "options": [
+   {
+    "text": "Grant read-only scope at sign-in, and request posting scope when first needed.",
+    "correct": true,
+    "why": "Progressive scopes keep most tokens low-power, and a step-up request still lets the few posting users do their work."
+   },
+   {
+    "text": "Keep erp:* but shorten the token lifetime from eight hours to one hour.",
+    "why": "A stolen token is valid for less time but still allows posting and administration during that hour."
+   },
+   {
+    "text": "Remove the posting tools from the server so that every token can stay read-only.",
+    "why": "This reduces risk by blocking the legitimate users who have to post entries."
+   },
+   {
+    "text": "Keep erp:* and tell the model in the system prompt to read unless a user asks to post.",
+    "why": "The token's power is unchanged; a thief uses the token directly and never sees the prompt."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-34",
+  "text": "A data agent runs generated code in a container. Its job is to read files of one project, install packages from the company's package mirror and call one internal pricing API. At present the container mounts the engineer's whole home directory and may open any outbound connection. Which two changes apply least privilege without breaking the job?",
+  "options": [
+   {
+    "text": "Mount only the project directory, with one writable output folder.",
+    "correct": true,
+    "why": "The job needs one project, so this removes SSH keys and other files from the agent's reach."
+   },
+   {
+    "text": "Allow outbound traffic only to the mirror and the pricing API, through a proxy.",
+    "correct": true,
+    "why": "Both required destinations stay reachable, while a boundary outside the container stops data from going anywhere else."
+   },
+   {
+    "text": "Block all outbound traffic from the container.",
+    "why": "This removes the exfiltration path but also the package installs and the pricing API that the job needs."
+   },
+   {
+    "text": "Tell the agent in its instructions not to open files outside the project or contact other hosts.",
+    "why": "Instructions are not a boundary; injected or mistaken code can still do both."
+   },
+   {
+    "text": "Log every file access and connection, and review the log each week.",
+    "why": "A log shows misuse later and does not reduce what the agent can reach."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-35",
+  "text": "A team builds an MCP proxy for a third-party CRM. The proxy uses one fixed client ID with the CRM's authorization server and lets MCP clients register dynamically. A tester registers a malicious client and sends a signed-in employee a link; the CRM skips its consent screen because a consent cookie exists, and the tester receives an authorization code. Which control closes this?",
+  "options": [
+   {
+    "text": "The proxy asks for the user's consent for each new MCP client before forwarding.",
+    "correct": true,
+    "why": "This is the confused deputy problem: the CRM cannot tell the clients apart, so the proxy has to record consent for each of them."
+   },
+   {
+    "text": "The proxy passes the client's access token through to the CRM unchanged.",
+    "why": "Token passthrough is a separate flaw that removes audience checks and does not add consent."
+   },
+   {
+    "text": "The proxy stores the CRM client secret in a secrets manager and rotates it monthly.",
+    "why": "The secret was not leaked; the attack reuses the user's existing consent cookie."
+   },
+   {
+    "text": "The proxy limits each registered client to a low number of authorization requests per hour.",
+    "why": "One request is enough for the attack to succeed."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-36",
+  "text": "A booking MCP server creates a basket and returns basket_id, which the model passes to later calls such as add_item and pay. Every request carries a valid user token. A test shows that a signed-in user who knows another user's basket_id can view and pay that basket. The server must stay usable across many server instances. What is the fix?",
+  "options": [
+   {
+    "text": "Bind each basket to its creator and check the token's user on every call.",
+    "correct": true,
+    "why": "A handle passed by the model or client is not proof of ownership; the server must authorise each use of it against the authenticated user."
+   },
+   {
+    "text": "Make basket_id a long random value and let possession of it grant access.",
+    "why": "It becomes harder to guess but still works for anyone who sees it in a log or a shared chat."
+   },
+   {
+    "text": "Keep basket_id out of the text that is shown to users.",
+    "why": "Hiding the value is not an access check, and clients and logs still hold it."
+   },
+   {
+    "text": "Keep the baskets in the memory of one server instance, tied to its connection.",
+    "why": "This breaks the multi-instance requirement and still does not compare the basket's owner with the caller."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-37",
+  "text": "A release pipeline calls the Claude API with a static API key stored as a CI secret. The key was printed in a build log last quarter. The CI platform can issue signed OpenID Connect tokens that identify the repository and branch. Security wants no long-lived Claude credential in CI. What should the architect do?",
+  "options": [
+   {
+    "text": "Use workload identity federation to get a short-lived token in each job.",
+    "correct": true,
+    "why": "Each job exchanges its CI identity token for a token that expires, so no static secret is stored or rotated, and trust rules limit which workloads get one."
+   },
+   {
+    "text": "Rotate the static key every night with a scheduled job.",
+    "why": "A long-lived kind of credential still sits in CI and works until the next rotation."
+   },
+   {
+    "text": "Mask the key in build logs and limit who can read them.",
+    "why": "This lowers the chance of another leak from logs but keeps a static key in CI."
+   },
+   {
+    "text": "Store the key encrypted in the repository and decrypt it during the job.",
+    "why": "The job still holds a static key, and now a decryption secret must be protected too."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-38",
+  "text": "An agent in a sandbox fixes bugs and must push branches to the company's Git server. Its input includes issue text from external customers. At present a personal access token is set as an environment variable in the sandbox. Which design keeps the push ability while the agent cannot leak the credential?",
+  "options": [
+   {
+    "text": "A proxy outside the sandbox adds the credential and permits only branch pushes.",
+    "correct": true,
+    "why": "The agent can use the capability but never holds the secret, and the proxy also limits what the capability does."
+   },
+   {
+    "text": "Put the token in a file in the sandbox that only the Git command is told to read.",
+    "why": "Code running in the sandbox as the same user can read the file."
+   },
+   {
+    "text": "Give the token a lifetime of one day and keep it in the environment variable.",
+    "why": "The agent can still print or send the token while it is valid."
+   },
+   {
+    "text": "Strip the word token and similar patterns from the issue text before the agent reads it.",
+    "why": "Injected instructions can be phrased in countless ways, so the secret stays at risk."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-39",
+  "text": "A support assistant has a latency limit of 3.0 s (p95) and needs at least 90% accuracy. Tests with different numbers of retrieved passages show:\n\npassages | accuracy | p95 latency\n5 | 86% | 2.1 s\n10 | 91% | 2.4 s\n20 | 92% | 2.9 s\n50 | 92% | 4.2 s\n\nTraffic is expected to grow. Which setting fixes the accuracy problem at the least cost to latency?",
+  "options": [
+   {
+    "text": "10 passages, because it passes the floor and stays fastest among passing settings.",
+    "correct": true,
+    "why": "It meets the accuracy floor at 2.4 s; larger settings cost more latency for one point or none."
+   },
+   {
+    "text": "20 passages, because it has the best accuracy that stays within the latency limit.",
+    "why": "It passes today, but 2.9 s leaves almost no headroom as traffic grows, for a gain of one point."
+   },
+   {
+    "text": "50 passages, because more context protects against missed evidence.",
+    "why": "Accuracy does not rise above 20 passages, and the latency limit is broken."
+   },
+   {
+    "text": "5 passages, because it gives the fastest answers to users.",
+    "why": "It fails the accuracy floor, which is the binding constraint."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-40",
+  "text": "A drafting tool writes letters of about 1,200 words. Users say it feels slow: the screen stays empty for 15 seconds. The full letter is needed, quality reviews rate the current model as just sufficient, and the total generation time is acceptable. Which change addresses the complaint at no cost to quality?",
+  "options": [
+   {
+    "text": "Stream the response and show the text as it is generated.",
+    "correct": true,
+    "why": "Users see the first words almost at once, while the model, prompt and length stay the same."
+   },
+   {
+    "text": "Move the drafting step to a smaller and faster model tier.",
+    "why": "It shortens total time but risks quality that is only just sufficient."
+   },
+   {
+    "text": "Set a low max_tokens value so that the response ends sooner.",
+    "why": "The letter would be cut off, and the full letter is needed."
+   },
+   {
+    "text": "Send the requests through the Message Batches API.",
+    "why": "Batches are for work that can wait and would make users wait much longer."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-41",
+  "text": "A trading desk assistant sends a 50,000-token rulebook as a cached prefix. Time to first token must stay below 3 seconds. Telemetry shows:\n\n08:00, first questions of the day: 7.1 s, cache_read 0\n08:01 to 18:00: 1.2 s, cache_read 50,000\n18:00 to 08:00: no traffic\n\nThe desk opens at a fixed time, and tests show that the full rulebook and the present model are needed. Which change meets the limit at the lowest cost?",
+  "options": [
+   {
+    "text": "Shortly before 08:00, send one request with the same prefix that only writes the cache.",
+    "correct": true,
+    "why": "A request that generates no output is enough to write the entry, so the first users can read it. It costs one cache write a day, which the first question would have caused anyway."
+   },
+   {
+    "text": "Set the cache duration to one hour, so that the entry from the evening is still there when the desk opens.",
+    "why": "The desk is idle for 14 hours, so an entry that lives one hour is long gone at 08:00."
+   },
+   {
+    "text": "Repeat a small request every four minutes through the night, so that the entry never expires.",
+    "why": "This would keep the cache warm, but it pays for about 200 cache reads each night when a single write before opening is enough."
+   },
+   {
+    "text": "Send the first questions of the day to a smaller model, and return to the present model after 08:01.",
+    "why": "The tests show that the present model is needed. The smaller model would also start without a cache entry for the rulebook."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-42",
+  "text": "A pricing engine calls Claude and waits for a complete JSON offer, which it checks as a whole before use. The limit is 8 seconds. A typical trace shows:\n\ntime to first token: 0.7 s\ngeneration of 1,400 output tokens: 8.9 s\n\nThinking is off, and every field of the offer is required. The next smaller model misses the accuracy floor. The budget allows a higher price per token. The model and platform in use support streaming, prompt caching and fast mode. Which change relieves the constraint?",
+  "options": [
+   {
+    "text": "Run the same model in fast mode for this call.",
+    "correct": true,
+    "why": "Output speed is the bottleneck. Fast mode raises output tokens per second on the same model, so accuracy stays, and the budget covers the higher price."
+   },
+   {
+    "text": "Stream the response, so that the pricing engine receives the first fields after less than a second.",
+    "why": "The engine can use only the complete offer. Streaming shows text earlier but does not finish it earlier."
+   },
+   {
+    "text": "Cache the prompt prefix, so that the model can start its answer sooner.",
+    "why": "Caching shortens the time to first token. That is only 0.7 seconds here, so the total stays above the limit."
+   },
+   {
+    "text": "Set max_tokens to 1,000, so that generation ends within the limit.",
+    "why": "The model does not plan a shorter offer because of this setting. The JSON would be cut off, and required fields would be missing."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-43",
+  "text": "A pipeline turns meeting notes into task lists. After longer meetings were added, some lists silently lack the last tasks. The API returned HTTP 200 for every call, and latency and error dashboards look normal. Which monitoring would have surfaced the failure?",
+  "options": [
+   {
+    "text": "Track each response's stop_reason and alert on max_tokens endings.",
+    "correct": true,
+    "why": "A truncated reply is a successful HTTP call, and only the stop reason shows that the output hit its limit."
+   },
+   {
+    "text": "Alert when the HTTP error rate of the pipeline rises above 1%.",
+    "why": "Truncated responses are not errors, so this rate would stay flat."
+   },
+   {
+    "text": "Track the average input tokens per meeting and alert on growth.",
+    "why": "It shows that meetings got longer, but not that any output was cut off."
+   },
+   {
+    "text": "Ping the API every minute and alert when it does not answer.",
+    "why": "Availability was never the problem."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-44",
+  "text": "A release added the current time to the top of an assistant's system prompt. For three weeks the bill was almost double and time to first token was higher. Request counts, error rates and answer quality did not change, and finance found the problem. Which monitoring would have shown it on the first day?",
+  "options": [
+   {
+    "text": "An alert on the share of input tokens read from cache, per release.",
+    "correct": true,
+    "why": "The usage fields report cache reads and writes, so a broken prefix shows as an immediate fall in the read share."
+   },
+   {
+    "text": "An alert on the number of requests per hour.",
+    "why": "Request volume did not change."
+   },
+   {
+    "text": "A weekly sample of answers that is scored for quality.",
+    "why": "Quality did not change, and weekly is not the first day."
+   },
+   {
+    "text": "An alert on the share of requests that end in a 429 or 529 error.",
+    "why": "Error rates stayed the same throughout."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-45",
+  "text": "A product assistant answers from a search index that a nightly job fills. The job's credential expired, and for 19 days the job exited without loading anything. The assistant kept answering quickly, and its answers matched the passages it retrieved. Customers then noticed outdated specifications. Which monitor would have caught this early?",
+  "options": [
+   {
+    "text": "An alert when the index's newest document lags far behind the source.",
+    "correct": true,
+    "why": "It measures the freshness of the data the answers depend on, so a stalled load shows within a day however the job exits."
+   },
+   {
+    "text": "Daily scoring of whether answers are supported by the retrieved passages.",
+    "why": "The answers were supported by the passages; the passages themselves were stale."
+   },
+   {
+    "text": "An alert on the response time of the search index.",
+    "why": "A stale index answers as fast as a fresh one."
+   },
+   {
+    "text": "An alert on the share of searches that return no passage.",
+    "why": "The old documents still matched queries, so searches did not come back empty."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-46",
+  "text": "A healthcare agent makes several tool calls per request. Some requests end with a wrong result, and engineers cannot tell which step failed. Privacy rules forbid patient text in the monitoring platform. What should be instrumented?",
+  "options": [
+   {
+    "text": "Traces with one span per step that record tool name, status, duration, sizes and IDs, without content.",
+    "correct": true,
+    "why": "The path of each request and its failing or unusual step become visible while no patient text leaves the application."
+   },
+   {
+    "text": "Full prompts, tool inputs and tool results in the monitoring platform, deleted after seven days.",
+    "why": "Short retention does not satisfy a rule that forbids patient text there at all."
+   },
+   {
+    "text": "Only daily totals of requests, errors and token use, so that no record can be linked to a single patient or a single request.",
+    "why": "Totals cannot show which step of a particular request went wrong."
+   },
+   {
+    "text": "A final-answer quality score for each request, computed by a second model and stored without the text.",
+    "why": "It can flag bad results but does not say which step caused them."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-47",
+  "text": "A law firm builds retrieval over 2 million documents. Each matter is visible only to its assigned team, assignments change weekly, and about 3,000 documents change each day. Answers must reflect a change within an hour. Which two design decisions are needed?",
+  "options": [
+   {
+    "text": "Filter the search by the user's current matter permissions before any passage reaches the model.",
+    "correct": true,
+    "why": "Access control has to be enforced in retrieval from live permissions, so forbidden text never enters the context."
+   },
+   {
+    "text": "Update the index from document change events, re-indexing only the documents that changed.",
+    "correct": true,
+    "why": "It meets the one-hour freshness requirement without rebuilding 2 million documents."
+   },
+   {
+    "text": "Retrieve from all matters and instruct the model to leave out passages that the user is not allowed to see.",
+    "why": "Forbidden text is already in the context, and an instruction is not an access control."
+   },
+   {
+    "text": "Rebuild the complete index every Sunday night with the current permissions stored inside it.",
+    "why": "Changes to documents and assignments would be days old, far beyond one hour."
+   },
+   {
+    "text": "Put the documents of all matters into one long cached context for each request.",
+    "why": "The corpus is far too large and it would mix matters that must stay separate."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-48",
+  "text": "A retailer wants a monthly report on the main complaint themes, with a count for each, across 30,000 reviews that together exceed one context window. The report may take an hour. The current RAG design retrieves the 20 passages most similar to \"main complaints\", and its counts are far too low. Which architecture fits?",
+  "options": [
+   {
+    "text": "Label the themes of every review in batched calls, then count the labels in code and summarise.",
+    "correct": true,
+    "why": "The question is about the whole corpus, so every review must be read, and code gives exact counts."
+   },
+   {
+    "text": "Raise retrieval from 20 to 200 passages and ask the model to estimate the counts from them.",
+    "why": "It still reads under 1% of the reviews, chosen by similarity, so counts cannot be derived."
+   },
+   {
+    "text": "Add a reranker so that the 20 retrieved passages are the most relevant complaints in the whole collection.",
+    "why": "Better ordering of 20 passages does not cover 30,000 reviews."
+   },
+   {
+    "text": "Give an agent a keyword search tool and let it search until it believes it has found all themes.",
+    "why": "It may miss wordings and cannot count reliably across the corpus."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-49",
+  "text": "A call centre tool answers single-fact questions from 40,000 well-titled help articles that change once a week. It handles 30 questions per second and must answer within 2 seconds at low cost per question. A prototype lets an agent search and open files step by step; it is accurate but takes 12 seconds. What should the architect choose?",
+  "options": [
+   {
+    "text": "A pre-built index over the articles, refreshed weekly, with one retrieval step and one model call.",
+    "correct": true,
+    "why": "Stable content and single-fact queries suit indexed retrieval, which meets the latency and cost limits."
+   },
+   {
+    "text": "Keep the agentic search and give each request a larger tool budget.",
+    "why": "More steps make the slowest requirement, latency, worse."
+   },
+   {
+    "text": "Load all 40,000 articles into the context of each request and cache the whole set as a stable prefix.",
+    "why": "The corpus is far too large for one context window, and each request would be costly."
+   },
+   {
+    "text": "Keep the agentic search and move it to the smallest model.",
+    "why": "Several sequential search turns still take too long, and accuracy may fall."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-50",
+  "text": "An insurance assistant answers from a vector search service. During a one-hour outage of that service, the code passed an empty passage list, and the model answered coverage questions from general knowledge. The business wants help to continue during outages where possible, but no unsupported coverage statements. What fallback should be specified?",
+  "options": [
+   {
+    "text": "Treat it as a failure, fall back to keyword search, and admit when that fails too.",
+    "correct": true,
+    "why": "Service continues on the same approved documents, and if both searches fail the assistant does not assert any coverage."
+   },
+   {
+    "text": "Detect the failed search and let the model answer from general knowledge with a short note that the answer may be incomplete.",
+    "why": "The note does not make unsupported coverage statements acceptable."
+   },
+   {
+    "text": "Retry the vector search until it responds, however long the user has to wait.",
+    "why": "Help does not continue during a one-hour outage."
+   },
+   {
+    "text": "Add to the system prompt that the model should answer only when it is sure about the coverage.",
+    "why": "The model's confidence is not evidence, and no passage supports the answer."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-51",
+  "text": "A coding agent works in a developer container where the Git hosting provider's official command line tool is installed and signed in with a repository-scoped token. It only needs to read and comment on pull requests. A teammate proposes to add the provider's MCP server with 60 tools. Context is already tight. What do you recommend?",
+  "options": [
+   {
+    "text": "Let the agent use the installed command line tool through its shell.",
+    "correct": true,
+    "why": "It already covers the task with the scoped token and adds no tool definitions to the context."
+   },
+   {
+    "text": "Add the MCP server with all 60 tools, because an MCP connection is always preferable to a command line.",
+    "why": "No mechanism is always best; here it spends scarce context for capability that already exists."
+   },
+   {
+    "text": "Write a new custom agent that wraps the provider's REST API and hand pull request work to it.",
+    "why": "A second agent adds latency and maintenance for two simple operations."
+   },
+   {
+    "text": "Paste the provider's full REST API reference into the system prompt so the agent can write HTTP calls.",
+    "why": "It uses even more context and is more error-prone than the existing tool."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-52",
+  "text": "A bank wants Claude, called through the Claude API, to use an MCP server for its account system. The server is reachable only inside the private network, and policy forbids exposing it to the public internet or connecting it through any tunnel or relay service. The team planned to list its URL in the API's MCP connector. What should the architect change?",
+  "options": [
+   {
+    "text": "Run the MCP client in the bank's own application and pass tool results to the API.",
+    "correct": true,
+    "why": "The connector needs a publicly exposed server, while a client-side tool loop reaches the private server with no inbound exposure. Where tunnels are permitted, an MCP tunnel is another route."
+   },
+   {
+    "text": "Give the server a public URL that is protected by a long random path, and list that URL in the connector.",
+    "why": "The server is still on the public internet, which policy forbids."
+   },
+   {
+    "text": "Switch the server to the stdio transport and list the start command in the connector.",
+    "why": "The connector cannot connect to local stdio servers."
+   },
+   {
+    "text": "Keep the connector and add the private host name to the system prompt so that the model can reach it.",
+    "why": "The model does not open network connections, and a prompt changes no routing."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-53",
+  "text": "An order system hands each stock check to a separate \"inventory agent\": a model that receives the request in prose, calls one stock endpoint and describes the result in prose. The step adds 3 seconds, sometimes misquotes quantities, and needs no judgement or conversation. What is the best change?",
+  "options": [
+   {
+    "text": "Replace the agent with a tool that calls the endpoint and returns structured data.",
+    "correct": true,
+    "why": "A deterministic lookup needs no second agent; a tool removes the extra model calls and the retelling of numbers."
+   },
+   {
+    "text": "Keep the inventory agent and give it a larger model so that it quotes the numbers correctly.",
+    "why": "It can add latency and keeps a model between the caller and a plain lookup."
+   },
+   {
+    "text": "Expose the inventory agent over an agent-to-agent protocol with a task that keeps its state.",
+    "why": "There is no long-running, stateful exchange to manage."
+   },
+   {
+    "text": "Keep the inventory agent and add a third agent that verifies the quantities it reports.",
+    "why": "It adds more latency to fix an error that the design itself creates."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-54",
+  "text": "An operations agent has 120 tools from several internal services. Their definitions take a large share of each request, a typical task needs four of them, and which four cannot be predicted. A few seconds of extra latency are acceptable. Which approach fits?",
+  "options": [
+   {
+    "text": "Use tool search: defer most definitions and keep only the few most used tools loaded.",
+    "correct": true,
+    "why": "Claude discovers the needed tools on demand, which saves context and keeps tool choice clearer."
+   },
+   {
+    "text": "Keep all 120 definitions loaded and cache them as a stable prefix on every request.",
+    "why": "Caching lowers cost but the definitions still fill the context and crowd tool choice."
+   },
+   {
+    "text": "Remove all tool descriptions and keep only the names and parameter schemas of the 120 tools.",
+    "why": "Claude relies on descriptions to choose tools, so selection gets much worse."
+   },
+   {
+    "text": "Keep the 10 tools used most last month and delete the rest.",
+    "why": "Which tools a task needs cannot be predicted, so some tasks would become impossible."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-55",
+  "text": "A support agent starts each conversation with six core tools. When the topic becomes clear, its code adds the matching specialist tools to the tools list of the next request. Since this change, cache reads fall to zero at every addition and cost has risen. The 40 specialist tools should still load only when needed. What should the architect change?",
+  "options": [
+   {
+    "text": "Declare every tool from the start with deferred loading, and let tool search bring them in.",
+    "correct": true,
+    "why": "Deferred definitions are added when discovered without changing the earlier prefix, so the cache survives and unused tools stay out of the context."
+   },
+   {
+    "text": "Move the cache breakpoint from the system prompt to the last tool in the changing tools list.",
+    "why": "The list itself still changes, so the cached prefix is still different after each addition."
+   },
+   {
+    "text": "Load all 46 tool definitions from the first request so that the list never changes again.",
+    "why": "It keeps the cache but breaks the requirement to load specialist tools only when needed."
+   },
+   {
+    "text": "Use the one-hour cache lifetime, so that the earlier entry is still there after tools are added.",
+    "why": "An entry that still exists cannot be read by a request whose prefix differs."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-56",
+  "text": "A storage operations agent sees a list of 250 procedure files and opens the ones it needs. The files hold 600,000 tokens in total. A trace shows:\n\ntask: \"Remove unused volumes on cluster K7\"\nopened: volume_cleanup.md\nresult: volumes deleted\n\nThe file notice_014.md was never opened. It says that nothing may be deleted on K7 until an audit ends. There are 15 such temporary notices, and each concerns very few tasks. Which change fits best?",
+  "options": [
+   {
+    "text": "At the start, load one line per active notice with its scope and file name.",
+    "correct": true,
+    "why": "The agent cannot look for a rule it does not know exists. Short lines make each notice visible at little cost, and the full files still load on demand."
+   },
+   {
+    "text": "Load all 250 files at the start, so that no rule can be missed.",
+    "why": "600,000 tokens for each task would bury the few relevant lines and raise cost and latency, although most tasks need one or two files."
+   },
+   {
+    "text": "Preload the files that past traces show are opened most often, and leave the others on demand.",
+    "why": "This suits files that most tasks need. Notices are rarely opened, so they would again be left out."
+   },
+   {
+    "text": "Add to the system prompt: \"Before you act, open every file that could be relevant to the task.\"",
+    "why": "Nothing tells the agent that notice_014.md concerns K7, so it would skip the file again or open many files without a reason."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-57",
+  "text": "A streaming agent sometimes receives overloaded_error after the response has started with HTTP 200. One log shows:\n\nHTTP 200\n... tool_use refund, input so far: {\"order\": 88\nevent: error  overloaded_error\ncode: status 200, run tool\n\nThe retry logic checks only the HTTP status, and users see half answers. Which two changes are needed?",
+  "options": [
+   {
+    "text": "Handle error events inside the stream, and treat such a response as failed and retryable.",
+    "correct": true,
+    "why": "Errors can arrive after a 200 status, so status-based handling never sees them."
+   },
+   {
+    "text": "Run a tool only after its tool_use block is complete and the response has ended normally.",
+    "correct": true,
+    "why": "It stops partial arguments from causing side effects when a stream breaks."
+   },
+   {
+    "text": "Increase the HTTP client's connection timeout so that the stream has more time to deliver the rest of the answer.",
+    "why": "The server sent an error event; waiting longer does not complete the response."
+   },
+   {
+    "text": "Retry any request whose HTTP status is 200 but whose answer is shorter than usual.",
+    "why": "Length is not a sign of failure, so good short answers would be repeated."
+   },
+   {
+    "text": "Raise max_tokens so that the model has room to finish its answer and tool arguments.",
+    "why": "The stream was broken by overload, not by an output limit."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-58",
+  "text": "An agent's currency service is down for two hours. A trace of one session shows:\n\nfx_rate: timeout 30 s, attempt 1\nfx_rate: timeout 30 s, attempt 2\n... attempt 6\n\nSessions pile up and other requests slow down. Most tasks do not need currency conversion at all. Which control should be added?",
+  "options": [
+   {
+    "text": "A circuit breaker that fails fast and tells the model the service is down.",
+    "correct": true,
+    "why": "After repeated failures it stops calling, which frees capacity, lets the model tell the user what cannot be done, and resumes after a successful test call."
+   },
+   {
+    "text": "Exponential backoff with ten retries instead of five for each session.",
+    "why": "Each session would wait even longer on a service that is down."
+   },
+   {
+    "text": "A tool result with a fixed exchange rate of 1.0, so that each session can continue without delay.",
+    "why": "Invented data would be presented as real conversion results."
+   },
+   {
+    "text": "Ending every session with an error as soon as the currency service is down.",
+    "why": "Most tasks do not need the service and would fail for no reason."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-59",
+  "text": "An assistant sends an uncached 60,000-token manual with every request. At peak it gets 429 errors. A rejected call has these headers:\n\nanthropic-ratelimit-requests-remaining: 940\nanthropic-ratelimit-input-tokens-remaining: 0\n\nNo budget exists for a higher limit. What should be done first?",
+  "options": [
+   {
+    "text": "Cache the manual, so that it stops counting against the input token limit.",
+    "correct": true,
+    "why": "Cache reads do not count toward the input token limit on most models, so this removes most counted tokens and also lowers cost."
+   },
+   {
+    "text": "Send fewer requests by making users wait 30 seconds between two questions.",
+    "why": "It harms users while the large uncached input remains."
+   },
+   {
+    "text": "Lower max_tokens so that each response is shorter.",
+    "why": "The exhausted limit is input tokens, not output tokens or requests."
+   },
+   {
+    "text": "Retry each rejected request immediately until it succeeds.",
+    "why": "It adds load while the token budget is still empty."
+   }
+  ]
+ },
+ {
+  "id": "ap-int-60",
+  "text": "A marketing service usually sends 20 requests a minute. The log at campaign start shows:\n\n09:00:00 20 requests/min\n09:00:05 jump to 3,000 requests/min\n09:00:08 429, input-tokens-remaining above zero\n\nCampaign times are known a week ahead. What fixes this?",
+  "options": [
+   {
+    "text": "Raise the traffic gradually to the campaign level instead of jumping to it.",
+    "correct": true,
+    "why": "A sharp increase can trigger ramp limits even under the per-minute limits, and a planned ramp avoids them."
+   },
+   {
+    "text": "Switch every request to the largest model tier, which has more capacity for sudden peaks of traffic.",
+    "why": "A larger model does not change the ramp behaviour and costs more."
+   },
+   {
+    "text": "Shorten every prompt by half so that the job stays further below the token limits.",
+    "why": "It is already under those limits; the sudden growth is the trigger."
+   },
+   {
+    "text": "Start the same campaign from several API keys in one workspace.",
+    "why": "Limits apply to the organisation and workspace, not to each key."
+   }
+  ]
+ }
+]

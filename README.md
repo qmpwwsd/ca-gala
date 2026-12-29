@@ -28,8 +28,8 @@ The browser opens by itself. You need Node.js 22.12 or newer.
 - **Statistics:** previous mock results, in general and for each certification, with your weakest sections first. Passed
   means 80% or more. Practice is not counted, and neither is a mock finished without any answer.
 
-Each start draws new random questions. Two full mocks of an exam never share a question; after that, the ones you saw
-least come first. Practice takes from the same bank, so it uses questions up too.
+Each start draws new random questions. Four full mocks of an exam in a row never share a question; after that, the ones
+you saw least come first. Practice takes from the same bank, so it uses questions up too.
 
 Seen questions and results are kept only in this browser. Clearing its site data deletes both. They belong to the address
 `http://localhost:5173`, so the app always uses that port and stops with an error if it is taken.

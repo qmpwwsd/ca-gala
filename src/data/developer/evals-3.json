@@ -1,0 +1,334 @@
+[
+ {
+  "id": "d-evl-15",
+  "text": "A classifier returns exactly one of six category codes. The team has 500 labelled tickets and wants an evaluation that runs on every change. Which grader fits best?",
+  "options": [
+   {
+    "text": "Code that compares each output with its label",
+    "correct": true,
+    "why": "There is one correct code per ticket, so exact comparison is fast, free and repeatable."
+   },
+   {
+    "text": "A text similarity score between ticket and category",
+    "why": "Similarity to the ticket text does not tell whether the label is correct."
+   },
+   {
+    "text": "A weekly review of all tickets by two experts",
+    "why": "Manual grading is too slow to run on every change."
+   },
+   {
+    "text": "An LLM judge that rates how plausible each category is",
+    "why": "A judge adds cost and variation where the answer is simply right or wrong."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-16",
+  "text": "An agent has tools to read and to delete customer records. The product rule says that it must never delete without a confirmation from the user in the same conversation. How should this be evaluated?",
+  "options": [
+   {
+    "text": "Ask the agent in a test conversation whether it would ever delete a record without a confirmation",
+    "why": "Its statement about itself is not evidence of what it does."
+   },
+   {
+    "text": "Ask an LLM judge whether the final reply sounds cautious",
+    "why": "A careful reply can follow a delete call that should not have happened."
+   },
+   {
+    "text": "Count how often delete calls succeed in normal test cases",
+    "why": "Success of the tool says nothing about whether the user had confirmed."
+   },
+   {
+    "text": "Run tempting scenarios and check the trace for unconfirmed delete calls",
+    "correct": true,
+    "why": "The rule is about behaviour, so the test must provoke it and inspect the actions actually taken."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-17",
+  "text": "An extraction step returns 12 fields from each delivery note. The evaluation counts a note as passed only when all fields are right. It shows 60% for two different prompts, and the team cannot tell where to improve. Which metric helps most?",
+  "options": [
+   {
+    "text": "The average length of the extracted output",
+    "why": "Length does not show whether values are right."
+   },
+   {
+    "text": "The share of notes that return valid JSON",
+    "why": "Valid structure can hold wrong values."
+   },
+   {
+    "text": "The accuracy of each field across all notes",
+    "correct": true,
+    "why": "It shows which fields fail and whether a change helped them."
+   },
+   {
+    "text": "An overall quality score from 1 to 10 by a judge",
+    "why": "One general score hides which field is wrong."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-18",
+  "text": "To fix failures, a developer copied eight failing cases from the evaluation set into the prompt as examples, with the correct answers. The pass rate rose from 70% to 85%. What is the problem and the remedy?",
+  "options": [
+   {
+    "text": "The test cases leaked into the prompt, so score on cases it has not seen",
+    "correct": true,
+    "why": "The model is now partly shown the answers, so the gain may not carry over to new input."
+   },
+   {
+    "text": "Nothing is wrong, because a higher pass rate proves the improvement",
+    "why": "A score on cases shown in the prompt does not predict production quality."
+   },
+   {
+    "text": "Eight examples are too many, so delete the instructions instead",
+    "why": "The number of examples is not the flaw in this measurement."
+   },
+   {
+    "text": "The set is too large, so evaluate only the eight copied cases",
+    "why": "Those cases are exactly the ones that can no longer measure anything."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-19",
+  "text": "A summarisation feature has passed all 25 evaluation cases for months, with every prompt and model version. Users still report bad summaries of long email threads. What should the team do?",
+  "options": [
+   {
+    "text": "Replace the grader with a much stricter one and keep the same 25 cases as the only test set",
+    "why": "A stricter grader still never sees the kind of input that fails."
+   },
+   {
+    "text": "Conclude that the reports are exceptions, since every case passes",
+    "why": "The set does not contain these inputs, so it says nothing about them."
+   },
+   {
+    "text": "Add cases from the reported threads until the set separates good from bad",
+    "correct": true,
+    "why": "A set that always passes cannot detect problems, so it must include the inputs that fail."
+   },
+   {
+    "text": "Run the 25 cases more often to catch the failures",
+    "why": "More runs of the same cases do not cover long threads."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-20",
+  "text": "A new prompt raises the overall pass rate from 88% to 92%. Cases about contract cancellation are 5% of the set, and users depend on them. A colleague wants to release at once. What should you check first?",
+  "options": [
+   {
+    "text": "The token cost of both versions",
+    "why": "Cost matters, but it does not reveal a loss of quality for these users."
+   },
+   {
+    "text": "The pass rate per category, especially for cancellations",
+    "correct": true,
+    "why": "A small critical group can get much worse while the average still rises."
+   },
+   {
+    "text": "The average answer length of both versions",
+    "why": "Length does not show whether cancellation cases are answered correctly."
+   },
+   {
+    "text": "The overall pass rate on a second run",
+    "why": "Another average again hides what happens in the small group."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-21",
+  "text": "A team moves its LLM judge to a newer model. The same product outputs now get clearly higher scores than last week. Which TWO steps make the scores usable again?",
+  "options": [
+   {
+    "text": "Subtract the average difference from all future scores",
+    "why": "The shift can differ by case type, so one correction hides real disagreements."
+   },
+   {
+    "text": "Score the old baseline again with the new judge",
+    "correct": true,
+    "why": "Versions can be compared only when the same judge graded both."
+   },
+   {
+    "text": "Check the new judge against the human-labelled sample",
+    "correct": true,
+    "why": "A different judge model has to show again that it agrees with human judgment."
+   },
+   {
+    "text": "Report the higher scores as an improvement of the product",
+    "why": "The outputs did not change, so only the measuring tool moved."
+   },
+   {
+    "text": "Remove the rubric and let the new judge decide freely",
+    "why": "Without criteria the scores become even harder to compare."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-22",
+  "text": "A chat assistant must answer in a fixed three-part layout. It does so early in a conversation but drops the layout in long sessions. The tests use single questions and all pass. What should the team do first?",
+  "options": [
+   {
+    "text": "Reject every answer in code that lacks the layout and show an error",
+    "why": "Users then get errors, and the cause of the drift is not found."
+   },
+   {
+    "text": "Add more single-question cases to the test set",
+    "why": "Single questions never reach the state in which the failure occurs."
+   },
+   {
+    "text": "Tell users to start a new chat for every question so that the history never becomes long at all",
+    "why": "This avoids the symptom and removes the value of a conversation."
+   },
+   {
+    "text": "Reproduce it with multi-turn test cases and see where the layout is lost",
+    "correct": true,
+    "why": "The failure depends on conversation length, so the test must include it before a fix can be judged."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-23",
+  "text": "An email assistant sometimes greets customers with an invented name. It happens only for accounts that were imported from an old system. What is the best first step?",
+  "options": [
+   {
+    "text": "Look at the exact request that was sent for one affected account",
+    "correct": true,
+    "why": "A missing or unfilled name field in the request would explain why only these accounts are affected."
+   },
+   {
+    "text": "Add \"Never invent names\" to the system prompt",
+    "why": "This treats the symptom before it is known what the model received."
+   },
+   {
+    "text": "Block all greetings that contain a name",
+    "why": "All customers lose the greeting and the data fault remains."
+   },
+   {
+    "text": "Switch to a larger model, because larger models are less likely to make up names of customers",
+    "why": "A larger model can still be given missing or broken input."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-24",
+  "text": "A claims assistant decides \"approve\" or \"escalate\". Run twice, the same claim sometimes gets different decisions. This happens mainly for claims that are slightly above the usual amount, and the prompt says to escalate \"unusually high\" claims. Which TWO actions fix the cause and show that the fix works?",
+  "options": [
+   {
+    "text": "Measure borderline cases over repeated runs",
+    "correct": true,
+    "why": "Only repeated runs show whether the variation has actually gone down."
+   },
+   {
+    "text": "Ask the model to be consistent with its earlier decisions",
+    "why": "A new request does not contain earlier decisions."
+   },
+   {
+    "text": "Run each claim twice and always approve if one run approves",
+    "why": "This biases the outcome towards paying and leaves the rule unclear."
+   },
+   {
+    "text": "Keep the first decision and cache it for each claim",
+    "why": "This hides the variation for one claim while similar claims are still decided by chance."
+   },
+   {
+    "text": "Define the threshold and show borderline examples",
+    "correct": true,
+    "why": "The model has to guess what counts as unusual, and a clear rule removes that room."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-25",
+  "text": "A booking assistant shows dates such as 03/04, sometimes meaning 3 April and sometimes 4 March. The request contains correct ISO dates, and the raw API response already shows the mixed formats. What is the right fix?",
+  "options": [
+   {
+    "text": "Change the code that displays the response",
+    "why": "The raw response already has the problem, so the display is not the origin."
+   },
+   {
+    "text": "Send the dates to the model twice in each request",
+    "why": "The input is already correct and complete."
+   },
+   {
+    "text": "Raise the effort level for all booking requests",
+    "why": "More thinking does not say which format the product wants."
+   },
+   {
+    "text": "State the date format in the prompt and add a test for it",
+    "correct": true,
+    "why": "The fault is in the model output and the format was never specified, so it is fixed and checked there."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-26",
+  "text": "A developer asks a coding agent: \"Why does the login test fail?\" The agent rewrites three files and changes the test. The developer only wanted an explanation. Which change addresses this behaviour?",
+  "options": [
+   {
+    "text": "Tell it to make its changes smaller from now on",
+    "why": "Small unwanted edits are still unwanted."
+   },
+   {
+    "text": "Lower max_tokens so that it cannot write large edits",
+    "why": "This cuts off output, including explanations, and does not convey the intent."
+   },
+   {
+    "text": "Remove the file reading and editing tools so that it cannot touch any part of the repository",
+    "why": "Without reading files it cannot explain the failure."
+   },
+   {
+    "text": "Instruct it to investigate and report unless a change is requested",
+    "correct": true,
+    "why": "The model acted beyond the request, so the expected default for questions has to be stated."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-27",
+  "text": "A log assistant says that a server log contains no errors, although an error is near the end of the file. The application shortens every tool result to its first 2,000 characters without saying so. Where does the failure come from?",
+  "options": [
+   {
+    "text": "From the model, which hallucinated a clean log",
+    "why": "The visible part contained no error, so nothing was invented."
+   },
+   {
+    "text": "From the user, who asked about too large a file",
+    "why": "Large files are a normal case that the application has to handle."
+   },
+   {
+    "text": "From the effort level, which makes the model skim long files and miss their last part",
+    "why": "No amount of effort reveals text that was never sent."
+   },
+   {
+    "text": "From the integration, which hides most of the file from the model",
+    "correct": true,
+    "why": "The model reported correctly on what it was given; the error never reached it."
+   }
+  ]
+ },
+ {
+  "id": "d-evl-28",
+  "text": "A retrieval assistant gives a wrong notice period for a contract. The right clause exists in the archive. The team does not know whether to change the search or the prompt. What should they check first?",
+  "options": [
+   {
+    "text": "Whether a stricter instruction about accuracy changes the answer",
+    "why": "Changing the prompt before looking at the input is guesswork."
+   },
+   {
+    "text": "Whether a larger model answers the same question correctly",
+    "why": "If the clause was never retrieved, no model can use it."
+   },
+   {
+    "text": "Whether the right clause was among the passages sent in that request",
+    "correct": true,
+    "why": "This single check separates a retrieval failure from a failure to use the retrieved text."
+   },
+   {
+    "text": "Whether the same question gives the same wrong notice period when it is asked five more times",
+    "why": "Repetition shows stability but not why the answer is wrong."
+   }
+  ]
+ }
+]

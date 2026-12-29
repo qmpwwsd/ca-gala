@@ -1,0 +1,1058 @@
+[
+ {
+  "id": "a-res-45",
+  "domain": "agents",
+  "text": "A report lacks any mention of regulation. The trace shows that the coordinator did assign regulation and that the search subagent returned good sources on it. What should you check next?",
+  "options": [
+   {
+    "text": "Whether the coordinator split the topic into enough subtasks.",
+    "why": "Regulation was assigned, so the decomposition covered it."
+   },
+   {
+    "text": "What the coordinator actually put into the prompt for synthesis.",
+    "correct": true,
+    "why": "The topic was planned and found, so it was lost afterwards. The handover to synthesis is the next point to inspect."
+   },
+   {
+    "text": "Whether the search subagent needs a wider range of search queries.",
+    "why": "Its results on regulation are already good."
+   },
+   {
+    "text": "Whether the web search subagent has a clear enough description.",
+    "why": "It was chosen and it delivered, so selection is not the problem."
+   }
+  ]
+ },
+ {
+  "id": "a-res-46",
+  "domain": "agents",
+  "text": "Two search subagents run in parallel. One often discovers the technical term that the other one needs, but the other has finished long before anyone can use it. A little extra time is acceptable, but the two searches together are too large for one subagent. What should the coordinator do?",
+  "options": [
+   {
+    "text": "Let both subagents write to one shared chat so that they can read along.",
+    "why": "This bypasses the coordinator, loses its control and adds unfiltered noise."
+   },
+   {
+    "text": "Merge the two into one subagent that does both searches in sequence.",
+    "why": "The two searches together are too large for one subagent, and merging them gives up parallel work to share one term."
+   },
+   {
+    "text": "Work in rounds, and pass what was learned into the next round of prompts.",
+    "correct": true,
+    "why": "Subagents do not see each other's work during a run. The coordinator can relay discoveries between rounds."
+   },
+   {
+    "text": "Tell each subagent to guess which terms the other one might discover.",
+    "why": "Guessing is not a transfer of information."
+   }
+  ]
+ },
+ {
+  "id": "a-res-47",
+  "domain": "agents",
+  "text": "The search subagent finds that the company named in a request matches two unrelated firms. It picks one and researches it for ten minutes. The coordinator holds the user's earlier messages, which the subagent never saw. How should such cases be handled?",
+  "options": [
+   {
+    "text": "Have the subagent research both firms fully and leave the choice to the reader.",
+    "why": "This doubles the work and puts an unrelated firm into the report."
+   },
+   {
+    "text": "Have the subagent always pick the larger firm and note this in its result.",
+    "why": "A fixed guess is often wrong, and the note arrives after the work is done."
+   },
+   {
+    "text": "Have the subagent hand the question to the document analysis subagent.",
+    "why": "That subagent knows no more about what the user meant, and it bypasses the coordinator."
+   },
+   {
+    "text": "Have the subagent report the ambiguity back for the coordinator to resolve.",
+    "correct": true,
+    "why": "The coordinator has the wider context and the contact with the user, so it can decide or ask before effort is spent."
+   }
+  ]
+ },
+ {
+  "id": "a-res-48",
+  "domain": "agents",
+  "text": "A trace shows your web search subagent starting further subagents, which start more. Cost has multiplied, and the coordinator cannot follow the work. Only the coordinator should delegate. What should you change?",
+  "options": [
+   {
+    "text": "Ask each subagent in its prompt to delegate only when it really has to.",
+    "why": "The requirement is that they never delegate, and a soft request does not guarantee that."
+   },
+   {
+    "text": "Remove the delegation tool from the coordinator as well.",
+    "why": "The coordinator would then be unable to start any subagent."
+   },
+   {
+    "text": "Give each subagent a shorter description so that they appear less capable.",
+    "why": "The description affects when the coordinator picks a subagent, not what that subagent can call."
+   },
+   {
+    "text": "Leave the delegation tool out of the tools of each subagent.",
+    "correct": true,
+    "why": "A subagent that lacks the tool cannot spawn others, so delegation stays with the coordinator."
+   }
+  ]
+ },
+ {
+  "id": "a-res-49",
+  "domain": "agents",
+  "text": "The coordinator writes the whole job of the analysis subagent into every call: its role, its method, its output format and the documents. The wording drifts, and results vary. How should this be divided?",
+  "options": [
+   {
+    "text": "Put everything in the definition, including the documents of each task.",
+    "why": "The definition cannot know the documents of future tasks."
+   },
+   {
+    "text": "Put role, method and format in the definition, and pass the task facts per call.",
+    "correct": true,
+    "why": "Stable instructions then stay identical, while each prompt carries only what differs, such as documents and goal."
+   },
+   {
+    "text": "Keep everything in the call and ask the coordinator to copy the text exactly.",
+    "why": "Exact copying by a model is not dependable and wastes tokens."
+   },
+   {
+    "text": "Put role and format in the description, and pass the documents per call.",
+    "why": "The description is used to decide on delegation, not to instruct the subagent."
+   }
+  ]
+ },
+ {
+  "id": "a-res-50",
+  "domain": "agents",
+  "text": "For an acceptance test, a run must use your citation checker subagent. With its normal description, the coordinator sometimes verifies the citations itself. You do not want to change its behaviour for other runs. What should the test do?",
+  "options": [
+   {
+    "text": "Rewrite its description to say that it must be used for every request.",
+    "why": "This changes delegation in all runs, not only in the test."
+   },
+   {
+    "text": "Remove all other tools from the coordinator for every run from now on.",
+    "why": "This affects normal runs and does not ask for this particular subagent."
+   },
+   {
+    "text": "Run the test several times until the coordinator happens to delegate.",
+    "why": "The test would depend on chance."
+   },
+   {
+    "text": "Name the citation checker subagent explicitly in the prompt of that run.",
+    "correct": true,
+    "why": "Naming a subagent in the prompt asks for it directly, without changing any definition."
+   }
+  ]
+ },
+ {
+  "id": "a-res-51",
+  "domain": "agents",
+  "text": "The search subagent has a turn limit. On a broad topic it reached the limit, and its output came back marked as partial, with three of eight required regions missing. What should the coordinator do?",
+  "options": [
+   {
+    "text": "Pass the output to synthesis as it is, since the subagent has ended normally.",
+    "why": "It did not end normally, and the report would silently lack three regions."
+   },
+   {
+    "text": "Start the same full search again from the beginning with the same limit.",
+    "why": "This repeats five regions and is likely to stop at the same point."
+   },
+   {
+    "text": "Treat it as unfinished and delegate the three regions, passing what is known.",
+    "correct": true,
+    "why": "The mark shows that work remains. A targeted follow-up with the earlier findings closes the gap without repeating it."
+   },
+   {
+    "text": "Have the synthesis subagent fill the gap from its general knowledge.",
+    "why": "Unsourced content does not belong in a cited report."
+   }
+  ]
+ },
+ {
+  "id": "a-res-52",
+  "domain": "agents",
+  "text": "Claude asks for six calls to your custom fetch_abstract tool in one response, and they run one at a time. The tool only reads, and the calls do not depend on each other. What should you change?",
+  "options": [
+   {
+    "text": "Ask Claude in the system prompt to run the calls in parallel.",
+    "why": "Claude already requested them together. How they execute is decided by the SDK."
+   },
+   {
+    "text": "Wrap each call in its own subagent so that the calls overlap.",
+    "why": "This adds agents and cost to solve a setting on the tool."
+   },
+   {
+    "text": "Raise the turn limit so that the calls finish within one run.",
+    "why": "The limit counts turns and does not change how calls in a turn execute."
+   },
+   {
+    "text": "Mark the tool with the readOnlyHint annotation.",
+    "correct": true,
+    "why": "Custom tools run one after another by default. The annotation tells the SDK they are safe to run together."
+   }
+  ]
+ },
+ {
+  "id": "a-res-53",
+  "domain": "agents",
+  "text": "The report writing subagent must end its work with a references section, but sometimes it finishes without one. A script can check this exactly. You want that subagent to keep working until the check passes. Which mechanism fits?",
+  "options": [
+   {
+    "text": "A SubagentStop hook that blocks finishing and states what is missing.",
+    "correct": true,
+    "why": "The hook runs when the subagent tries to end, checks in code and sends the reason back so work continues."
+   },
+   {
+    "text": "A PostToolUse hook that checks the report after every web search.",
+    "why": "It runs during research, not when the report is about to be finished."
+   },
+   {
+    "text": "A longer prompt that stresses the references section several times.",
+    "why": "This reduces misses but cannot keep the agent working until the check passes."
+   },
+   {
+    "text": "A loop that stops only when the reply mentions the word \"references\".",
+    "why": "Mentioning the word does not mean the section exists."
+   }
+  ]
+ },
+ {
+  "id": "a-res-54",
+  "domain": "agents",
+  "text": "Your PreToolUse hook logs every fetch to a remote server. To avoid delays it returns an async output. You now add a rule to the same callback that blocks some domains, but blocked pages are still fetched. Why?",
+  "options": [
+   {
+    "text": "A PreToolUse hook can only record calls and can never block them.",
+    "why": "PreToolUse can deny a call when it returns its decision in time."
+   },
+   {
+    "text": "An async output lets the call proceed, so it cannot block it.",
+    "correct": true,
+    "why": "The agent does not wait for an async hook. The blocking decision must be returned synchronously."
+   },
+   {
+    "text": "Remote logging disables every permission decision made in the same hook.",
+    "why": "Logging itself has no such effect. The async return is what matters."
+   },
+   {
+    "text": "The hook must be moved to PostToolUse to block a domain.",
+    "why": "After the fetch has happened, it cannot be prevented."
+   }
+  ]
+ },
+ {
+  "id": "a-res-55",
+  "domain": "agents",
+  "text": "Long research runs are compacted automatically, and auditors now require the full conversation as it was before each summary. Which mechanism should you use?",
+  "options": [
+   {
+    "text": "A Stop hook that saves the final conversation of each run.",
+    "why": "By the end of the run, earlier messages have already been replaced by summaries."
+   },
+   {
+    "text": "A rule asking the agent to copy important messages into its notes.",
+    "why": "The model chooses what to copy, so the record is neither full nor guaranteed."
+   },
+   {
+    "text": "A PreCompact hook that saves the transcript.",
+    "correct": true,
+    "why": "It runs just before the history is summarised, which is when the full record is still there."
+   },
+   {
+    "text": "A higher turn limit, so that compaction happens less often.",
+    "why": "Turns do not control context size, and compaction can still occur."
+   }
+  ]
+ },
+ {
+  "id": "a-res-56",
+  "domain": "agents",
+  "text": "Twenty fetched papers must each be assessed for methodology, funding conflicts and statistical validity. One subagent doing all three often neglects one of them. The assessments do not depend on each other and time matters. What fits best?",
+  "options": [
+   {
+    "text": "Chain the three analyses so that each one waits for the previous one.",
+    "why": "The aspects do not depend on each other, so waiting only adds time."
+   },
+   {
+    "text": "Keep one subagent and ask it to weigh all three equally.",
+    "why": "Attention is still split across three different judgments."
+   },
+   {
+    "text": "Route each paper to just one of the three analyses.",
+    "why": "Every paper needs all three assessments."
+   },
+   {
+    "text": "Run three focused analyses in parallel and combine their results.",
+    "correct": true,
+    "why": "Independent aspects each get full attention, and running them together saves time."
+   }
+  ]
+ },
+ {
+  "id": "a-res-57",
+  "domain": "agents",
+  "text": "A subagent checks each key claim of a report against its source. It misses about one wrong claim in five, and which ones it misses varies from run to run. Reports guide large investments, and extra cost is acceptable. What is the best change?",
+  "options": [
+   {
+    "text": "Run several independent checks and flag a claim if any of them finds a problem.",
+    "correct": true,
+    "why": "Misses that vary between runs are partly random, so independent attempts catch more of them. Flagging on any hit favours recall."
+   },
+   {
+    "text": "Run several checks and flag a claim only when every one of them agrees.",
+    "why": "Requiring agreement lets one miss hide an error, which lowers detection."
+   },
+   {
+    "text": "Run one check, then ask the same session to confirm its own verdicts.",
+    "why": "The second look is anchored on the first answer and tends to repeat it."
+   },
+   {
+    "text": "Split the claims among several subagents so that each claim is checked once.",
+    "why": "This is faster, but every claim still gets a single attempt."
+   }
+  ]
+ },
+ {
+  "id": "a-res-58",
+  "domain": "agents",
+  "text": "Two analysts each continue your finished research run at the same time, one on Asia and one on Europe. Both queries resume the same session ID. Later answers to one analyst mention the other's questions. Both need the research done so far. What should the application do?",
+  "options": [
+   {
+    "text": "Start an empty session for each analyst and pass along only their question.",
+    "why": "The histories stay apart, but both lose the research that they need."
+   },
+   {
+    "text": "Keep one session and begin each message with the name of the analyst.",
+    "why": "Both conversations still share one history, and each sees what the other asked."
+   },
+   {
+    "text": "Use the continue option, so that each query picks up the latest session.",
+    "why": "The latest session may be the other analyst's, which makes the mixing worse."
+   },
+   {
+    "text": "Fork the finished session once for each analyst and resume their own fork.",
+    "correct": true,
+    "why": "Each fork starts from the shared research and then keeps its own history, so the two lines of work cannot mix."
+   }
+  ]
+ },
+ {
+  "id": "a-res-59",
+  "domain": "agents",
+  "text": "Deep research runs are expensive. A manager must approve the coordinator's research plan before any subagent starts. The coordinator is asked to wait, but has sometimes started searching right after showing the plan. What should you do?",
+  "options": [
+   {
+    "text": "Have code hold back subagent calls until an approval has been recorded.",
+    "correct": true,
+    "why": "The order is mandatory and costly to violate, so it must be enforced outside the model."
+   },
+   {
+    "text": "Ask the coordinator to show the plan twice before it starts the research.",
+    "why": "Showing it again does not make the coordinator wait for an answer."
+   },
+   {
+    "text": "Let the research run and discard the report if the manager rejects the plan.",
+    "why": "The money is already spent by then."
+   },
+   {
+    "text": "Stress in the coordinator prompt that approval is absolutely required.",
+    "why": "Stronger wording still leaves a chance that the step is skipped."
+   }
+  ]
+ },
+ {
+  "id": "a-res-60",
+  "domain": "agents",
+  "text": "Running your full multi-agent system costs many times more tokens than a single agent. You have budget to use it for one of four request types only. Which type benefits most?",
+  "options": [
+   {
+    "text": "A long edit of one report in which every change depends on the previous one.",
+    "why": "Tightly dependent work needs one shared context and does not parallelise."
+   },
+   {
+    "text": "A wide survey with many independent directions, where the result is worth a lot.",
+    "correct": true,
+    "why": "Breadth-first work splits into parallel threads with separate contexts, and a valuable answer justifies the token cost."
+   },
+   {
+    "text": "A single fact that one reliable source states directly.",
+    "why": "One agent with a few searches is enough."
+   },
+   {
+    "text": "A fixed weekly conversion of one spreadsheet into a standard summary.",
+    "why": "A known, unchanging path is better served by a simple workflow."
+   }
+  ]
+ },
+ {
+  "id": "a-res-61",
+  "domain": "agents",
+  "text": "The synthesis stage expects each finding to carry a source URL. About one finding in twenty arrives without one and ends up uncited in the report. The rule is simple to test. Where should the fix go?",
+  "options": [
+   {
+    "text": "A reminder to the report writing subagent to cite everything with care.",
+    "why": "The writer cannot cite a source that it never received."
+   },
+   {
+    "text": "A final review in which a person looks for uncited statements.",
+    "why": "This is late, manual and can miss cases that code would catch every time."
+   },
+   {
+    "text": "A check in code at the handover that returns incomplete findings for repair.",
+    "correct": true,
+    "why": "A gate between stages catches every violation before later work builds on it."
+   },
+   {
+    "text": "A rule telling synthesis to infer the likely source of each finding.",
+    "why": "An inferred URL is a false citation."
+   }
+  ]
+ },
+ {
+  "id": "a-res-62",
+  "domain": "agents",
+  "text": "A research topic will be revisited every quarter, possibly by another team on another machine. Today the findings exist only in the session transcript, which is large and full of dead ends. What should the coordinator produce at the end of each run?",
+  "options": [
+   {
+    "text": "The session ID, so that each quarterly run can resume the same conversation.",
+    "why": "Transcripts are local by default, and this one carries all the noise and ageing results."
+   },
+   {
+    "text": "A fork of the session, to be kept unchanged until the next quarter.",
+    "why": "A fork copies the same long history and stays in the same local storage."
+   },
+   {
+    "text": "A full export of the transcript to paste into the next first message.",
+    "why": "This fills the new context with failed attempts and outdated tool results."
+   },
+   {
+    "text": "A compact file of findings, sources, dates and open points for the next run.",
+    "correct": true,
+    "why": "A durable, curated record can be handed to any new session and leaves the dead ends behind."
+   }
+  ]
+ },
+ {
+  "id": "a-res-63",
+  "domain": "tools",
+  "text": "The search tool has a parameter \"source\" described as \"where to search\". Agents pass values such as \"online\", \"academic stuff\" or \"everything\", which the server silently treats as a web search. Only three sources exist: web, journals and patents. What should you change?",
+  "options": [
+   {
+    "text": "Let the server guess the intended source from whatever words the agent happens to pass.",
+    "why": "Wrong guesses stay invisible to the agent."
+   },
+   {
+    "text": "Add three examples of good searches to the coordinator's system prompt and leave the parameter unchanged.",
+    "why": "The interface still accepts any text, and subagents may not see the coordinator's prompt."
+   },
+   {
+    "text": "Make the parameter an enum of the three values and describe what each source contains.",
+    "correct": true,
+    "why": "The schema now allows only real choices, and the descriptions tell the agent which one fits."
+   },
+   {
+    "text": "Remove the parameter and always search all three sources for every query.",
+    "why": "It triples the cost and fills the context with results the task did not need."
+   }
+  ]
+ },
+ {
+  "id": "a-res-64",
+  "domain": "tools",
+  "text": "The paper lookup tool returns title, authors and the full reference list, often thousands of tokens. When screening candidates, agents need only title and year. When writing citations, they need all of it. What is the best design?",
+  "options": [
+   {
+    "text": "Always return the full record, so that nothing has to be looked up a second time.",
+    "why": "Screening many candidates would fill the context with references nobody reads."
+   },
+   {
+    "text": "Add a parameter that selects a concise or a detailed response, with concise as the default.",
+    "correct": true,
+    "why": "The agent spends context on full records only in the step that needs them."
+   },
+   {
+    "text": "Always return only title and year, and have agents reconstruct the other details from memory when citing.",
+    "why": "Citations would be invented or wrong."
+   },
+   {
+    "text": "Return the full record but cut it off after a fixed number of characters.",
+    "why": "The cut would remove arbitrary details, including ones needed for citing."
+   }
+  ]
+ },
+ {
+  "id": "a-res-65",
+  "domain": "tools",
+  "text": "load_document fails on scanned papers that contain only page images. It reports a temporary error, and the analysis agent retries. Your server also offers ocr_document, which can read such files. What should load_document return?",
+  "options": [
+   {
+    "text": "A retryable error with a longer delay before the next attempt is made.",
+    "why": "The file will contain only images on every attempt."
+   },
+   {
+    "text": "A successful result with empty text for the whole paper.",
+    "why": "The agent would treat the paper as having no content."
+   },
+   {
+    "text": "A permission error telling the agent to give up on this paper.",
+    "why": "Access is fine, and another tool can read the file."
+   },
+   {
+    "text": "A non-retryable error saying the file has no text and naming ocr_document.",
+    "correct": true,
+    "why": "The agent stops retrying and knows the route that can work."
+   }
+  ]
+ },
+ {
+  "id": "a-res-66",
+  "domain": "tools",
+  "text": "The patent search service allows a fixed number of queries per day. When the allowance is used up, the tool reports an ordinary temporary error, and agents keep retrying for the rest of the run. The allowance resets at midnight. How should the tool report this state?",
+  "options": [
+   {
+    "text": "As retryable with a delay of a few seconds, the same way as a short interruption.",
+    "why": "Nothing will change until midnight, so every retry fails."
+   },
+   {
+    "text": "As an empty result list, so that the agent simply moves on to the next topic.",
+    "why": "The report would claim that no patents exist."
+   },
+   {
+    "text": "As a fatal error that shuts down the whole research run with the message from the service.",
+    "why": "Other sources still work, and their findings would be lost."
+   },
+   {
+    "text": "As not retryable during this run, stating that the daily allowance is used up and when it resets.",
+    "correct": true,
+    "why": "The agent stops wasting calls and the coordinator can continue with other sources or flag the gap."
+   }
+  ]
+ },
+ {
+  "id": "a-res-67",
+  "domain": "tools",
+  "text": "An agent calls search_news with a start date later than the end date. The tool returns an empty list, and the report states that there was no news in that period. What should the tool do with such a request?",
+  "options": [
+   {
+    "text": "Keep returning an empty list, because no article can fall inside such a period.",
+    "why": "An empty list reads as a real finding about the news."
+   },
+   {
+    "text": "Return a transient error, so that the agent repeats the same call a little later.",
+    "why": "The same dates will be just as wrong the next time."
+   },
+   {
+    "text": "Return a validation error saying that the start date is after the end date.",
+    "correct": true,
+    "why": "The agent learns that its request was wrong and can correct it instead of drawing a conclusion."
+   },
+   {
+    "text": "Drop both dates and return all matching news from any time without mentioning it.",
+    "why": "The agent would treat old articles as being from the requested period."
+   }
+  ]
+ },
+ {
+  "id": "a-res-68",
+  "domain": "tools",
+  "text": "Your archive MCP server has two tools. select_collection sets the current collection on the server, and search then searches that collection. With one agent this works. Since three search subagents share the server in parallel, some receive results from a collection that another one selected. The searches must stay parallel. How should you change the tools?",
+  "options": [
+   {
+    "text": "Make the collection a required parameter of search, and remove select_collection.",
+    "correct": true,
+    "why": "Each call then carries everything it needs. No hidden setting on the server is left for another subagent to change."
+   },
+   {
+    "text": "Tell each subagent to call select_collection directly before every search.",
+    "why": "Another subagent can still change the setting between the two calls, so the mix-up becomes rarer but remains."
+   },
+   {
+    "text": "Return the name of the collection with the results, so that subagents can discard wrong ones.",
+    "why": "This makes the mix-up visible, but the search is wasted and must be repeated, possibly with the same outcome."
+   },
+   {
+    "text": "Describe in select_collection that the setting applies to all connected agents.",
+    "why": "The description would be true, but a subagent that knows this still cannot prevent the others from changing the setting."
+   }
+  ]
+ },
+ {
+  "id": "a-res-69",
+  "domain": "tools",
+  "text": "The synthesis subagent may call web_search to double-check wording. In practice it starts new research of its own and adds findings that no one analysed. All it needs is to see the passage behind a citation it was already given. What should you give it?",
+  "options": [
+   {
+    "text": "A tool that returns the stored passage for a given citation ID, in place of web_search.",
+    "correct": true,
+    "why": "It covers the real need and offers no way to go out and collect new material."
+   },
+   {
+    "text": "Keep web_search and add an instruction that it is only for checking existing citations.",
+    "why": "The broad tool stays available, and the instruction has already proven hard to keep."
+   },
+   {
+    "text": "Give it load_document as well, so that it can open the pages it finds and judge them properly.",
+    "why": "This widens its ability to do new research."
+   },
+   {
+    "text": "Remove every tool and let it quote passages from memory when it needs exact wording.",
+    "why": "Quotations from memory are unreliable."
+   }
+  ]
+ },
+ {
+  "id": "a-res-70",
+  "domain": "tools",
+  "text": "You want the coordinator to plan and delegate. It was configured with every tool the subagents have, and logs show it often searches and analyses by itself. The raw results fill its context. What should you change?",
+  "options": [
+   {
+    "text": "Keep all tools but ask the coordinator to delegate whenever a task looks large.",
+    "why": "The judgement of what is large is left open, and the tools still invite direct use."
+   },
+   {
+    "text": "Remove the subagents, since the coordinator has shown that it can do the work itself.",
+    "why": "It loses context isolation, which is why its context is already filling up."
+   },
+   {
+    "text": "Set tool_choice to \"any\" for the coordinator so that it calls a tool on each turn.",
+    "why": "It forces some call but not delegation, and it could keep searching."
+   },
+   {
+    "text": "Limit the coordinator to delegating and to the few tools that planning needs.",
+    "correct": true,
+    "why": "Without search and analysis tools it has to hand the work to the subagents, and raw output stays out of its context."
+   }
+  ]
+ },
+ {
+  "id": "a-res-71",
+  "domain": "tools",
+  "text": "The report writer must call create_report and then add_section with the returned ID, for every report. It sometimes invents the ID. No other agent uses either tool. What is the most reliable design?",
+  "options": [
+   {
+    "text": "A forced tool_choice naming create_report on every request made.",
+    "why": "Each turn would create another report."
+   },
+   {
+    "text": "A larger max_tokens value so both calls can be written fully.",
+    "why": "Output length does not cause the invented ID."
+   },
+   {
+    "text": "An add_section that creates a new report for any unknown ID.",
+    "why": "It hides the error and produces stray reports."
+   },
+   {
+    "text": "One tool that takes all sections and creates the report itself.",
+    "correct": true,
+    "why": "The dependency is handled in code, so the model never has to carry an ID."
+   }
+  ]
+ },
+ {
+  "id": "a-res-72",
+  "domain": "tools",
+  "text": "Your internal MCP server adds a new search tool for each data set as analysts upload them, sometimes while a research run is in progress. Connected agents keep seeing only the tools from the start of their session. The client supports change notifications. What should the server do?",
+  "options": [
+   {
+    "text": "Offer one tool that accepts any data set name as free text and never describe what exists.",
+    "why": "The agents would not know which data sets they can ask for."
+   },
+   {
+    "text": "Declare that its tool list can change and notify subscribed clients when it does.",
+    "correct": true,
+    "why": "The protocol lets a server announce a changed list, so the client can fetch the new tools without a restart."
+   },
+   {
+    "text": "Ask users to restart every research run after an upload so that the list is read again.",
+    "why": "Runs in progress would lose work, although the protocol has a notification for this."
+   },
+   {
+    "text": "List the new tool names inside results of older searches.",
+    "why": "The model cannot call a tool that was never registered with it."
+   }
+  ]
+ },
+ {
+  "id": "a-res-73",
+  "domain": "context",
+  "text": "A search subagent already retries each failed request three times. The coordinator, seeing only \"search failed\", then re-delegates the task three times, so a dead service is called again and again. What should the subagent's failure report add?",
+  "options": [
+   {
+    "text": "Only a shorter message, so the coordinator spends less context on it.",
+    "why": "With less information it repeats just the same."
+   },
+   {
+    "text": "A request that the coordinator retry after its own three attempts.",
+    "why": "It asks for more of the repetition."
+   },
+   {
+    "text": "A success marker with no results, so that no new delegation starts.",
+    "why": "The outage would look like an absence of findings."
+   },
+   {
+    "text": "That retries were already exhausted, with what was tried and obtained.",
+    "correct": true,
+    "why": "The coordinator can choose another source or go on with partial results instead of repeating."
+   }
+  ]
+ },
+ {
+  "id": "a-res-74",
+  "domain": "context",
+  "text": "The synthesis output must present quarterly revenue of five companies, a narrative of recent regulatory news and a set of technical limitations of a product. Currently everything becomes bullet points, and readers find it hard to use. What should you instruct?",
+  "options": [
+   {
+    "text": "Render everything as tables, so that the whole report has one consistent appearance.",
+    "why": "Narrative news loses its connections when forced into cells."
+   },
+   {
+    "text": "Render each kind of content in a fitting form: a table, prose and a structured list.",
+    "correct": true,
+    "why": "Figures are compared in tables, events read as narrative and technical points stay scannable."
+   },
+   {
+    "text": "Render everything as continuous prose, because reports are usually written that way.",
+    "why": "Comparing twenty revenue figures in sentences is hard."
+   },
+   {
+    "text": "Keep the bullet points but indent them over several levels to show more structure.",
+    "why": "Indentation does not make figures comparable or turn events into a story."
+   }
+  ]
+ },
+ {
+  "id": "a-res-75",
+  "domain": "context",
+  "text": "The report says a market figure is \"confirmed by four independent sources\". All four turn out to be news sites repeating one vendor's press release. What should the research agents record to prevent this?",
+  "options": [
+   {
+    "text": "For each claim, the original source a page relies on, so repeats count as one.",
+    "correct": true,
+    "why": "Corroboration then reflects independent origins, not the number of pages."
+   },
+   {
+    "text": "The number of pages that state each figure, with higher counts ranked as more reliable.",
+    "why": "This is exactly what turned one release into four confirmations."
+   },
+   {
+    "text": "Only the first page found for each figure, discarding all later ones.",
+    "why": "Later pages may hold truly independent evidence or the original itself."
+   },
+   {
+    "text": "The publication date of each page, so that the newest one can be preferred.",
+    "why": "Dates do not show that the pages share one origin."
+   }
+  ]
+ },
+ {
+  "id": "a-res-76",
+  "domain": "claude-code",
+  "text": "A developer's ~/.claude/CLAUDE.md asks for tabs. The research project's CLAUDE.md asks for spaces. Claude follows one in some sessions and the other in others. What explains this, and what should she do?",
+  "options": [
+   {
+    "text": "The project file always wins; the problem must be a damaged user file.",
+    "why": "There is no guaranteed override between these instructions."
+   },
+   {
+    "text": "Both files are loaded and neither reliably wins; remove or narrow her personal rule for this project.",
+    "correct": true,
+    "why": "The files are combined rather than one replacing the other, so contradicting instructions can be followed either way."
+   },
+   {
+    "text": "The user file always wins; the project file should be renamed.",
+    "why": "Neither level is guaranteed to override the other, and renaming would stop the project file from loading."
+   },
+   {
+    "text": "Only one of the two files is loaded in each session, chosen by where she starts; she should delete the project file to make this stable.",
+    "why": "Both are loaded together. Deleting a shared file would affect the whole team."
+   }
+  ]
+ },
+ {
+  "id": "a-res-77",
+  "domain": "claude-code",
+  "text": "A skill holds background knowledge about how your old citation database works. Claude should consult it when relevant, but running it as a command does nothing useful and confuses developers who find it in the / menu. What should you set?",
+  "options": [
+   {
+    "text": "disable-model-invocation: true",
+    "why": "This does the opposite: people could still run it, but Claude could not load it on its own."
+   },
+   {
+    "text": "context: fork",
+    "why": "This runs the skill in a subagent and leaves it in the menu."
+   },
+   {
+    "text": "user-invocable: false",
+    "correct": true,
+    "why": "The skill leaves the / menu while Claude can still load it when it is relevant."
+   },
+   {
+    "text": "argument-hint: \"(no arguments)\"",
+    "why": "A hint changes only the help text shown when typing the command."
+   }
+  ]
+ },
+ {
+  "id": "a-res-78",
+  "domain": "claude-code",
+  "text": "A /fact-check skill runs with context: fork. Developers discuss a claim with Claude and then type /fact-check. The skill answers that it does not know which claim is meant. It should stay isolated because its search output is long. What should you change?",
+  "options": [
+   {
+    "text": "Remove context: fork so that the skill sees the discussion.",
+    "why": "The long search output would then fill the main conversation."
+   },
+   {
+    "text": "Add a sentence at the top of the skill that tells it to read the previous messages of the conversation and take the claim from there.",
+    "why": "The forked context does not contain those messages."
+   },
+   {
+    "text": "Widen allowed-tools in the skill's frontmatter.",
+    "why": "Tool permissions do not give a subagent the conversation history."
+   },
+   {
+    "text": "Have developers pass the claim as an argument, and use it in the skill through $ARGUMENTS.",
+    "correct": true,
+    "why": "A forked skill does not see the conversation, so what it needs has to travel with the call. The isolation stays."
+   }
+  ]
+ },
+ {
+  "id": "a-res-79",
+  "domain": "claude-code",
+  "text": "A custom citation-checker subagent should always work with the full text of your project's citation-format skill from its first turn. Sometimes it starts checking without loading the skill. What should you change?",
+  "options": [
+   {
+    "text": "List the skill in the skills field of the subagent's definition.",
+    "correct": true,
+    "why": "Listed skills are injected in full into the subagent's context at startup."
+   },
+   {
+    "text": "Mention the skill's name in the subagent's description field.",
+    "why": "The description tells the main conversation when to delegate. It does not load skills into the subagent."
+   },
+   {
+    "text": "Invoke the skill in the main session before the subagent is started.",
+    "why": "The subagent has its own context and does not receive the main conversation's loaded skill."
+   },
+   {
+    "text": "Add a line to the subagent's prompt that suggests loading relevant skills.",
+    "why": "This still leaves the loading to the subagent's judgement."
+   }
+  ]
+ },
+ {
+  "id": "a-res-80",
+  "domain": "claude-code",
+  "text": "One rule file holds your testing conventions and your public API conventions, and its paths field lists both the test files and the API folder. Editing a test now also loads the long API section, and the reverse. What should you do?",
+  "options": [
+   {
+    "text": "Put a heading above each section that tells Claude when to ignore it.",
+    "why": "The whole file still enters the context, whatever the headings say."
+   },
+   {
+    "text": "Split it into two rule files, each with only its own path patterns.",
+    "correct": true,
+    "why": "A file's patterns load its whole content, so separate topics need separate files to load separately."
+   },
+   {
+    "text": "Remove the paths field so that both sections are always available.",
+    "why": "Both would then load in every session, which makes the waste larger."
+   },
+   {
+    "text": "Import the API section into the rule file with @path.",
+    "why": "The path condition would still cover the combined content of the file."
+   }
+  ]
+ },
+ {
+  "id": "a-res-81",
+  "domain": "claude-code",
+  "text": "Twenty minutes ago Claude Code took a wrong turn in the report formatter, and several later edits built on it. Your earlier discussion before that point was good. All changes were made with its editing tools. What is the most efficient recovery?",
+  "options": [
+   {
+    "text": "Ask Claude to fix the latest symptom and continue from there.",
+    "why": "Later work would still rest on the wrong approach."
+   },
+   {
+    "text": "Run /clear and start over from an empty session.",
+    "why": "This also discards the earlier discussion that was good, and leaves the faulty edits in the files."
+   },
+   {
+    "text": "Use /rewind to return code and conversation to the prompt before the wrong turn, then redirect.",
+    "correct": true,
+    "why": "This removes both the faulty edits and the faulty reasoning while keeping the good earlier context."
+   },
+   {
+    "text": "Tell Claude in a new message that the approach was wrong, explain why, and ask it to remember that for all of the edits from now on.",
+    "why": "The wrong turn and its edits stay in the context and in the files."
+   }
+  ]
+ },
+ {
+  "id": "a-res-82",
+  "domain": "claude-code",
+  "text": "A /source-audit skill runs a script stored in its own folder. It works when Claude Code is started at the repository root, but fails with \"file not found\" when started in a subfolder. The skill text calls the script by a relative path. What should you change?",
+  "options": [
+   {
+    "text": "Tell developers in the description to start Claude Code at the root.",
+    "why": "This leaves the skill broken in subfolders and relies on every developer."
+   },
+   {
+    "text": "Copy the script into each subfolder from which developers work.",
+    "why": "The copies drift apart and new folders are missed."
+   },
+   {
+    "text": "Refer to the script through ${CLAUDE_SKILL_DIR} in the skill.",
+    "correct": true,
+    "why": "The variable expands to the folder of SKILL.md, so the path is right wherever the session started."
+   },
+   {
+    "text": "Add context: fork to the frontmatter of the skill.",
+    "why": "A forked context does not change where a relative path points."
+   }
+  ]
+ },
+ {
+  "id": "a-res-83",
+  "domain": "prompts",
+  "text": "The synthesis subagent is told to \"include the important findings\". One run lists 4 findings and another lists 30 for the same sources. The report should help a board decide on an investment. What should the prompt say?",
+  "options": [
+   {
+    "text": "Include all findings that are truly important and leave out the rest.",
+    "why": "This repeats the vague instruction with more stress."
+   },
+   {
+    "text": "Include exactly ten findings in every report.",
+    "why": "A fixed number forces padding or cuts, whatever the sources contain."
+   },
+   {
+    "text": "Include a finding only if it could change the investment decision, with examples of what that covers.",
+    "correct": true,
+    "why": "A criterion tied to the report's purpose tells the subagent what to keep and what to drop."
+   },
+   {
+    "text": "Include the findings that appear in the largest number of sources, because agreement between sources shows what is important.",
+    "why": "A decisive fact may appear in only one source, while common statements may not matter."
+   }
+  ]
+ },
+ {
+  "id": "a-res-84",
+  "domain": "prompts",
+  "text": "Analysis results have a required published_date in the form YYYY-MM-DD. Some sources give only \"March 2026\" or \"2025\", and the results then show invented days. Later steps compare dates between sources. What should the schema have?",
+  "options": [
+   {
+    "text": "A date value as precise as the source, plus a field that says whether it is a day, month or year.",
+    "correct": true,
+    "why": "The record stays truthful, and later steps know how exactly two dates can be compared."
+   },
+   {
+    "text": "The same required format, with a rule in the description to use the first day of the month or year that the source mentions.",
+    "why": "A later step would read 1 March as a real date and could order sources wrongly."
+   },
+   {
+    "text": "A nullable full date that is null unless the source gives a day.",
+    "why": "This throws away the month or year, which is often enough for a comparison."
+   },
+   {
+    "text": "A free-text date field that copies whatever the source says.",
+    "why": "Later steps would have to interpret many formats again."
+   }
+  ]
+ },
+ {
+  "id": "a-res-85",
+  "domain": "prompts",
+  "text": "Each claim must carry a quote, and code checks that the quote occurs in the source. Many correct quotes from PDF files fail because line breaks and hyphenation differ. On retry, Claude shortens or rewrites the quotes. What should you do?",
+  "options": [
+   {
+    "text": "Keep the exact check, and allow more retries with the same error message.",
+    "why": "The quotes were right. More retries push Claude to alter them until the text happens to match."
+   },
+   {
+    "text": "Drop the quote check for PDF files, and trust the claims that come from them.",
+    "why": "This removes the safeguard for a whole class of sources."
+   },
+   {
+    "text": "Tell Claude to use quotes of at most five words, so that they match more easily.",
+    "why": "Very short quotes match by chance and no longer show that the claim is supported."
+   },
+   {
+    "text": "Fix the check so that it normalises line breaks and hyphenation before comparing.",
+    "correct": true,
+    "why": "The fault is in the validator, not in the output. A retry loop only helps when the check is right."
+   }
+  ]
+ },
+ {
+  "id": "a-res-86",
+  "domain": "prompts",
+  "text": "The synthesis subagent must keep each claim linked to its source for the report writer. Your instructions describe the format, but it still moves citations to the end of paragraphs or merges two sources. What should you add?",
+  "options": [
+   {
+    "text": "A sentence saying that correct citations are essential for the report.",
+    "why": "Stating importance does not show the wanted form."
+   },
+   {
+    "text": "A second copy of the format instructions at the end of the prompt, written in stronger words and repeated for each section of the output.",
+    "why": "Repetition does not add information about how to handle two sources in a paragraph."
+   },
+   {
+    "text": "A list of all source URLs at the top of each request.",
+    "why": "The list does not say which claim each source supports."
+   },
+   {
+    "text": "An example paragraph with two sources, showing each claim with its own source, including one claim backed by both.",
+    "correct": true,
+    "why": "A worked example shows the mapping, including the case where sources would otherwise be merged."
+   }
+  ]
+ },
+ {
+  "id": "a-res-87",
+  "domain": "prompts",
+  "text": "You send 300 paper analyses as one batch with the Message Batches API. Only the first request contains the research question and the output instructions. Most results ignore the research question. Why?",
+  "options": [
+   {
+    "text": "Each batch request is processed on its own, so the others never see what the first one contains.",
+    "correct": true,
+    "why": "Requests in a batch share no conversation. Every request needs all its own instructions."
+   },
+   {
+    "text": "The results came back in a different order, so the instructions were matched to the wrong papers.",
+    "why": "Result order can differ, but it cannot change what each request contained."
+   },
+   {
+    "text": "The batch was too large, so the instructions dropped out of the context after the first papers.",
+    "why": "There is no shared context across requests that could fill up."
+   },
+   {
+    "text": "The batch API reduces the attention that is paid to instructions.",
+    "why": "Batch processing uses the same model behaviour. The instructions were simply absent."
+   }
+  ]
+ },
+ {
+  "id": "a-res-88",
+  "domain": "prompts",
+  "text": "The analysis subagent receives 25 long documents in one request and must report agreements and conflicts. The first documents are treated in detail and later ones barely, and obvious conflicts are missed. How should you restructure the step?",
+  "options": [
+   {
+    "text": "Put the most important documents first, and keep the single request.",
+    "why": "The later documents still get little attention, and importance is often unknown in advance."
+   },
+   {
+    "text": "Analyse each document in its own pass with the same output fields, then compare the outputs in a further pass.",
+    "correct": true,
+    "why": "Each document gets full attention, and the comparison works on compact, uniform results."
+   },
+   {
+    "text": "Run the single request three times with the documents in a different order each time, and merge all the reported agreements and conflicts.",
+    "why": "Each run has the same overload, so the same documents tend to be skimmed."
+   },
+   {
+    "text": "Add an instruction to give all 25 documents equal attention.",
+    "why": "An instruction does not remove the cause of the uneven depth."
+   }
+  ]
+ }
+]

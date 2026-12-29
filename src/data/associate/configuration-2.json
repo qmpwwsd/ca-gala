@@ -1,0 +1,472 @@
+[
+ {
+  "id": "s-cfg-21",
+  "text": "A records team has a shared Project on a Team plan with carefully tested instructions and files. Forty new colleagues must be able to ask it questions, but only two people may change its setup. How should access be set?",
+  "options": [
+   {
+    "text": "Give all forty edit rights and ask them in the instructions not to change anything.",
+    "why": "An instruction to Claude does not stop a person from editing the Project."
+   },
+   {
+    "text": "Give the forty colleagues view access and only the two maintainers edit access.",
+    "correct": true,
+    "why": "Viewers can chat within the Project but cannot change its instructions or knowledge."
+   },
+   {
+    "text": "Have each colleague copy the instructions.",
+    "why": "Forty copies would drift apart, and updates would not reach them."
+   },
+   {
+    "text": "Keep the Project private and have the two maintainers ask questions on behalf of everyone.",
+    "why": "It creates a bottleneck although view access meets the need."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-22",
+  "text": "A nursery uses one Project for its weekly parent newsletter. The method is four short rules: order of sections, a greeting, a closing and a length. No other work uses it, and it applies to every chat there. Where is the simplest suitable place for it?",
+  "options": [
+   {
+    "text": "In the instructions of the newsletter's Project.",
+    "correct": true,
+    "why": "Short rules that apply to every chat in one Project are exactly what instructions are for."
+   },
+   {
+    "text": "In a Skill shared with the organisation.",
+    "why": "A Skill pays off for a longer method or one reused elsewhere. Here it adds upkeep without benefit."
+   },
+   {
+    "text": "In a knowledge file of spare notes.",
+    "why": "Knowledge is reference material. Rules for every output belong where they are clearly instructions."
+   },
+   {
+    "text": "In each user's request, typed again every week.",
+    "why": "Repeating them invites omissions and differences between users."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-23",
+  "text": "A surveyor's custom Skill for site reports works when she names it. When colleagues only ask for \"a report on yesterday's inspection\", Claude often ignores it. The Skill is enabled for them, and its description reads \"Helpful document tool\". What should she change?",
+  "options": [
+   {
+    "text": "Add the report rules to every colleague's personal account instructions so that the Skill is no longer needed.",
+    "why": "This copies the method into many places that will drift apart."
+   },
+   {
+    "text": "Rewrite the description to say what the Skill produces and when it should be used.",
+    "correct": true,
+    "why": "Claude relies on the description to decide when to load a Skill, and this one says neither."
+   },
+   {
+    "text": "Make the body of the Skill longer, with many more examples of finished inspection reports and notes on style.",
+    "why": "The body is read after the Skill is chosen, so it does not fix how it is chosen."
+   },
+   {
+    "text": "Tell colleagues to use the most capable model, which will guess that the Skill is meant.",
+    "why": "A vague description stays vague for every model."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-24",
+  "text": "On a Team plan, an estimator shares her tested quoting Skill directly with a colleague. He asks for a quote, and the result does not follow her method at all. He has code execution turned on and has done nothing since she shared it. What is the most likely fix?",
+  "options": [
+   {
+    "text": "She should send him an example quote to attach to each request.",
+    "why": "An example shows a result but does not make her method active for him."
+   },
+   {
+    "text": "He should copy her Project instructions into his request each time.",
+    "why": "The method is in the Skill, and copying instructions would not activate it."
+   },
+   {
+    "text": "He should find the Skill among those shared with him and turn it on.",
+    "correct": true,
+    "why": "A Skill shared directly generally stays off until the recipient enables it."
+   },
+   {
+    "text": "She should rebuild the Skill under a new name, because a shared Skill cannot work for a second person.",
+    "why": "Skills can be shared and used by others, so rebuilding is not needed."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-25",
+  "text": "A director's Project for tender writing is about to be opened to thirty staff on a Team plan. It was built by two people over a year of work in their own chats. Which checks should be made before sharing it?",
+  "options": [
+   {
+    "text": "Whether any file or instruction holds material that not all thirty may see.",
+    "correct": true,
+    "why": "People with access can see knowledge and instructions, so sensitive items must be removed first."
+   },
+   {
+    "text": "Whether a newcomer's short, typical request gets a good draft.",
+    "correct": true,
+    "why": "It shows whether the builders relied on context that others will not have in their chats."
+   },
+   {
+    "text": "Whether the builders' own recent chats still give good drafts.",
+    "why": "Their chats carry context that new users do not have."
+   },
+   {
+    "text": "Whether every file the two have ever used is now in the Project knowledge.",
+    "why": "Adding everything brings in drafts and outdated material."
+   },
+   {
+    "text": "Whether the instructions are long enough to cover anything.",
+    "why": "Length is not a sign of quality, and long instructions often contain conflicts."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-26",
+  "text": "A facilities team wants Claude to answer questions on cleaning schedules. One member proposes adding a spreadsheet that she keeps privately and updates when she has time. The contractor's system exports the official schedule every Friday. Which source should feed the Project?",
+  "options": [
+   {
+    "text": "Her spreadsheet, because it is easier to read than an export.",
+    "why": "Readability does not help if the content lags behind the official schedule."
+   },
+   {
+    "text": "Both, so that Claude can choose whichever seems more complete on each question.",
+    "why": "Two sources that can disagree leave Claude to guess which is right."
+   },
+   {
+    "text": "Neither, because schedules that change weekly cannot be used in a Project.",
+    "why": "A regularly refreshed export can be used well."
+   },
+   {
+    "text": "The Friday export, replaced each week by a named person.",
+    "correct": true,
+    "why": "It comes from the official system and has a clear update routine and owner."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-27",
+  "text": "A planner asks Claude to draft the agenda for a meeting from the last minutes, which are in Google Drive. Her Gmail and a team chat tool are also connected, and earlier drafts picked up jokes and rumours from them. What is the best setup for this task?",
+  "options": [
+   {
+    "text": "Turn on only the Drive connector for this chat and point to the minutes.",
+    "correct": true,
+    "why": "Limiting access to the needed source removes the noise and exposes less data."
+   },
+   {
+    "text": "Leave all connectors on and ask Claude to ignore anything informal that it happens to find.",
+    "why": "The noisy sources are still searched, and \"informal\" leaves room for error."
+   },
+   {
+    "text": "Disconnect Drive as well and type the minutes from memory.",
+    "why": "This loses the reliable source and invites mistakes."
+   },
+   {
+    "text": "Add more connectors so that Claude has enough context to tell rumours apart.",
+    "why": "More sources add more noise to a task that needs one document."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-28",
+  "text": "A museum Project reads a visitor report through the Google Drive connector. Claude summarises the written pages well but says it has no figures for attendance by month. Those figures appear in the document only as a picture of a chart. What should the team do?",
+  "options": [
+   {
+    "text": "Rename the document so that the word \"attendance\" appears in its title.",
+    "why": "The title does not make the content of a picture readable through the connector."
+   },
+   {
+    "text": "Add the monthly figures to the document as text or a table.",
+    "correct": true,
+    "why": "The connector reads the text of a Drive document, not images inside it."
+   },
+   {
+    "text": "Ask Claude to estimate the monthly figures from the description in the written pages.",
+    "why": "Estimates would look like data and might be wrong."
+   },
+   {
+    "text": "Reconnect the Drive connector so that the picture is processed the second time.",
+    "why": "Images in Drive documents are not processed, so reconnecting changes nothing."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-29",
+  "text": "An HR assistant's Project answers leave questions from several dated policy files. Staff cannot tell whether an answer comes from the current file, and an outdated one once stayed unnoticed for weeks. Which instruction helps them catch this?",
+  "options": [
+   {
+    "text": "\"Always answer with confidence and do not mention which files you used, so that replies stay short.\"",
+    "why": "This hides the evidence that staff need to spot an old source."
+   },
+   {
+    "text": "\"Use only up-to-date information in every answer.\"",
+    "why": "Claude may not know which file is outdated, and users still cannot check."
+   },
+   {
+    "text": "\"With each answer, name the file and its date and quote the line relied on.\"",
+    "correct": true,
+    "why": "Visible sources let users see at once when an old file was used and check the wording."
+   },
+   {
+    "text": "\"End every answer by saying that policies can change.\"",
+    "why": "A general warning does not show which answer rests on an old file."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-30",
+  "text": "A lettings office's decisions on pet rules are scattered through long e-mail threads with proposals, objections and reversals. Through the Gmail connector, Claude sometimes reports a proposal as the rule. What is the best way to set up the source?",
+  "options": [
+   {
+    "text": "Keep relying on the mail search and tell Claude to pick the most recent message on the topic.",
+    "why": "The latest message may be another objection or proposal rather than a decision."
+   },
+   {
+    "text": "Upload every thread into the Project knowledge so that nothing is missing.",
+    "why": "The proposals and reversals would still be mixed with the decisions, now in a second place."
+   },
+   {
+    "text": "Ask staff to write \"decision\" in the subject line of past e-mails.",
+    "why": "Sent messages cannot reliably be relabelled, and new replies would blur it again."
+   },
+   {
+    "text": "Write the approved rules into one dated document and have the Project use it.",
+    "correct": true,
+    "why": "A curated record separates decisions from discussion and can be kept current."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-31",
+  "text": "A tenant help desk's Project instructions cover tone and length. Some tenants write in Polish or Romanian, and staff paste their messages in. Replies come back sometimes in English and sometimes not, though tenants should get their own language and staff need an English copy. What should the instructions add?",
+  "options": [
+   {
+    "text": "\"Reply in the language of the tenant's message, followed by an English version for staff.\"",
+    "correct": true,
+    "why": "It anticipates the case and fixes both outputs, so every user gets the same result."
+   },
+   {
+    "text": "\"Use whichever language seems most suitable.\"",
+    "why": "This leaves the choice open, which is why results differ now."
+   },
+   {
+    "text": "\"Always reply in English, because it is the language of the office.\"",
+    "why": "Tenants would not get an answer in their own language."
+   },
+   {
+    "text": "\"Be sensitive to the fact that not all tenants speak English as their first language.\"",
+    "why": "It states a concern but not what to produce."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-32",
+  "text": "A bookkeeper wants every answer from Claude, in any chat or Project, to write dates as day-month-year. Separately, one client's Project must use that client's account codes. Where should these two requirements go?",
+  "options": [
+   {
+    "text": "Both in the client's Project instructions.",
+    "why": "The date rule would then not apply in her other chats and Projects."
+   },
+   {
+    "text": "Both in her account-wide instructions, so that they are always available wherever she works.",
+    "why": "The client's codes would reach unrelated work."
+   },
+   {
+    "text": "The date rule in her account instructions, the codes in that client's Project.",
+    "correct": true,
+    "why": "Each rule gets the scope that matches where it should apply."
+   },
+   {
+    "text": "The date rule in each request and the codes in her account instructions.",
+    "why": "This repeats the general rule and spreads the client-specific one."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-33",
+  "text": "A sales team's Project instructions say \"Replies are formal and under 150 words\". Now and then a customer needs a detailed technical reply. When staff ask for one, Claude sometimes still cuts it short. How should the instruction be worded?",
+  "options": [
+   {
+    "text": "\"Replies are formal and under 150 words, without any exception, whatever the request says.\"",
+    "why": "It would block the legitimate detailed replies."
+   },
+   {
+    "text": "\"By default, replies are formal and under 150 words, unless the request asks for more detail.\"",
+    "correct": true,
+    "why": "It keeps uniform normal results and states clearly when the request may override the rule."
+   },
+   {
+    "text": "\"Replies are usually fairly short and fairly formal.\"",
+    "why": "It weakens the standard for ordinary replies and still does not say when to go longer."
+   },
+   {
+    "text": "Remove the length rule so that Claude can decide each time.",
+    "why": "Ordinary replies would then lose their uniform length."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-34",
+  "text": "A Project on building rules serves both new caretakers and qualified engineers. Caretakers need plain steps, engineers need the clause numbers, and many questions do not show who is asking. A wrong level of answer has caused mistakes, and staff want one short answer at the right level. Which instruction handles this best?",
+  "options": [
+   {
+    "text": "\"Adjust your answer to the user in whatever way seems most appropriate.\"",
+    "why": "It gives no action for the unclear case, so answers will vary."
+   },
+   {
+    "text": "\"Assume the user is an engineer unless the wording is very simple.\"",
+    "why": "A guess based on wording will often be wrong for caretakers who have copied a technical term."
+   },
+   {
+    "text": "\"Write every answer at both levels, one after the other.\"",
+    "why": "Every answer doubles in length, and caretakers may act on the wrong part."
+   },
+   {
+    "text": "\"If the role is not clear from the question, ask which it is before answering.\"",
+    "correct": true,
+    "why": "It anticipates the unclear case and gives every user the same, safe behaviour."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-35",
+  "text": "An events Project's instructions say to write every answer as a guest-facing message with a greeting and sign-off. A team member now uses the same Project to debug a budget formula and gets greetings around each answer. What is the best remedy?",
+  "options": [
+   {
+    "text": "Delete the guest-message rule from the Project.",
+    "why": "The rule is right for the Project's main purpose."
+   },
+   {
+    "text": "Ask a more capable model to work out when a greeting is unnecessary.",
+    "why": "The instruction applies to every chat, and relying on guesses gives uneven results."
+   },
+   {
+    "text": "Do the budget work in a chat outside that Project.",
+    "correct": true,
+    "why": "Project instructions apply to its chats, and unrelated work belongs elsewhere."
+   },
+   {
+    "text": "Add the budget files to the Project so that Claude understands the change of subject.",
+    "why": "More files would mix work streams and leave the rule in force."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-36",
+  "text": "A parish officer's long-running chat keeps planning for Monday meetings. The day changed to Thursday, and yesterday she deleted the Monday entry from memory. A new chat now plans for Thursdays, but the old chat still says Monday. What should she do?",
+  "options": [
+   {
+    "text": "Reset all memory, since the deletion clearly did not work.",
+    "why": "New chats show that the deletion worked, and a reset would destroy everything else."
+   },
+   {
+    "text": "Continue in a new chat, taking over only what is still valid.",
+    "correct": true,
+    "why": "Deleting an entry does not remove text already used in an existing chat."
+   },
+   {
+    "text": "Delete the Monday entry again and wait a few days for the old chat to catch up.",
+    "why": "There is nothing left to delete, and waiting does not change the chat's content."
+   },
+   {
+    "text": "Upload the new calendar to the old chat twice.",
+    "why": "A duplicate file does not clean the old conversation."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-37",
+  "text": "A charity's Project creates donation receipts with a custom Skill that nobody has edited for a year. The Project's own instructions and knowledge files mention no tax relief rate. Receipts now show last year's rate, even in new chats with memory off. What should be done?",
+  "options": [
+   {
+    "text": "Add the new rate to the Project instructions and change nothing else.",
+    "why": "Two rates would then compete, and other users of the Skill would still get the old one."
+   },
+   {
+    "text": "Look further in memory, since a Skill that nobody has edited cannot be the cause.",
+    "why": "Chats with memory off show the fault too, and an unchanged Skill can hold outdated facts."
+   },
+   {
+    "text": "Look for the old rate in the Skill and update it there.",
+    "correct": true,
+    "why": "With instructions, files and memory ruled out, the Skill is the remaining source of the value."
+   },
+   {
+    "text": "Upload last year's receipts so that Claude can compare them.",
+    "why": "Old receipts contain the old rate and reinforce the error."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-38",
+  "text": "In a team Project, one member's answers have turned casual and full of exclamation marks. Colleagues using the same Project get formal answers. Her chats with memory off are casual too. Last week she edited her own settings. Where is the likely cause?",
+  "options": [
+   {
+    "text": "In the Project instructions, which should be rewritten.",
+    "why": "Colleagues share these instructions and are not affected."
+   },
+   {
+    "text": "In the Project knowledge, which needs cleaning.",
+    "why": "The knowledge is also shared, so it cannot explain a difference between members."
+   },
+   {
+    "text": "In her account-wide instructions, which she should review.",
+    "correct": true,
+    "why": "They apply to her chats only and still apply when memory is off."
+   },
+   {
+    "text": "In her memory, which she should reset completely.",
+    "why": "The tone persists with memory off, so memory is not the cause."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-39",
+  "text": "A sports centre's Project reads prices from a connected Google Sheet. Since a colleague reorganised the sheet, Claude quotes member prices to non-members. The instructions say \"use the price in column C\". What should the team do first?",
+  "options": [
+   {
+    "text": "Upload last month's copy of the sheet and disconnect the live one.",
+    "why": "An old copy would soon give outdated prices."
+   },
+   {
+    "text": "Add to the instructions that Claude must be careful about non-member prices.",
+    "why": "Care does not help while the instruction points to the wrong column."
+   },
+   {
+    "text": "Check the sheet's new layout and change the instruction to name the column by its heading.",
+    "correct": true,
+    "why": "The source moved under a position-based rule. Naming the heading survives further reordering better."
+   },
+   {
+    "text": "Delete Claude's memory entries about prices.",
+    "why": "The symptom started with the sheet change and matches the column rule, not memory."
+   }
+  ]
+ },
+ {
+  "id": "s-cfg-40",
+  "text": "Quality has dropped in a Project used by twenty people, and nobody knows which layer is responsible. The owner can ask a few quick questions before changing anything. Which two facts narrow down the cause best?",
+  "options": [
+   {
+    "text": "Whether everyone sees the problem or only some people.",
+    "correct": true,
+    "why": "This separates shared layers, such as instructions and files, from personal ones, such as memory."
+   },
+   {
+    "text": "What was changed around the time the problem began.",
+    "correct": true,
+    "why": "The timing often points straight to the edited file, instruction or Skill."
+   },
+   {
+    "text": "Which user likes the current answers least.",
+    "why": "Strength of feeling does not locate a cause."
+   },
+   {
+    "text": "How many chats the Project has collected so far.",
+    "why": "The number of chats says nothing about which layer changed."
+   },
+   {
+    "text": "Whether a newer model has been released.",
+    "why": "A release alone does not show that these chats use the new model. A real switch would appear among the recent changes."
+   }
+  ]
+ }
+]

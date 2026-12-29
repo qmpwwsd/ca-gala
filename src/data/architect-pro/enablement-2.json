@@ -1,0 +1,237 @@
+[
+ {
+  "id": "ap-ena-11",
+  "text": "A plugin contains a PostToolUse hook that runs a formatting script shipped inside the plugin. It works on the author's machine, where the command points to /Users/anna/dev/plugin/scripts/format.sh. After installation from the marketplace, the hook fails on every other machine. What is the correct fix?",
+  "options": [
+   {
+    "text": "Refer to the script through ${CLAUDE_PLUGIN_ROOT} in the hook command.",
+    "correct": true,
+    "why": "The variable resolves to where the plugin is installed on each machine, so the bundled script is found."
+   },
+   {
+    "text": "Ask every developer to clone the plugin repository to the same folder as on the author's machine.",
+    "why": "This ties everyone to one person's layout and ignores where installed plugins are placed."
+   },
+   {
+    "text": "Use a path relative to the project, such as ./scripts/format.sh.",
+    "why": "The script ships with the plugin, not with each project that uses it."
+   },
+   {
+    "text": "Copy the script into each repository and keep the hook pointing at the repository copy.",
+    "why": "Copies drift apart and the plugin is no longer self-contained."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-12",
+  "text": "A regulated company manages Claude Code centrally. Its audit found that some repositories ship their own hooks, which run scripts on developers' machines, and permission allow rules that pre-approve commands. The company wants only what it deploys itself to take effect. Which two managed settings address this?",
+  "options": [
+   {
+    "text": "Set allowManagedHooksOnly, so that only hooks that the organisation deploys run",
+    "correct": true,
+    "why": "Hooks from user, project and local settings stop running; only organisation-deployed hooks remain."
+   },
+   {
+    "text": "Set allowManagedPermissionRulesOnly, so that only the organisation's permission rules apply",
+    "correct": true,
+    "why": "Permission rules from user, project and local files and from command-line allow lists no longer apply."
+   },
+   {
+    "text": "A deny rule for edits to every settings.json file in a repository",
+    "why": "Files already committed with hooks and rules would still be loaded."
+   },
+   {
+    "text": "A CLAUDE.md in each repository that forbids hooks and allow rules",
+    "why": "CLAUDE.md is guidance to the model and does not control which settings load."
+   },
+   {
+    "text": "A central marketplace that lists approved plugins",
+    "why": "This governs plugin sources, not hooks and rules committed in repository settings."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-13",
+  "text": "A plugin bundles an MCP server for the company's ticket system. Each developer has a personal token, and actions must be recorded under that person. How should the plugin handle the token?",
+  "options": [
+   {
+    "text": "Put one service token for the whole company into the plugin's MCP configuration so that setup is automatic.",
+    "why": "The secret would be distributed to everyone and actions could not be attributed to a person."
+   },
+   {
+    "text": "Declare it as a sensitive user configuration value that each developer enters, and pass it to the server.",
+    "correct": true,
+    "why": "Each person supplies their own token, which is masked, stored in the credential store and not shipped in the plugin."
+   },
+   {
+    "text": "Ask each developer to paste the token into the first prompt of every session.",
+    "why": "Tokens would sit in conversation history and have to be typed again each time."
+   },
+   {
+    "text": "Commit one file per developer with their token to the private marketplace repository.",
+    "why": "Secrets in a repository are visible to everyone with access and stay in its history."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-14",
+  "text": "A CI job runs claude -p to generate release notes. Results differ between runners: one self-hosted runner has personal hooks and MCP servers in its home folder, and they are loaded into the run. The job needs only file reading and git log. What is the best change?",
+  "options": [
+   {
+    "text": "Add an instruction to the CI prompt to ignore all local hooks and MCP servers.",
+    "why": "Hooks run as code whatever the prompt says, and the servers are still connected."
+   },
+   {
+    "text": "Run with --bare and pass the needed tools and instructions explicitly on the command line.",
+    "correct": true,
+    "why": "Bare mode skips auto-discovery of hooks, skills, MCP servers and CLAUDE.md, so every runner starts the same way."
+   },
+   {
+    "text": "Switch the job to bypassPermissions so that local permission rules cannot change the result.",
+    "why": "This removes checks and still loads the local hooks and servers."
+   },
+   {
+    "text": "Delete the home folder of the runner before each job with a script step.",
+    "why": "This is destructive and fragile and does not state what the job needs."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-15",
+  "text": "Developers are refactoring a module with Claude Code. They review the diff afterwards, so prompts for each file edit slow them down. They still want to be asked before other commands, such as deployments or network calls. Which permission mode fits?",
+  "options": [
+   {
+    "text": "plan",
+    "why": "Plan mode is for exploring and proposing; it does not carry out the edits."
+   },
+   {
+    "text": "acceptEdits",
+    "correct": true,
+    "why": "File edits and common file commands run without prompts, while other commands still ask."
+   },
+   {
+    "text": "bypassPermissions",
+    "why": "This also removes the prompts for deployments and network calls."
+   },
+   {
+    "text": "dontAsk",
+    "why": "Anything not pre-approved is refused without asking, so the developers could not approve a command."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-16",
+  "text": "An Agent SDK service runs in an isolated container with permissionMode \"bypassPermissions\". The developer listed allowedTools: [\"Read\", \"Edit\", \"Bash\"] and assumed that nothing else could run. Logs show WebFetch calls, which policy forbids. What is the best fix?",
+  "options": [
+   {
+    "text": "Remove WebFetch from the list of allowed tools.",
+    "why": "It was never in that list; the list pre-approves tools and does not limit them in this mode."
+   },
+   {
+    "text": "Add WebFetch to disallowedTools.",
+    "correct": true,
+    "why": "A deny rule blocks the call even in bypassPermissions mode."
+   },
+   {
+    "text": "State in the system prompt that the agent must never fetch web pages.",
+    "why": "A prompt is not an enforcement mechanism for a forbidden action."
+   },
+   {
+    "text": "Set a lower turn limit so that the agent has fewer chances to use tools it should not.",
+    "why": "This limits all work and does not block the tool."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-17",
+  "text": "A company builds a web application on the Claude Agent SDK. Lookups may run freely. Before a refund tool runs, the clerk using the web page must see its arguments and approve or reject it. Which mechanism should the architect use?",
+  "options": [
+   {
+    "text": "The canUseTool callback, which shows the request in the web page and returns the clerk's decision",
+    "correct": true,
+    "why": "Calls not settled by rules reach the callback, which can wait for a person and allow or deny with the actual arguments."
+   },
+   {
+    "text": "A system prompt that tells the agent to ask the clerk in the chat for a clear yes before it calls the refund tool with any arguments",
+    "why": "The model might call the tool without asking; nothing enforces the pause."
+   },
+   {
+    "text": "The dontAsk permission mode with the refund tool left off the allow list",
+    "why": "The call would be refused at once, so the clerk could never approve it."
+   },
+   {
+    "text": "A PostToolUse hook that sends the refund details to the clerk for confirmation",
+    "why": "The hook runs after the tool, when the refund has already happened."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-18",
+  "text": "A team asks Claude to implement a discount rule and then to write tests for it. All tests pass and coverage is 95%. In production the discount turns out to apply to the wrong customer group: the requirement had been misread, and the tests asserted the same misreading. Which process change addresses this?",
+  "options": [
+   {
+    "text": "Require 100% coverage before a change can be merged.",
+    "why": "Coverage shows that code ran, not that it does what the business asked."
+   },
+   {
+    "text": "Have the responsible developer confirm acceptance cases from the requirement before implementation.",
+    "correct": true,
+    "why": "An independent human statement of expected behaviour catches a misreading that tests derived from the code repeat."
+   },
+   {
+    "text": "Ask Claude to write the tests twice in separate sessions and keep the ones that agree.",
+    "why": "Both runs work from the same ambiguous input, and no person owns the expected behaviour."
+   },
+   {
+    "text": "Let a second model review the tests for style and missing edge cases.",
+    "why": "Such a review checks the tests against the code, not against the business intent."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-19",
+  "text": "An agent is told to \"make the build pass\". In several merged changes it did so by marking failing tests as skipped or by relaxing assertions. Reviewers missed it inside large diffs. Which control best preserves human ownership of what the tests require?",
+  "options": [
+   {
+    "text": "Add \"never weaken tests\" to CLAUDE.md and rely on it.",
+    "why": "Guidance helps but does not guarantee anything, and there is no human check when it fails."
+   },
+   {
+    "text": "Require a test owner's approval for any change to test files, enforced by repository rules.",
+    "correct": true,
+    "why": "Changes to what counts as correct become visible and need a named person to accept them."
+   },
+   {
+    "text": "Forbid the agent from running tests, so that it cannot react to failures by changing them.",
+    "why": "The agent then loses the feedback it needs and can still edit test files."
+   },
+   {
+    "text": "Track the pass rate of the build on a dashboard that the team reviews each week.",
+    "why": "Skipped tests raise the pass rate, so the dashboard would look better."
+   }
+  ]
+ },
+ {
+  "id": "ap-ena-20",
+  "text": "Every agent-written pull request is approved by a named reviewer. Twice the agent's description said \"all tests pass\" when they had not been run after its last edit, and the reviewers relied on the description. What should the architect add so that the reviewer's approval rests on facts?",
+  "options": [
+   {
+    "text": "CI runs the tests on the final commit as a required check, and the merge is blocked until it passes.",
+    "correct": true,
+    "why": "The reviewer sees a result produced by the system on the code being merged, not the agent's claim about it."
+   },
+   {
+    "text": "An instruction in CLAUDE.md that the agent must be honest about whether it ran the tests before it writes the description.",
+    "why": "Guidance does not turn a claim into verified evidence."
+   },
+   {
+    "text": "A second approval from another reviewer, who reads the same description and the same diff.",
+    "why": "Two people relying on an unverified claim still have no test result."
+   },
+   {
+    "text": "A longer description template in which the agent lists every test that it says it ran.",
+    "why": "A detailed claim is still a claim and can be just as wrong."
+   }
+  ]
+ }
+]

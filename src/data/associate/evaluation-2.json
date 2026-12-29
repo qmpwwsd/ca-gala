@@ -1,0 +1,661 @@
+[
+ {
+  "id": "s-eva-29",
+  "text": "A training officer asked Claude to explain the company's new expense system for warehouse staff who rarely use a computer. The explanation is correct and complete, but it talks about \"single sign-on\", \"cost centre hierarchies\" and \"workflow states\". How should she treat the draft?",
+  "options": [
+   {
+    "text": "Revise it: ask Claude to rewrite the explanation in everyday words for staff with little computer experience.",
+    "correct": true,
+    "why": "The content is right, but it does not serve its readers. Naming the audience in a new request fixes that."
+   },
+   {
+    "text": "Use it as it is, because its statements are correct and the steps of the process are complete for the staff.",
+    "why": "Accuracy is only one requirement. Staff who cannot follow the text cannot act on it."
+   },
+   {
+    "text": "Correct it by hand against the system manual, because a text that readers cannot follow must contain errors.",
+    "why": "Nothing suggests an error of fact. The problem is the level of language, which checking the manual will not change."
+   },
+   {
+    "text": "Reject the tool for this task, since Claude cannot write for people who are not used to computers.",
+    "why": "Claude can write plainly when the audience is described. One draft at the wrong level does not show a limit."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-30",
+  "text": "In October, a theatre manager asked Claude to compare this year's ticket sales with last year's from two attached tables. Claude reports: \"Sales fell by 22%.\" Her own check of the arithmetic gives the same result. Both tables list sales month by month. Last year's covers January to December, and this year's ends in September. How should she judge the statement?",
+  "options": [
+   {
+    "text": "It needs revision, because it should compare January to September in both years.",
+    "correct": true,
+    "why": "The arithmetic is right, but nine months are compared with twelve. Only equal periods can show whether sales really fell."
+   },
+   {
+    "text": "It is ready to use, because her own calculation confirms the percentage from the tables.",
+    "why": "Her calculation repeats the same unequal comparison. It proves that the arithmetic is right, not that the conclusion is."
+   },
+   {
+    "text": "It needs a second calculation with code, because percentages from a chat are often wrong.",
+    "why": "Code would return the same 22%, since the arithmetic was already correct. The fault lies in which months are compared."
+   },
+   {
+    "text": "It is ready to use once Claude adds likely reasons for the fall in sales.",
+    "why": "Nobody knows yet whether there was a fall. Reasons would make a conclusion that is not supported look more convincing."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-31",
+  "text": "Claude drafted a project plan from a kickoff note. The summary says the pilot starts on 3 March. The timeline table says 17 March. The note mentions both dates in different places. What should the coordinator do?",
+  "options": [
+   {
+    "text": "Ask the project owner which of the two dates is valid, then correct both the summary and the timeline to match.",
+    "correct": true,
+    "why": "The source itself is unclear, so only a person with authority can settle it. Both places must then agree."
+   },
+   {
+    "text": "Keep 3 March in both places, because a summary is usually written from the most important facts in the source note.",
+    "why": "Position in the draft does not show which date is valid. This is a guess."
+   },
+   {
+    "text": "Ask Claude which of the two dates is right and use its answer in the summary and the table.",
+    "why": "Claude has only the same note, which gives both. It cannot know which one was decided."
+   },
+   {
+    "text": "Leave the two dates in place, since they appear in the note and the draft therefore reports its source faithfully.",
+    "why": "A plan with two start dates cannot be followed. Faithfulness to an unclear note does not make it usable."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-32",
+  "text": "A facilities manager asks Claude for options to replace the office chairs and states a firm budget of 8,000 euros. Claude returns three well-described options that cost 11,000 to 15,000 euros. The descriptions are accurate. What is the main problem?",
+  "options": [
+   {
+    "text": "The options break the stated constraint, so none of them can be chosen.",
+    "correct": true,
+    "why": "An answer that ignores a firm limit does not serve its purpose, however good the descriptions are."
+   },
+   {
+    "text": "Three chairs are too few, so no fair comparison is possible.",
+    "why": "Three options can be enough. Adding more would not help if they also exceed the budget."
+   },
+   {
+    "text": "The descriptions may be invented, so each feature should be checked with the makers before any further work.",
+    "why": "The stem says the descriptions are accurate. The failure is the budget."
+   },
+   {
+    "text": "The options are listed in the chat, so they cannot be shown to others.",
+    "why": "Where the options appear is not the problem. Showing them elsewhere would not make the prices fit."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-33",
+  "text": "On Monday an analyst asked Claude for a comparison of three software tools for 20 users. On Wednesday she learns that 200 people will use the tool. The comparison was correct for 20 users. How should she classify it now?",
+  "options": [
+   {
+    "text": "It needs revision, because it was correct for the old requirement but does not fit the new one.",
+    "correct": true,
+    "why": "Fitness depends on the current purpose. A correct answer to the old question can be unfit for the new one."
+   },
+   {
+    "text": "It is ready to use, because it was correct when it was made and a comparison of tools stays valid when a team grows.",
+    "why": "Prices, limits and suitability often change with team size, so it may now mislead."
+   },
+   {
+    "text": "It is a failed output, and she should distrust other comparisons that Claude wrote for her this month.",
+    "why": "Claude answered the question it was given. A changed requirement is not an accuracy failure."
+   },
+   {
+    "text": "It needs only a new title that says it was written for 200 users, since the tools themselves have not changed.",
+    "why": "A new title would claim an analysis that was never done."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-34",
+  "text": "Claude drafted a price sheet from a spreadsheet that a sales assistant attached. A check shows that several prices are wrong. Claude copied them correctly, but the assistant had attached last year's file. What is the best correction?",
+  "options": [
+   {
+    "text": "Attach the current price file, regenerate the sheet and check it against that file.",
+    "correct": true,
+    "why": "The fault is in the source. Fixing the source corrects all affected prices, and the check confirms the result."
+   },
+   {
+    "text": "Fix only the prices that were noticed and send it today.",
+    "why": "Other prices from the old file may also be wrong and not yet noticed."
+   },
+   {
+    "text": "Tell Claude that the prices are wrong and ask it to update them to current market levels.",
+    "why": "Claude does not have the company's current prices. It would have to guess them."
+   },
+   {
+    "text": "Keep the attached file and ask Claude to double-check its copying of every number with extra care.",
+    "why": "The copying was already right. More care with an outdated file gives the same wrong prices."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-35",
+  "text": "A service manager will have Claude draft replies to complaints. Three reviewers have judged the first drafts, and they disagree about which are good enough. No standard for a good reply exists. What should the manager do first?",
+  "options": [
+   {
+    "text": "Agree on a short list of criteria that every reply must meet.",
+    "correct": true,
+    "why": "Without shared criteria, approval depends on the reviewer. Criteria make the judgment consistent and improve the prompt."
+   },
+   {
+    "text": "Let the most senior reviewer decide every draft.",
+    "why": "This hides the lack of a standard and makes one person a bottleneck. Nobody else learns what good means."
+   },
+   {
+    "text": "Ask Claude to score its own drafts from 1 to 10 and send the replies that score 8 or higher without further review.",
+    "why": "The score has no agreed meaning either, and self-rating does not replace a standard."
+   },
+   {
+    "text": "Collect many more drafts and reviewer opinions until a pattern of preferences appears by itself.",
+    "why": "More opinions without a standard give more disagreement. The team can state what matters now."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-36",
+  "text": "Claude's memo for a lawyer's assistant quotes a court ruling with a case number. She searches the official database and the court's website and finds no such case. The argument in the memo sounds correct. What should she do?",
+  "options": [
+   {
+    "text": "Remove the citation, and support the point only with a ruling that she has found and confirmed herself.",
+    "correct": true,
+    "why": "A case that cannot be found in the official sources must be treated as unreliable. It may be invented."
+   },
+   {
+    "text": "Keep the citation and add a footnote that says it could not be located, so that the reader can search for it.",
+    "why": "An unconfirmed case still lends false support to the argument. It should not reach the reader."
+   },
+   {
+    "text": "Keep it, because the argument is sound and the database may simply not list older or minor rulings.",
+    "why": "A sound-sounding argument is no evidence that the case exists. Invented citations often look plausible."
+   },
+   {
+    "text": "Ask Claude for the full text of the ruling and attach that text as proof that the case exists.",
+    "why": "Claude could produce convincing text for a case that does not exist. That is not independent evidence."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-37",
+  "text": "A researcher sees that three news sites report that \"70% of small firms plan to cut travel\". Claude cites all three. On reading them, she notes that each one repeats the same press release from a travel software vendor. What should she conclude?",
+  "options": [
+   {
+    "text": "There is one source, so she should find the underlying survey and judge it.",
+    "correct": true,
+    "why": "Copies of one release do not confirm each other. The survey's method and sponsor decide how much to trust the figure."
+   },
+   {
+    "text": "The figure is confirmed, because three independent publishers printed it and Claude listed each of them.",
+    "why": "The publishers did not check it separately. They repeated one origin."
+   },
+   {
+    "text": "The figure is false, because a vendor that sells travel software is unlikely to publish a correct number about travel.",
+    "why": "An interest is a reason for caution, not proof of error. The survey still has to be examined."
+   },
+   {
+    "text": "She should cite only the best-known of the three news sites.",
+    "why": "A well-known site that repeats a release adds no evidence."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-38",
+  "text": "A sports association asked Claude for a report based on its own membership file. The report says: \"About 41% of members train at least twice a week.\" The file does not contain this percentage. Claude added a note: \"Calculated from 820 frequent members out of 2,000.\" The board will see the report tomorrow. What should the secretary do with the sentence?",
+  "options": [
+   {
+    "text": "Delete it, because a figure that does not appear in the source file must be invented.",
+    "why": "A figure can be missing from the file and still follow from it. Here the note shows the two inputs, so it can be checked and need not be thrown away."
+   },
+   {
+    "text": "Check the 820 and the 2,000 against the file, and repeat the division before the board sees it.",
+    "correct": true,
+    "why": "A derived figure is sound if its inputs are in the source and the calculation is right. Both can be checked here in a few minutes."
+   },
+   {
+    "text": "Keep it as it is, because the note already explains how the figure was calculated.",
+    "why": "The note is also part of Claude's output. The 820 and the 2,000 could be wrong, so they must be found in the file first."
+   },
+   {
+    "text": "Search the web for a published survey that gives a similar percentage, and cite it.",
+    "why": "A survey of other people says nothing about these members. The evidence for this figure is the association's own file."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-39",
+  "text": "A community transport service asked Claude to describe its typical passenger for a new timetable. It supplied no data. Claude describes an office worker of about 35 who books by smartphone and travels at rush hour. The text is clear and sounds convincing. The service has a recent passenger survey that nobody has compared with it. What is the main risk in using this description?",
+  "options": [
+   {
+    "text": "It gives too little personal detail, so planners will find it hard to picture the passenger.",
+    "why": "More detail would only make an unsupported picture more vivid. The question is whether it is true for this service."
+   },
+   {
+    "text": "It has no references, so Claude should add links to general studies on commuters.",
+    "why": "General studies on commuters would support the same assumption. They do not show who uses this particular service."
+   },
+   {
+    "text": "It may reflect a general idea of a passenger and leave out the people who really use the service.",
+    "correct": true,
+    "why": "Without local data, Claude falls back on what is common in its training data. The survey can show whether older or offline passengers are missing."
+   },
+   {
+    "text": "It may change when the request is repeated, so the team should save this version now.",
+    "why": "Wording can vary between runs, but saving one version does not make it true. The timetable would still rest on an unchecked assumption."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-40",
+  "text": "A marketing lead believes her spring campaign raised sales. She asks Claude: \"Confirm that the campaign caused the rise.\" Claude agrees and lists supporting reasons from her figures. A price cut ran in the same weeks. What should she do?",
+  "options": [
+   {
+    "text": "Ask neutrally what could explain the rise, including the price cut, and test each explanation against the data.",
+    "correct": true,
+    "why": "A leading question invites an answer that agrees. A neutral question and the rival cause give a fairer test."
+   },
+   {
+    "text": "Accept the answer, because Claude supported each of its reasons with figures from her own sales data.",
+    "why": "Figures chosen to support one view can ignore the other cause. The price cut was never weighed."
+   },
+   {
+    "text": "Ask Claude to state more firmly that the campaign was the cause, so that the report is clear.",
+    "why": "Firmer wording adds no evidence and makes a doubtful claim look certain."
+   },
+   {
+    "text": "Ask the same question in a new chat and report the cause if Claude confirms it a second time.",
+    "why": "The same leading question is likely to get the same kind of answer."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-41",
+  "text": "Claude built a timeline of a contract dispute from a long e-mail thread. The legal team will rely on it next week. A wrong date or a missing event could change their advice. Which actions test the timeline?",
+  "options": [
+   {
+    "text": "Trace each entry back to the e-mail that it came from.",
+    "correct": true,
+    "why": "This shows whether every event and date in the timeline is really in the source."
+   },
+   {
+    "text": "Read through the thread for key events that the timeline leaves out.",
+    "correct": true,
+    "why": "Checking the entries alone cannot reveal an omission. The source must be read against the output."
+   },
+   {
+    "text": "Ask Claude whether the timeline is complete and record its answer.",
+    "why": "Claude's own assurance is not a check against the source."
+   },
+   {
+    "text": "Confirm that the entries are listed in date order with a consistent format.",
+    "why": "Order and format can be perfect while dates are wrong."
+   },
+   {
+    "text": "Compare the number of entries with the number of e-mails in the thread.",
+    "why": "One e-mail can hold several events or none, so the counts need not match."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-42",
+  "text": "An office manager asked Claude to compare two cleaning services. She attached the first firm's brochure and a neutral note about the second. The comparison praises the first firm as \"reliable, thorough and trusted\" and lists only the services of the second. What should she do?",
+  "options": [
+   {
+    "text": "Ask for a new comparison of both firms on the same criteria, with brochure claims marked as the firm's own.",
+    "correct": true,
+    "why": "The imbalance comes from unequal inputs. Equal criteria and labelled claims make the comparison fair."
+   },
+   {
+    "text": "Choose the first firm, because the comparison shows that it is clearly described as the more reliable one.",
+    "why": "The praise comes from its own advertising, not from evidence."
+   },
+   {
+    "text": "Ask Claude to add three positive adjectives to the second firm so that both sound equally good.",
+    "why": "Adding unsupported praise balances the tone but not the evidence."
+   },
+   {
+    "text": "Accept the text as neutral, since Claude used documents that the manager supplied herself.",
+    "why": "Supplied material can be one-sided, and the output then inherits that bias."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-43",
+  "text": "A gym coordinator has a Claude draft of a member leaflet. One section advises which exercises are safe after knee surgery. No physiotherapist is available before the printing deadline today. She cannot judge the advice herself. What should she do?",
+  "options": [
+   {
+    "text": "Leave that section out of this print run, and publish it later once a physiotherapist has approved it.",
+    "correct": true,
+    "why": "Unreviewed health advice can injure someone. Leaving it out meets the deadline without taking that risk."
+   },
+   {
+    "text": "Print it with a line that says the text was produced with AI and that readers use it at their own risk.",
+    "why": "A warning does not make unchecked advice safe, and it does not remove the gym's responsibility."
+   },
+   {
+    "text": "Ask Claude to make the advice more cautious, and then print the section because cautious wording cannot do harm.",
+    "why": "Softer wording can still be wrong. Nobody qualified has judged it."
+   },
+   {
+    "text": "Check the advice against two popular fitness blogs and print it if they say much the same thing.",
+    "why": "Blogs are not a qualified review, and they may repeat each other."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-44",
+  "text": "A manager needs a briefing by 3 p.m. for an internal planning talk. Claude's draft has ten figures. An analyst has time to check only the six that drive the discussion. What should she send?",
+  "options": [
+   {
+    "text": "The briefing with the six checked figures marked as verified and the other four marked as not yet checked.",
+    "correct": true,
+    "why": "The manager can use the draft at once and knows how far to rely on each figure."
+   },
+   {
+    "text": "The briefing as it stands, without marks, because it is internal and only meant to support a planning talk.",
+    "why": "The manager would assume that all ten figures are equally sound."
+   },
+   {
+    "text": "Nothing until all ten figures are checked, even if the briefing then arrives after the planning talk.",
+    "why": "The talk would go ahead without any support, although most of what matters is checked."
+   },
+   {
+    "text": "The briefing with a general line that says AI can make mistakes and readers should be careful.",
+    "why": "A general warning does not tell the manager which figures were checked."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-45",
+  "text": "A clerk checks 20 of 400 address records that Claude reformatted. In three of them, the flat number is missing. All three addresses had a flat number written after a slash. What should she do next?",
+  "options": [
+   {
+    "text": "Search all 400 records for the slash pattern, correct the cause, and check the reformatted records again.",
+    "correct": true,
+    "why": "A repeated error with a shared cause will affect other records. Finding the pattern lets her correct all of them."
+   },
+   {
+    "text": "Correct the three records and accept the rest, since 17 of the 20 checked records were right.",
+    "why": "The sample shows a systematic fault. Unchecked records with slashes are likely wrong too."
+   },
+   {
+    "text": "Check another 20 random records and accept the whole set if that second sample shows no missing flat numbers.",
+    "why": "A second random sample may miss the affected records. The cause is already visible."
+   },
+   {
+    "text": "Type all 400 addresses again by hand, because the reformatting cannot be trusted for any field.",
+    "why": "The fault is narrow and identifiable. Redoing everything is far more work than needed."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-46",
+  "text": "An intern's Claude-drafted grant report is \"reviewed\" by a colleague, who approves it. The funder later finds wrong spending figures. The colleague says he checked spelling and layout. What should the manager change?",
+  "options": [
+   {
+    "text": "State for each review what must be checked and against which source.",
+    "correct": true,
+    "why": "An approval is only useful when its scope is known. Figures need a named check against the accounts."
+   },
+   {
+    "text": "Have two colleagues review each report.",
+    "why": "Two reviewers with no defined scope may both check only spelling."
+   },
+   {
+    "text": "Ban Claude for grant reports, because the errors show that its drafts are too hard to review reliably.",
+    "why": "The draft could have been checked. The review did not cover the figures."
+   },
+   {
+    "text": "Ask the intern to add a note that the report was drafted with AI, so the reviewer pays more attention.",
+    "why": "A note may help, but it does not say what to check."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-47",
+  "text": "A library will publish opening changes on its website and also print them on 5,000 bookmarks. Claude drafted both from the same notes. The web page can be edited at any time. The bookmarks cannot be recalled. Where should the review effort go?",
+  "options": [
+   {
+    "text": "Check both, and give the bookmark text the more careful proof before it is printed.",
+    "correct": true,
+    "why": "An error that cannot be corrected costs more, so that version needs the stronger check."
+   },
+   {
+    "text": "Check the web page more carefully, because more people visit the website than pick up a bookmark.",
+    "why": "An error there can be fixed quickly. The printed error stays."
+   },
+   {
+    "text": "Check only the web page and print the bookmarks from it, since both came from the same notes.",
+    "why": "The two texts can differ, and the printed one would go out unread."
+   },
+   {
+    "text": "Skip the check for both, because opening hours are simple facts that Claude copies reliably.",
+    "why": "Dates and times are easy to get wrong and matter to visitors."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-48",
+  "text": "A customer's e-mail says that a product injured her child and that she has contacted a lawyer. A support agent has a polite reply from Claude that offers a refund and says \"we are sorry our product caused this\". What should the agent do?",
+  "options": [
+   {
+    "text": "Send nothing yet and escalate the case to the people who handle legal and safety matters.",
+    "correct": true,
+    "why": "An injury claim with a lawyer has serious consequences. The draft admits fault, which an agent has no authority to do."
+   },
+   {
+    "text": "Send the draft today, because a quick and warm apology often prevents a dispute from growing.",
+    "why": "The reply admits that the product caused the harm before anyone has examined it."
+   },
+   {
+    "text": "Remove the refund offer and send the rest of the reply, since an apology costs the company nothing.",
+    "why": "The admission of cause remains, and that is the risky part."
+   },
+   {
+    "text": "Ask Claude to rewrite the reply in a more formal tone and send it after a second reading.",
+    "why": "Tone is not the problem. The case needs a person with the authority to answer it."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-49",
+  "text": "A board will use a Claude-drafted annual report to decide on next year's budget. The draft includes revenue totals, a statement that \"the new branch is already profitable\", a short welcome text and a description of the office layout. Which items must be independently verified?",
+  "options": [
+   {
+    "text": "The revenue totals, against the accounts.",
+    "correct": true,
+    "why": "Totals drive the budget decision, and an error would have serious consequences."
+   },
+   {
+    "text": "The statement that the branch is already profitable, against its cost and income figures.",
+    "correct": true,
+    "why": "It is a strong factual claim that can steer money. It needs its own evidence."
+   },
+   {
+    "text": "The wording of the welcome text, against last year's text.",
+    "why": "A welcome is a matter of tone. An error there does not affect the decision."
+   },
+   {
+    "text": "The description of the office layout, against the floor plan.",
+    "why": "The layout has little bearing on the budget decision."
+   },
+   {
+    "text": "The page numbers and headings, against the company template.",
+    "why": "This is a formatting check, not verification of claims."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-50",
+  "text": "The British head office of a hotel group has a checked safety page for new staff. Claude shortened it well for the group's hotels in Canada, where staff also read English. The page still says \"call 999\", gives the date of a drill as \"04/05\" and names the London contact. What does the page need before it is used in Canada?",
+  "options": [
+   {
+    "text": "A friendlier tone, because new staff in another country do not know the head office yet.",
+    "why": "Tone is not what makes this page unsafe. In a friendly text, staff would still find the wrong number and the wrong contact."
+   },
+   {
+    "text": "A final spelling check, because the head office has already checked the content of the page.",
+    "why": "The content was checked for British hotels. Facts that are right there can be wrong for the new readers, and a spelling check does not find this."
+   },
+   {
+    "text": "A note at the top that the page was written by the British head office and shortened by Claude.",
+    "why": "A note explains the origin, but it leaves the reader to discover which details do not apply. In an emergency that is too late."
+   },
+   {
+    "text": "Confirmed local details: the emergency number, a clear date and a Canadian contact.",
+    "correct": true,
+    "why": "The language is the same, but the readers' situation is not. These details depend on the country, so they must be replaced and confirmed locally."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-51",
+  "text": "Volunteers at a hospital information desk must send each visitor to one of six places. The right place depends on the answers to two or three short questions. Claude has written the rules as four pages of correct text. The desk has no screen, and visitors wait while volunteers search the text. Which form should the coordinator ask for?",
+  "options": [
+   {
+    "text": "An interactive artifact in which volunteers click the answers and see the right place.",
+    "why": "It would suit the branching rules, but the desk has no screen. Volunteers could not open it while a visitor is waiting."
+   },
+   {
+    "text": "A printed one-page flowchart that leads from each question to the right place.",
+    "correct": true,
+    "why": "The content is a set of branching decisions, and a flowchart shows only the path that matters. On paper it works without a screen."
+   },
+   {
+    "text": "A half-page summary in clear sentences that describes the purpose of the six places.",
+    "why": "A summary is shorter, but it drops the questions that lead to the right place. Volunteers would have to guess the rules."
+   },
+   {
+    "text": "A CSV file with one row for each rule, so that the rules can be sorted and filtered.",
+    "why": "This form is for loading data into another program. It helps nobody who must read a rule quickly at a desk without a screen."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-52",
+  "text": "A clinic wants to send patients a text message when a session is cancelled. Claude's draft is a friendly e-mail of 150 words with a greeting, an explanation and a signature. What should the receptionist ask for?",
+  "options": [
+   {
+    "text": "A very short message that gives only the session, the date, the cancellation and how to rebook.",
+    "correct": true,
+    "why": "A text message is read in seconds. It needs only the facts and the next action."
+   },
+   {
+    "text": "The same e-mail split into several text messages, so that none of the friendly wording is lost on the way.",
+    "why": "Several messages can arrive out of order and hide the key fact."
+   },
+   {
+    "text": "The same text with shorter words, keeping the greeting, the explanation and the signature as they are.",
+    "why": "The structure is what makes it long. Simpler words alone do not fit the channel."
+   },
+   {
+    "text": "A formatted page with headings and bold text, so that the cancellation stands out on the phone.",
+    "why": "Text messages do not show this formatting."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-53",
+  "text": "A consultant must send a client a ten-page proposal that the client will edit with tracked changes. Claude has written the content in the chat. File creation is available. In which form should the proposal be delivered?",
+  "options": [
+   {
+    "text": "As a Word document created by Claude, checked before it is sent.",
+    "correct": true,
+    "why": "The client needs an editable file with a document's structure. A check is still required before sending."
+   },
+   {
+    "text": "As chat text pasted into an e-mail.",
+    "why": "An e-mail body loses the structure and does not support tracked changes well."
+   },
+   {
+    "text": "As a PDF file, because it keeps the layout exactly and looks more professional than other formats.",
+    "why": "A PDF is poor for tracked editing, which the client wants to do."
+   },
+   {
+    "text": "As a share link to the chat, so that the client can see how the proposal was written.",
+    "why": "The client needs a document to edit, and a chat link would expose the working conversation."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-54",
+  "text": "Claude wrote a six-page analysis of a supplier problem that starts with the history of the contract. The managing director has two minutes and must decide today whether to switch supplier. What adaptation fits?",
+  "options": [
+   {
+    "text": "Put the recommendation, the decision needed and the main risks on top, with the analysis attached.",
+    "correct": true,
+    "why": "A decision maker needs the choice and its risks first. The detail stays available."
+   },
+   {
+    "text": "Keep the order, because the history explains the recommendation and a director should understand it before deciding.",
+    "why": "Two minutes would be spent on history, and the director may never reach the decision."
+   },
+   {
+    "text": "Cut the text to two minutes of reading by removing the risks, so that the recommendation is clear and direct.",
+    "why": "The risks are needed for a decision."
+   },
+   {
+    "text": "Turn all six pages into bullet points without changing the order of the sections.",
+    "why": "Bullets shorten sentences but still hide the decision at the end."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-55",
+  "text": "A legal team approved a returns notice. Claude then rewrote it in plain language for customers. It reads well. One sentence now says: \"You can return any item within 30 days.\" What is the key check before publishing?",
+  "options": [
+   {
+    "text": "Compare it with the approved notice for lost conditions and exceptions.",
+    "correct": true,
+    "why": "Simplifying often removes limits such as excluded items. The new words must still say what was approved."
+   },
+   {
+    "text": "Publish it if a readability score is good.",
+    "why": "Easy reading does not show that the promise is correct."
+   },
+   {
+    "text": "Check that the plain version is shorter than the approved one, since that was the purpose of the rewrite.",
+    "why": "Length says nothing about whether the meaning survived."
+   },
+   {
+    "text": "Publish it, because the legal team approved the content and Claude changed the wording but not the intent.",
+    "why": "A change in wording can change the legal promise, so the approval does not carry over."
+   }
+  ]
+ },
+ {
+  "id": "s-eva-56",
+  "text": "An internal report that Claude wrote shows quarterly results in a colour-coded chart with the caption \"see figure\". One manager uses a screen reader. She wants the result to reach him fully. Which changes help most?",
+  "options": [
+   {
+    "text": "Add a text description that states the main trend and values.",
+    "correct": true,
+    "why": "A screen reader can read text, so the message of the chart reaches this manager."
+   },
+   {
+    "text": "Provide the figures in a table with clear column headings.",
+    "correct": true,
+    "why": "A proper table lets a screen reader announce each value with its heading."
+   },
+   {
+    "text": "Use stronger colours, so that the quarters differ more clearly.",
+    "why": "Colour is not conveyed by a screen reader."
+   },
+   {
+    "text": "Make the chart larger and move it to the top of the first page.",
+    "why": "Size does not help a person who cannot see the chart."
+   },
+   {
+    "text": "Change the caption to \"see the colour chart of the quarters below\".",
+    "why": "It announces a chart but gives none of its information."
+   }
+  ]
+ }
+]

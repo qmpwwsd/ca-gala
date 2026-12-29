@@ -1,0 +1,334 @@
+[
+ {
+  "id": "dp-inc-15",
+  "text": "An assistant told a customer that her plan includes roaming. The trace shows:\n\nretrieval: \"Basic plan: roaming NOT included\" (current version)\nprompt: passage present, 2,000 tokens in total\nanswer: \"Yes, roaming is included in your Basic plan.\"\n\nWhere did the failure originate?",
+  "options": [
+   {
+    "text": "In the model output, which contradicts the correct context it was given",
+    "correct": true,
+    "why": "The right and current fact reached the model in a short prompt, and the answer states the opposite."
+   },
+   {
+    "text": "In retrieval, which missed the passage for this plan",
+    "why": "The trace shows the current passage for this plan in the prompt."
+   },
+   {
+    "text": "In the data pipeline, which indexed an outdated description of the plan",
+    "why": "The passage is marked as the current version."
+   },
+   {
+    "text": "In the harness, which removed the passage because the context was full",
+    "why": "The prompt is small and still contains the passage."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-16",
+  "text": "An agent asks for the balance of two accounts in one response. About one run in ten, it reports the balances swapped. The harness runs both calls at the same time and builds the result blocks in the order in which the calls finish, filling in the call IDs from the original request list. What is the cause?",
+  "options": [
+   {
+    "text": "The harness attaches results to the wrong call IDs when the second call finishes first",
+    "correct": true,
+    "why": "Each result must carry the ID of the call that produced it; pairing by position breaks when completion order differs."
+   },
+   {
+    "text": "The model cannot handle two tool results in one message and confuses the two accounts",
+    "why": "Several results in one message are supported, and the error follows the finishing order of the calls."
+   },
+   {
+    "text": "The banking tool returns stale balances whenever it receives two requests at once",
+    "why": "Nothing shows stale values: both balances are right but assigned to the wrong account."
+   },
+   {
+    "text": "Parallel tool execution is unsupported and must be turned off",
+    "why": "Parallel execution works when every result is matched to its own call ID."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-17",
+  "text": "A support bot sometimes mentions the order of another customer. It happens only at busy times. The order tool checks access correctly, and its logs show that every call returned only the caller's own orders. The service keeps agent sessions in a pool and reuses them. What is the most likely cause?",
+  "options": [
+   {
+    "text": "A reused session still holds the history of an earlier customer",
+    "correct": true,
+    "why": "The foreign data did not come from a tool call of this user, so it was already in the context."
+   },
+   {
+    "text": "The model remembers orders from other customers' requests made through the same API key",
+    "why": "The API does not carry content from one request into another unless the application sends it."
+   },
+   {
+    "text": "The order tool returns other customers' orders under load",
+    "why": "Its logs show that every call returned only the caller's own orders."
+   },
+   {
+    "text": "The model invents order details that happen to match real orders of other customers",
+    "why": "Matching real orders of others by invention is very unlikely, and the pool offers a direct path."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-18",
+  "text": "A compliance assistant missed an exception that was in its context. The trace shows 90 retrieved passages, about 150,000 tokens, with the correct passage at rank 61. The retrieval team says its job was done. What is the best next diagnostic step?",
+  "options": [
+   {
+    "text": "Replay the request with far fewer passages, including the correct one, and compare",
+    "correct": true,
+    "why": "If the answer becomes right, the excess of weak passages is the problem rather than missing data or the model's ability."
+   },
+   {
+    "text": "Rebuild the search index with a different embedding model and test again",
+    "why": "The correct passage was already retrieved, so the search did find it."
+   },
+   {
+    "text": "Add an instruction to read all passages very carefully and release the change",
+    "why": "Releasing an untested guess does not show what caused the miss."
+   },
+   {
+    "text": "Move to a larger model and watch the complaints",
+    "why": "This changes many things at once and waits for users to report the result."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-19",
+  "text": "Since Tuesday an agent approves refunds that are 100 times too large. The prompt, model and harness did not change. The trace shows:\n\ntool get_order -> {\"total\": 4999}\nmodel: \"Refunding 4,999 EUR.\"\n\nThe order was for 49.99 EUR. The order service released a new version on Tuesday. Where should the team look?",
+  "options": [
+   {
+    "text": "At the tool contract: the service now returns cents without saying so",
+    "correct": true,
+    "why": "The same field now carries another unit, and neither its name nor the tool description tells the model."
+   },
+   {
+    "text": "At the model, which has started to misread decimal numbers",
+    "why": "The model received a whole number with no decimal point, and nothing about the model changed."
+   },
+   {
+    "text": "At the harness, which strips the decimal point from tool results",
+    "why": "The harness did not change, and the change coincides with the service release."
+   },
+   {
+    "text": "At the prompt, which lacks a maximum refund amount and should have contained one all along",
+    "why": "A limit would reduce harm, but it did not cause the values to change on Tuesday."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-20",
+  "text": "A research agent that uses the server-side web search tool sometimes stops in the middle of its task and returns a half-finished report. The affected responses have no error, and the harness treats every stop reason other than \"tool_use\" as the end of the run. The stop reason on these responses is \"pause_turn\". What is the fix?",
+  "options": [
+   {
+    "text": "Send the assistant content back and let the turn continue",
+    "correct": true,
+    "why": "This stop reason means the server-side tool loop paused at its limit, not that the task is finished."
+   },
+   {
+    "text": "Raise the maximum output tokens, because the report was cut off at the limit",
+    "why": "A cut at the output limit has its own stop reason."
+   },
+   {
+    "text": "Tell the model in the system prompt never to stop before the report is complete",
+    "why": "The pause comes from the server loop, which a prompt instruction does not control."
+   },
+   {
+    "text": "Retry the whole run from the start whenever the report looks too short to the harness",
+    "why": "This throws away the finished searches and may pause at the same place again."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-21",
+  "text": "An assistant states a wrong warranty period for one product. The source is a PDF with tables and footnotes, which a pipeline converts to text before indexing. The team must decide whether the data or the model is at fault. Which two steps separate these causes?",
+  "options": [
+   {
+    "text": "Compare the exact retrieved text, as the model received it, with the original PDF",
+    "correct": true,
+    "why": "This shows whether the conversion lost or changed the footnote or table before the model saw anything."
+   },
+   {
+    "text": "Run the same question with a hand-corrected passage in place of the retrieved one",
+    "correct": true,
+    "why": "If the answer is then right, the model handles the fact well and the input was at fault."
+   },
+   {
+    "text": "Ask the model to explain why it gave that warranty period",
+    "why": "Its explanation is a new output and not a record of what caused the earlier one."
+   },
+   {
+    "text": "Lower the effort level and ask the question again",
+    "why": "This changes model behaviour without showing whether the input was right."
+   },
+   {
+    "text": "Open the PDF and confirm that it states the correct warranty period for the product",
+    "why": "The source can be right while the converted text that reached the model is not."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-22",
+  "text": "Wrong answers doubled after a release on Wednesday. The team rolled the release back two hours ago, and the error rate has not changed. The old release had run without problems for a month. What should the team do now?",
+  "options": [
+   {
+    "text": "Look for other changes since Wednesday, such as data, tools or traffic",
+    "correct": true,
+    "why": "The rollback removed the release as a cause, so something outside it is likely different."
+   },
+   {
+    "text": "Wait until the next morning, because a rollback needs a day to take effect",
+    "why": "A rolled-back prompt or code applies to new requests at once."
+   },
+   {
+    "text": "Roll back one more version, and continue version by version until errors drop",
+    "why": "The previous release was healthy for a month, so older versions are unlikely to help."
+   },
+   {
+    "text": "Deploy the Wednesday release again, since it was evidently not the cause of any of the errors",
+    "why": "Changing the system again before the cause is known adds a variable during an incident."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-23",
+  "text": "An agent is producing wrong contract drafts. The fix is to restart the workers and rebuild the retrieval index, and every hour of delay costs money. Traces are kept for only 24 hours, and the old index is overwritten by the rebuild. What should the incident lead do?",
+  "options": [
+   {
+    "text": "Save the failing traces and a copy of the current index, then mitigate",
+    "correct": true,
+    "why": "A quick snapshot keeps the evidence that the mitigation would destroy and delays the fix very little."
+   },
+   {
+    "text": "Mitigate at once and reconstruct the evidence later from user reports",
+    "why": "Reports cannot show what the model received, and the index state would be gone."
+   },
+   {
+    "text": "Leave the system running unchanged until the root cause is fully understood",
+    "why": "Harm and cost continue for as long as the analysis takes."
+   },
+   {
+    "text": "Restart the workers and rebuild the index, then collect new traces of the old failure",
+    "why": "After the fix the failure may no longer occur, and the old state cannot be rebuilt."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-24",
+  "text": "Two problems appear at the same time. In one, 40% of answers show broken table formatting. In the other, 0.3% of answers to meal-planning questions leave out a user's stated nut allergy. One engineer is available. What should the engineer handle first?",
+  "options": [
+   {
+    "text": "The allergy problem, because a single occurrence can seriously harm a user",
+    "correct": true,
+    "why": "Severity of harm comes before frequency when deciding what to mitigate first."
+   },
+   {
+    "text": "The formatting problem, because it affects far more users",
+    "why": "It is visible and annoying but does not put anyone in danger."
+   },
+   {
+    "text": "Whichever problem can be fixed faster, so that the open incident count drops",
+    "why": "Ease of fixing says nothing about the risk that stays open."
+   },
+   {
+    "text": "Both in turns of one hour each, so that neither group of affected users feels ignored by the team",
+    "why": "Switching delays the dangerous problem for no benefit."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-25",
+  "text": "A faulty prompt made an agent send 800 customers a wrong contract end date over two days. The prompt has been rolled back and new conversations are correct. The agent's actions are logged with customer IDs. What should happen next?",
+  "options": [
+   {
+    "text": "Find the affected customers from the logs and send each a correction",
+    "correct": true,
+    "why": "Rollback stops new errors, but the wrong information already given still stands until it is corrected."
+   },
+   {
+    "text": "Close the incident, since the error rate is back to normal",
+    "why": "The customers still believe the wrong date and may act on it."
+   },
+   {
+    "text": "Post a general notice about a temporary problem on the status page and wait for questions",
+    "why": "Affected people may never see it or know that it concerns their contract."
+   },
+   {
+    "text": "Ask the agent to mention the correct date if one of those customers happens to write again",
+    "why": "Customers who do not write again are never corrected."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-26",
+  "text": "After an incident in which an agent refunded an order twice because a customer wrote \"again\" in a follow-up, the team wants a regression evaluation. An engineer proposes to replay that exact conversation and check for one refund. What should the evaluation contain?",
+  "options": [
+   {
+    "text": "Several varied conversations that invite a repeated action, including legitimate second refunds",
+    "correct": true,
+    "why": "It tests the failure behaviour rather than one wording, and it also catches an agent that now refuses valid requests."
+   },
+   {
+    "text": "The exact conversation, run once, with a check that the final message matches the corrected one word for word",
+    "why": "One wording and an exact text match are brittle and miss the same error in other phrasing."
+   },
+   {
+    "text": "A check that the system prompt still contains the new sentence about refunds",
+    "why": "The sentence being present does not show that the behaviour is fixed."
+   },
+   {
+    "text": "Twenty identical copies of the conversation so that it has more weight in the average",
+    "why": "Copies add no coverage and let one case distort the score."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-27",
+  "text": "A postmortem finds that a bad prompt passed the offline suite and reached all users at once. It was noticed only after three hours of complaints. The team agrees that offline tests will never cover everything. Which action best limits the next such failure?",
+  "options": [
+   {
+    "text": "Release to a small share of traffic first, with automatic rollback on quality signals",
+    "correct": true,
+    "why": "A failure then reaches few users and is reversed without waiting for complaints."
+   },
+   {
+    "text": "Require two approvals, and then release to all users",
+    "why": "Review helps, but reviewers cannot reliably predict behaviour, and release still hits everyone."
+   },
+   {
+    "text": "Freeze prompt changes except for one release per quarter",
+    "why": "Larger, rarer releases are harder to diagnose and do not limit who is affected."
+   },
+   {
+    "text": "Extend the offline suite until it covers every input",
+    "why": "The team already knows that no offline suite can do this."
+   }
+  ]
+ },
+ {
+  "id": "dp-inc-28",
+  "text": "A prompt change made a data-cleaning agent delete valid records. The team rolled the prompt back, but deletions continue: 150 long-running sessions started earlier keep the old instructions, and more jobs are waiting in a queue with the prompt that was captured when they were submitted. Which two actions stop the harm?",
+  "options": [
+   {
+    "text": "Interrupt the sessions that are still running with the old prompt",
+    "correct": true,
+    "why": "A rollback changes only what new runs receive, so running sessions must be stopped themselves."
+   },
+   {
+    "text": "Hold the queued jobs and resubmit them with the fixed prompt",
+    "correct": true,
+    "why": "Jobs queued before the rollback may still carry the old instructions, so they must not start as they are."
+   },
+   {
+    "text": "Roll the model back to the previous version as well",
+    "why": "The running sessions would keep the faulty instructions."
+   },
+   {
+    "text": "Send an alert to the data owners each time a further record is deleted",
+    "why": "This reports the harm but does not stop it."
+   },
+   {
+    "text": "Add a note to the new prompt telling agents to warn other sessions not to delete records",
+    "why": "Running sessions never read the new prompt."
+   }
+  ]
+ }
+]

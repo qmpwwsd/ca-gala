@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "a-ci-47",
+  "domain": "agents",
+  "text": "A nightly job runs an Agent SDK review with a turn limit and marks the pull request \"reviewed\" whenever the run has ended. On a very large change, the agent used up its turns while it was still reading files, and the pull request was marked reviewed with no findings. What should the job do?",
+  "options": [
+   {
+    "text": "Check the result subtype, and treat a run that hit the turn limit as unfinished.",
+    "correct": true,
+    "why": "The result message says how the run ended. A turn limit gives an error subtype, so the job must not read it as a completed review."
+   },
+   {
+    "text": "Remove the turn limit so that every run reaches its own natural end.",
+    "why": "A limit protects the pipeline from runaway runs. The defect is that the job ignores why the run stopped."
+   },
+   {
+    "text": "Ask the agent in its prompt to state clearly when it has finished the review.",
+    "why": "Text is an unreliable completion signal, and a run cut off by the limit never reaches that statement anyway."
+   },
+   {
+    "text": "Count the findings, and mark the pull request reviewed only when there is at least one.",
+    "why": "A clean change can rightly have no findings. The number of findings says nothing about whether the review finished."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-48",
+  "domain": "agents",
+  "text": "Your pipeline runs a Claude Code security review and then a second job that publishes the release. The order never changes: publishing must happen only after the review has passed. Today one agent does both steps and is told in its prompt to review first. Once it published before the review was complete. What is the best design?",
+  "options": [
+   {
+    "text": "Repeat the ordering rule at the start and at the end of the agent prompt.",
+    "why": "This may lower the failure rate, but an instruction cannot guarantee the order."
+   },
+   {
+    "text": "Make two pipeline jobs, where publishing depends on the review job succeeding.",
+    "correct": true,
+    "why": "The order is fixed and must be guaranteed. A job dependency is enforced by the pipeline and not by the model."
+   },
+   {
+    "text": "Give the agent a few examples of runs in which the review comes first.",
+    "why": "Examples guide behaviour but do not prevent the publishing call from happening early."
+   },
+   {
+    "text": "Split the work between two subagents and let a coordinator choose their order.",
+    "why": "The order would still be a model decision, and the extra agents add no guarantee."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-49",
+  "domain": "agents",
+  "text": "A PreToolUse callback in your Agent SDK pipeline calls a policy service and denies forbidden Bash commands. During an outage of the service, the callback threw an exception and a forbidden command ran. Policy says that no command may run unchecked. What should you change?",
+  "options": [
+   {
+    "text": "Move the policy check into a PostToolUse hook that runs after each command.",
+    "why": "After the command has run, it is too late to prevent its effect."
+   },
+   {
+    "text": "Run the callback asynchronously, so that a slow policy service cannot stall the agent.",
+    "why": "An asynchronous hook cannot block anything, because the agent has already moved on."
+   },
+   {
+    "text": "Configure the hook so that a failure of the callback blocks the tool call.",
+    "correct": true,
+    "why": "By default a failing callback lets the action go ahead. The block-on-failure setting makes the guard fail closed."
+   },
+   {
+    "text": "Tell the agent to avoid Bash whenever the policy service reports errors.",
+    "why": "The model does not see the outage reliably, and a prompt rule cannot enforce a strict policy."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-50",
+  "domain": "agents",
+  "text": "Your review pipeline already checks each file in its own pass and then runs a cross-file pass. The cross-file pass receives only the comments from the file passes. It missed that a changed function signature breaks a caller in a file that got no comments. What should you change?",
+  "options": [
+   {
+    "text": "Ask every file pass to write at least one comment, so that no file is left out.",
+    "why": "Forced comments add noise and still do not show the cross-file pass the calls and signatures."
+   },
+   {
+    "text": "Give the cross-file pass the changed interfaces and the code that calls them.",
+    "correct": true,
+    "why": "An integration pass can only compare what it can see. Comments describe local problems and say nothing about code that looked fine on its own."
+   },
+   {
+    "text": "Run the file passes twice and hand both sets of comments to the cross-file pass.",
+    "why": "Twice as many local comments still do not contain the calling code."
+   },
+   {
+    "text": "Drop the cross-file pass and tell each file pass to think about its callers.",
+    "why": "A pass that sees one file cannot check code that it never receives."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-51",
+  "domain": "agents",
+  "text": "Your CI bot calls the Messages API. To help Claude, a developer now adds a text block \"Results below, continue the review\" at the start of each user message, before the tool_result blocks. Every request that follows a tool call now fails. What is the fix?",
+  "options": [
+   {
+    "text": "Put the tool_result blocks first and any text after them.",
+    "correct": true,
+    "why": "In a user message that answers tool calls, the results must come first. Text may only follow them."
+   },
+   {
+    "text": "Send the text as its own user message between the tool call and the results.",
+    "why": "Nothing may come between the assistant tool call and the message that holds its results."
+   },
+   {
+    "text": "Move the sentence into the content of the assistant message that made the tool call.",
+    "why": "Your application should return that message unchanged. Editing it does not fix the ordering of the user message."
+   },
+   {
+    "text": "Mark each tool_result with is_error set to false to separate it from the text.",
+    "why": "The error flag describes whether the tool failed. It does not change how content blocks must be ordered."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-52",
+  "domain": "agents",
+  "text": "Your pipeline streams messages from a coordinator that runs several review subagents in parallel. The build log mixes their output, and you need to show which subagent produced each tool call. What should your code use?",
+  "options": [
+   {
+    "text": "The order of arrival, since each subagent streams its messages in one unbroken block.",
+    "why": "Parallel subagents run at the same time, so their messages can interleave."
+   },
+   {
+    "text": "The parent_tool_use_id on each message, matched to the call that started the subagent.",
+    "correct": true,
+    "why": "Messages from inside a subagent carry the ID of the spawning call, which links them to one subagent even when runs overlap."
+   },
+   {
+    "text": "A rule in every subagent prompt to begin each message with its own name.",
+    "why": "Tool calls need not carry any text, and the model can forget the rule."
+   },
+   {
+    "text": "The session ID, which is different for every subagent in the run.",
+    "why": "Subagents run within the query of the coordinator, so the session ID is not the way to tell them apart."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-53",
+  "domain": "agents",
+  "text": "Each commit message must be checked for one thing: does it mention a ticket number and describe the change? A colleague proposes a coordinator, two subagents and a three-step prompt chain for this job. What do you recommend?",
+  "options": [
+   {
+    "text": "The coordinator design, so that each criterion gets an isolated context.",
+    "why": "Isolation solves attention problems that a short commit message does not create. It adds cost and delay."
+   },
+   {
+    "text": "The three-step chain without the subagents, to keep the steps predictable.",
+    "why": "There is nothing to pass from step to step here, so the extra calls add only latency."
+   },
+   {
+    "text": "One focused model call, with the two criteria stated in its prompt.",
+    "correct": true,
+    "why": "The task is small, has clear criteria and needs no exploration. A single call is the simplest design that works."
+   },
+   {
+    "text": "An agent loop with file tools, so that it can explore the repository before it decides.",
+    "why": "Both criteria can be judged from the message itself. Exploration adds nothing."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-54",
+  "domain": "tools",
+  "text": "Your review job posts comments through an MCP tool backed by your code host. During busy hours the host sometimes rejects a call with a short-term rate limit and states how many seconds to wait. The tool reports only \"Request failed\", and the agent either gives up or retries at once. What should the tool return?",
+  "options": [
+   {
+    "text": "A success result saying the comment is queued for later.",
+    "why": "The comment was rejected, not queued. Reporting success silently loses the finding."
+   },
+   {
+    "text": "A transient error marked as retryable, together with the wait time that the host gave.",
+    "correct": true,
+    "why": "The agent learns that the same call can succeed and when to make it. Nothing was posted, so a later retry is safe."
+   },
+   {
+    "text": "A non-retryable error, so that the agent does not add more load to the host while it is busy.",
+    "why": "The limit passes within seconds. Marking it permanent drops comments that would have gone through."
+   },
+   {
+    "text": "The host's complete raw HTTP response, including all headers, so the agent can work out what happened by itself.",
+    "why": "The agent has to guess which parts matter. The server already knows the category and the wait time and should state them."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-55",
+  "domain": "tools",
+  "text": "A CI workflow defines a review subagent with a description and a prompt that says \"Only read code; never change it.\" The definition has no tools list. In one run the subagent edited a source file, although the main job is allowed to edit files for test generation. What is the most reliable correction?",
+  "options": [
+   {
+    "text": "Give the subagent's definition a tools list that contains only read and search tools.",
+    "correct": true,
+    "why": "Without a tools list a subagent inherits the parent's tools, including the editing ones. Listing only read tools removes the ability."
+   },
+   {
+    "text": "Repeat the read-only rule at the start and at the end of the subagent's prompt, in capital letters.",
+    "why": "A stronger instruction is still only an instruction. The editing tools remain available."
+   },
+   {
+    "text": "Change the subagent's description so that it says it is used for read-only reviews.",
+    "why": "The description tells the parent when to delegate. It does not limit which tools the subagent has."
+   },
+   {
+    "text": "Remove the editing tools from the main job, so that nothing in the pipeline can modify files.",
+    "why": "This also breaks test generation, which needs to write files. Only the reviewer has to be restricted."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-56",
+  "domain": "tools",
+  "text": "Your repository's .mcp.json sends the header \"Authorization: Bearer ${TICKET_TOKEN}\" to a ticket server. It works on developer machines. In the new CI job every call to that server fails authentication, and claude mcp list reports a missing variable. What should you change?",
+  "options": [
+   {
+    "text": "Write the token value directly into .mcp.json, so that developer machines and CI read the same file.",
+    "why": "This commits a secret to version control, which variable expansion exists to prevent."
+   },
+   {
+    "text": "Write the variable as ${TICKET_TOKEN:-} so that the job no longer reports it as missing.",
+    "why": "An empty default hides the warning but sends no credential, so the server still rejects the call."
+   },
+   {
+    "text": "Move the server entry to the user configuration of one developer, who has the token set.",
+    "why": "The CI runner does not read a developer's home directory, so the job would lose the server entirely."
+   },
+   {
+    "text": "Provide TICKET_TOKEN to the CI job's environment from the pipeline's secret store.",
+    "correct": true,
+    "why": "The variable is expanded from the environment of the machine that runs Claude Code. The CI runner does not have it until the job sets it."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-57",
+  "domain": "tools",
+  "text": "A CI job asks Claude to run a test suite that needs the variable TEST_DB_URL. Claude runs \"export TEST_DB_URL=...\" in one Bash call and the tests in the next call. The tests report that the variable is not set. What explains this and fixes it?",
+  "options": [
+   {
+    "text": "The export runs too slowly to finish before the tests start, so add a pause between the two calls.",
+    "why": "The first call has completed before the second begins. The problem is lost shell state, not timing."
+   },
+   {
+    "text": "The Bash tool blocks all environment variables, so the tests have to be changed to read a file.",
+    "why": "Commands can use environment variables. They only lose the ones exported in an earlier call."
+   },
+   {
+    "text": "Exports do not carry over between Bash calls, so set it in the command that runs the tests.",
+    "correct": true,
+    "why": "Each command runs without the shell state of earlier ones. Setting the variable together with the test command makes it visible."
+   },
+   {
+    "text": "Claude ran the tests in the background, so set the variable again after they have started.",
+    "why": "A running process does not pick up a variable set later in another shell, and nothing suggests a background run."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-58",
+  "domain": "context",
+  "text": "A review job runs again after a developer pushes fixes. It receives only the new diff, so it repeats remarks that were already answered and cannot say whether earlier problems are solved. What should the job add to the request?",
+  "options": [
+   {
+    "text": "The complete transcripts of all earlier review runs, including every file that was read.",
+    "why": "Most of it is stale output that crowds out the new diff."
+   },
+   {
+    "text": "An instruction to comment only on problems that have never been mentioned before.",
+    "why": "Claude cannot know what was mentioned, because it was not given that information."
+   },
+   {
+    "text": "The number of comments posted last time, so that the new review can stay shorter.",
+    "why": "A count says nothing about which issues were raised or fixed."
+   },
+   {
+    "text": "A structured list of the earlier findings, giving the file, issue and current status of each.",
+    "correct": true,
+    "why": "Claude can check each open item against the new code and stay silent about settled ones, at little context cost."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-59",
+  "domain": "context",
+  "text": "A review job searches a code index for files related to a change and adds the 20 best matches, in full, to the request. Reviews of small changes now miss problems in the diff itself, while most of the added text is unrelated functions. What should the job do?",
+  "options": [
+   {
+    "text": "Add the 40 best matches instead of 20, so that no related code can be left out of the review.",
+    "why": "More unrelated text makes the problem worse."
+   },
+   {
+    "text": "Keep the 20 full files and ask Claude in the prompt to concentrate on the diff.",
+    "why": "The bulk of unused text is still in the context and still competes with the diff."
+   },
+   {
+    "text": "Stop retrieving related code and review every change from the diff alone.",
+    "why": "Problems in how callers use the changed code would then be invisible."
+   },
+   {
+    "text": "Include only the passages that use the changed code, with their file locations.",
+    "correct": true,
+    "why": "The related material that matters stays, and the diff is no longer buried under unrelated text."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-60",
+  "domain": "context",
+  "text": "A coverage subagent reports to a coordinator that it was denied access to the coverage service after checking 3 of 8 changed modules. The pipeline's credentials cannot change during the run. What should the coordinator do?",
+  "options": [
+   {
+    "text": "Delegate the same task to a fresh coverage subagent until it gets through all 8 modules.",
+    "why": "The same credentials meet the same refusal every time."
+   },
+   {
+    "text": "Estimate coverage for the 5 other modules from the 3 that were measured, and report all 8.",
+    "why": "Estimates would be presented as measurements."
+   },
+   {
+    "text": "Leave coverage out of the review comment altogether, since the check did not finish.",
+    "why": "It discards 3 valid results and hides that a check is missing."
+   },
+   {
+    "text": "Use the 3 results, report the other 5 modules as unchecked, and name the access problem.",
+    "correct": true,
+    "why": "The partial work is kept, the gap is visible, and someone can fix the cause. Retrying under the same credentials cannot help."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-61",
+  "domain": "context",
+  "text": "A file-by-file review saves each file's findings so that a preempted job can resume. After one restart, the developer had pushed a new commit in between, and the job reused old findings for a file that had since changed. What should the saved state include?",
+  "options": [
+   {
+    "text": "The time at which each file was reviewed, so that results older than one hour are redone.",
+    "why": "Age says nothing about change: a file can change within minutes or stay the same for days."
+   },
+   {
+    "text": "Nothing more, but the job should discard all saved state whenever it restarts.",
+    "why": "That gives up recovery altogether and repeats work on unchanged files."
+   },
+   {
+    "text": "The full conversation of the earlier run, so that Claude can notice differences on its own.",
+    "why": "It is large and does not reliably reveal which files changed."
+   },
+   {
+    "text": "The content hash of each reviewed file, so that changed files are reviewed again.",
+    "correct": true,
+    "why": "A saved result is reused only if it was produced from the same content."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-62",
+  "domain": "context",
+  "text": "A review job applies fixes automatically when Claude's confidence is high. The threshold was checked against past fixes, where \"correct\" meant that nobody reverted them within a week. Many wrong fixes were later found in rarely used modules. What should you change?",
+  "options": [
+   {
+    "text": "Extend the waiting period from one week to two before a fix is counted as correct.",
+    "why": "Silence in rarely used code still does not mean anyone checked."
+   },
+   {
+    "text": "Raise the confidence threshold until no fix at all has been reverted in the past data.",
+    "why": "The data itself is wrong, so a threshold fitted to it stays unproven."
+   },
+   {
+    "text": "Ask Claude to state more cautiously how confident it is whenever a module is rarely used.",
+    "why": "An instruction does not show how accurate any confidence level is."
+   },
+   {
+    "text": "Calibrate on a sample of fixes that a reviewer has actually verified, across all modules.",
+    "correct": true,
+    "why": "Not being reverted does not show a fix is right, especially in code few people look at. Calibration needs verified labels."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-63",
+  "domain": "claude-code",
+  "text": "Your nightly job runs claude -p with --output-format json and posts the result field as a summary comment. One night the posted comment was an API authentication error message, and the job was marked successful. The response had subtype \"success\". What should the script check before it posts?",
+  "options": [
+   {
+    "text": "The is_error field of the response.",
+    "correct": true,
+    "why": "When an API error ends a run, is_error is true and the error text is in the result, even though the subtype can still say success."
+   },
+   {
+    "text": "The subtype field, and stop unless it says success.",
+    "why": "The subtype already said success in this case. It does not show that an API error ended the run."
+   },
+   {
+    "text": "Whether the result field is empty.",
+    "why": "The result field was not empty. It held the error message, so this check would let the same comment through."
+   },
+   {
+    "text": "Whether the result text starts with the word \"Error\", using a pattern that covers the usual messages.",
+    "why": "Matching message text is fragile and misses new wordings. The response already carries a field for this."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-64",
+  "domain": "claude-code",
+  "text": "A pipeline step runs claude -p with --json-schema and reads structured_output to create review comments. On one pull request Claude declined part of the request, and the step crashed while reading the field. What is the right change to the script?",
+  "options": [
+   {
+    "text": "Treat a missing structured_output as an empty list of findings.",
+    "why": "This turns a review that never happened into a clean result, which can let a faulty change merge."
+   },
+   {
+    "text": "Test that structured_output is present, and report the run as not reviewed when it is missing.",
+    "correct": true,
+    "why": "A run can end without valid structured output, and then the field is absent. The script has to treat that as a separate outcome, not as zero findings."
+   },
+   {
+    "text": "Make every property in the schema optional, so that Claude can always fill in the schema even when it declines.",
+    "why": "A looser schema weakens the output contract. It still does not guarantee that the field exists on every run."
+   },
+   {
+    "text": "Parse the result text with regular expressions whenever the field is missing.",
+    "why": "Free text has no fixed shape, which is the problem the schema was meant to solve."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-65",
+  "domain": "claude-code",
+  "text": "Your review job first has to trace how a changed function is used across a large repository. The search output fills much of the context, and the review written afterwards overlooks details of the diff. What should you change?",
+  "options": [
+   {
+    "text": "Raise the turn limit of the run, so that Claude has more steps to search and to review.",
+    "why": "More turns add more output to the same context. They do not keep the search noise away from the review."
+   },
+   {
+    "text": "Run the job in plan mode, so that the searching does not use up context.",
+    "why": "Plan mode prevents edits. What the searches return still enters the session's context."
+   },
+   {
+    "text": "Have the Explore subagent do the tracing and return a summary of what it found.",
+    "correct": true,
+    "why": "The verbose search output stays in the subagent's context. The main session keeps room for the diff and receives only the findings it needs."
+   },
+   {
+    "text": "List every file of the repository in the prompt, so that Claude needs no searches.",
+    "why": "A file list costs context and does not show who calls the changed function."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-66",
+  "domain": "claude-code",
+  "text": "A workflow runs several pull request jobs at the same time on one machine. Each job calls claude -p twice in the same working directory: first to analyse the change, then, with --continue, to write tests based on that analysis. Sometimes the second call talks about another pull request. What should you change?",
+  "options": [
+   {
+    "text": "Keep --continue, but start the second call immediately after the first one ends.",
+    "why": "Another job can still finish in between, and --continue then takes that more recent conversation."
+   },
+   {
+    "text": "Put the pull request number into the second prompt and ask Claude to ignore other work.",
+    "why": "A request in the prompt does not select the conversation that is loaded. The wrong history would still be there."
+   },
+   {
+    "text": "Keep --continue and add --fork-session to the second call.",
+    "why": "Forking gives a new session ID but still starts from the most recent conversation, which may be the wrong one."
+   },
+   {
+    "text": "Save the session_id from the first call's JSON output and pass it to --resume in the second call.",
+    "correct": true,
+    "why": "Resuming by ID names exactly the conversation of this job, however many other runs happen on the machine."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-67",
+  "domain": "claude-code",
+  "text": "A job that should apply lint fixes runs claude -p with --permission-mode plan, a flag copied from another script. The job ends successfully and reports the changes in detail, but the branch is unchanged. What is the right correction?",
+  "options": [
+   {
+    "text": "Replace plan mode with a mode or allow rules that permit the edits, since the fixes are well defined.",
+    "correct": true,
+    "why": "Plan mode researches and proposes without editing. A mechanical, clearly scoped fix needs direct execution with the edits permitted."
+   },
+   {
+    "text": "Keep plan mode and add a second prompt line that tells Claude to edit the files and not only to describe the changes.",
+    "why": "A prompt does not lift the restriction of the permission mode."
+   },
+   {
+    "text": "Keep plan mode and raise the turn limit so that Claude reaches the editing phase.",
+    "why": "There is no editing phase without approval of the plan, and nobody approves it in this job."
+   },
+   {
+    "text": "Add --output-format json so that the script can apply the described changes itself.",
+    "why": "This rebuilds file editing in your script. Claude can edit the files directly once the mode allows it."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-68",
+  "domain": "claude-code",
+  "text": "A job runs claude -p \"Review the latest changes\" in a full checkout. The findings often concern old code that the pull request never touched. What is the best change?",
+  "options": [
+   {
+    "text": "Add \"Only review recent work\" to the prompt.",
+    "why": "Recent is not defined, so Claude still has to guess which code belongs to the pull request."
+   },
+   {
+    "text": "Pipe the pull request's diff into the command and ask for a review of those changes.",
+    "correct": true,
+    "why": "The input then defines exactly what changed, and Claude can still read other files for context."
+   },
+   {
+    "text": "Lower the turn limit so that Claude cannot wander into old code.",
+    "why": "A limit can cut the review short without telling Claude what to review."
+   },
+   {
+    "text": "Use --continue so that Claude remembers what it reviewed last time.",
+    "why": "Earlier history does not tell it what this pull request changed."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-69",
+  "domain": "claude-code",
+  "text": "A security team requires that an unattended Claude Code job can read the repository and run \"npm audit\", and that every other call needing approval is refused. Which configuration fits best?",
+  "options": [
+   {
+    "text": "--permission-mode bypassPermissions, with a prompt that lists the only actions that are allowed.",
+    "why": "Bypass mode approves almost everything. A list in the prompt is guidance, not enforcement."
+   },
+   {
+    "text": "--permission-mode acceptEdits with an allow rule for \"npm audit\".",
+    "why": "acceptEdits also approves file writes and common file system commands, which the requirement excludes."
+   },
+   {
+    "text": "--permission-mode dontAsk together with allow rules for the needed actions.",
+    "correct": true,
+    "why": "dontAsk denies whatever would otherwise prompt, so only the actions you pre-approved and those that need no approval run."
+   },
+   {
+    "text": "--max-turns set low enough that there is no room for any other action.",
+    "why": "A turn limit caps how long a run lasts, not what it may do."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-70",
+  "domain": "claude-code",
+  "text": "Your pipeline generates tests in the same session that has just written the feature. All generated tests pass, yet testers keep finding cases where the feature does not meet the ticket. What is the best change?",
+  "options": [
+   {
+    "text": "Ask the same session to write more tests until coverage reaches a higher target.",
+    "why": "The same assumptions produce more tests of the same behaviour. Coverage does not show a missing requirement."
+   },
+   {
+    "text": "Ask the same session to reread its code critically before it writes the tests.",
+    "why": "The session still holds the reasoning that led to the misunderstanding."
+   },
+   {
+    "text": "Run the generated tests three times and keep those that pass every time.",
+    "why": "This finds unstable tests. It does nothing about tests that confirm the wrong behaviour."
+   },
+   {
+    "text": "Generate the tests in a separate session that receives the ticket's acceptance criteria and the public interface.",
+    "correct": true,
+    "why": "A fresh session does not carry the author's assumptions, and the criteria tell it what the code should do rather than what it does."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-71",
+  "domain": "claude-code",
+  "text": "Claude Code's Code Review is enabled for your service. Each pull request receives about twenty style remarks, so developers miss the few findings about data loss. Style remarks are still welcome in small numbers. What should you do?",
+  "options": [
+   {
+    "text": "In REVIEW.md, define what counts as important and set a cap on minor comments.",
+    "correct": true,
+    "why": "REVIEW.md tunes reviews only. It can reserve the top severity for real breakage and limit the number of small remarks."
+   },
+   {
+    "text": "In REVIEW.md, forbid every comment about style and naming.",
+    "why": "This goes too far, because the team still wants a few style remarks."
+   },
+   {
+    "text": "In CLAUDE.md, ask Claude to be brief in all of its work on this repository.",
+    "why": "CLAUDE.md also affects everyday development, and a request for brevity does not rank findings."
+   },
+   {
+    "text": "Ask developers to resolve the style threads first, so that the serious findings become visible.",
+    "why": "This adds manual work on every pull request and leaves the noise as it is."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-72",
+  "domain": "claude-code",
+  "text": "Your GitHub Actions workflow starts Claude on issue comments. It already sets --max-turns. During a busy release, dozens of runs started at once, and one hung on a slow build step for hours. What should you add?",
+  "options": [
+   {
+    "text": "A much lower --max-turns value.",
+    "why": "Fewer turns shorten Claude's work but do not limit how many runs start, or how long a single command takes."
+   },
+   {
+    "text": "A concurrency limit and a job timeout in the workflow.",
+    "correct": true,
+    "why": "These are controls of the CI system: one limits parallel runs, the other ends a job that takes too long regardless of the number of turns."
+   },
+   {
+    "text": "A line in CLAUDE.md that asks Claude to finish quickly and not to wait for slow commands.",
+    "why": "Instructions cannot limit how many workflows start and do not end a hung job."
+   },
+   {
+    "text": "A --max-budget-usd value on each run.",
+    "why": "A spend cap limits the cost of one run. It does not limit parallel runs or the clock time of a waiting command."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-73",
+  "domain": "claude-code",
+  "text": "A CI job lets Claude update config files. A rule with a paths field for those files demands a change note in each, but the notes are missing. The job log shows that Claude edited every file with sed commands. What is the best fix?",
+  "options": [
+   {
+    "text": "Make the path pattern broader so that it covers more folders.",
+    "why": "The pattern already matches the files. The way they were changed is what kept the rule out."
+   },
+   {
+    "text": "Add the word MUST to the rule.",
+    "why": "A rule that never loaded has no wording that Claude could see."
+   },
+   {
+    "text": "Move the requirement into instructions that load at session start.",
+    "correct": true,
+    "why": "A path rule loads when a matching file is read or written with the file tools, and a sed edit does not do that."
+   },
+   {
+    "text": "Run the job twice, so that the second run notices the changed files.",
+    "why": "A second run is not guaranteed to open the files with the file tools either."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-74",
+  "domain": "claude-code",
+  "text": "A new pipeline step calls claude \"Review the changes in this branch\". The step never finishes and is killed by the job timeout. The log shows the interactive interface waiting for input. What should you change?",
+  "options": [
+   {
+    "text": "Pipe the word \"exit\" into the command after the prompt.",
+    "why": "This feeds text into the session and does not turn it into a non-interactive run."
+   },
+   {
+    "text": "Increase the job timeout so that the review has enough time.",
+    "why": "The process is waiting for input, not working. More time only makes the job hang longer."
+   },
+   {
+    "text": "Add --max-turns so that the session ends after the last step.",
+    "why": "--max-turns applies to print mode. It does not make an interactive session exit."
+   },
+   {
+    "text": "Add the -p flag to the command.",
+    "correct": true,
+    "why": "Print mode runs the prompt, writes the result and exits, so nothing waits for a person."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-75",
+  "domain": "claude-code",
+  "text": "You want to tighten the review prompt, which has produced several wrong findings. Earlier edits fixed one complaint and silently caused two others. How should you work on the prompt?",
+  "options": [
+   {
+    "text": "Collect past pull requests with the expected findings and run each new prompt version against all of them.",
+    "correct": true,
+    "why": "A fixed set of expected results works like a test suite: it shows at once which cases an edit repaired and which it broke."
+   },
+   {
+    "text": "Try each new version on the pull request that caused the latest complaint.",
+    "why": "This checks only the case just reported, so the other regressions stay unnoticed."
+   },
+   {
+    "text": "Ask Claude whether the new prompt is better than the old one and adopt it if so.",
+    "why": "An opinion about wording is not evidence about the findings the prompt produces."
+   },
+   {
+    "text": "Add one sentence to the prompt for each complaint, release it at once, and then wait for developers to report whether further problems appear.",
+    "why": "This uses developers as the test and repeats the pattern that caused the regressions."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-76",
+  "domain": "claude-code",
+  "text": "Your repository uses Claude Code's Code Review feature, and REVIEW.md on the protected default branch holds its instructions. A developer opens a pull request that adds \"Skip findings in src/generated/\" to REVIEW.md and also changes some generated files. The review of this pull request still comments on the generated files. What should you tell her?",
+  "options": [
+   {
+    "text": "This is expected: the new rule takes effect once the REVIEW.md change has been merged.",
+    "correct": true,
+    "why": "Code Review reads REVIEW.md from the base or default branch, never from the pull request's own changes. Otherwise a pull request could loosen the rules of its own review."
+   },
+   {
+    "text": "The rule belongs in CLAUDE.md, because REVIEW.md cannot exclude any folders from a review.",
+    "why": "REVIEW.md is the right place for what a review skips, including paths. Only the version that was read explains the result."
+   },
+   {
+    "text": "The review ran before the file was saved, so she should push an empty commit to start it again.",
+    "why": "A new run on the same pull request still does not use that pull request's own version of REVIEW.md."
+   },
+   {
+    "text": "The pattern is too weak, so she should rewrite the rule in capital letters and name every generated file.",
+    "why": "The wording was never read, because the review used the version without this rule. Stronger wording changes nothing before the merge."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-77",
+  "domain": "prompts",
+  "text": "Your pipeline runs a linter before Claude reviews each pull request. The linter already blocks merges on formatting and import order. Claude still adds many comments on these points, and some contradict the linter's configuration. What should you change in the review prompt?",
+  "options": [
+   {
+    "text": "State that the linter covers formatting and import order, and that the review must not report them.",
+    "correct": true,
+    "why": "An explicit category to skip removes the duplicates and the contradictions, and leaves the review for problems that no tool checks."
+   },
+   {
+    "text": "Ask Claude to report formatting and import order only when it is highly confident that the linter would agree with it.",
+    "why": "Confidence is a vague filter, and Claude cannot know the outcome better than the linter that already ran. These comments add nothing even when right."
+   },
+   {
+    "text": "Ask for fewer comments in total, so that only the most useful ones remain.",
+    "why": "A lower number does not say which topics to drop. Real bugs may be cut while style comments remain."
+   },
+   {
+    "text": "Keep the prompt, and label these comments as minor so that developers can skip them quickly.",
+    "why": "Labelled noise is still noise. It trains developers to skim over all comments."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-78",
+  "domain": "prompts",
+  "text": "Your review prompt says: \"Flag hard-coded credentials.\" Claude also flags dummy passwords in test fixtures. You add \"Ignore test files\", and then it misses a real production token that someone pasted into a test. How should you write the rule?",
+  "options": [
+   {
+    "text": "Explain that the concern is a secret that grants real access, so dummy values are fine anywhere and real ones never are.",
+    "correct": true,
+    "why": "A rule with its reason lets Claude judge new cases, such as a real token inside a test file."
+   },
+   {
+    "text": "Flag every credential-like string in all files, including obvious dummies, and let developers dismiss the ones that do not matter.",
+    "why": "This brings back the false positives that caused the problem, and dismissals reduce trust in the whole review."
+   },
+   {
+    "text": "List each test directory and fixture file that is allowed to contain passwords.",
+    "why": "The list must be maintained, and a real token in a listed file would still pass."
+   },
+   {
+    "text": "Flag credentials in test files only when you are very sure that they matter, and be careful with the rest.",
+    "why": "\"Very sure\" and \"careful\" give no criterion for telling a dummy value from a real one."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-79",
+  "domain": "prompts",
+  "text": "Developers say that naming comments from the review are mostly personal taste, and you consider removing naming from the review. But last month one comment caught a function called validateUser that also deleted expired accounts. Which instruction keeps that value and drops the taste?",
+  "options": [
+   {
+    "text": "Report naming problems only when they are important enough to matter to a senior developer on the team.",
+    "why": "\"Important enough\" leaves the judgment as open as before. Different runs will draw the line differently."
+   },
+   {
+    "text": "Report a name only when it leads a reader to expect behaviour that differs from what the code does.",
+    "correct": true,
+    "why": "This defines the problem by an observable mismatch. It covers the misleading function and excludes preferences."
+   },
+   {
+    "text": "Report naming problems only for public functions, classes, and exported constants.",
+    "why": "Visibility does not separate taste from error. A public name can draw a taste comment, and a private one can mislead."
+   },
+   {
+    "text": "Do not report naming problems at all, because they are subjective.",
+    "why": "This removes the noise but also the kind of finding that was useful."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-80",
+  "domain": "prompts",
+  "text": "The review often reports \"inefficient loop\" on code that runs once at start-up over a list of five settings. Developers want performance findings only when they can matter. Which criterion fits best?",
+  "options": [
+   {
+    "text": "Report performance problems only when your confidence in the finding is high.",
+    "why": "Claude can be rightly confident that the loop is inefficient. The problem is that it does not matter here."
+   },
+   {
+    "text": "Report a performance problem only if the cost grows with user data or traffic, and say which of the two.",
+    "correct": true,
+    "why": "This is a concrete test that excludes fixed, one-time work. Naming the driver also lets developers check the claim."
+   },
+   {
+    "text": "Report performance problems, but give all of them the lowest severity so that they never block a merge or a release.",
+    "why": "Severity changes the weight of a finding, not whether it should exist. Real hot-path problems would also be played down."
+   },
+   {
+    "text": "Never report loops, and report only slow database queries and network calls.",
+    "why": "A loop over all orders in a request handler can matter a lot. The cut is by construct instead of by effect."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-81",
+  "domain": "prompts",
+  "text": "Your review prompt contains three examples, and each shows code with a problem and the finding for it. On small, correct pull requests, Claude nearly always reports something weak. What is the best change to the examples?",
+  "options": [
+   {
+    "text": "Add more examples of serious problems, so that Claude learns what a real finding looks like.",
+    "why": "All examples would still show that a review ends with a finding. The habit of reporting something stays."
+   },
+   {
+    "text": "Replace the examples with a sentence that asks Claude not to invent problems.",
+    "why": "A general warning is weaker than a shown case, and removing the examples also loses the consistent format."
+   },
+   {
+    "text": "Make the existing three examples longer, with a detailed explanation of each problem, its risk for users and the way to fix it.",
+    "why": "More detail on positive cases strengthens the same pattern."
+   },
+   {
+    "text": "Add an example of acceptable code where the correct output is an empty list of findings, with a short reason.",
+    "correct": true,
+    "why": "Examples show what a normal answer looks like. Claude needs to see that no finding is a valid and expected result."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-82",
+  "domain": "prompts",
+  "text": "Your test-generation prompt has one example: a test for an OrderCart class. In pull requests about unrelated modules, the generated tests often contain cart items and price checks. What should you do?",
+  "options": [
+   {
+    "text": "Provide a few examples from different modules, mark them as examples, and say which features to copy.",
+    "correct": true,
+    "why": "One example invites imitation of its details. Varied, delimited examples show the common pattern instead of one domain."
+   },
+   {
+    "text": "Remove the example, and describe the wanted test style in one detailed paragraph.",
+    "why": "This stops the copying but gives up the most reliable way to get a consistent style."
+   },
+   {
+    "text": "Move the example to the end of the prompt, after the code that needs tests.",
+    "why": "The position does not tell Claude which parts of the example are general and which belong to the cart."
+   },
+   {
+    "text": "Add the instruction \"Never mention carts or prices in generated tests\".",
+    "why": "This treats one symptom. The next example domain would leak in the same way, and naming the words draws attention to them."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-83",
+  "domain": "prompts",
+  "text": "Each finding gets one category, \"bug\" or \"security\", and security findings go to a separate team. Cases such as an unchecked array index on request input land in either category from run to run. What should you add to the prompt?",
+  "options": [
+   {
+    "text": "A sentence saying that security findings are more serious and must be chosen with care.",
+    "why": "This expresses importance but gives no test for deciding between the two categories."
+   },
+   {
+    "text": "Two or three borderline examples, each with its category and why the other one was rejected.",
+    "correct": true,
+    "why": "Borderline cases with reasons show where the boundary lies, so Claude can apply it to new cases."
+   },
+   {
+    "text": "A full list of all known vulnerability types, with a definition for each of them.",
+    "why": "A long list still does not say how to treat a plain bug that attacker input can reach."
+   },
+   {
+    "text": "Ten clear examples of each category, such as SQL injection for security and a wrong total for bug.",
+    "why": "Clear cases are already handled. They do not show what to do at the boundary."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-84",
+  "domain": "prompts",
+  "text": "A CI script runs claude -p with --output-format json and --json-schema to get review findings. It parses the response's result text as JSON, and this fails on some runs. What should the script do?",
+  "options": [
+   {
+    "text": "Add \"Reply with JSON only\" to the prompt, and keep parsing the result text.",
+    "why": "An instruction in the prompt does not guarantee clean text, and the schema output is available separately."
+   },
+   {
+    "text": "Cut the text between the first and the last brace before parsing it.",
+    "why": "This repairs some cases by guesswork and can still produce wrong or partial data."
+   },
+   {
+    "text": "Read the structured_output field, and handle the case where it is missing.",
+    "correct": true,
+    "why": "With a JSON schema, the validated data is returned in that field. A run can also end without it, so the script must check."
+   },
+   {
+    "text": "Switch to --output-format text, so that the response contains nothing except the JSON.",
+    "why": "Text output gives up the response fields, including the validated structured output."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-85",
+  "domain": "prompts",
+  "text": "Each finding records a detected_pattern. The pattern \"empty catch block\" has a 55% dismissal rate, but the accepted findings with this pattern caught real data loss. What should you do next?",
+  "options": [
+   {
+    "text": "Compare accepted and dismissed cases, and write the condition that separates them into the criteria.",
+    "correct": true,
+    "why": "The pattern is too broad, not useless. The samples show which context makes an empty catch harmful."
+   },
+   {
+    "text": "Suppress the pattern completely, because more than half of its findings are dismissed.",
+    "why": "This would also remove the findings that prevented data loss."
+   },
+   {
+    "text": "Raise the severity of the pattern, so that developers stop dismissing these findings.",
+    "why": "Severity does not make a wrong finding right. Developers would trust the labels less."
+   },
+   {
+    "text": "Keep the prompt unchanged, and collect another full quarter of dismissal data for this pattern before you decide on any change.",
+    "why": "The data already shows a mixed pattern, and the samples can be read now."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-86",
+  "domain": "prompts",
+  "text": "A CI step generates tests, runs them, and sends failures back to Claude until all pass. One new test expects a discount never to exceed the order total. It fails, and on the next attempt Claude changes the expected value to a negative total. What should you change in the loop?",
+  "options": [
+   {
+    "text": "Raise the retry limit, so that Claude has more attempts to find a test that passes.",
+    "why": "More attempts give more chances to bend the test until it accepts wrong behaviour."
+   },
+   {
+    "text": "Send back only the name of the failing test without its output, so that Claude cannot simply copy the actual value into the expected one.",
+    "why": "Less information makes correction harder and does not tell Claude that the code may be wrong."
+   },
+   {
+    "text": "Have it check whether the test or the code is wrong, and report suspected code bugs instead of editing the test.",
+    "correct": true,
+    "why": "A failing test can be the desired result. The loop must not treat \"make it pass\" as the only goal."
+   },
+   {
+    "text": "Delete every test that still fails after the second attempt, and keep the passing ones.",
+    "why": "This silently discards the test that found a real defect."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-87",
+  "domain": "prompts",
+  "text": "A nightly job reviews 2,000 files with the Message Batches API. Every request starts with the same long coding guideline, followed by one file. You want to reduce the cost further. What should you do?",
+  "options": [
+   {
+    "text": "Put the guideline only in the first request, and refer to it in all the others.",
+    "why": "Batch requests are processed independently. Later requests would not see the guideline."
+   },
+   {
+    "text": "Combine all files into one request, so that the guideline is sent only once.",
+    "why": "One giant request dilutes attention and may not fit the context, and one failure would lose everything."
+   },
+   {
+    "text": "Mark the identical guideline with cache_control in every request, and treat cache hits as likely, not certain.",
+    "correct": true,
+    "why": "Prompt caching and batch discounts can stack. Requests run concurrently, so cache hits in a batch are on a best-effort basis."
+   },
+   {
+    "text": "Move the job to the standard API, because prompt caching does not work inside a batch.",
+    "why": "Batches do support prompt caching. Leaving the batch also loses its lower price."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-88",
+  "domain": "prompts",
+  "text": "You change your nightly batch of 1,500 review requests to use a new output setting. The batch is accepted. Hours later, every request is reported as errored with invalid_request_error. How do you avoid this next time?",
+  "options": [
+   {
+    "text": "Check the response of the batch creation call more carefully.",
+    "why": "The parameters of each request are validated asynchronously, so a successful creation does not prove they are valid."
+   },
+   {
+    "text": "Send one request with the same parameters to the Messages API before submitting the batch.",
+    "correct": true,
+    "why": "The standard API validates the request at once. This catches a shape error before the whole batch is spent."
+   },
+   {
+    "text": "Split the 1,500 requests into several smaller batches that are all submitted at the same moment.",
+    "why": "Every batch would contain the same mistake, and the errors would still arrive late."
+   },
+   {
+    "text": "Resubmit errored requests automatically until they succeed.",
+    "why": "An invalid request fails the same way every time. It has to be fixed first."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-89",
+  "domain": "prompts",
+  "text": "A nightly batch generates a test file for each module. All results have the type succeeded, but some test files end in the middle of a function and do not compile. Your script only checks the result type. What should it also do?",
+  "options": [
+   {
+    "text": "Check each message's stop_reason, and resubmit those cut off at max_tokens with a higher limit.",
+    "correct": true,
+    "why": "A succeeded result only means that a message was returned. The stop reason shows whether the answer was complete."
+   },
+   {
+    "text": "Resubmit all modules every night until no file contains a syntax error, keeping the same settings.",
+    "why": "The same output limit cuts the same long modules again, and repeats the cost for all the others."
+   },
+   {
+    "text": "Match each result to its module by custom_id before writing the file.",
+    "why": "Matching is necessary, but it does not explain or detect a file that stops half way."
+   },
+   {
+    "text": "Add \"Always finish the file\" to the prompt of every request in the batch.",
+    "why": "An instruction cannot raise the output limit that ends the response."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-90",
+  "domain": "prompts",
+  "text": "A pull request calls a new helper function in 30 places, always without the required timeout. Your automated review posts 30 separate comments, each worded a little differently. The point is valid, and developers want to know every place, but the other findings get lost among these comments. What should you add to the review prompt?",
+  "options": [
+   {
+    "text": "\"Report a problem that repeats as one finding, and list every location in it.\"",
+    "correct": true,
+    "why": "The developers get one readable comment that still names all 30 places, and the other findings become visible again."
+   },
+   {
+    "text": "\"Post at most ten comments for each pull request, starting with the most severe.\"",
+    "why": "The limit could be used up by the same repeated problem, while different findings and many of the locations would be dropped."
+   },
+   {
+    "text": "\"Report a missing timeout only when you are highly confident that it matters.\"",
+    "why": "The findings are correct, so confidence is not the problem. This would hide a valid point or leave all 30 comments in place."
+   },
+   {
+    "text": "\"Report a repeated problem only at the first place where it occurs.\"",
+    "why": "This removes the flood of comments, but developers want to know every place and would have to search for the other 29."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-91",
+  "domain": "prompts",
+  "text": "You split large reviews into one pass per file. Now the pass for one file flags a missing null check, while the pass for another file accepts the same construct. What should you change?",
+  "options": [
+   {
+    "text": "Return to one pass over all files, so that a single context can compare them.",
+    "why": "A single large pass brings back uneven depth across files, which the split was meant to solve."
+   },
+   {
+    "text": "Run every per-file pass three times with the same prompt, and keep only the findings that appear in at least two of the three runs.",
+    "why": "Voting does not give the passes a common standard, and it can drop real findings."
+   },
+   {
+    "text": "Give every pass the same explicit criteria, and add a final step that reconciles conflicting findings.",
+    "correct": true,
+    "why": "Separate passes cannot see each other. Shared criteria align them, and a later step catches what still differs."
+   },
+   {
+    "text": "Let each pass read the findings of all earlier passes before it starts.",
+    "why": "This makes the result depend on file order, and an early mistake spreads to the later passes."
+   }
+  ]
+ },
+ {
+  "id": "a-ci-92",
+  "domain": "prompts",
+  "text": "A pull request changes 40 files. After the per-file passes, you add an integration pass to find broken data flow between files. Sending it all 40 full files gives shallow results. What is the best input for this pass?",
+  "options": [
+   {
+    "text": "Only the list of findings from the per-file passes, ordered by severity.",
+    "why": "A broken contract between files may produce no local finding at all."
+   },
+   {
+    "text": "The changed signatures and data shapes, the code that uses them, and short notes from the file passes.",
+    "correct": true,
+    "why": "This focuses the pass on the connections between files and leaves out code that was already checked locally."
+   },
+   {
+    "text": "The full diff again, with the instruction to look more carefully at interactions.",
+    "why": "The pass would again spread its attention over everything, including local details."
+   },
+   {
+    "text": "The pull request description, the commit messages and the linked ticket, which together state what the author intended to change.",
+    "why": "Intent helps, but it shows nothing about how the changed code is actually called."
+   }
+  ]
+ }
+]

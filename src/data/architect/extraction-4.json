@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "a-ext-51",
+  "domain": "agents",
+  "text": "Your loop reads the first content block of a response and expects the tool call there. On some documents it reports \"no tool name\" although stop_reason is \"tool_use\". What should the loop do?",
+  "options": [
+   {
+    "text": "Read the last content block instead, since the tool call always comes last.",
+    "why": "There can be several calls, so reading one position still misses some."
+   },
+   {
+    "text": "Go through all content blocks and handle each one of type tool_use.",
+    "correct": true,
+    "why": "A response can hold text before a tool call, and several calls. The block type identifies them, not the position."
+   },
+   {
+    "text": "Forbid any text before tool calls in the system prompt of the extractor.",
+    "why": "The loop would still depend on wording being obeyed."
+   },
+   {
+    "text": "Treat a response whose first block is text as the final answer.",
+    "why": "The stop reason shows that Claude is waiting for a tool result."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-52",
+  "domain": "agents",
+  "text": "Your extraction loop runs tools while stop_reason is \"tool_use\" and marks the document processed on any other value. A review finds \"processed\" documents with no data, where the response came back with stop_reason \"refusal\". What should the loop do?",
+  "options": [
+   {
+    "text": "Send the identical request again and again until the stop reason becomes \"end_turn\".",
+    "why": "Repeating an unchanged request is unlikely to help and can loop without end."
+   },
+   {
+    "text": "Append \"continue\" as a user message so that Claude finishes the extraction.",
+    "why": "Nothing was truncated. A refusal is not a pause that a nudge should resume."
+   },
+   {
+    "text": "Treat a refusal as its own outcome and route the document for follow-up.",
+    "correct": true,
+    "why": "A refusal is a normal response that means the work was not done. It needs separate handling, such as review or a fallback."
+   },
+   {
+    "text": "Raise max_tokens so that the response has room to hold the data.",
+    "why": "The output was not cut off for length, so a higher limit does not address the cause."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-53",
+  "domain": "agents",
+  "text": "Contracts are split by section and each section is extracted separately. Many sections use short terms such as \"the Fee\", which are defined only in the first chapter, so amounts come out empty or wrong. How should you change the workflow?",
+  "options": [
+   {
+    "text": "Run every section twice and keep the values from the second run.",
+    "why": "The second run lacks the definitions just like the first one."
+   },
+   {
+    "text": "Extract all sections first and ask a final step to guess the missing values from the others.",
+    "why": "Guessed amounts are unsafe, and the needed definitions can be supplied directly."
+   },
+   {
+    "text": "Tell each section extractor to work out the meaning of every term from context.",
+    "why": "The meaning is stated in another chapter. Inference invites invented values."
+   },
+   {
+    "text": "First extract the definitions, then give them to each section extraction.",
+    "correct": true,
+    "why": "A sequential first step produces the shared knowledge that every later step depends on."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-54",
+  "domain": "agents",
+  "text": "Two PostToolUse hooks act on your OCR tool: one strips page headers, the other redacts bank numbers. Each returns its own rewritten output, and sometimes the bank numbers reach Claude. What should you change?",
+  "options": [
+   {
+    "text": "Do both edits in one hook, in a fixed order, and return one result.",
+    "correct": true,
+    "why": "Matching hooks run in parallel and in no set order, so two rewrites of the same output do not build on each other."
+   },
+   {
+    "text": "Register the redaction hook after the other one so that it runs last.",
+    "why": "Registration order does not make parallel hooks run one after another."
+   },
+   {
+    "text": "Move the redaction to a Stop hook that runs when the extraction is complete.",
+    "why": "By then Claude has already read the bank numbers."
+   },
+   {
+    "text": "Ask Claude in the system prompt to ignore any bank numbers it sees.",
+    "why": "The data has still reached the model, which redaction was meant to prevent."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-55",
+  "domain": "agents",
+  "text": "Every incoming file is a single fixed-layout form. It is always read, parsed by one Claude call, checked against the schema and stored, in that order, with no exceptions or choices. A colleague wants an agent that picks these tools itself. What do you recommend?",
+  "options": [
+   {
+    "text": "Use the agent, since it can adapt when the form layout is different.",
+    "why": "The layout is fixed, so there is nothing to adapt to."
+   },
+   {
+    "text": "Call the steps from code in that order, with Claude only for parsing.",
+    "correct": true,
+    "why": "The path is fully known in advance, so model-driven control adds cost and variation without benefit."
+   },
+   {
+    "text": "Use the agent with a system prompt that lists the four steps in order.",
+    "why": "This makes the model imitate a script that code can run exactly."
+   },
+   {
+    "text": "Use the agent and add a hook for each step that blocks calls out of order.",
+    "why": "Hooks would rebuild the fixed sequence around a model that has no decision to make."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-56",
+  "domain": "agents",
+  "text": "Some purchase orders hold 600 line items. One extraction call returns most of them but silently skips some, although the output is not cut off. The number of lines is printed on the last page. How should you restructure the step?",
+  "options": [
+   {
+    "text": "Extract the table in parts, merge the parts in code and check the line count.",
+    "correct": true,
+    "why": "Smaller parts get full attention, and the printed count gives a check that shows whether anything is missing."
+   },
+   {
+    "text": "Keep one call and add that every line item is important and must be included.",
+    "why": "The call already has that goal. The volume is what causes the skips."
+   },
+   {
+    "text": "Run the single call twice and keep the run that returns more line items.",
+    "why": "The longer run can still miss lines or hold duplicates, and nothing verifies it."
+   },
+   {
+    "text": "Extract only the totals and derive the line items from them afterwards.",
+    "why": "Totals cannot be turned back into individual lines."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-57",
+  "domain": "agents",
+  "text": "After extraction, your workflow posts the invoice to the ERP system, files the PDF and notifies the buyer. Filing failed for one document. The whole workflow was rerun, and the invoice was posted twice. What should the workflow do?",
+  "options": [
+   {
+    "text": "Ask the agent to remember which steps it has done before it starts again.",
+    "why": "A rerun is a new conversation, and memory is not a guarantee."
+   },
+   {
+    "text": "Run the filing step first so that a posting can never need to be repeated.",
+    "why": "Reordering moves the problem: a later failure still reruns earlier side effects."
+   },
+   {
+    "text": "Record each completed step in code and resume from the step that failed.",
+    "correct": true,
+    "why": "Steps with side effects must not be repeated. A recorded state lets a retry skip what already happened."
+   },
+   {
+    "text": "Retry the whole workflow automatically until all three steps succeed in one run.",
+    "why": "Each full retry posts the invoice again."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-58",
+  "domain": "agents",
+  "text": "Your extraction agent chooses its own tool calls: it may look up the supplier before or after it reads the line items, and no rule requires a certain order. A regression test compares each run's tool calls with a recorded sequence. After you improved the prompt, reviewers find all records correct, but 40% of the test cases fail. How should you change the test?",
+  "options": [
+   {
+    "text": "Compare the saved record with the expected record, not the order of the calls.",
+    "correct": true,
+    "why": "The agent may reach the right result in several ways. A test of the outcome fails when a record is wrong, and not when a valid path differs."
+   },
+   {
+    "text": "Record the sequences of the new version, and use them as the expected ones from now on.",
+    "why": "The next change of prompt or model would break the test again, because it still checks one path out of many valid ones."
+   },
+   {
+    "text": "Prescribe the recorded order in the prompt, so that every run matches the sequence.",
+    "why": "This removes the agent's freedom to adapt to each document, only to satisfy a test that checks the wrong thing."
+   },
+   {
+    "text": "Count a test case as passed when at least half of its calls match the sequence.",
+    "why": "A looser comparison still measures the path. A run with a wrong record could pass, and a correct run could fail."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-59",
+  "domain": "agents",
+  "text": "Each extraction subagent ends by returning the full text of the pages it read together with its findings. After a few dozen documents, the coordinator runs out of context. The coordinator only needs the extracted values and where they were found. What should change?",
+  "options": [
+   {
+    "text": "Have subagents return the full text and have the coordinator ignore it.",
+    "why": "Ignored text still occupies the context window."
+   },
+   {
+    "text": "Have subagents return only the values with their page locations.",
+    "correct": true,
+    "why": "A compact result keeps the coordinator context small and keeps the reference needed to check a value."
+   },
+   {
+    "text": "Have subagents return only the values, with no locations.",
+    "why": "This saves space but loses where each value came from, which the coordinator needs."
+   },
+   {
+    "text": "Run all the extraction in the coordinator so nothing has to be returned.",
+    "why": "The coordinator would then hold every page itself, which makes the problem worse."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-60",
+  "domain": "agents",
+  "text": "Your agent posts records with post_record. Posts above 50,000 euros may go ahead, but only after a person has seen the call and approved it. Smaller posts must run without delay. How should you implement this?",
+  "options": [
+   {
+    "text": "A PreToolUse hook that returns \"deny\" for every post above the limit.",
+    "why": "This stops large posts entirely, although they are allowed once approved."
+   },
+   {
+    "text": "A PostToolUse hook that notifies a person after each large post.",
+    "why": "The record is already posted, so the person cannot approve it beforehand."
+   },
+   {
+    "text": "A PreToolUse hook that returns \"ask\" for posts above the limit.",
+    "correct": true,
+    "why": "The hook checks the amount in code and sends only large posts to a human for approval."
+   },
+   {
+    "text": "A system prompt rule to ask for confirmation in chat before large posts.",
+    "why": "The model can skip the question, so approval is not guaranteed."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-61",
+  "domain": "tools",
+  "text": "Your pipeline receives invoices, delivery notes and credit notes mixed together. Each type has its own extraction tool with its own schema. Your model supports forced tool use. Sometimes Claude answers in prose that the document looks unusual, and no tool is called. How should you set tool_choice?",
+  "options": [
+   {
+    "text": "Force the invoice tool, because invoices are the most common of the three document types.",
+    "why": "Delivery notes and credit notes would be pushed into the invoice schema."
+   },
+   {
+    "text": "Keep \"auto\" and add to the system prompt that unusual documents should also be processed with a tool.",
+    "why": "An instruction raises the chance of a call but does not guarantee one."
+   },
+   {
+    "text": "Set it to \"any\", so that Claude must call one of the tools and chooses which one.",
+    "correct": true,
+    "why": "This guarantees a tool call while leaving the choice of schema to Claude, which can see the document."
+   },
+   {
+    "text": "Set it to \"none\" and parse the fields from a prose answer.",
+    "why": "This forbids tool calls and gives up the schema-shaped output."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-62",
+  "domain": "tools",
+  "text": "Your extraction agent has one tool for each of 40 supplier layouts. The tools differ only slightly, and Claude often picks the wrong one. All layouts are invoices or credit notes with mostly the same fields. What should you change?",
+  "options": [
+   {
+    "text": "Put all 40 layout names into the system prompt with a picture of each in words.",
+    "why": "The model still has to choose among 40 near-identical tools."
+   },
+   {
+    "text": "Force the tool of the largest supplier and correct the other results in code.",
+    "why": "Most documents would be pushed into the wrong layout."
+   },
+   {
+    "text": "Add ten more tools to split the most confused layouts into finer variants.",
+    "why": "More similar tools make the choice harder."
+   },
+   {
+    "text": "Offer one tool per document type, with optional fields for differences.",
+    "correct": true,
+    "why": "Two clearly different choices replace 40 near-identical ones."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-63",
+  "domain": "tools",
+  "text": "An extraction subagent reads documents that arrive from outside your company. It has tools to read the current document, save an extraction result, send email and update supplier bank details, all inherited from a general assistant. A security review asks you to reduce what a malicious document could cause. What should you do?",
+  "options": [
+   {
+    "text": "Give the subagent only the two tools that read the document and save the result.",
+    "correct": true,
+    "why": "A role that never needs email or bank updates should not have them. Then injected text has no tool to misuse."
+   },
+   {
+    "text": "Add an instruction that the subagent must ignore any commands it finds inside documents.",
+    "why": "This helps but can fail, and the dangerous tools would still be within reach."
+   },
+   {
+    "text": "Keep all four tools and record every call in a log that a person reviews at the end of each week.",
+    "why": "A log shows the damage afterwards. It does not prevent a bank detail from being changed."
+   },
+   {
+    "text": "Give the sensitive tools obscure names that are hard to guess.",
+    "why": "The model still sees their descriptions and can call them. Obscurity is not access control."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-64",
+  "domain": "tools",
+  "text": "Your MCP tool get_reference_data takes one parameter, described as \"id: the identifier\". Your documents contain supplier numbers, purchase order numbers and tax numbers. The agent often passes a tax number and receives nothing. The tool only accepts supplier numbers. What is the best fix?",
+  "options": [
+   {
+    "text": "Return an empty success result for any identifier it cannot read.",
+    "why": "The agent would treat a wrong input as a real answer that no data exists."
+   },
+   {
+    "text": "Add a line to the system prompt telling the agent to try each identifier in turn until one of them returns data.",
+    "why": "It wastes calls and can return another supplier's data by accident."
+   },
+   {
+    "text": "Change the type of the parameter from string to number, so that fewer values are accepted.",
+    "why": "A tax number and an order number can be numeric too, so the confusion stays."
+   },
+   {
+    "text": "Rename the parameter to supplier_number and describe its format with an example.",
+    "correct": true,
+    "why": "The name and description now say which of the identifiers is meant and what it looks like."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-65",
+  "domain": "tools",
+  "text": "save_record validates each extracted record before storing it. When several fields are wrong, it reports only the first problem it finds. Documents with three bad fields need three or four rounds of calls. What should the tool return?",
+  "options": [
+   {
+    "text": "A transient error marked as retryable, so that the agent sends the record again until it passes.",
+    "why": "The same input fails the same way. This is an input problem, not a passing fault."
+   },
+   {
+    "text": "A success result with the bad fields silently removed from the stored record.",
+    "why": "Data disappears without anyone knowing, and downstream systems receive incomplete records."
+   },
+   {
+    "text": "A validation error that lists every failing field with the value received and the format expected.",
+    "correct": true,
+    "why": "The agent can correct all fields in one new call, because it knows exactly what was wrong with each."
+   },
+   {
+    "text": "A generic \"Invalid record\" message and the full target schema, so that the agent can compare every field itself.",
+    "why": "The agent has to find the faults by guesswork, although the server already knows them."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-66",
+  "domain": "tools",
+  "text": "Your Agent SDK application connects an MCP server that looks up exchange rates, which the extraction agent needs for foreign invoices. The server connects and its tools are listed, but every call is blocked waiting for a permission that no person is there to give. What should you change?",
+  "options": [
+   {
+    "text": "Improve the tool descriptions to say that lookups are safe.",
+    "why": "Descriptions guide selection. They do not grant permission."
+   },
+   {
+    "text": "Add the exchange rate server's lookup tools to the allowed tools in the SDK options.",
+    "correct": true,
+    "why": "Connecting a server makes its tools visible. Using them without a prompt needs permission, which allowedTools grants for exactly these tools."
+   },
+   {
+    "text": "Switch the application to bypass all permission checks, so that no tool can ever be blocked again.",
+    "why": "This also approves every other tool, far more than the lookup needs."
+   },
+   {
+    "text": "Copy the exchange rates into the system prompt and remove the server from the configuration.",
+    "why": "Rates change, so a copy in the prompt goes stale and the connection problem is only avoided."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-67",
+  "domain": "context",
+  "text": "A monthly audit of auto-accepted extractions finds that one supplier's new invoice layout causes due date and issue date to be swapped, with high confidence. The other layouts are fine. What should you do first?",
+  "options": [
+   {
+    "text": "Raise the confidence threshold for all date fields of all suppliers to the maximum.",
+    "why": "The swapped dates already score high, and every other supplier is penalised."
+   },
+   {
+    "text": "Wait for the next monthly audit to see whether the error happens often enough to matter.",
+    "why": "Wrong dates keep flowing downstream in the meantime."
+   },
+   {
+    "text": "Note the error in the audit report and keep accepting the layout, since overall accuracy stays high.",
+    "why": "The aggregate figure hides a segment that is known to be wrong."
+   },
+   {
+    "text": "Send that layout back to human review and add labelled examples of it to the validation set.",
+    "correct": true,
+    "why": "The affected segment is contained at once, and later calibration will include it."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-68",
+  "domain": "context",
+  "text": "Field-level confidence has been checked against labelled data. A score of 0.9 means about 99% correct for invoice dates but only 85% for line-item descriptions. The business needs 98% for any field that skips review. How should you set the review thresholds?",
+  "options": [
+   {
+    "text": "Use one threshold of 0.9 for all fields, because the scores come from the same model.",
+    "why": "Descriptions would skip review at 85% accuracy, below the requirement."
+   },
+   {
+    "text": "Set a separate threshold for each field, based on that field's own validation results.",
+    "correct": true,
+    "why": "The same score means different accuracy in different fields, so each needs its own cut-off."
+   },
+   {
+    "text": "Use one threshold of 0.99 for all fields, so that even the weakest field is safe.",
+    "why": "It still ignores field differences and sends many reliable dates to reviewers."
+   },
+   {
+    "text": "Ask the model to lower its scores for descriptions until they match the date scores.",
+    "why": "An instruction does not calibrate scores, while thresholds can be set from measured data."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-69",
+  "domain": "context",
+  "text": "Each extracted document gets one confidence score. Documents above 0.9 skip review. Audits show that in many accepted documents a single field, often the tax number, is wrong while everything else is right. What should you change?",
+  "options": [
+   {
+    "text": "Raise the document threshold to 0.99 so that fewer documents skip the review.",
+    "why": "It sends many sound documents to people and still cannot say which field is doubtful."
+   },
+   {
+    "text": "Keep one score but ask the model to be stricter when it assigns it to any document.",
+    "why": "A vaguer instruction does not reveal which field is weak."
+   },
+   {
+    "text": "Remove the tax number from the schema so that it can no longer lower the accuracy.",
+    "why": "Downstream systems need the field."
+   },
+   {
+    "text": "Have the model score each field, and route documents by their weakest important field.",
+    "correct": true,
+    "why": "One overall score averages away a doubtful field. Field-level scores, calibrated on labelled data, expose it."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-70",
+  "domain": "context",
+  "text": "Your review threshold was calibrated on 500 labelled documents, all of them clean digital PDFs that were quick to label. Production now includes phone photos and faxes, where accepted fields are often wrong. What should you change about the calibration?",
+  "options": [
+   {
+    "text": "Label another 5,000 clean digital PDFs so that the estimate becomes more precise.",
+    "why": "More of the same kind says nothing about photos or faxes."
+   },
+   {
+    "text": "Raise the threshold by a fixed margin for all documents and leave the set unchanged.",
+    "why": "The margin is a guess that has not been checked on the difficult inputs."
+   },
+   {
+    "text": "Remove photos and faxes from the accuracy report so that it matches the calibration.",
+    "why": "It hides the errors without preventing them."
+   },
+   {
+    "text": "Label a set that reflects the real mix, including photos and faxes, and calibrate on it.",
+    "correct": true,
+    "why": "Calibration holds only for data like that on which it was measured."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-71",
+  "domain": "context",
+  "text": "To recalibrate thresholds, a team proposes using the corrections that reviewers made last quarter. Reviewers only ever saw fields that scored below 0.8, and the new threshold under discussion is 0.9. What is the problem and the remedy?",
+  "options": [
+   {
+    "text": "Reviewer corrections are too subjective, so replace them with a second model's answers.",
+    "why": "A second model is not ground truth, and the missing score range remains."
+   },
+   {
+    "text": "A quarter of data is too little, so collect a year of corrections before setting the threshold.",
+    "why": "More labels below 0.8 still tell nothing about fields at 0.9."
+   },
+   {
+    "text": "Nothing is wrong, since accuracy rises with the score.",
+    "why": "That it is higher does not show that it meets the requirement at 0.9."
+   },
+   {
+    "text": "The labels say nothing about higher scores, so also label a sample from above 0.8.",
+    "correct": true,
+    "why": "Accuracy at 0.9 can only be measured with verified examples that scored around that value."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-72",
+  "domain": "context",
+  "text": "Reviewers can no longer keep up: each flagged document is checked in all 60 fields, although usually only two or three fields are below the threshold. The other fields have proven reliable in audits. What should you change?",
+  "options": [
+   {
+    "text": "Lower the threshold until the number of flagged documents matches what reviewers can handle.",
+    "why": "Uncertain values would be accepted only to shorten the queue."
+   },
+   {
+    "text": "Show reviewers the flagged fields with the relevant source passage, and keep sampling the rest.",
+    "correct": true,
+    "why": "Their time goes to the uncertain values, and sampling still watches the accepted ones."
+   },
+   {
+    "text": "Have reviewers check all 60 fields in half of the flagged documents and skip the other half.",
+    "why": "Known doubtful fields in the skipped half would go through unchecked."
+   },
+   {
+    "text": "Stop human review and have the model confirm its own flagged fields in a second pass.",
+    "why": "The model's agreement with itself is not independent verification."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-73",
+  "domain": "context",
+  "text": "A contract states a notice period of 30 days in the main text. An amendment attached at the back says 60 days, but it is neither dated nor signed. The extraction agent reports only \"30 days\". How should the analysis step report this field?",
+  "options": [
+   {
+    "text": "Report both values with their places in the document, marked as conflicting, for the coordinator to resolve.",
+    "correct": true,
+    "why": "Nothing is lost, and whoever decides which one applies can see both sources."
+   },
+   {
+    "text": "Report the value that appears first, since the main text is the core of a contract.",
+    "why": "It ignores the amendment and hides the conflict."
+   },
+   {
+    "text": "Report the average of 45 days, with a note that the sources disagree.",
+    "why": "No document says 45 days, so the value is invented."
+   },
+   {
+    "text": "Leave the field empty, because the document gives no single answer.",
+    "why": "Downstream steps would read it as no notice period at all."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-74",
+  "domain": "context",
+  "text": "A supplier letter says its plant capacity is \"expected to reach about 500 units, subject to approval\". The extracted record says capacity: 500, and later steps treat it as current fact. What should the extraction schema add?",
+  "options": [
+   {
+    "text": "A confidence score showing how clearly the number was printed.",
+    "why": "The number is clear; its status as a forecast is what gets lost."
+   },
+   {
+    "text": "A rule that drops any figure which is not stated as certain.",
+    "why": "Useful forecasts would disappear without trace."
+   },
+   {
+    "text": "A rounding step so that approximate figures look less precise.",
+    "why": "Rounding does not say that the figure is a forecast."
+   },
+   {
+    "text": "A field for the source's qualification, such as planned or estimated.",
+    "correct": true,
+    "why": "The original characterisation travels with the figure into later steps."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-75",
+  "domain": "context",
+  "text": "An extraction job handles 200 unrelated invoices in one long conversation. Later records sometimes carry a tax rate or currency from an earlier invoice. Shared instructions are all in the system prompt. What should you change?",
+  "options": [
+   {
+    "text": "Summarise the earlier invoices after every ten and continue the conversation.",
+    "why": "Values from earlier invoices remain available to leak."
+   },
+   {
+    "text": "Add an instruction to forget each invoice after it has been processed.",
+    "why": "The text is still in the context."
+   },
+   {
+    "text": "Sort the invoices by supplier so that neighbours are more alike.",
+    "why": "Leaked values become harder to notice, not less likely."
+   },
+   {
+    "text": "Process each invoice in its own request with the same system prompt.",
+    "correct": true,
+    "why": "The invoices are independent, so no earlier values need to be in context."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-76",
+  "domain": "context",
+  "text": "Page 3 of a scanned claim form is too blurred to read. The reading tool returns an empty string with success, and the agent records \"no prior claims\", which is the answer printed on that page when the box is left blank. What should the tool and record do?",
+  "options": [
+   {
+    "text": "Return the empty string as before and tell the agent to assume that blank means unknown.",
+    "why": "The agent cannot tell a blurred page from a truly blank box."
+   },
+   {
+    "text": "Report that the page could not be read, and mark its fields as unreadable rather than empty.",
+    "correct": true,
+    "why": "A failed read and a blank answer lead to different actions, so they must look different."
+   },
+   {
+    "text": "Fill the fields on that page with the most common values from other claim forms.",
+    "why": "It fabricates answers for a specific claim."
+   },
+   {
+    "text": "Skip page 3 without any note, so that the other pages are processed normally.",
+    "why": "Nobody would know that part of the form was never read."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-77",
+  "domain": "claude-code",
+  "text": "Claude writes a script that converts stored invoice records to a new schema. It works for complete records, but records without a tax ID end up with the string \"null\". You explained the wanted behaviour once in words. What should you send next?",
+  "options": [
+   {
+    "text": "A test case with such a record as input and the exact expected output.",
+    "correct": true,
+    "why": "A concrete input and output pair shows exactly what a missing tax ID must become, with no room for interpretation."
+   },
+   {
+    "text": "A message asking Claude to handle all edge cases more carefully.",
+    "why": "This names no case and no expected result."
+   },
+   {
+    "text": "The full set of production records so that Claude sees every variety.",
+    "why": "A large dump costs context and still does not say what the right output is."
+   },
+   {
+    "text": "An instruction to skip every record that has a missing field.",
+    "why": "This silently loses invoices instead of converting them correctly."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-78",
+  "domain": "claude-code",
+  "text": "Your CLAUDE.md says \"Handle missing values properly in extraction schemas.\" Claude sometimes uses empty strings, sometimes omits fields and sometimes writes null. The team wants one behaviour. How should you change the instruction?",
+  "options": [
+   {
+    "text": "Write \"IMPORTANT: handle missing values very properly\".",
+    "why": "Emphasis does not say which of the three behaviours is wanted."
+   },
+   {
+    "text": "Add three paragraphs about why data quality matters to the business.",
+    "why": "Background adds length without defining the behaviour."
+   },
+   {
+    "text": "Delete the line and let Claude follow common practice.",
+    "why": "Common practice allows all three behaviours, which is the current problem."
+   },
+   {
+    "text": "State the concrete rule, for example that every field stays required and an unknown value is null.",
+    "correct": true,
+    "why": "A specific instruction that can be checked leaves no room for different readings of the word properly."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-79",
+  "domain": "claude-code",
+  "text": "Claude Code's Code Review runs on your monorepo, whose default branch is protected. The team that owns services/extraction/ wants extra review checks for its own code, which it can maintain without editing the shared root files. What should the team do?",
+  "options": [
+   {
+    "text": "Add a REVIEW.md file in services/extraction/.",
+    "correct": true,
+    "why": "A subdirectory REVIEW.md adds review checks for changes under that folder and stays with its owners."
+   },
+   {
+    "text": "Add the checks to the root REVIEW.md under a heading for extraction.",
+    "why": "This works for review but requires edits to the shared file, which the team wants to avoid."
+   },
+   {
+    "text": "Add the checks to ~/.claude/CLAUDE.md of each team member.",
+    "why": "A personal file is not part of the repository, so the review does not receive it."
+   },
+   {
+    "text": "Create a skill in services/extraction/ that reviewers run by hand.",
+    "why": "The automated review would not apply the checks."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-80",
+  "domain": "claude-code",
+  "text": "Maintainers of the extraction project want to keep notes for human readers in CLAUDE.md, such as why a rule was added, without those notes using context in Claude Code sessions. How should they write them?",
+  "options": [
+   {
+    "text": "In a section headed \"For humans only\".",
+    "why": "The heading and the notes are still loaded into the context."
+   },
+   {
+    "text": "Inside a fenced code block marked as a comment.",
+    "why": "Content in code blocks is kept, comments included."
+   },
+   {
+    "text": "In a separate notes file imported with @path.",
+    "why": "An imported file is loaded together with CLAUDE.md, so the context cost remains."
+   },
+   {
+    "text": "As block-level HTML comments.",
+    "correct": true,
+    "why": "Claude Code strips such comments before the file is added to the context, while people still see them in the file."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-81",
+  "domain": "prompts",
+  "text": "Your extraction tool's schema contains invoice fields and also source_file_id, received_at and pipeline_version, all required. The documents do not contain these three values, but your pipeline knows them for every file. Claude fills them with plausible inventions. Your database needs all three. What is the best change?",
+  "options": [
+   {
+    "text": "Remove the three fields from the schema, and let the pipeline add them to each record.",
+    "correct": true,
+    "why": "The schema should ask only for what Claude can find in the document. Values that your code already knows are exact when your code writes them."
+   },
+   {
+    "text": "Allow null for the three fields, so that Claude does not have to invent anything.",
+    "why": "Null suits facts that a document may lack. Here the database needs real values, and the pipeline already has them."
+   },
+   {
+    "text": "Describe the format of each field precisely, and add an example value for each one.",
+    "why": "Claude would then invent values in the right format, which are even harder to recognise as false."
+   },
+   {
+    "text": "Add the three values to each prompt, and tell Claude to copy them into the record.",
+    "why": "This often works, but it adds a copying step that can fail, for values that never needed to pass through the model."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-82",
+  "domain": "prompts",
+  "text": "You enable the API citations feature on a document and also set output_config.format with your JSON schema. The request fails with a 400 error. You must keep schema-valid output and show where each value came from. What is a workable design?",
+  "options": [
+   {
+    "text": "Keep both settings, and retry the request until the API accepts it.",
+    "why": "The two settings are not allowed together, so every retry fails in the same way."
+   },
+   {
+    "text": "Keep citations, drop the schema, and ask in the prompt for JSON that matches it, with a parser in your code that repairs small deviations.",
+    "why": "This gives up the guarantee of schema-valid output that you need."
+   },
+   {
+    "text": "Keep the schema, add a source quote field to each value, and check in code that the quote is in the document.",
+    "correct": true,
+    "why": "The quote is part of the structured data, and your code can verify it. It avoids the unsupported combination."
+   },
+   {
+    "text": "Keep the schema, and ask Claude to add citation markers into the numeric fields.",
+    "why": "Markers would break the types of the fields, and nothing would verify that they are correct."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-83",
+  "domain": "prompts",
+  "text": "Your strict extraction tool needs discount_percent between 0 and 100. You add \"minimum\": 0 and \"maximum\": 100 to the schema, and the API rejects the request. What should you do?",
+  "options": [
+   {
+    "text": "Remove the two keywords, state the range in the field description, and check it in your code.",
+    "correct": true,
+    "why": "Strict schemas do not support numeric constraints. The description guides the model and the code enforces the range."
+   },
+   {
+    "text": "Replace the number with an enum that lists every possible value with two decimal places.",
+    "why": "This creates a huge schema for a simple range and is hard to maintain."
+   },
+   {
+    "text": "Change the field to a string, and use maxLength to limit it to three characters.",
+    "why": "A length limit does not express a numeric range, and it is not enforced by the API."
+   },
+   {
+    "text": "Keep the two keywords, and remove the field from the required list so that they apply only when present.",
+    "why": "The keywords stay unsupported whether the field is required or optional."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-84",
+  "domain": "prompts",
+  "text": "Your extraction code parses every response against your schema, which uses JSON outputs. A few documents produce a 200 response whose text does not match the schema, and stop_reason is \"refusal\". How should the code treat these?",
+  "options": [
+   {
+    "text": "Parse as much of the text as possible, and fill the missing fields with null.",
+    "why": "The text is a refusal and not data. Filling nulls would record a document as processed with no values."
+   },
+   {
+    "text": "Retry each one with a higher max_tokens until the output is complete.",
+    "why": "A higher limit helps with truncation, not with a refusal."
+   },
+   {
+    "text": "Check the stop reason before parsing, and route these documents to a separate handling path.",
+    "correct": true,
+    "why": "A refusal takes priority over the schema. The code must detect it instead of treating it as bad JSON."
+   },
+   {
+    "text": "Make the schema looser, so that a refusal message also passes validation.",
+    "why": "This would let refusals flow downstream as if they were extracted data."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-85",
+  "domain": "prompts",
+  "text": "Your lease schema has the fields tenant_1, tenant_2 and tenant_3, each with a name and a share. Most leases have one tenant and a few have seven. Results contain invented second tenants, and large leases lose people. What is the best redesign?",
+  "options": [
+   {
+    "text": "Add fields up to tenant_10, all of them required, so that no lease runs out of space.",
+    "why": "More fixed slots invite even more invented tenants, and there is still a limit."
+   },
+   {
+    "text": "One array of tenant objects, with as many entries as the document names.",
+    "correct": true,
+    "why": "The list takes its length from the document, so no empty slot needs filling and nobody is left out."
+   },
+   {
+    "text": "One string field that holds all tenants, separated by semicolons.",
+    "why": "Names and shares become unstructured text again, which downstream code must parse."
+   },
+   {
+    "text": "Three fields as now, plus a boolean that says there are more tenants.",
+    "why": "The additional tenants are still lost, and the fixed slots remain."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-86",
+  "domain": "prompts",
+  "text": "For each insurance policy, you extract flood_cover as a number or null. Downstream, null is read as \"no flood cover\". Some policies exclude floods explicitly, and others say nothing about floods. These cases must be handled differently. What should the schema have?",
+  "options": [
+   {
+    "text": "A required number, with 0 for both exclusion and silence.",
+    "why": "The two cases become indistinguishable, and a number would be invented for silence."
+   },
+   {
+    "text": "An optional number that is left out when the policy excludes floods.",
+    "why": "A missing key still does not say whether the policy excluded floods or never mentioned them."
+   },
+   {
+    "text": "A status field with covered, excluded and not_mentioned, plus a nullable amount.",
+    "correct": true,
+    "why": "The schema records which of the three situations the document shows, so downstream code does not have to guess."
+   },
+   {
+    "text": "A description that asks the model to return null only when it is sure.",
+    "why": "One null value cannot carry two meanings, whatever the description says."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-87",
+  "domain": "prompts",
+  "text": "Your downstream loader fails when a key is absent from a record. It accepts null. Many documents have no tax_id, and in your schema it is an optional string, so results often leave the key out. How should you define it?",
+  "options": [
+   {
+    "text": "As a required string, so that the key is always present.",
+    "why": "The key would be present, but the model would have to produce a value when none exists."
+   },
+   {
+    "text": "As a required field whose type allows a string or null.",
+    "correct": true,
+    "why": "Required guarantees the key, and the null type gives the model an honest answer for a missing value."
+   },
+   {
+    "text": "As an optional string with the description \"always include this key\".",
+    "why": "A description is guidance. The schema still permits the key to be left out."
+   },
+   {
+    "text": "As a required string, with \"N/A\" suggested in the description for missing values.",
+    "why": "This mixes a marker into real data, and the loader would treat \"N/A\" as a tax number."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-88",
+  "domain": "prompts",
+  "text": "Your team tests its extraction prompt on 50 labelled documents that cover all layouts. Whenever a document fails, it is added to the prompt as a worked example. The test now shows 99% correct fields, but on new documents with the same layouts only 86% are correct. What should you change about the test?",
+  "options": [
+   {
+    "text": "Measure on labelled documents that were never used to write or improve the prompt.",
+    "correct": true,
+    "why": "The prompt already contains answers for some test documents, so the 99% is not a fair measure. Only unseen documents show how well it generalises."
+   },
+   {
+    "text": "Run the test five times on the same 50 documents, and use the average result.",
+    "why": "Averaging smooths out random variation. The result stays too high, because the prompt still contains some of the test documents."
+   },
+   {
+    "text": "Add the remaining test documents as examples, so that the prompt covers all 50.",
+    "why": "The test result would rise further and say even less, because every test answer would then be in the prompt."
+   },
+   {
+    "text": "Count a document as correct only if all of its fields are right.",
+    "why": "A stricter score changes the number, but it is still measured on documents that the prompt was built from."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-89",
+  "domain": "prompts",
+  "text": "You extract the source of each claim from reports. Where reports use author-year text in the sentence, results are good. Where they use numbers such as [12] with a list at the end, the source field contains only \"[12]\". What is the best fix?",
+  "options": [
+   {
+    "text": "Add an example with numbered markers that shows the marker being resolved to its list entry.",
+    "correct": true,
+    "why": "The model has not seen what a correct result looks like for this layout. One worked case shows the lookup."
+   },
+   {
+    "text": "Make the source field required, and state in its description that a source must contain at least the authors, the title and the year of the work.",
+    "why": "A required field already has a value here. Length rules do not explain how to resolve a marker."
+   },
+   {
+    "text": "Add more author-year examples, so that Claude learns the source format better.",
+    "why": "The format of the other layout is already right. This layout is the one that lacks an example."
+   },
+   {
+    "text": "Remove the reference lists before extraction, so that the markers do not distract.",
+    "why": "The lists hold the information that the markers point to."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-90",
+  "domain": "prompts",
+  "text": "You send Claude large scanned engineering drawings, each as one image. The title is read correctly, but values from a table in very small print are often wrong. Your pipeline retries with the exact validation errors, and other wrong digits come back. In the original scan, the table is sharp and readable. What should the pipeline change?",
+  "options": [
+   {
+    "text": "Cut the table out of the original scan, and send it as a separate image.",
+    "correct": true,
+    "why": "A large image is scaled down before Claude processes it, so small print becomes unreadable. A cropped table keeps its detail."
+   },
+   {
+    "text": "Allow more retries, and describe the expected format of each value in the error message.",
+    "why": "Retries help when Claude can see the right value. Here the digits are lost in the scaled image, so each attempt is a guess."
+   },
+   {
+    "text": "Scan the drawings again at twice the resolution, and send each one as a single image.",
+    "why": "The scan is already sharp. A larger image is scaled down to the same limits, so the small print stays unreadable."
+   },
+   {
+    "text": "Add examples of correctly extracted tables from other drawings to the prompt.",
+    "why": "Examples show how to interpret a table. They cannot restore digits that are not readable in the image."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-91",
+  "domain": "prompts",
+  "text": "A prompt says: \"Extract the warranty period only if you are completely certain.\" Now many contracts that state \"guaranteed for two years from delivery\" return null. What should you write?",
+  "options": [
+   {
+    "text": "\"Extract the warranty period if you are reasonably certain.\"",
+    "why": "A different confidence word moves the line without saying what counts."
+   },
+   {
+    "text": "\"Extract any stated period of guarantee or warranty, whatever word is used; return null if none is stated.\"",
+    "correct": true,
+    "why": "This says what counts and when null is right, so wording such as \"guaranteed\" is included."
+   },
+   {
+    "text": "\"Always return a warranty period, and if the contract does not state one, use the value that is usual for this kind of contract.\"",
+    "why": "This replaces missed values with invented ones."
+   },
+   {
+    "text": "\"Extract the warranty period only from a section whose heading is Warranty.\"",
+    "why": "The clause in question may sit under another heading, so more values would be missed."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-92",
+  "domain": "prompts",
+  "text": "Claude sorts support emails into \"billing\", \"technical\" and \"account\" for a routing system. An email about a charge that appeared after a failed upgrade is sorted differently from run to run. Each email needs exactly one category. What should you add?",
+  "options": [
+   {
+    "text": "An \"other\" category for emails that could belong to more than one of the three.",
+    "why": "These emails do belong to a known team. \"Other\" would move the decision to someone else."
+   },
+   {
+    "text": "Longer descriptions of each category that list more typical topics.",
+    "why": "More topics do not say which category wins when two apply."
+   },
+   {
+    "text": "A rule that decides overlaps, such as choosing by the action the customer asks for, with an example.",
+    "correct": true,
+    "why": "A tie-break rule resolves the overlap the same way every time, while keeping one category per email."
+   },
+   {
+    "text": "A request to think carefully and to choose the most fitting category.",
+    "why": "Claude already chooses what seems to fit. It lacks a standard for what fits best."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-93",
+  "domain": "prompts",
+  "text": "You ask Claude for stated_total and calculated_total in order to catch wrong invoices. In several bad cases, calculated_total simply equals the printed total, although the line items add up to something else. What is the most reliable fix?",
+  "options": [
+   {
+    "text": "Extract the line items, compute their sum in your own code, and compare it with stated_total.",
+    "correct": true,
+    "why": "Addition in code is exact and cannot be influenced by the printed total."
+   },
+   {
+    "text": "Add to the description of calculated_total that it must be calculated independently from the line items and never copied from the document.",
+    "why": "This may reduce copying but still relies on the model for arithmetic that code can do."
+   },
+   {
+    "text": "Send each mismatch back and ask Claude to make the two totals agree.",
+    "why": "This pushes the model to change values and hides the invoice error that you want to find."
+   },
+   {
+    "text": "Remove stated_total, so that only the calculated value is kept.",
+    "why": "Without the printed total there is nothing to compare, and wrong invoices pass."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-94",
+  "domain": "prompts",
+  "text": "Claude returns a record through a tool call. Your validator finds that end_date is before start_date, although the document is consistent. You continue the same conversation to get a correction. How should you send the error?",
+  "options": [
+   {
+    "text": "As a new system prompt that says the earlier answer was wrong.",
+    "why": "The tool call would still have no result, and the message does not say which field is wrong."
+   },
+   {
+    "text": "As a tool_result for that call with is_error set to true and the specific problem.",
+    "correct": true,
+    "why": "The result is linked to the call, and the precise message tells Claude what to correct."
+   },
+   {
+    "text": "As a tool_result for that call that says only \"Invalid record, try again\".",
+    "why": "Claude cannot tell which rule failed, so the next record may repeat the mistake."
+   },
+   {
+    "text": "As an assistant message that contains the corrected record, so that Claude can read it and confirm it in its next reply.",
+    "why": "If your code could correct it, no retry would be needed. It also misstates who wrote the record."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-95",
+  "domain": "prompts",
+  "text": "A contract says the term is \"12 months, from 1 March to 31 August\". Your validator requires that dates and term agree. Retries keep changing one of the values until the check passes. What should the pipeline do?",
+  "options": [
+   {
+    "text": "Allow more retries, because the model will eventually read the dates correctly.",
+    "why": "The model read them correctly the first time. The document itself is inconsistent."
+   },
+   {
+    "text": "Remove the validator, so that the model is not pushed to change values.",
+    "why": "Real extraction errors would then pass unnoticed."
+   },
+   {
+    "text": "Keep the values as written, mark the record as conflicting, and send it to a person.",
+    "correct": true,
+    "why": "A retry cannot fix a contradiction in the source. Forcing agreement would invent data."
+   },
+   {
+    "text": "Always trust the dates, and compute the term from them in code.",
+    "why": "The pipeline would silently choose one side of a contradiction that only the parties can resolve."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-96",
+  "domain": "prompts",
+  "text": "About 8% of results fail validation, and retries fix most of them. You want fewer failures on the first attempt. What should you do first?",
+  "options": [
+   {
+    "text": "Add \"Check your output carefully before answering\" to the prompt.",
+    "why": "A general request does not address any particular cause."
+   },
+   {
+    "text": "Group the failures by field, rule and document type, and fix the largest groups first.",
+    "correct": true,
+    "why": "The breakdown shows where the prompt or schema is unclear, so each change targets a real cause."
+   },
+   {
+    "text": "Increase the number of retries, so that fewer documents reach manual review.",
+    "why": "This treats failures after they happen and adds cost."
+   },
+   {
+    "text": "Add ten examples of correct extractions, chosen at random from the archive, so that Claude sees many successful results.",
+    "why": "Random examples may miss the cases that fail."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-97",
+  "domain": "prompts",
+  "text": "You receive 5,000 documents a day. Almost all are needed within two days. About 40 are marked urgent and must be processed within 15 minutes. You want to keep the cost low. What design fits?",
+  "options": [
+   {
+    "text": "Send everything in batches, and submit the urgent ones in a small batch of their own.",
+    "why": "A small batch often finishes fast, but no completion time within 15 minutes is guaranteed."
+   },
+   {
+    "text": "Send everything through the standard API, so that there is only one code path.",
+    "why": "This gives up the batch price for the large share that can wait."
+   },
+   {
+    "text": "Send everything in batches, and resubmit any urgent document that is not ready after ten minutes.",
+    "why": "The resubmission is also a batch with no guarantee, so the deadline can still be missed."
+   },
+   {
+    "text": "Send urgent documents through the standard API and the rest through batches.",
+    "correct": true,
+    "why": "Each group uses the API that fits its deadline, and only a small share pays the higher price."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-98",
+  "domain": "prompts",
+  "text": "A monthly report is built from batch extraction results. This month its totals are too low, and no error appeared. The script loads all results of type succeeded and ignores everything else. What should you add?",
+  "options": [
+   {
+    "text": "Sort the results by custom_id before loading them.",
+    "why": "Order does not change totals, and missing documents stay missing."
+   },
+   {
+    "text": "A second batch that extracts the same documents again, to compare the totals.",
+    "why": "The second run would also drop its failures silently, at twice the cost."
+   },
+   {
+    "text": "A check that every submitted custom_id has a usable result, with follow-up for the rest before reporting.",
+    "correct": true,
+    "why": "Errored and expired requests do not appear as succeeded. Reconciling the IDs makes the gap visible."
+   },
+   {
+    "text": "A wait of a few more hours before the results are read.",
+    "why": "Results are read after processing has ended, so waiting does not turn failures into successes."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-99",
+  "domain": "prompts",
+  "text": "Before extracting 200,000 archive records in batches, you test the prompt on the first 100 files. It reaches 99% success. In the full run, success is much lower for scans from before 2010, which use another form. What should you have done?",
+  "options": [
+   {
+    "text": "Tested on the first 1,000 files instead of the first 100.",
+    "why": "A larger sample from the same start of the archive may still contain only one form."
+   },
+   {
+    "text": "Run the full job a second time with the same prompt, and merged the successful results of both runs into one data set.",
+    "why": "This costs twice as much and fails again on the same forms."
+   },
+   {
+    "text": "Drawn the test sample from every form type and period in the archive.",
+    "correct": true,
+    "why": "A sample only predicts the full run if it contains the variety that the run will meet."
+   },
+   {
+    "text": "Raised the success target for the 100 files from 99% to 100%.",
+    "why": "A perfect score on unrepresentative files says nothing about the other forms."
+   }
+  ]
+ },
+ {
+  "id": "a-ext-100",
+  "domain": "prompts",
+  "text": "A wrong dosage value in your medical extraction is very costly. The values are usually right, and errors give no sign in the output. A reviewer can handle only a small share of records. How can you direct that share well?",
+  "options": [
+   {
+    "text": "Ask the extracting session whether it is sure about each dosage.",
+    "why": "The same context that made the error is likely to confirm it."
+   },
+   {
+    "text": "Extract the dosage with two independent requests, and send the records where they differ to the reviewer.",
+    "correct": true,
+    "why": "Independent runs do not share reasoning, so a disagreement is a useful signal of doubt."
+   },
+   {
+    "text": "Send the reviewer every record that has an unusually large dosage.",
+    "why": "Many errors are plausible values that an outlier rule would not notice."
+   },
+   {
+    "text": "Let the extracting session review its own results again in the next turn, with extended thinking enabled.",
+    "why": "The review keeps the earlier reasoning, so it rarely challenges it."
+   }
+  ]
+ }
+]

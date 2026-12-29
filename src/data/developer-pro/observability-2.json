@@ -1,0 +1,380 @@
+[
+ {
+  "id": "dp-obs-17",
+  "text": "A team edits its system prompts in a configuration store, without a code deployment. Complaints about an assistant started some time last week, and the traces show only the service release, which has not changed. Several prompt edits happened in that period. What should be added to the telemetry?",
+  "options": [
+   {
+    "text": "The version of the prompt and tool definitions used, recorded on every run",
+    "correct": true,
+    "why": "A failing run can then be tied to the exact configuration that produced it, even when no deployment happened."
+   },
+   {
+    "text": "The full text of the system prompt, written into a log line once each time the service process starts",
+    "why": "Prompts change while the process keeps running, so a start-up line does not say which text a later run used."
+   },
+   {
+    "text": "A counter on the dashboard of how many prompt edits were made per day",
+    "why": "It shows that edits happened but cannot say which edit a given failing run used."
+   },
+   {
+    "text": "The average length of the system prompt, stored as a metric and compared week by week",
+    "why": "Length says little about content, and an edit can change behaviour without changing length."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-18",
+  "text": "An agent's cache reads drop to zero on many requests. The team turns on cache diagnostics and passes the previous message ID. For the affected requests, the diagnostics report no change between the requests, yet the cache read count is zero and the prefix is long enough to be cached. What should the team check next?",
+  "options": [
+   {
+    "text": "The time between the requests, compared with the cache lifetime",
+    "correct": true,
+    "why": "Matching requests with no read means there was no entry to read, and the usual reason is that it expired."
+   },
+   {
+    "text": "The order of the tool definitions across the server pods",
+    "why": "A different order would be reported as a tools change, and the diagnostics report no change."
+   },
+   {
+    "text": "Whether a timestamp or request ID is inserted into the system prompt",
+    "why": "Such a value would be reported as a system change, which did not happen here."
+   },
+   {
+    "text": "Whether the application trims or rewrites earlier messages of the conversation before sending them",
+    "why": "Edited history would be reported as a messages change, not as matching requests."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-19",
+  "text": "Now and then a request to the model API returns a server error that the team cannot reproduce, and it plans to raise the cases with Anthropic support. The logs keep the error message, the time and the application's own run ID. What should the logging add?",
+  "options": [
+   {
+    "text": "The request ID that the API returns with each response",
+    "correct": true,
+    "why": "It identifies the exact call on Anthropic's side, which the application's own IDs cannot do."
+   },
+   {
+    "text": "The full prompt of every request, stored in case an error follows",
+    "why": "It stores much sensitive content and still does not identify the call for support."
+   },
+   {
+    "text": "The name of the server pod that sent each request",
+    "why": "This helps inside the team's own system but means nothing to the provider."
+   },
+   {
+    "text": "A hash of the error message so that equal errors can be grouped",
+    "why": "Grouping does not identify which individual call failed."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-20",
+  "text": "A nightly job runs a short agent task in a serverless function. Long tasks show up in the tracing backend, but tasks that finish within a few seconds are often missing or cut off. The exporter settings are correct and the collector is healthy. What is the most likely fix?",
+  "options": [
+   {
+    "text": "Make sure buffered telemetry is flushed before the process ends",
+    "correct": true,
+    "why": "Exporters send in batches, so a short process can exit while data is still in the buffer."
+   },
+   {
+    "text": "Raise the sampling rate of the collector to 100 percent for this job",
+    "why": "Nothing suggests sampling, and data that never leaves the process cannot be sampled."
+   },
+   {
+    "text": "Add a retry around the agent call so that each short task runs a second time and is exported",
+    "why": "Running work twice costs money, may repeat side effects and does not send the buffered data."
+   },
+   {
+    "text": "Increase the batch interval of the exporter so that fewer network calls are made",
+    "why": "A longer interval keeps data in the buffer even longer and loses more of it."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-21",
+  "text": "The monthly bill of a product with several features rose by 40%, although the number of requests is flat. The only token metric is one total per service, so the team cannot say what changed. Which changes to the telemetry would let it explain a rise like this?",
+  "options": [
+   {
+    "text": "Record uncached input, cache write, cache read and output tokens separately",
+    "correct": true,
+    "why": "These classes are priced differently, so a shift between them can raise cost while the total barely moves."
+   },
+   {
+    "text": "Add the name of the feature as a label with a small set of values",
+    "correct": true,
+    "why": "It shows which part of the product caused the rise without creating a huge number of series."
+   },
+   {
+    "text": "Add the request ID as a label on the token counter so that every request has its own series",
+    "why": "This creates millions of series and makes the metric system slow and expensive."
+   },
+   {
+    "text": "Store the full prompt and response text of every request for one month",
+    "why": "It is costly and sensitive, and it still needs token fields to explain the bill."
+   },
+   {
+    "text": "Report the total token count every second instead of every minute",
+    "why": "Finer time steps show when the total moved, not which tokens or feature caused it."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-22",
+  "text": "A team must set the first SLO for an agent that books meeting rooms. Over three months it completed 96% of requests correctly, users can fix a failed booking by hand in a minute, and releases ship weekly. A manager proposes a target of 100%. What should the team propose?",
+  "options": [
+   {
+    "text": "A target near what users need and the service reaches, with an error budget for releases",
+    "correct": true,
+    "why": "A realistic target leaves a budget for failure that tells the team when to ship and when to fix reliability."
+   },
+   {
+    "text": "A target of 100%, so that every failed booking is investigated",
+    "why": "It can never be met with a model-based system, so it leaves no budget and every alert is soon ignored."
+   },
+   {
+    "text": "A target of 80%, so that the team never has to stop a release",
+    "why": "A target far below current performance lets quality fall a long way without any signal."
+   },
+   {
+    "text": "No target until the success rate has been stable at 99.9% for a full year",
+    "why": "Without a target the team cannot alert or decide about releases during that year."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-23",
+  "text": "A dashboard shows the daily average of judge scores on sampled conversations. An audit finds that the scoring job had crashed six days earlier. The panel kept showing the last value in green, and a regression went unnoticed. What should be changed?",
+  "options": [
+   {
+    "text": "Alert when the number of scored conversations falls below the expected minimum",
+    "correct": true,
+    "why": "Missing data then raises its own signal instead of looking like stable quality."
+   },
+   {
+    "text": "Lower the score threshold so that the panel turns red sooner",
+    "why": "No new scores arrived, so no threshold on the score could have fired."
+   },
+   {
+    "text": "Show a thirty-day average instead of the daily value to smooth out gaps",
+    "why": "A longer average hides a stopped job even better."
+   },
+   {
+    "text": "Run the judge on every conversation instead of a sample, so that the average is more precise",
+    "why": "Scoring more traffic does not help when the job is not running, and it costs much more."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-24",
+  "text": "After a model update, a support agent's HTTP success rate, latency and token cost are unchanged. There are no correct answers to compare against in live traffic, and judge scores arrive only weekly. The team wants a warning within hours if the agent starts behaving differently. What should it monitor?",
+  "options": [
+   {
+    "text": "Shifts in how often each tool is called and how runs end, against the usual baseline",
+    "correct": true,
+    "why": "A change in behaviour shows quickly in what the agent does, even before anyone can label the answers."
+   },
+   {
+    "text": "The share of requests that return an HTTP error, with a much tighter threshold",
+    "why": "The calls succeed either way, so this cannot reveal a change in decisions."
+   },
+   {
+    "text": "Weekly review by engineers of a sample of transcripts",
+    "why": "It is useful for understanding causes but too slow for a warning within hours."
+   },
+   {
+    "text": "Request volume per hour against earlier weeks",
+    "why": "Traffic volume describes the users, not how the agent behaves on their requests."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-25",
+  "text": "A token-usage alert fires when consumption rises above the average of the previous 24 hours by half. It fires every Monday morning, when customers return, and it stayed silent on a Sunday when a looping job tripled the usual Sunday traffic. How should the alert be changed?",
+  "options": [
+   {
+    "text": "Compare each hour with the same hour and weekday of earlier weeks",
+    "correct": true,
+    "why": "The baseline then follows the weekly pattern, so a normal Monday is quiet and an unusual Sunday stands out."
+   },
+   {
+    "text": "Raise the threshold to three times the 24-hour average to stop the Monday pages",
+    "why": "This quiets Monday but makes a weekend loop even harder to see."
+   },
+   {
+    "text": "Switch the alert off on Mondays and keep it for the other days",
+    "why": "A real problem on a Monday would then pass, and the Sunday gap remains."
+   },
+   {
+    "text": "Compare each hour with the average of the previous 30 days, taken over all hours together",
+    "why": "A longer flat average still ignores the difference between weekdays and weekends."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-26",
+  "text": "A service depends on a large cached prefix, and a broken prefix once tripled its costs for twelve days before the invoice revealed it. Traffic volume varies strongly, so absolute spend is noisy. Which alert would catch a repeat soonest?",
+  "options": [
+   {
+    "text": "An alert when the share of input tokens read from cache falls well below normal",
+    "correct": true,
+    "why": "The ratio reacts within minutes to a broken prefix and does not depend on how much traffic there is."
+   },
+   {
+    "text": "A monthly budget alert at 80% of the expected spend",
+    "why": "It can fire weeks late and does not point to the cache."
+   },
+   {
+    "text": "An alert when total input tokens per hour exceed a fixed number",
+    "why": "Volume swings make this noisy, and a cache break changes the token classes more than the total."
+   },
+   {
+    "text": "An alert when average response time rises sharply",
+    "why": "Latency has many causes and may barely move when caching breaks."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-27",
+  "text": "An on-call engineer is paged about 30 times a week for rate-limit errors from the model API. The client retries them with backoff, and nearly all requests then succeed within the latency target. Real outages are rare. How should alerting be arranged?",
+  "options": [
+   {
+    "text": "Page on failed or slow user requests, and keep the rate-limit errors on a dashboard",
+    "correct": true,
+    "why": "Pages should mean that users are harmed; errors that retries absorb are useful context, not an emergency."
+   },
+   {
+    "text": "Page on every rate-limit error but send the pages to a second on-call engineer",
+    "why": "It moves the noise to another person and teaches them to ignore pages."
+   },
+   {
+    "text": "Remove the rate-limit errors from all logs and dashboards, since the retries handle them",
+    "why": "The trend is still needed to plan capacity and to explain a later slowdown."
+   },
+   {
+    "text": "Turn off retries, and page on each error that reaches users",
+    "why": "This harms users only to make the alert meaningful."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-28",
+  "text": "A platform stores a random 1% of traces. A new enterprise customer produces 0.3% of the traffic and has its own tools, so the team stores almost no examples of its runs. Total trace volume may grow only slightly. What should the team change?",
+  "options": [
+   {
+    "text": "Sample that customer's runs at a much higher rate, and weight them when computing totals",
+    "correct": true,
+    "why": "The small group gets enough examples at little extra volume, and weighting keeps platform figures correct."
+   },
+   {
+    "text": "Raise the rate for all traffic to 50%, and delete traces sooner",
+    "why": "It finds the customer's runs but multiplies storage far beyond the limit."
+   },
+   {
+    "text": "Store only that customer's traces for a month and stop sampling the others",
+    "why": "The team would lose sight of everyone else during that time."
+   },
+   {
+    "text": "Keep the 1% rate and wait a quarter for enough runs",
+    "why": "The customer may have problems long before there are enough examples."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-29",
+  "text": "To save storage, a team added sampling that keeps each span with a probability of 10%. Engineers now open traces where the model call is present but the tool calls before it are missing. Storage must stay at about the same level. What should be changed?",
+  "options": [
+   {
+    "text": "Make one keep-or-drop decision for the whole trace and apply it to all its spans",
+    "correct": true,
+    "why": "Stored traces are then complete, and keeping about one in ten traces holds the volume."
+   },
+   {
+    "text": "Keep all spans for model calls and 10% of the spans for tool calls",
+    "why": "Tool calls would still be missing from most traces, so failures cannot be followed."
+   },
+   {
+    "text": "Raise the span sampling probability to 30% so that fewer spans are missing",
+    "why": "Traces stay incomplete while storage triples."
+   },
+   {
+    "text": "Rebuild missing tool spans from the next model request",
+    "why": "This is fragile and loses timings and status codes of the tool calls."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-30",
+  "text": "A team uses a model to sort 5,000 failed traces into seven failure categories. The result says 45% are \"tool misuse\", and the team is about to spend a month on fixing tool descriptions. No person has checked the labels. What should the team do first?",
+  "options": [
+   {
+    "text": "Label a random sample by hand and compare it with the model's categories",
+    "correct": true,
+    "why": "This shows whether the category counts can be trusted before a month of work depends on them."
+   },
+   {
+    "text": "Run the same labelling prompt a second time and average the two sets of counts",
+    "why": "Repeating the same method repeats the same systematic mistakes."
+   },
+   {
+    "text": "Start with the tool descriptions, since even rough labels point in the right direction",
+    "why": "If the model overuses that category, the month is spent on the wrong problem."
+   },
+   {
+    "text": "Add more categories so that the large group is split into finer and more useful parts",
+    "why": "Finer categories are no more accurate if the labelling itself has not been checked."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-31",
+  "text": "Full traces are deleted after 14 days because of storage cost and privacy rules. Twice, the team noticed a slow rise in turns per task over several months and could not say when it began. What should the team do?",
+  "options": [
+   {
+    "text": "Keep per-run summary figures without content for much longer than the raw traces",
+    "correct": true,
+    "why": "Small records such as turns, tokens, tools used and versions show long trends without keeping sensitive content."
+   },
+   {
+    "text": "Extend the retention of all full traces to a year",
+    "why": "It breaks the privacy and storage limits for a need that summaries can meet."
+   },
+   {
+    "text": "Keep the 14 days and have an engineer note the average turns in a document when they remember",
+    "why": "Manual notes are irregular and cannot be broken down by version or task type later."
+   },
+   {
+    "text": "Keep a small set of especially interesting old traces that engineers pick by hand",
+    "why": "Hand-picked examples do not give a trend and may also hold sensitive content."
+   }
+  ]
+ },
+ {
+  "id": "dp-obs-32",
+  "text": "A weekly breakdown shows that runs using a new export tool fail in 3 of 12 cases, against 4% across 90,000 other runs. A manager wants the tool removed today. Removing it blocks a paying customer, and failures cause no damage. What should the team do before deciding?",
+  "options": [
+   {
+    "text": "Collect more runs of this tool, so that the failure rate is less uncertain",
+    "correct": true,
+    "why": "Twelve runs give a very wide range around 25%, so the difference may be far smaller than it looks."
+   },
+   {
+    "text": "Read the three failed traces to see whether they share one cause",
+    "correct": true,
+    "why": "Three traces are quick to read and can show a real defect or unrelated bad luck."
+   },
+   {
+    "text": "Remove the tool, since its failure rate is six times the platform average",
+    "why": "The evidence is thin and removal has a clear cost to a customer."
+   },
+   {
+    "text": "Ignore it, since small groups cannot show a problem",
+    "why": "Small groups can reveal real defects; they just need a closer look."
+   },
+   {
+    "text": "Merge the export tool's runs with those of the other tools before computing the rate",
+    "why": "Merging hides the signal the breakdown was built to show."
+   }
+  ]
+ }
+]

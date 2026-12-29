@@ -1,0 +1,237 @@
+[
+ {
+  "id": "ap-stk-11",
+  "text": "A document processing system sends nightly work through the Message Batches API and uses one pinned model version. Which two lines of the draft SLA should the architect refuse to accept as written?",
+  "options": [
+   {
+    "text": "\"Every nightly batch is completed within 1 hour of submission.\"",
+    "correct": true,
+    "why": "Many batches finish quickly, but processing may take up to 24 hours, so one hour cannot be guaranteed."
+   },
+   {
+    "text": "\"Output behaviour stays identical for five years, whatever happens to the model.\"",
+    "correct": true,
+    "why": "Model versions are deprecated and retired, and a successor will not behave identically."
+   },
+   {
+    "text": "\"Requests that fail or expire are resubmitted and listed in the morning report.\"",
+    "why": "The system can detect failed items and control the resubmission and reporting."
+   },
+   {
+    "text": "\"A successor model is tested on an agreed set before the system switches to it.\"",
+    "why": "This is a process that the team fully controls."
+   },
+   {
+    "text": "\"Each result is stored together with the model version that produced it.\"",
+    "why": "The application knows the model it called and can record it."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-12",
+  "text": "Discovery notes for a loan pre-screening tool say: \"For any audit, we re-run an old application and get exactly the same decision and wording as before.\" The tool uses Claude to assess free-text explanations. What should the architect propose?",
+  "options": [
+   {
+    "text": "Set temperature to zero where it is available, pin the model version in configuration, and accept the requirement as written.",
+    "why": "This reduces variation at most; it does not guarantee identical output, and models are later retired."
+   },
+   {
+    "text": "Change the requirement: store each input, output, prompt and model version, and audit from the record.",
+    "correct": true,
+    "why": "Auditors can see exactly what was decided and why, without depending on a repeatable model call."
+   },
+   {
+    "text": "Accept it and keep the same model version in use for as long as audits may happen.",
+    "why": "A model version cannot be kept indefinitely."
+   },
+   {
+    "text": "Re-run each old application three times and report the most common decision.",
+    "why": "A majority of new runs is not the decision that was made at the time."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-13",
+  "text": "A requirements draft for a claims assistant says: \"Customers can upload any document, of any size and format, and it is processed automatically.\" The design sends files to the Messages API, which accepts certain types up to certain limits. What is the right next step?",
+  "options": [
+   {
+    "text": "Accept the wording and handle unusual files when they first appear in production.",
+    "why": "The commitment is already broken for some files, and customers find out before the team does."
+   },
+   {
+    "text": "Agree the supported types and limits, and define what happens to files outside them.",
+    "correct": true,
+    "why": "The requirement becomes testable, and unsupported files get a planned route."
+   },
+   {
+    "text": "Choose the model with the largest context window and keep the wording.",
+    "why": "A larger window does not add file formats or remove request limits."
+   },
+   {
+    "text": "Add an instruction that Claude should do its best with whatever it receives.",
+    "why": "An instruction cannot make the API accept a file that it rejects."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-14",
+  "text": "An architecture decision record picks a cloud provider's model service for data residency. The CTO has said that the product roadmap counts on using new model features as soon as they are released. The record lists only the residency benefits. On that service, some features arrive later or not at all. Which revision is best?",
+  "options": [
+   {
+    "text": "Add that all new model features will be available on the service within a month, so that the product roadmap is not affected.",
+    "why": "This states a certainty that the team cannot support."
+   },
+   {
+    "text": "State the feature delay as an accepted cost, list affected roadmap items, and name a review point.",
+    "correct": true,
+    "why": "The CTO's constraint is addressed openly, with the residual risk and when to reconsider."
+   },
+   {
+    "text": "Remove the roadmap topic, because the residency requirement decides the choice anyway.",
+    "why": "The decision may stand, but the stakeholder must see what it costs."
+   },
+   {
+    "text": "Add a general sentence that every architecture choice has advantages and disadvantages.",
+    "why": "This names no trade-off that anyone could act on."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-15",
+  "text": "A decision record justifies a model with the sentence: \"It leads public benchmarks, so it will classify our medical complaints reliably.\" The quality officer requires evidence from the company's own cases, including rare serious ones. Which revision is best?",
+  "options": [
+   {
+    "text": "Add two more public benchmarks and say that the model leads all three.",
+    "why": "Public benchmarks are still not the company's cases."
+   },
+   {
+    "text": "Report results on the company's labelled complaints, with serious cases shown separately, and the remaining miss rate.",
+    "correct": true,
+    "why": "It gives the evidence the officer asked for and states what risk remains."
+   },
+   {
+    "text": "Replace \"reliably\" with \"usually\" and keep the benchmark as the justification.",
+    "why": "Softer wording does not supply the missing evidence."
+   },
+   {
+    "text": "State that serious complaints will be caught because the prompt tells the model to give them priority.",
+    "why": "An instruction does not prove detection."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-16",
+  "text": "A decision record chooses a hosted agent runtime with provider-specific session features. Procurement's rules require that the company can change its AI supplier within six months. The record does not mention this. What should the revision contain?",
+  "options": [
+   {
+    "text": "A statement that a change of supplier is very unlikely within six months, because the chosen vendor is currently the market leader.",
+    "why": "The rule asks for the ability to change, not for a forecast."
+   },
+   {
+    "text": "The dependencies on those features, the work and time to leave, and who accepts the remaining risk.",
+    "correct": true,
+    "why": "Procurement can judge the trade-off against its own limit, with an owner for what remains."
+   },
+   {
+    "text": "A promise that moving to another supplier will only need a new API key.",
+    "why": "Session state and tool integration would need real work, so this overstates."
+   },
+   {
+    "text": "A sentence that the software development kit is open to any provider.",
+    "why": "Nothing in the record supports this, and it does not describe the exit work."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-17",
+  "text": "A claims triage system is handed over. It was sized for 500 requests per hour. Three months later a partner doubles the volume, requests start to be rejected for exceeding rate limits, and the operations team does not know that a limit exists or who can raise it. What was missing from the handoff?",
+  "options": [
+   {
+    "text": "The full source code of the retry logic with comments on every function",
+    "why": "Code does not tell operators the capacity assumption or whom to contact."
+   },
+   {
+    "text": "The assumed volume, the current limits, how to watch usage, and who requests an increase",
+    "correct": true,
+    "why": "It makes the capacity assumption visible and gives the team a way to act before it is exceeded."
+   },
+   {
+    "text": "A list of all prompts with their version history and the reasons for each change",
+    "why": "Prompts do not explain the capacity limit."
+   },
+   {
+    "text": "The accuracy results from the acceptance test",
+    "why": "Accuracy says nothing about how much volume the system can carry."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-18",
+  "text": "A handoff package lists the dashboards, runbooks and alerts of a support bot. The bot authenticates with an API key that the project's lead engineer created under her own account. She moves to another company next month, and company policy revokes all keys created by leavers. What must the package address?",
+  "options": [
+   {
+    "text": "The current key value written into the runbook, so that operations can copy it if needed",
+    "why": "This exposes a secret, and the key will be revoked anyway."
+   },
+   {
+    "text": "A service credential owned by the operating team, with its storage and rotation steps",
+    "correct": true,
+    "why": "The system stops depending on a person who leaves, and the team can manage the credential."
+   },
+   {
+    "text": "Her private e-mail address, so that she can issue a new key when the old one stops",
+    "why": "A former employee must not control the system's access."
+   },
+   {
+    "text": "A request to keep her account active for as long as the bot is in service",
+    "why": "This breaks the policy and keeps access tied to someone who has left."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-19",
+  "text": "An assistant drafts replies in a contact centre. The handoff package explains deployment and monitoring. During a two-hour provider outage, agents waited at blank screens, because nobody knew what to do and the queue was not switched over. Which element was missing?",
+  "options": [
+   {
+    "text": "A larger request timeout so that drafts eventually arrive",
+    "why": "No timeout produces drafts while the provider is down."
+   },
+   {
+    "text": "A degraded-mode procedure: how to detect it, switch to manual handling, tell staff and switch back",
+    "correct": true,
+    "why": "The receiving team needs a planned way to keep the business running without the model."
+   },
+   {
+    "text": "A list of alternative prompt versions to try during an outage",
+    "why": "Changing the prompt cannot fix an unreachable service."
+   },
+   {
+    "text": "The provider's published availability figure and a link to its status page in the introduction of the handoff package",
+    "why": "A figure does not tell anyone what to do when the service is down."
+   }
+  ]
+ },
+ {
+  "id": "ap-stk-20",
+  "text": "A contract review assistant was built and tested only on English contracts. The team that receives it starts to use it for a newly acquired company whose contracts are in Portuguese, and errors go unnoticed for weeks. Which documentation would have prevented this?",
+  "options": [
+   {
+    "text": "A note that the model supports many languages well, so that a contract in any of them can be reviewed with the same assistant",
+    "why": "General language ability says nothing about the tested quality of this system."
+   },
+   {
+    "text": "The tested scope and input assumptions, with the checks required before use outside it",
+    "correct": true,
+    "why": "The receiving team would know that Portuguese was untested and what to do first."
+   },
+   {
+    "text": "A diagram of the data flow from the contract store to the assistant",
+    "why": "The diagram does not state which inputs were validated."
+   },
+   {
+    "text": "The list of engineers who built the assistant, with their areas of work",
+    "why": "Contacts help only after somebody suspects a problem."
+   }
+  ]
+ }
+]

@@ -1,0 +1,334 @@
+[
+ {
+  "id": "dp-flt-15",
+  "text": "Six coding agents work on separate features, each in its own Git worktree. Their integration tests pass when run alone but fail at random when several run at once: rows appear that no test created, and the test server cannot start because its port is busy. What should you change?",
+  "options": [
+   {
+    "text": "Give every worktree its own database and server port, set up when the worktree is created.",
+    "correct": true,
+    "why": "Worktrees isolate files, not running services. Each agent needs its own runtime resources to test without interference."
+   },
+   {
+    "text": "Rerun failed tests up to three times before reporting them.",
+    "why": "This hides real failures and leaves the agents writing into each other's data."
+   },
+   {
+    "text": "Move each agent to a separate full clone of the repository instead of a worktree.",
+    "why": "Separate clones isolate files just as worktrees do, but they would still share the database and port."
+   },
+   {
+    "text": "Tell the agents to check with each other before they start the tests.",
+    "why": "Coordination by instruction is unreliable and serialises work that should run in parallel."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-16",
+  "text": "A team starts parallel agents with new worktrees. In every worktree the application fails to start, because a local configuration file with test settings is missing. The file is listed in .gitignore and must stay out of the repository. What is the best fix?",
+  "options": [
+   {
+    "text": "List the file in .worktreeinclude, so that it is copied into each new worktree.",
+    "correct": true,
+    "why": "A worktree is a fresh checkout without ignored files. This carries the needed file over without committing it."
+   },
+   {
+    "text": "Remove the file from .gitignore and commit it.",
+    "why": "The file must stay out of the repository."
+   },
+   {
+    "text": "Let each agent write a configuration file from what it guesses the settings are.",
+    "why": "Guessed settings differ between agents and can make tests pass or fail for the wrong reason."
+   },
+   {
+    "text": "Run all agents in the main checkout, where the file exists.",
+    "why": "Agents would then edit the same files and lose their isolation."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-17",
+  "text": "A fleet of agents handles small tickets in one large repository. Telemetry shows that, in most sessions, about half of the tokens go into searching for how the project is built, tested and laid out. The same discoveries repeat in every session. What is the best change?",
+  "options": [
+   {
+    "text": "Record the build, test and layout facts in a short, maintained CLAUDE.md file in the repository.",
+    "correct": true,
+    "why": "Project instructions load at the start of every session, so agents no longer rediscover the same facts."
+   },
+   {
+    "text": "Load the whole repository, including all build scripts and tests, into each agent's context at the start of every session before it reads the ticket.",
+    "why": "A large repository would fill the context and cost more than the searching does."
+   },
+   {
+    "text": "Set a lower turn limit for each session, so that agents search less.",
+    "why": "Agents would still need the facts and would stop before finishing tickets."
+   },
+   {
+    "text": "Give several tickets to one long session, so that knowledge is reused.",
+    "why": "One session mixes unrelated work and fills its context, and new sessions still start from nothing."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-18",
+  "text": "A team will migrate 2,000 test files to a new framework by running Claude Code headless once per file from a script. Nobody has tried the prompt yet, and a full run takes a night and a notable part of the budget. What should they do first?",
+  "options": [
+   {
+    "text": "Run the script on a few varied files, check the results and refine the prompt and tool permissions.",
+    "correct": true,
+    "why": "A small pilot exposes systematic mistakes and missing permissions before they are repeated 2,000 times."
+   },
+   {
+    "text": "Run all files and fix the failures in a second pass the next night.",
+    "why": "A flaw in the prompt would be applied to every file and paid for twice."
+   },
+   {
+    "text": "Give one agent all 2,000 files in a single session, so that it learns as it goes.",
+    "why": "The work would exceed one context window, and errors become hard to isolate per file."
+   },
+   {
+    "text": "Run all files with every permission allowed, so that no file fails for a missing permission.",
+    "why": "This widens what an untested unattended run can damage."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-19",
+  "text": "An AI reviewer has been precise for months: developers accept most of its comments. The team then moves it to a newer model and a shorter prompt. Acceptance stays high and the number of comments falls by half. A colleague calls this a clear improvement. What should be checked before agreeing?",
+  "options": [
+   {
+    "text": "How many known defects from past pull requests the new reviewer still finds.",
+    "correct": true,
+    "why": "Acceptance measures precision only. Fewer comments can mean that real defects are now missed, which a labelled set shows."
+   },
+   {
+    "text": "Whether the average review comment has become shorter and easier to read than the comments of the previous model and prompt.",
+    "why": "Comment length says nothing about which problems are found."
+   },
+   {
+    "text": "Whether developers merge pull requests faster than before.",
+    "why": "Fewer comments naturally speed up merging, even if defects slip through."
+   },
+   {
+    "text": "Whether the acceptance rate holds for another month.",
+    "why": "A reviewer that only reports obvious issues can keep a high acceptance rate while missing serious ones."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-20",
+  "text": "A team uses Claude Code Review. Developers complain that every pull request receives a long list of style remarks and comments on generated files, so they have begun to ignore all findings, including serious ones. Which changes help?",
+  "options": [
+   {
+    "text": "Define in REVIEW.md what counts as important in this repository and limit the number of minor remarks.",
+    "correct": true,
+    "why": "Review instructions can recalibrate severity and cut nit volume, so that serious findings stand out."
+   },
+   {
+    "text": "State in REVIEW.md that generated paths are not to be reviewed.",
+    "correct": true,
+    "why": "Comments on generated files cannot be acted on. Skipping them removes a large source of noise."
+   },
+   {
+    "text": "Require developers to reply to every finding before they can merge.",
+    "why": "Forcing replies to noise makes people dismiss findings mechanically."
+   },
+   {
+    "text": "Let a second AI reviewer with a different prompt add its own findings, so that the important problems appear twice and are harder to overlook.",
+    "why": "This roughly doubles the volume that people already ignore."
+   },
+   {
+    "text": "Run the review only once a month on a sample of merged changes.",
+    "why": "Serious problems are then found after release, and the noise is unchanged when it runs."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-21",
+  "text": "Agents implement changes to a web shop and mark them done when unit tests pass. Several such changes later turned out to be broken in the browser: a button did nothing and a form could not be submitted. What should be added to the agents' workflow?",
+  "options": [
+   {
+    "text": "Require each change to be exercised end to end in a real browser before it counts as done.",
+    "correct": true,
+    "why": "The agent can only correct what it can observe. A browser tool lets it verify the behaviour a user would see."
+   },
+   {
+    "text": "Require a higher unit test coverage percentage for changed files.",
+    "why": "Unit tests can cover every line and still miss that the parts are not wired together in the page."
+   },
+   {
+    "text": "Ask the agent to review its own diff a second time and look carefully for user interface mistakes, such as missing event handlers and form attributes.",
+    "why": "Reading code does not show what happens in the browser."
+   },
+   {
+    "text": "Have a second agent write a summary of each change for the release notes.",
+    "why": "A summary describes the intent and verifies nothing."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-22",
+  "text": "A team made the \"Claude Code Review\" check a required status check, expecting pull requests with important findings to be blocked. A change with two important findings was merged anyway. What should they do to block such merges?",
+  "options": [
+   {
+    "text": "Add a CI step that reads the severity counts from the check run and fails on important findings.",
+    "correct": true,
+    "why": "The review's check run ends as neutral, which counts as passing. A gate has to be built from the reported severity counts."
+   },
+   {
+    "text": "Require the review check to be re-run until it reports a failure.",
+    "why": "The check does not fail because of findings, so re-running it changes nothing."
+   },
+   {
+    "text": "Add a line to REVIEW.md that asks the reviewer to mark every important finding as blocking, so that GitHub refuses the merge of the change.",
+    "why": "The file tunes what is flagged and how, but it does not turn the check into a failing one."
+   },
+   {
+    "text": "Start the review manually on every pull request instead of automatically.",
+    "why": "The trigger does not change the conclusion of the check run."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-23",
+  "text": "A team wants an agent to react when the nightly build on the main branch fails. It should save the on-call engineer time, but the team has no experience yet with how good its fixes are. Which design is the best start?",
+  "options": [
+   {
+    "text": "Let it diagnose and open a draft fix on a branch within a turn limit, and notify the engineer if it cannot.",
+    "correct": true,
+    "why": "The agent does the slow part while a person keeps the decision to merge. Limits and escalation stop it from looping."
+   },
+   {
+    "text": "Let it push its fixes directly to the main branch at night and revert them automatically in the morning if the next build of the branch fails again.",
+    "why": "Unproven fixes reach the shared branch, and a passing build does not prove that a fix is right."
+   },
+   {
+    "text": "Let it retry until the build is green, with no limit on attempts.",
+    "why": "An unbounded loop can burn budget and may reach green by weakening the checks."
+   },
+   {
+    "text": "Let it only post the failing log lines to the team channel.",
+    "why": "This is safe but saves little, because the diagnosis and fix remain manual."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-24",
+  "text": "An engineer sets a /goal: \"The migration script works on the staging data.\" The goal is marked as met after the agent writes that the script should now work. The script was never run. How should the condition be written?",
+  "options": [
+   {
+    "text": "Require that the script is run on the staging data and that its output with zero errors is shown.",
+    "correct": true,
+    "why": "The goal evaluator judges what appears in the conversation and runs nothing itself, so the condition must demand visible proof."
+   },
+   {
+    "text": "Require that the evaluator checks the staging database itself before it marks the goal as met.",
+    "why": "The evaluator does not run commands or read files on its own."
+   },
+   {
+    "text": "Require that the agent states with certainty that the script works.",
+    "why": "A confident statement is exactly what was accepted without proof."
+   },
+   {
+    "text": "Require that the script is reviewed twice by the agent before the goal ends.",
+    "why": "Reading the code again still does not show that it runs on the data."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-25",
+  "text": "An agent investigates failed deployments. It runs on a schedule every hour and usually finds nothing to do. When a deployment fails, the investigation can start up to an hour late, and the team wants it to start within minutes. The deployment tool can send web requests. What is the best change?",
+  "options": [
+   {
+    "text": "Add an API trigger to the scheduled task, and let the deployment tool call it when a deployment fails.",
+    "correct": true,
+    "why": "An event trigger starts the work when there is something to do, without delay and without empty runs."
+   },
+   {
+    "text": "Shorten the schedule so that the agent checks every five minutes.",
+    "why": "This multiplies the empty runs and still adds delay."
+   },
+   {
+    "text": "Keep one session running all day that checks for failures in a loop.",
+    "why": "A permanent session costs tokens while idle, fills its context and is fragile to restarts."
+   },
+   {
+    "text": "Ask developers to watch the deployment channel and start the agent by hand with the failed build number as soon as they notice a failure there.",
+    "why": "The start then depends on someone noticing, which is slow at night."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-26",
+  "text": "A platform team wants usage and cost telemetry from Claude Code on all developer machines. They added the OpenTelemetry settings to the .claude/settings.json of the main repository, but no data arrives. What is the right way?",
+  "options": [
+   {
+    "text": "Deliver the telemetry settings through managed settings to all machines.",
+    "correct": true,
+    "why": "Repository settings cannot turn telemetry on or choose where it goes. Managed settings apply to every user and every project."
+   },
+   {
+    "text": "Copy the same settings into the .claude/settings.local.json of every repository.",
+    "why": "Local project settings are not allowed to enable telemetry either."
+   },
+   {
+    "text": "Ask developers to mention their usage in a weekly report.",
+    "why": "Self-reporting is not telemetry and gives no reliable cost data."
+   },
+   {
+    "text": "Add an instruction in CLAUDE.md that tells Claude to send its usage to the collector.",
+    "why": "Telemetry is emitted by the tool's configuration. Model instructions do not provide reliable or complete metrics."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-27",
+  "text": "Managed settings deny Claude Code the Read tool on a folder with production credentials. An audit shows that an agent still printed one of the files by running a short Python script. The company requires that shell commands cannot read the folder, with no way for a session to step outside. Which settings should be added centrally?",
+  "options": [
+   {
+    "text": "Enable Bash sandboxing with the folder excluded from reading, and require the sandbox to be available.",
+    "correct": true,
+    "why": "The sandbox is enforced by the operating system on the commands and their subprocesses, which a tool rule does not cover."
+   },
+   {
+    "text": "Disallow running commands outside the sandbox.",
+    "correct": true,
+    "why": "Without this, a command can be retried outside the sandbox and escape the read restriction."
+   },
+   {
+    "text": "Add a deny rule for every command that starts with python.",
+    "why": "Other interpreters and tools can read the same file, and the command can be written in another way."
+   },
+   {
+    "text": "Add a managed CLAUDE.md rule that forbids reading the credentials folder by any tool, script or command, and that asks the agent to report every attempt.",
+    "why": "An instruction is guidance for the model, not an enforced boundary."
+   },
+   {
+    "text": "Rename the folder every week so that scripts cannot guess its path.",
+    "why": "A script can list directories, and renaming breaks legitimate use of the credentials."
+   }
+  ]
+ },
+ {
+  "id": "dp-flt-28",
+  "text": "Developers reach Claude Code through a company LLM gateway. Each must use a personal credential that expires after one hour and is issued by the company vault. Today developers paste new tokens into an environment variable several times a day. What should you configure?",
+  "options": [
+   {
+    "text": "An apiKeyHelper script in the settings that fetches a fresh token from the vault.",
+    "correct": true,
+    "why": "The helper lets Claude Code obtain rotating credentials itself, so nobody pastes tokens and each stays short-lived."
+   },
+   {
+    "text": "One long-lived gateway key for the whole team, distributed in managed settings.",
+    "why": "This gives up personal and expiring credentials, which are requirements."
+   },
+   {
+    "text": "A nightly job that writes a new token into each developer's settings file.",
+    "why": "A token valid for one hour would be expired for most of the day."
+   },
+   {
+    "text": "A hook that asks the model to request a new token when a call fails.",
+    "why": "If the call to the model fails for authentication, the model cannot act, and credentials should not pass through it."
+   }
+  ]
+ }
+]

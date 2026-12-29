@@ -1,0 +1,283 @@
+[
+ {
+  "id": "d-cc-13",
+  "text": "After a short time, a Claude Code session in a new project warns that the context is filling up, although the developer has asked only a few questions. She suspects the connected MCP servers or large memory files but does not know which. What should she run first?",
+  "options": [
+   {
+    "text": "/clear, to see whether the warning appears again later",
+    "why": "This empties the conversation without showing what takes the space."
+   },
+   {
+    "text": "/compact, to summarise the conversation so far",
+    "why": "This frees some space but does not reveal the source."
+   },
+   {
+    "text": "/context, to see what is filling the context window",
+    "correct": true,
+    "why": "It breaks down the usage by category and points to heavy tools or memory files."
+   },
+   {
+    "text": "/rewind, to go back to the start of the session",
+    "why": "Rewinding restores an earlier point and gives no breakdown."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-14",
+  "text": "A developer wants Claude Code to use her personal test account and sandbox URL in one repository. Teammates must not get these values, and they are of no use in her other projects. Where should she put them?",
+  "options": [
+   {
+    "text": "In CLAUDE.local.md at the project root, excluded from version control",
+    "correct": true,
+    "why": "It loads for this project only and stays private to her."
+   },
+   {
+    "text": "In the project's CLAUDE.md file, with a note that the values are hers",
+    "why": "The file is committed, so every teammate would get her values."
+   },
+   {
+    "text": "In ~/.claude/CLAUDE.md in her home directory",
+    "why": "It would load in all of her projects."
+   },
+   {
+    "text": "In a rules file under .claude/rules/ in the repository",
+    "why": "Committed rules are shared with the whole team."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-15",
+  "text": "During a session, Claude Code moved and overwrote several data files with shell commands. It never edited them with its file tools. The developer uses /rewind, the conversation goes back, but the data files stay changed. Why, and what should he rely on?",
+  "options": [
+   {
+    "text": "Rewind only works after /compact, so he should compact first",
+    "why": "Rewinding does not depend on compaction."
+   },
+   {
+    "text": "Checkpoints do not track Bash changes, so he should use version control",
+    "correct": true,
+    "why": "Only file-tool edits are tracked; files changed only by commands need Git or backups."
+   },
+   {
+    "text": "Checkpoints expire after each command, so he should rewind sooner",
+    "why": "Timing is not the cause; these changes were never tracked."
+   },
+   {
+    "text": "Rewind restores files only in plan mode, so he should switch modes",
+    "why": "The mode does not add tracking for command changes."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-16",
+  "text": "A developer wants one Claude Code session to build a feature while a second fixes an urgent bug in the same repository. The two must not overwrite each other's uncommitted files. What should she use?",
+  "options": [
+   {
+    "text": "Two terminals in the same folder, with a different session name in each",
+    "why": "Both sessions would still edit the same files."
+   },
+   {
+    "text": "A forked session, so that each one has its own history",
+    "why": "Forking separates conversations, not the files."
+   },
+   {
+    "text": "Plan mode in the second session while the first one edits",
+    "why": "The second session then could not fix the bug."
+   },
+   {
+    "text": "A separate git worktree for each session",
+    "correct": true,
+    "why": "Each worktree has its own working files and branch."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-17",
+  "text": "A pipeline runs claude -p to assess each pull request. A later script needs the fields risk and reason, and it breaks when Claude adds a sentence around the JSON. What should the pipeline do?",
+  "options": [
+   {
+    "text": "Ask in the prompt for JSON only and strip any text before the first brace",
+    "why": "The output format still depends on the model and the parsing is fragile."
+   },
+   {
+    "text": "Use --output-format json alone and parse the result text as JSON",
+    "why": "This wraps the answer in metadata, but the answer text itself is not constrained."
+   },
+   {
+    "text": "Use --output-format json with --json-schema and read structured_output",
+    "correct": true,
+    "why": "The output is made to fit the schema, and the script checks that the field is present."
+   },
+   {
+    "text": "Use --output-format stream-json and keep only the last line",
+    "why": "Streaming changes how events arrive, not the shape of the answer."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-18",
+  "text": "A security officer requires two things on all company laptops: nobody may start Claude Code in bypass permissions mode, and Claude may not read the folder /etc/company-secrets with its file tools. Developers must not be able to undo either rule. Which entries meet this?",
+  "options": [
+   {
+    "text": "In managed settings, set permissions.disableBypassPermissionsMode to \"disable\"",
+    "correct": true,
+    "why": "Managed settings cannot be overridden by user or project settings."
+   },
+   {
+    "text": "In managed settings, add a permissions.deny rule for reading that folder",
+    "correct": true,
+    "why": "A managed deny rule applies to every user and cannot be lifted."
+   },
+   {
+    "text": "In each repository's .claude/settings.json, commit both of the rules and require code review",
+    "why": "Developers can work outside that repository or change their local copy."
+   },
+   {
+    "text": "In ~/.claude/settings.json on each laptop, add both rules once",
+    "why": "Users own this file and can edit it."
+   },
+   {
+    "text": "In a company CLAUDE.md, state that both actions are forbidden",
+    "why": "Instructions guide behaviour but do not enforce it."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-19",
+  "text": "Developers often ask Claude Code to study long test logs. The thousands of log lines then stay in the main conversation and crowd out the code being worked on. They want a reusable solution in which only the findings come back. What fits?",
+  "options": [
+   {
+    "text": "A slash command that pastes the log analysis steps into the conversation",
+    "why": "The analysis would still run in the main context."
+   },
+   {
+    "text": "A custom subagent for log analysis that returns a short report",
+    "correct": true,
+    "why": "A subagent works in its own context, so only its summary reaches the main session."
+   },
+   {
+    "text": "A rules file that asks Claude to read logs briefly",
+    "why": "The lines that are read still enter the main context."
+   },
+   {
+    "text": "A PostToolUse hook that runs after each test command and prints the full log",
+    "why": "Printing the log again adds even more to the context."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-20",
+  "text": "A developer starts long tasks and switches to other windows. Often Claude Code waits for a permission answer for an hour before he notices. He wants a desktop alert whenever it waits for him. What should he configure?",
+  "options": [
+   {
+    "text": "A line in CLAUDE.md that asks Claude to run an alert command before asking",
+    "why": "Claude may forget, and a permission prompt is not under the model's control."
+   },
+   {
+    "text": "A PostToolUse hook that sends an alert after every tool call",
+    "why": "It alerts constantly and not specifically when input is needed."
+   },
+   {
+    "text": "A Notification hook that runs a command showing a desktop alert",
+    "correct": true,
+    "why": "This event fires when Claude Code needs the user's attention."
+   },
+   {
+    "text": "A SessionStart hook that shows an alert when the session begins",
+    "why": "That moment has nothing to do with waiting for input."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-21",
+  "text": "A team repeats the same steps to work on a ticket: read it, write a test, fix, and summarise. They type a long prompt each time and change only the ticket number. They want to type one command with the number. What should they create?",
+  "options": [
+   {
+    "text": "A CLAUDE.md section that lists the steps together with the numbers of all tickets that are still open",
+    "why": "It loads in every session and gives no command with a parameter."
+   },
+   {
+    "text": "A hook on UserPromptSubmit that adds the steps to every prompt",
+    "why": "The steps would be added even to unrelated prompts."
+   },
+   {
+    "text": "A subagent whose description contains all current ticket numbers",
+    "why": "The numbers change constantly, and this gives no simple command."
+   },
+   {
+    "text": "A skill that is invoked by name and uses $ARGUMENTS for the ticket number",
+    "correct": true,
+    "why": "Text typed after the command replaces the placeholder in the skill."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-22",
+  "text": "A release-notes skill tells Claude to look at the commits since the last tag. Sometimes Claude runs the wrong git command or skips this step and invents changes. The commit list should be in the skill text before Claude starts. What should the author use?",
+  "options": [
+   {
+    "text": "A !`command` line in SKILL.md that inserts the git output",
+    "correct": true,
+    "why": "The command runs when the skill loads, and its output replaces the line before Claude reads it."
+   },
+   {
+    "text": "A sentence in capital letters saying that the git log must be read",
+    "why": "Claude still has to choose and run the command."
+   },
+   {
+    "text": "A commit list pasted into SKILL.md by hand before each release",
+    "why": "It is manual and easily outdated."
+   },
+   {
+    "text": "A longer skill description that names the git command",
+    "why": "The description decides when the skill is used and runs nothing."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-23",
+  "text": "A team distributes a plugin through its marketplace. A developer pushes a fix to a skill, but colleagues who update the plugin still have the old behaviour. The plugin.json sets \"version\": \"1.2.0\", which the developer did not change. What is the fix?",
+  "options": [
+   {
+    "text": "Raise the version number in plugin.json and publish again",
+    "correct": true,
+    "why": "A set version keeps users on that version until it changes."
+   },
+   {
+    "text": "Ask colleagues to start a new session after each push",
+    "why": "A new session still loads the installed version."
+   },
+   {
+    "text": "Rename the skill so that Claude treats it as new",
+    "why": "This breaks how the skill is invoked and does not deliver the update properly."
+   },
+   {
+    "text": "Copy the changed skill into each colleague's home directory",
+    "why": "This creates unmanaged copies that shadow the plugin."
+   }
+  ]
+ },
+ {
+  "id": "d-cc-24",
+  "text": "A skill ships with a Python script in its folder and tells Claude to run scripts/check.py. It works in the author's repository. After it is distributed in a plugin, the script is often not found, because users work in all kinds of directories. How should SKILL.md refer to it?",
+  "options": [
+   {
+    "text": "With an absolute path to the script on the author's own computer",
+    "why": "That path does not exist on other machines."
+   },
+   {
+    "text": "With a path relative to the root of each user's repository",
+    "why": "The script is installed with the plugin, not in the user's repository."
+   },
+   {
+    "text": "With a path that starts with ${CLAUDE_SKILL_DIR}",
+    "correct": true,
+    "why": "The placeholder resolves to the folder of SKILL.md, wherever the skill is installed and whatever the working directory is."
+   },
+   {
+    "text": "By pasting the script's source into the skill description",
+    "why": "The description is for deciding when to use the skill, not for holding code."
+   }
+  ]
+ }
+]

@@ -1,0 +1,661 @@
+[
+ {
+  "id": "d-app-29",
+  "text": "After running a tool, an application sends a user message whose first block is the text \"Here is the result:\", followed by the tool_result block. The API returns a 400 error. What should the code do?",
+  "options": [
+   {
+    "text": "Send the text as its own user message between the tool call and the result",
+    "why": "No message may stand between the assistant's tool call and its result."
+   },
+   {
+    "text": "Send the tool output as plain text and leave out the tool_result block",
+    "why": "Every tool_use block needs a matching tool_result, so this request is rejected as well."
+   },
+   {
+    "text": "Move the tool_result block into the preceding assistant message",
+    "why": "Results are sent by the client in a user message, not by the assistant."
+   },
+   {
+    "text": "Put the tool_result block first and any text after it",
+    "correct": true,
+    "why": "In a user message that carries tool results, those blocks must come before any text."
+   }
+  ]
+ },
+ {
+  "id": "d-app-30",
+  "text": "After several tool calls, an application wants one final turn in which Claude only writes a summary. The tool definitions must stay in the request, because the history contains tool calls. Claude sometimes starts another search instead. What should the code set?",
+  "options": [
+   {
+    "text": "max_tokens to a very small value",
+    "why": "This shortens the summary and does not stop a tool call."
+   },
+   {
+    "text": "tool_choice with the type none",
+    "correct": true,
+    "why": "This keeps the definitions in the request and prevents any tool call in this turn."
+   },
+   {
+    "text": "tool_choice with the type any",
+    "why": "This forces a tool call, which is the opposite of what is wanted."
+   },
+   {
+    "text": "An empty tool_result for the next search",
+    "why": "This reacts after a call was made and suggests that the search found nothing."
+   }
+  ]
+ },
+ {
+  "id": "d-app-31",
+  "text": "An application sends two versions of a floor plan as images, followed by a question about what changed. Claude sometimes mixes up which change belongs to which version. Which TWO changes to the request help most?",
+  "options": [
+   {
+    "text": "Join both plans into one small image without any captions",
+    "why": "Each plan loses resolution and nothing says which one is older."
+   },
+   {
+    "text": "Put the question between the two images and leave both unnamed",
+    "why": "Without names, a question placed in between does not identify either version."
+   },
+   {
+    "text": "Send each version in a separate request and compare the two answers in code",
+    "why": "Free-text descriptions of two plans are hard to compare reliably, and neither call sees both."
+   },
+   {
+    "text": "State in the question which label is the old version and which the new",
+    "correct": true,
+    "why": "The model cannot know the order of the versions unless the request says it."
+   },
+   {
+    "text": "Put a short label such as \"Image 1:\" before each image",
+    "correct": true,
+    "why": "Labels give the model a clear name for each version that it can refer to."
+   }
+  ]
+ },
+ {
+  "id": "d-app-32",
+  "text": "At 6 a.m. a job scores 3,000 sales leads, and the sales team must have all scores by 8 a.m. to plan the day. A developer proposes the Message Batches API to halve the price. What is the best advice?",
+  "options": [
+   {
+    "text": "Use parallel standard requests within the rate limits",
+    "correct": true,
+    "why": "A batch may take up to 24 hours, so it cannot promise results within two hours."
+   },
+   {
+    "text": "Put all 3,000 leads into a single request and ask for all scores",
+    "why": "One huge request risks cut-off output, and one failure loses every score."
+   },
+   {
+    "text": "Use one batch, because batches always finish within an hour",
+    "why": "Many batches finish quickly, but this is not guaranteed."
+   },
+   {
+    "text": "Use one batch and poll it every second so that it finishes sooner",
+    "why": "Polling shows the status and does not change how fast a batch is processed."
+   }
+  ]
+ },
+ {
+  "id": "d-app-33",
+  "text": "After a batch of translations ends, some products show the description of a different product. The code writes the first result line to the first product, the second line to the second, and so on. What is the correct fix?",
+  "options": [
+   {
+    "text": "Submit one batch for each product to keep the order",
+    "why": "This gives up the point of batching, although the results already carry an identifier."
+   },
+   {
+    "text": "Match each result to its product by its custom_id",
+    "correct": true,
+    "why": "Batch results can be returned in any order, so position says nothing."
+   },
+   {
+    "text": "Wait longer after the batch ends before reading the results",
+    "why": "The order of a finished result file does not change by waiting."
+   },
+   {
+    "text": "Sort the results by the length of the translation",
+    "why": "Length has no relation to the product a result belongs to."
+   }
+  ]
+ },
+ {
+  "id": "d-app-34",
+  "text": "Code reads the answer as response.content[0].text. After the team turned on thinking and added a tool, this line often fails or returns nothing. What is the right fix?",
+  "options": [
+   {
+    "text": "Go through all content blocks and handle each by its type",
+    "correct": true,
+    "why": "A response can hold thinking, text and tool_use blocks, so the first one is not necessarily text."
+   },
+   {
+    "text": "Turn off the tool whenever the answer must be read",
+    "why": "This removes a feature instead of reading the response correctly."
+   },
+   {
+    "text": "Always read the second block instead of the first",
+    "why": "The number and order of blocks vary between responses."
+   },
+   {
+    "text": "Ask in the prompt that the answer text always comes first",
+    "why": "An instruction cannot reliably control the block layout of a response."
+   }
+  ]
+ },
+ {
+  "id": "d-app-35",
+  "text": "An analyst tool extracts the text from PDF reports with a library and sends only that text. Claude cannot answer questions about the charts and often confuses the columns of tables. What is the best change?",
+  "options": [
+   {
+    "text": "Ask Claude in the prompt to imagine the missing charts",
+    "why": "The model would invent values that it was never given."
+   },
+   {
+    "text": "Extract the text twice with two libraries and send both",
+    "why": "Neither extraction contains the charts."
+   },
+   {
+    "text": "Send the PDF itself as a document block",
+    "correct": true,
+    "why": "Claude then receives the page images along with the text, so charts and table layout are visible."
+   },
+   {
+    "text": "Send only the headings so that the model has less noise",
+    "why": "This removes even the data that was extracted correctly."
+   }
+  ]
+ },
+ {
+  "id": "d-app-36",
+  "text": "An ordering assistant returns JSON with a product ID, a quantity and a unit price, and the checkout charges that price. In a test, a customer talks the assistant into a price of 1 euro. What is the right design?",
+  "options": [
+   {
+    "text": "Require the price as a number in a strict schema",
+    "why": "A schema guarantees the type and not that the number is correct."
+   },
+   {
+    "text": "Reject prices below one euro in the checkout code",
+    "why": "Any other wrong price still passes."
+   },
+   {
+    "text": "Take the price from the catalogue on the server",
+    "correct": true,
+    "why": "Model output can be influenced by the user, so authoritative values must come from the system that owns them."
+   },
+   {
+    "text": "Tell the model never to accept discounts from users",
+    "why": "A prompt rule can be talked around and is not a control."
+   }
+  ]
+ },
+ {
+  "id": "d-app-37",
+  "text": "A help page inserts Claude's answer into the page as HTML. Claude also summarises user-written reviews. A tester writes a review that leads Claude to output a script tag, and the script runs in the visitor's browser. What should the application do?",
+  "options": [
+   {
+    "text": "Treat the output as untrusted and escape or sanitise it before display",
+    "correct": true,
+    "why": "Text from a model can carry content from users, so the rendering step must neutralise active markup."
+   },
+   {
+    "text": "Delete reviews that contain the word \"script\"",
+    "why": "Attackers can use many other forms of active markup."
+   },
+   {
+    "text": "Ask Claude in the system prompt never to write HTML",
+    "why": "An instruction can fail or be overridden, and the page still executes whatever arrives."
+   },
+   {
+    "text": "Show answers only to signed-in visitors",
+    "why": "Signed-in users would then be the ones who run the script."
+   }
+  ]
+ },
+ {
+  "id": "d-app-38",
+  "text": "A CRM feature only saves Claude's text as an e-mail draft that the user sends later. Claude often writes \"I have sent the message to your client\", and users believe it. What is the best change?",
+  "options": [
+   {
+    "text": "Add a tool that sends e-mails without asking the user",
+    "why": "This changes the product so that the false claim becomes a risky action."
+   },
+   {
+    "text": "Lower the effort level to make the replies shorter",
+    "why": "Length does not change what the model assumes about the application."
+   },
+   {
+    "text": "Remove every sentence that contains the word \"sent\" in code",
+    "why": "This also deletes legitimate sentences in the e-mail."
+   },
+   {
+    "text": "Tell Claude that its text is saved as an unsent draft",
+    "correct": true,
+    "why": "Claude cannot know what the application does with its output unless the prompt says it."
+   }
+  ]
+ },
+ {
+  "id": "d-app-39",
+  "text": "Users can send a second message while Claude is still answering the first. Both requests read the same stored history, and whichever finishes last overwrites it, so one exchange disappears. What is the right design?",
+  "options": [
+   {
+    "text": "Let the browser keep the history and send it along",
+    "why": "The same race then happens in the browser, and the client can alter the history."
+   },
+   {
+    "text": "Tell the model to remember messages that are still in progress",
+    "why": "The model sees only what a request contains."
+   },
+   {
+    "text": "Give each incoming message a new and empty history",
+    "why": "The follow-up loses the context that the user expects."
+   },
+   {
+    "text": "Process the messages of one conversation one after the other",
+    "correct": true,
+    "why": "Each turn then starts from a history that already contains the previous exchange."
+   }
+  ]
+ },
+ {
+  "id": "d-app-40",
+  "text": "A structured output has a status field with the values \"solved\" and \"open\". The team wants to add \"escalated\". Old mobile apps, which many users will keep for months, crash on unknown values. Which TWO steps handle this change safely?",
+  "options": [
+   {
+    "text": "Make new apps tolerate values that they do not know",
+    "correct": true,
+    "why": "This prevents the same breakage at the next extension."
+   },
+   {
+    "text": "Add the value and ask users of old apps to update",
+    "why": "Users keep the old apps for months and would see crashes."
+   },
+   {
+    "text": "Version the interface and send old apps a value they know",
+    "correct": true,
+    "why": "The server can translate the new value, so installed apps keep working."
+   },
+   {
+    "text": "Remove the enum so that the model can write any status",
+    "why": "Unpredictable values make the crashes more likely."
+   },
+   {
+    "text": "Tell the model to use \"escalated\" only when the user has the newest version of the app",
+    "why": "The model cannot know which app version a user has."
+   }
+  ]
+ },
+ {
+  "id": "d-app-41",
+  "text": "A privacy requirement says that deleting a conversation must delete everything the user uploaded in it. The application removes its database rows. The uploads were sent with the Files API. What is missing?",
+  "options": [
+   {
+    "text": "Send Claude a message asking it to forget the files",
+    "why": "A message to the model does not remove stored files."
+   },
+   {
+    "text": "Nothing, because files vanish when the response is complete",
+    "why": "A file is kept so that later requests can refer to it."
+   },
+   {
+    "text": "Delete the uploaded files through the Files API",
+    "correct": true,
+    "why": "Uploaded files remain stored until they are deleted or expire, independently of your database."
+   },
+   {
+    "text": "Remove the file_id from the next request only",
+    "why": "The file is no longer referenced but is still stored."
+   }
+  ]
+ },
+ {
+  "id": "d-app-42",
+  "text": "A nightly pipeline sends contracts to Claude and saves whatever comes back as the summary. For incomplete scans, the saved \"summary\" is a question such as \"Could you send the missing pages?\". What is the best change?",
+  "options": [
+   {
+    "text": "Delete every saved summary that ends with a question mark",
+    "why": "The gap goes unreported and the contract has no result."
+   },
+   {
+    "text": "Say that nobody can reply, and give a status field for gaps",
+    "correct": true,
+    "why": "The model learns how the surface works and has a defined way to report missing input."
+   },
+   {
+    "text": "Forbid all questions and require a summary in every case",
+    "why": "The model would then summarise, or invent, content that is not there."
+   },
+   {
+    "text": "Run the pipeline during office hours instead",
+    "why": "The pipeline still cannot answer a question, whatever the time."
+   }
+  ]
+ },
+ {
+  "id": "d-app-43",
+  "text": "The committed .claude/settings.json sets a model for the whole team. One developer's Claude Code keeps using a different model in this repository. No managed settings, flags or environment variables are involved. What is the most likely cause?",
+  "options": [
+   {
+    "text": "The committed file applies only to CI runs",
+    "why": "Shared project settings apply to everyone who works in the repository."
+   },
+   {
+    "text": "CLAUDE.md files take priority over every settings file",
+    "why": "CLAUDE.md gives instructions to the model and does not set configuration."
+   },
+   {
+    "text": "Her ~/.claude/settings.json overrides the project file",
+    "why": "User settings have lower precedence than project settings."
+   },
+   {
+    "text": "Her .claude/settings.local.json sets another model",
+    "correct": true,
+    "why": "Local project settings override the shared project settings."
+   }
+  ]
+ },
+ {
+  "id": "d-app-44",
+  "text": "A developer commits a hook to .claude/settings.json that runs /Users/dana/tools/check.sh. It works on her laptop, but the hook fails for colleagues and in CI. What is the right fix?",
+  "options": [
+   {
+    "text": "Move the hook into her user settings and drop the check for the others",
+    "why": "The team loses a check that was meant to apply to all."
+   },
+   {
+    "text": "Add the path of the script to CLAUDE.md",
+    "why": "A note for the model does not put the script on other machines."
+   },
+   {
+    "text": "Ask everyone to create a folder with her user name",
+    "why": "This is fragile and does not work on CI machines."
+   },
+   {
+    "text": "Commit the script and refer to it relative to the project directory",
+    "correct": true,
+    "why": "Shared configuration must point to files that exist in every checkout, which the project directory variable provides."
+   }
+  ]
+ },
+ {
+  "id": "d-app-45",
+  "text": "A script runs claude -p and posts whatever it prints as a release note. After an authentication problem, the error message was published as the release note. What should the script do?",
+  "options": [
+   {
+    "text": "Check the exit code and the error field of JSON output before publishing",
+    "correct": true,
+    "why": "A failed run is signalled in these places, so the script does not have to guess from the text."
+   },
+   {
+    "text": "Ask in the prompt that no error messages are ever printed",
+    "why": "A failure before or outside the model is not governed by the prompt."
+   },
+   {
+    "text": "Run the command twice and publish the second output",
+    "why": "A persistent problem makes both runs fail."
+   },
+   {
+    "text": "Publish only if the printed text is longer than a few lines",
+    "why": "An error message can be long and a valid note short."
+   }
+  ]
+ },
+ {
+  "id": "d-app-46",
+  "text": "A reviewer objects that the production configuration uses the ID claude-sonnet-4-6, which has no date. He fears that Anthropic could change the model behind it at any time. What is the right answer?",
+  "options": [
+   {
+    "text": "This dateless ID is itself a fixed snapshot",
+    "correct": true,
+    "why": "From the 4.6 generation on, the dateless ID refers to one fixed model; an updated model gets a new ID."
+   },
+   {
+    "text": "He is right, so switch to an alias with \"latest\"",
+    "why": "A moving alias would cause exactly the change he fears."
+   },
+   {
+    "text": "He is right, so compare outputs every day",
+    "why": "The model behind this ID is not changed, so the premise is wrong."
+   },
+   {
+    "text": "Append the release date to the ID to pin it",
+    "why": "An ID with an invented date does not exist, so requests would fail."
+   }
+  ]
+ },
+ {
+  "id": "d-app-47",
+  "text": "After a release, answers got worse. The team had changed the prompt in a web console and the model ID in a configuration file at different times, and cannot tell which combination ran when. Which TWO practices prevent this?",
+  "options": [
+   {
+    "text": "Keep just the latest prompt to avoid old copies",
+    "why": "Without history there is nothing to compare with or roll back to."
+   },
+   {
+    "text": "Let each developer edit the production prompt directly",
+    "why": "Uncontrolled edits are the cause of the confusion."
+   },
+   {
+    "text": "Change the model and prompt on fixed weekdays only",
+    "why": "A calendar does not record what ran or allow a clean rollback."
+   },
+   {
+    "text": "Version prompt, model and parameters together as one release",
+    "correct": true,
+    "why": "One unit can be tested, deployed and rolled back as a whole."
+   },
+   {
+    "text": "Record that release version with every request log",
+    "correct": true,
+    "why": "Each answer can then be traced to the exact configuration that produced it."
+   }
+  ]
+ },
+ {
+  "id": "d-app-48",
+  "text": "A developer added an allow rule for Bash(./deploy.sh:*) to the committed .claude/settings.json to save prompts on her laptop. What should the team check and do?",
+  "options": [
+   {
+    "text": "Nothing, because allow rules work only for the person who wrote them",
+    "why": "The committed rule applies to every colleague who trusts the folder."
+   },
+   {
+    "text": "Nothing, because CI ignores any file in the .claude folder",
+    "why": "CI does read this folder, for example its hooks, and colleagues are affected in any case."
+   },
+   {
+    "text": "Keep it and describe the script in CLAUDE.md",
+    "why": "A description does not narrow who is allowed to run it."
+   },
+   {
+    "text": "It applies to all who trust the folder, so move it to her local settings",
+    "correct": true,
+    "why": "Shared allow rules take effect for every developer who trusts the repository folder, while the local file is personal."
+   }
+  ]
+ },
+ {
+  "id": "d-app-49",
+  "text": "A CI job installs the newest Claude Code at every run. A review step suddenly behaves differently on a day when the repository did not change. How should the pipeline be configured?",
+  "options": [
+   {
+    "text": "Run the job twice and keep the stricter result",
+    "why": "Both runs use the same new version."
+   },
+   {
+    "text": "Pin the model ID and keep installing the newest tool",
+    "why": "The tool itself can change behaviour even when the model stays the same."
+   },
+   {
+    "text": "Add the previous day's output to the prompt",
+    "why": "An old output does not restore the earlier software."
+   },
+   {
+    "text": "Install a fixed version and upgrade it deliberately",
+    "correct": true,
+    "why": "A pinned tool version keeps behaviour reproducible, and upgrades can be tested like any other change."
+   }
+  ]
+ },
+ {
+  "id": "d-app-50",
+  "text": "Through a mobile network, some streams simply stop: no error event arrives and there is no message_stop. The code saves the received text as the finished answer. What should the code do?",
+  "options": [
+   {
+    "text": "Accept the text if the HTTP status was 200",
+    "why": "The status is sent before the content and says nothing about how the stream ended."
+   },
+   {
+    "text": "Accept the text if some delta events arrived without an error",
+    "why": "Deltas show that the answer began, not that it finished."
+   },
+   {
+    "text": "Accept the text if it ends with a full stop",
+    "why": "A cut can fall right after any sentence."
+   },
+   {
+    "text": "Treat a stream without message_stop as incomplete",
+    "correct": true,
+    "why": "Only the final event shows that the message finished, so a silent end must be handled as a failure."
+   }
+  ]
+ },
+ {
+  "id": "d-app-51",
+  "text": "An agent writes files through a write_file tool. Some files on disk end in the middle. In these runs the stop reason was max_tokens, and the code executed the tool call anyway. What should the code do?",
+  "options": [
+   {
+    "text": "Run it and append a closing bracket to the content",
+    "why": "Repairing the syntax does not restore the missing content."
+   },
+   {
+    "text": "Do not run the cut-off call; retry with a higher limit",
+    "correct": true,
+    "why": "A tool call that hit the output limit may be incomplete and must not be executed."
+   },
+   {
+    "text": "Run it and tell the user that the file may be short",
+    "why": "A broken file is still written over the original."
+   },
+   {
+    "text": "Switch off the tool after the first such run",
+    "why": "The agent then cannot do its job, and the handling of stop reasons stays wrong."
+   }
+  ]
+ },
+ {
+  "id": "d-app-52",
+  "text": "A service has been receiving 429 errors for two days. These responses carry no retry-after header, and the SDK retries never succeed. What is the most likely explanation and reaction?",
+  "options": [
+   {
+    "text": "A spend limit is reached, so alert the team and stop retrying",
+    "correct": true,
+    "why": "A spend cap returns 429 without retry-after and keeps failing until access is restored."
+   },
+   {
+    "text": "A short request burst, so retry at once",
+    "why": "A burst would not last two days, and immediate retries add load."
+   },
+   {
+    "text": "The request body has become malformed, so correct the JSON and then resume the automatic retries",
+    "why": "Invalid requests return 400, not 429."
+   },
+   {
+    "text": "The API is overloaded, so wait with longer delays",
+    "why": "Overload is reported as a 529 error."
+   }
+  ]
+ },
+ {
+  "id": "d-app-53",
+  "text": "A claims application sends all scans of a case as base64 data in one request. Large cases fail with a 413 request_too_large error. What is the best fix?",
+  "options": [
+   {
+    "text": "Retry the same request with exponential backoff",
+    "why": "The request stays too large on every attempt."
+   },
+   {
+    "text": "Raise max_tokens so that a larger request is accepted",
+    "why": "max_tokens limits the output and has no effect on the request size."
+   },
+   {
+    "text": "Stream the response instead of waiting for it",
+    "why": "Streaming changes how the answer arrives, not how large the request is."
+   },
+   {
+    "text": "Upload the scans with the Files API and reference them",
+    "correct": true,
+    "why": "Referencing files by ID keeps the request body small."
+   }
+  ]
+ },
+ {
+  "id": "d-app-54",
+  "text": "A stream fails with overloaded_error after half of an answer is on screen. The code retries and appends the new stream to the same text box. Users see an answer that starts twice and contradicts itself. What should the code do?",
+  "options": [
+   {
+    "text": "Discard or clearly replace the partial text before showing the retry",
+    "correct": true,
+    "why": "A retried request produces a new answer, not the continuation of the broken one."
+   },
+   {
+    "text": "Never retry after any error that occurs in a stream",
+    "why": "A temporary overload then always ends in failure."
+   },
+   {
+    "text": "Append the retry after a line that says \"continued\"",
+    "why": "The second text still repeats and may contradict the first."
+   },
+   {
+    "text": "Skip as many characters of the new stream as were already shown",
+    "why": "The new answer is worded differently, so the pieces do not fit."
+   }
+  ]
+ },
+ {
+  "id": "d-app-55",
+  "text": "A form lets users upload PDF files and photos. The code uploads each one with the Files API and references it in a document block. PDFs work, but JPEG photos cause a 400 error. What is the fix?",
+  "options": [
+   {
+    "text": "Rename each photo to end in .pdf",
+    "why": "A new name does not change the content or its media type."
+   },
+   {
+    "text": "Reference photos in an image block",
+    "correct": true,
+    "why": "The content block type must match the file type, and images belong in image blocks."
+   },
+   {
+    "text": "Send the file_id of each photo as plain text",
+    "why": "The model would see only the identifier, not the picture."
+   },
+   {
+    "text": "Upload each photo a second time before the request",
+    "why": "The block type is still wrong."
+   }
+  ]
+ },
+ {
+  "id": "d-app-56",
+  "text": "Fifty workers call the API directly. After a 429 they all wait exactly ten seconds and try again together, so most of them get 429 again. What is the best change?",
+  "options": [
+   {
+    "text": "Retry without any wait until one request succeeds",
+    "why": "Immediate retries consume the limit and prolong the errors."
+   },
+   {
+    "text": "Shorten the fixed wait to one second",
+    "why": "The workers still move together and hit the limit more often."
+   },
+   {
+    "text": "Honour retry-after and add random jitter to the waits",
+    "correct": true,
+    "why": "The server's hint sets the minimum wait, and jitter spreads the retries so they do not collide."
+   },
+   {
+    "text": "Start fifty more workers to finish sooner",
+    "why": "More requests make the rate limit worse."
+   }
+  ]
+ }
+]

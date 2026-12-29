@@ -1,0 +1,477 @@
+[
+ {
+  "id": "d-prm-21",
+  "text": "In long Claude Code sessions, automatic compaction often starts in the middle of a tricky fix, and details of the current attempt are lost. The work falls into clear subtasks. What is the best habit?",
+  "options": [
+   {
+    "text": "Paste the last tool outputs again after every compaction",
+    "why": "This refills the context and depends on noticing what was lost."
+   },
+   {
+    "text": "Compact by hand between subtasks",
+    "correct": true,
+    "why": "Choosing a natural boundary means that nothing half-finished is summarised."
+   },
+   {
+    "text": "Turn compaction off and continue until the window is full",
+    "why": "The session then stops working well before the task is done."
+   },
+   {
+    "text": "Start a new session in the middle of each fix so that nothing has to be compacted",
+    "why": "A new session in mid-fix drops everything about the current attempt."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-22",
+  "text": "A long debugging agent uses compaction. After each summary it forgets which tests were already failing before its changes and starts to repair them. The default summary mentions only the current task. What is the most targeted change?",
+  "options": [
+   {
+    "text": "Turn compaction off and let the conversation grow until the task ends",
+    "why": "The context window is finite, and quality drops as the history grows."
+   },
+   {
+    "text": "Tell the compaction step what the summary must keep, including these tests",
+    "correct": true,
+    "why": "A custom summarization instruction controls what survives, so the missing fact is named directly."
+   },
+   {
+    "text": "Tell the agent in the last user message to work more carefully",
+    "why": "Care cannot bring back a fact that is no longer in the context."
+   },
+   {
+    "text": "Trigger compaction much more often so that each summary covers fewer turns",
+    "why": "More summaries do not help if each one still leaves out the list of tests."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-23",
+  "text": "An agent has to remove one deprecated function from a service. After about 60 steps it is redesigning the logging module, which it noticed along the way. The context is far from full and nothing was compacted. Which change addresses this drift best?",
+  "options": [
+   {
+    "text": "Have it keep the goal and a task list, and check each step against them",
+    "correct": true,
+    "why": "Restating the goal and the remaining tasks keeps them in recent context, so side findings are noted and not pursued."
+   },
+   {
+    "text": "Clear all old tool results after every step so that the history stays as short as possible",
+    "why": "This removes information the agent still needs and does not restate the goal."
+   },
+   {
+    "text": "Switch to a model with a larger context window for long tasks",
+    "why": "The window is not full, so more room does not change what the agent pays attention to."
+   },
+   {
+    "text": "Take away its file editing tool once it has made several changes",
+    "why": "The agent then cannot finish the removal it was asked to do."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-24",
+  "text": "A reconciliation agent reads hundreds of transactions and must later quote the exact amounts and IDs of the mismatches. Its context is compacted several times, and the final report contains slightly wrong figures. What is the best design?",
+  "options": [
+   {
+    "text": "Ask for the report twice after the run ends and keep whichever version shows the larger totals",
+    "why": "Both reports come from the same lossy context, and size says nothing about correctness."
+   },
+   {
+    "text": "Write each mismatch to a file when found, and build the report from that file",
+    "correct": true,
+    "why": "A file keeps exact values, while a summary is a lossy rewrite of them."
+   },
+   {
+    "text": "Instruct the model to memorise every figure before each compaction",
+    "why": "The model cannot hold on to anything that the summary drops."
+   },
+   {
+    "text": "Make the summary longer so that all transactions fit into it again",
+    "why": "Keeping all transactions defeats compaction, and a rewrite can still change digits."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-25",
+  "text": "A form inserts whatever users paste into a prompt template. Some paste whole log files with control characters and invisible text, and the answers then ignore the task. What should the application do before building the prompt?",
+  "options": [
+   {
+    "text": "Clean and limit the input in code and tell the user what was cut",
+    "correct": true,
+    "why": "Code can remove unwanted characters and bound the size before the text ever reaches the model."
+   },
+   {
+    "text": "Move the task instructions into the middle of the pasted text",
+    "why": "Instructions become harder to find inside noisy input."
+   },
+   {
+    "text": "Raise max_tokens so that long inputs are handled",
+    "why": "max_tokens limits the output and does nothing to the input."
+   },
+   {
+    "text": "Ask the model to delete the unwanted characters itself",
+    "why": "The disruptive content is then already in the prompt."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-26",
+  "text": "A team changed a prompt to ask for answers as a short table. Most answers still come as prose. The prompt still contains three older examples that answer in paragraphs. What should the team do?",
+  "options": [
+   {
+    "text": "Set a stop sequence after the first paragraph",
+    "why": "This cuts answers off and does not produce a table."
+   },
+   {
+    "text": "Repeat the table instruction after each old example",
+    "why": "The examples still demonstrate the opposite of the instruction."
+   },
+   {
+    "text": "Rewrite the examples so that they show the table",
+    "correct": true,
+    "why": "Examples are a strong signal, so they must agree with the instructions."
+   },
+   {
+    "text": "Add a fourth example in paragraphs for contrast",
+    "why": "This adds more of the unwanted pattern."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-27",
+  "text": "A system prompt for a coding tutor says \"Keep every answer short\" near the top and \"Explain each step of your reasoning in detail\" near the end. Answers vary from two lines to a full page. What should the author do?",
+  "options": [
+   {
+    "text": "Repeat the brevity rule at the end so that it wins",
+    "why": "The conflict remains, and students who need an explanation may no longer get one."
+   },
+   {
+    "text": "Lower max_tokens until all answers have one length",
+    "why": "A hard limit cuts answers off and does not decide between brevity and detail."
+   },
+   {
+    "text": "Run each request twice and show the shorter answer",
+    "why": "This doubles the cost and does not tell the model what is wanted."
+   },
+   {
+    "text": "State in which situations each behaviour applies",
+    "correct": true,
+    "why": "Both wishes can be met once the model knows when brevity and when detail is wanted."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-28",
+  "text": "A shop assistant has the rule \"Never talk about other shops.\" It now refuses to explain how to move a wish list exported from another shop, which the company wants it to do. Marketing still does not want comparisons of prices. Which TWO steps fix this and keep it fixed?",
+  "options": [
+   {
+    "text": "Delete the rule and rely on the model to guess what marketing would dislike",
+    "why": "The model cannot know an unstated business wish, so comparisons may appear again."
+   },
+   {
+    "text": "Filter every answer in code and replace any sentence that names another shop with an apology",
+    "why": "A name filter also blocks the wanted help with the import."
+   },
+   {
+    "text": "Add one example of the wish list import and change nothing in the wording",
+    "why": "The absolute rule still contradicts the example, and other legitimate cases stay blocked."
+   },
+   {
+    "text": "Add test cases for both imports and price comparisons",
+    "correct": true,
+    "why": "Tests on both sides of the boundary catch a later change that breaks either behaviour."
+   },
+   {
+    "text": "Rewrite the rule to name its purpose, what is forbidden and what is allowed",
+    "correct": true,
+    "why": "With the reason and the boundary, the model can tell a price comparison from help with an import."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-29",
+  "text": "A charity asks Claude for a fundraising letter with the prompt \"Write a letter asking for donations.\" The result is correct but generic. The team complains that it could come from any organisation. Which revision is most likely to help?",
+  "options": [
+   {
+    "text": "Describe the readers, the project, the goal of the letter and the desired tone",
+    "correct": true,
+    "why": "Claude has only what the prompt says, so this context is what makes the text specific."
+   },
+   {
+    "text": "Ask Claude to think longer before it writes the letter",
+    "why": "More reasoning cannot invent the facts about the organisation."
+   },
+   {
+    "text": "Send the same one-line prompt five times and choose the letter that reads the least like the others",
+    "why": "Each version lacks the same facts, so all stay generic."
+   },
+   {
+    "text": "Add \"Make it excellent and very persuasive\" at the start of the prompt",
+    "why": "Praise words add no information about the charity or its readers."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-30",
+  "text": "A prompt first states the question and then appends a contract of 80 pages. Answers often miss conditions that the question asked about. The content cannot be shortened. Which change to the structure is most likely to improve the answers?",
+  "options": [
+   {
+    "text": "Repeat the question after every page of the contract",
+    "why": "Many repetitions break up the document and add noise."
+   },
+   {
+    "text": "Put the contract in tags first and place the question after it",
+    "correct": true,
+    "why": "With long material, a clearly marked document followed by the question tends to give better answers."
+   },
+   {
+    "text": "Move the contract into the description of a tool",
+    "why": "Tool descriptions explain tools and are not a place for documents."
+   },
+   {
+    "text": "Send the contract in several requests without the question",
+    "why": "The API keeps no memory between requests, so the parts are never read together."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-31",
+  "text": "A team adds \"minimum\": 1 and \"maximum\": 5 to a rating field in the JSON schema for structured outputs. The request now returns a 400 error. The rating must stay between 1 and 5. What should the team do?",
+  "options": [
+   {
+    "text": "Keep both keywords and retry until accepted",
+    "why": "An invalid request fails in the same way every time."
+   },
+   {
+    "text": "Describe the range only in a code comment",
+    "why": "The model never sees a code comment, so nothing constrains the value."
+   },
+   {
+    "text": "List the values 1 to 5 as an enum in the schema",
+    "correct": true,
+    "why": "Numerical range keywords are not supported, while an enum of the allowed values is and enforces the same range."
+   },
+   {
+    "text": "Set additionalProperties to true on the object",
+    "why": "Structured outputs require additionalProperties to be false, so this causes another error."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-32",
+  "text": "A router uses structured outputs with a field department, restricted to \"billing\", \"shipping\" and \"technical\". Job applications and spam also arrive in this inbox. They land in real department queues. What is the best change?",
+  "options": [
+   {
+    "text": "Add an \"other\" value, describe it, and route it to a person",
+    "correct": true,
+    "why": "The schema forces one of the listed values, so there must be an honest choice for messages that fit none."
+   },
+   {
+    "text": "Tell the model in the prompt to leave the field empty for such mail",
+    "why": "The enum does not allow an empty value, so the model still has to pick a department."
+   },
+   {
+    "text": "Retry each message until two runs choose the same department",
+    "why": "Two runs can agree on a wrong department when no listed value fits."
+   },
+   {
+    "text": "Remove the enum and accept any text for the department",
+    "why": "Code that routes on the value would then meet unpredictable names."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-33",
+  "text": "An older integration forces JSON by ending the messages array with an assistant message that contains \"{\". After a model upgrade, every request returns a 400 error saying that the conversation must end with a user message. What is the right fix?",
+  "options": [
+   {
+    "text": "Set a stop sequence on the closing brace and add the opening and closing braces back in code",
+    "why": "A stop sequence only cuts the output and also stops at the first nested object."
+   },
+   {
+    "text": "Put the \"{\" at the end of the system prompt instead",
+    "why": "Text in the system prompt does not start the reply, so it enforces nothing."
+   },
+   {
+    "text": "Add an empty user message after the assistant message",
+    "why": "This still relies on the old trick, and an empty text block is not a valid message."
+   },
+   {
+    "text": "Remove the prefill and define the format with structured outputs",
+    "correct": true,
+    "why": "Newer models reject a prefilled last turn, and a schema guarantees the shape that the prefill only encouraged."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-34",
+  "text": "A parser reads a free-text reply. When it cannot find the quantity, it stores 0 and continues. A warehouse later cancels orders because of these zeros. The prompt cannot be changed this week. What should the code do?",
+  "options": [
+   {
+    "text": "Treat a missing quantity as a failure and hold the order for review",
+    "correct": true,
+    "why": "Downstream code must not receive a made-up value, so the failure has to be visible."
+   },
+   {
+    "text": "Write a log line and continue to store 0 as before",
+    "why": "The wrong value still reaches the warehouse."
+   },
+   {
+    "text": "Take the first number that appears anywhere in the reply and store it as the ordered quantity",
+    "why": "The first number may be a date or an order ID, which gives confident wrong values."
+   },
+   {
+    "text": "Store 1 instead of 0, because most customers order one item",
+    "why": "A guessed default is still invented data that looks real."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-35",
+  "text": "A booking agent sometimes calls the tool create_booking with passengers set to \"two\" instead of 2, and the booking service crashes. The tool schema declares an integer. Which change prevents this at the source?",
+  "options": [
+   {
+    "text": "Force this tool with tool_choice on every turn",
+    "why": "This decides which tool is called, not the types of its arguments."
+   },
+   {
+    "text": "Catch the crash and ask the user to book again",
+    "why": "The user repeats the work and the cause stays."
+   },
+   {
+    "text": "Enable strict mode on the tool definition",
+    "correct": true,
+    "why": "Strict tool use constrains the tool input to the schema, so the type is guaranteed."
+   },
+   {
+    "text": "Ask in the system prompt to always check the types",
+    "why": "An instruction makes the error rarer but does not guarantee the type."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-36",
+  "text": "An HR assistant answers from the supplied handbook. When a question has two parts and the handbook covers only one, it either answers both, partly from general knowledge, or replies \"not found\" to the whole question. Which TWO changes fix this and keep it fixed?",
+  "options": [
+   {
+    "text": "Let it fill gaps from general knowledge without marking them",
+    "why": "Readers cannot tell company policy from general practice."
+   },
+   {
+    "text": "Require the reply \"not found\" for every question that contains more than one part, even if covered",
+    "why": "Users then lose answers that the handbook does contain."
+   },
+   {
+    "text": "Instruct it to answer the covered part and name what the handbook does not cover",
+    "correct": true,
+    "why": "This gives a defined behaviour for the mixed case, which the all-or-nothing rule lacked."
+   },
+   {
+    "text": "Cut the handbook into single sentences and send only the best matching one",
+    "why": "Less context makes it even more likely that a part of the question is uncovered."
+   },
+   {
+    "text": "Add partly covered questions to the evaluation set",
+    "correct": true,
+    "why": "The behaviour stays correct only if the mixed case is measured after each change."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-37",
+  "text": "A research tool sends long PDF reports and asks Claude to give the page number for every claim. Users find page numbers that do not fit the claim. The answer is shown as normal text. What is the best change?",
+  "options": [
+   {
+    "text": "Ask Claude to read the whole report again and double-check each page number before it answers",
+    "why": "The numbers are still written from memory of the text and can be wrong again."
+   },
+   {
+    "text": "Send only the first pages of each report to keep numbering simple",
+    "why": "Claims from later pages can then not be answered at all."
+   },
+   {
+    "text": "Enable citations on the documents and show the locations that the API returns",
+    "correct": true,
+    "why": "The API returns the cited text and its location from the document, so they are not composed freely by the model."
+   },
+   {
+    "text": "Ask for page numbers in a fixed bracket format at the end of each sentence",
+    "why": "A fixed format makes wrong numbers look tidy but does not make them right."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-38",
+  "text": "An assistant calls the company's own search tool, which returns passages with a title and a URL. The team wants each statement in the answer to carry a reliable reference to the passage it came from. What should the tool return?",
+  "options": [
+   {
+    "text": "One long string that joins all passages, with the URLs listed at the end",
+    "why": "The link between a passage and its URL is lost, so references must be guessed."
+   },
+   {
+    "text": "Only the URLs, so that Claude recalls the content of each page",
+    "why": "Claude cannot read a page from its address, so the content would be invented."
+   },
+   {
+    "text": "Search result blocks with source, title and content, with citations enabled",
+    "correct": true,
+    "why": "This block type lets Claude cite the returned passages natively, with the source attached."
+   },
+   {
+    "text": "A summary of all passages written by a second model before Claude sees them",
+    "why": "Statements can then no longer be traced to an original passage."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-39",
+  "text": "A legal tool asks Claude to support each finding with a quote and the ID of the source document. The quotes are copied into filings, so an invented or altered quote is unacceptable. Which TWO measures should the application add?",
+  "options": [
+   {
+    "text": "Check in code that each quote appears in the named document",
+    "correct": true,
+    "why": "A text match is a deterministic test that catches invented or altered quotes."
+   },
+   {
+    "text": "Hold back findings whose quote fails the check and send them to a person",
+    "correct": true,
+    "why": "A failed check must stop the finding from reaching a filing."
+   },
+   {
+    "text": "Remove the document IDs so that the model can focus on the wording",
+    "why": "Without IDs a quote cannot be traced or checked against its source."
+   },
+   {
+    "text": "Have a second model judge whether each quote sounds like legal text",
+    "why": "A quote can sound right and still not exist in the document."
+   },
+   {
+    "text": "Ask the model to add a confidence score to each quote and accept only those rated as very high",
+    "why": "Self-rated confidence does not prove that the words are in the source."
+   }
+  ]
+ },
+ {
+  "id": "d-prm-40",
+  "text": "A team has a search index over 3,000 supplier contracts. A manager asks how many of them allow price increases without notice. The assistant passes the ten best search hits to Claude and reports a number far too low. What is the right design for this question?",
+  "options": [
+   {
+    "text": "Raise the number of search hits from ten to twenty",
+    "why": "A count over 3,000 contracts is still based on a tiny sample."
+   },
+   {
+    "text": "Classify every contract in a separate request and count the results in code",
+    "correct": true,
+    "why": "A count needs every document, and per-document requests cover the whole set without exceeding the window."
+   },
+   {
+    "text": "Ask Claude to estimate the total for all contracts from the share among the ten retrieved hits",
+    "why": "The top hits are chosen for similarity, so their share is not representative."
+   },
+   {
+    "text": "Cache the ten hits and ask the same question again",
+    "why": "Caching reuses the same partial input and gives no better coverage."
+   }
+  ]
+ }
+]

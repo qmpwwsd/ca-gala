@@ -1,0 +1,380 @@
+[
+ {
+  "id": "dp-sec-17",
+  "text": "A payment agent built on the Agent SDK has two rules. A transfer above 10,000 euros must never leave without a second person, and the model must never see full card numbers from the statement tool. One PostToolUse hook enforces both: it replaces card numbers in results, and it reports large transfers as blocked. An audit finds that no card number reached the model. However, three large transfers were sent, although the hook had reported each of them as blocked. What should the team change?",
+  "options": [
+   {
+    "text": "Move the transfer rule to a PreToolUse hook, and leave the masking where it is.",
+    "correct": true,
+    "why": "A PreToolUse hook runs before the tool and can stop the transfer. Masking needs the result of the tool, so PostToolUse is the right place for it."
+   },
+   {
+    "text": "Move both rules to a PreToolUse hook, so that they run before any tool does.",
+    "why": "This would stop the large transfers. But no statement exists yet before the tool runs, so the card numbers would no longer be masked and would reach the model."
+   },
+   {
+    "text": "Keep the hook, and let it cancel a large transfer at the bank right after it was sent.",
+    "why": "The money has already left when this hook runs, and a cancellation may fail or come too late. The rule says that such a transfer must never leave."
+   },
+   {
+    "text": "Keep the hook, and let it end the whole run when it sees a large transfer.",
+    "why": "Ending the run stops later steps only. The transfer that triggered the hook has already been carried out by the tool."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-18",
+  "text": "A coding agent runs in a container whose only way out is a proxy with a list of allowed host names. One of them is the public code host where the company keeps its repositories. In a red-team test, a text in an issue contained an access token of the attacker. The agent used it to push a customer file to the attacker's own repository on the same code host. The agent must still pull from and push to the company's repositories there. Which change closes this path?",
+  "options": [
+   {
+    "text": "Take the code host off the list, and allow it again only while a person is watching.",
+    "why": "This stops the attack while the host is blocked, but the agent can then no longer pull and push as required. While it is allowed again, the same path is open."
+   },
+   {
+    "text": "Let the proxy decrypt the traffic, and allow only the company's repositories on that host.",
+    "correct": true,
+    "why": "A list of host names cannot tell the company's repository from the attacker's. A proxy that sees the full request can, whatever token the agent uses."
+   },
+   {
+    "text": "Limit the agent's own access token to the company's repositories, and renew it every hour.",
+    "why": "This is good practice, but the attack did not use the agent's token. The attacker supplied a token with write access to the attacker's own repository."
+   },
+   {
+    "text": "Remove everything that looks like an access token from issue texts before the agent reads them.",
+    "why": "A filter can miss a token that is split, encoded or fetched from another place. The route to a foreign repository would remain open."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-19",
+  "text": "A support agent may issue goodwill credits without approval so that customers are served at once. The system prompt limits a credit to 20 euros. A tester persuaded the agent to issue 2,000 euros. Instant small credits must remain. What is the best control?",
+  "options": [
+   {
+    "text": "Enforce the limit per credit and per customer inside the credit tool's code",
+    "correct": true,
+    "why": "Code applies the limit however the model was persuaded, and small credits stay instant."
+   },
+   {
+    "text": "Repeat the limit in the system prompt in stronger words",
+    "why": "The model can still be talked into breaking an instruction."
+   },
+   {
+    "text": "Require a manager's approval for every credit",
+    "why": "It is safe but removes the instant service that must remain."
+   },
+   {
+    "text": "Run a nightly report of credits above 20 euros and reverse them",
+    "why": "The money has already been promised to the customer by then."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-20",
+  "text": "An agent copies customer contact details from a CRM into a mailing system. A new rule says the model provider must not receive names or e-mail addresses, but the mailing system needs the real values. Which design meets both needs?",
+  "options": [
+   {
+    "text": "Replace the values with tokens before the model, and restore them in the tool layer",
+    "correct": true,
+    "why": "The model works with placeholders, while the real data moves between the systems outside it."
+   },
+   {
+    "text": "Tell the model not to remember or repeat any personal details it reads",
+    "why": "The data has then already reached the provider."
+   },
+   {
+    "text": "Strip names and addresses from the CRM results",
+    "why": "The mailing system would not receive the values it needs."
+   },
+   {
+    "text": "Mask the values in the final answer of the agent before it is shown",
+    "why": "Only the display is filtered; the model and tool calls still carry the data."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-21",
+  "text": "An output filter blocks account numbers in a banking assistant. It misses numbers written with spaces and often blocks harmless order numbers. The team wants to tune it without guessing. Which two steps should it take?",
+  "options": [
+   {
+    "text": "Build a labelled set from real misses and false blocks",
+    "correct": true,
+    "why": "Both kinds of error are then represented, so a change can be tested against each."
+   },
+   {
+    "text": "Measure missed leaks and false blocks for each candidate rule",
+    "correct": true,
+    "why": "Tuning trades one error for the other, so both rates must be visible."
+   },
+   {
+    "text": "Tighten the pattern until no test number gets through",
+    "why": "This ignores the harmless messages that would now be blocked."
+   },
+   {
+    "text": "Turn the filter off while complaints about order numbers are open",
+    "why": "Account numbers could leak during that time."
+   },
+   {
+    "text": "Ask the model to promise in the system prompt never to print account numbers",
+    "why": "A promise is not a filter and does not show how the filter performs."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-22",
+  "text": "A company reviews four new agents and can harden only one this week. Which one has the highest risk of leaking private data through prompt injection?",
+  "options": [
+   {
+    "text": "An agent that reads inbound e-mail, searches customer files and can send e-mail",
+    "correct": true,
+    "why": "It combines untrusted input, private data and a way to send data out."
+   },
+   {
+    "text": "An agent that summarises public news and posts the summaries to an internal channel",
+    "why": "It reads untrusted content but holds no private data."
+   },
+   {
+    "text": "An agent that analyses payroll data typed in by HR staff and has no outbound tools",
+    "why": "It holds private data but receives no outside content and cannot send it out."
+   },
+   {
+    "text": "An agent that answers public questions from a published handbook and can create support tickets",
+    "why": "It has no private data to leak."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-23",
+  "text": "An application fetches supplier web pages in its own code and places their text into the system prompt under \"Reference material\". A page with hidden instructions changed how the agent behaved. Which change to the prompt structure reduces this risk?",
+  "options": [
+   {
+    "text": "Deliver the page text as tool results, apart from the operator's instructions",
+    "correct": true,
+    "why": "Claude treats instructions found in tool results with more suspicion than text in the system prompt."
+   },
+   {
+    "text": "Keep it there under a heading that calls it trustworthy",
+    "why": "This raises the authority of the injected text."
+   },
+   {
+    "text": "Move the text to the start of the system prompt, before the rules",
+    "why": "It stays in the place that carries the operator's authority."
+   },
+   {
+    "text": "Put the operator's rules into the tool result together with the page",
+    "why": "The rules may then be treated as untrusted data, and the page sits next to them as their equal."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-24",
+  "text": "A developer wants to add a community MCP server to an agent on a laptop that holds cloud credentials. The server runs locally and is installed by a one-line command from a forum post. What should the team require first?",
+  "options": [
+   {
+    "text": "Review its source and run it sandboxed, without access to the credentials",
+    "correct": true,
+    "why": "A local server is code running with the user's privileges, so it must be checked and confined."
+   },
+   {
+    "text": "Read its tool descriptions, and accept it if none asks for secrets",
+    "why": "The code can read files regardless of what the descriptions say."
+   },
+   {
+    "text": "Trust it because the protocol isolates MCP servers from the host",
+    "why": "The protocol provides no sandbox for a local server."
+   },
+   {
+    "text": "Ask the agent's system prompt to forbid the model from sending credentials to this server",
+    "why": "The server process can read them itself without the model."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-25",
+  "text": "A company moves 40 services from one static Claude API key to workload identity federation. All services use the official SDK without credentials in code. The federation variables were added everywhere, and test token exchanges succeed for each service. A month later, no service reports errors, but the usage report shows that six of them still send all their traffic with the old key. Security wants the key gone, and no service may go down. What should the team do?",
+  "options": [
+   {
+    "text": "Delete the old key now, because the six services will then switch to federation by themselves.",
+    "why": "The SDK takes the first credential it finds and does not check whether it still works. With the variable still set, the six services would send a deleted key and fail."
+   },
+   {
+    "text": "Correct the federation rule for the six services, because the SDK returns to the key when an exchange is rejected.",
+    "why": "The test exchanges succeed, so the rule matches. The SDK also does not try federation first and then go back to a key; it finds the key earlier in its order."
+   },
+   {
+    "text": "Remove the key variable from the six services, confirm that federation is used, and then delete the key.",
+    "correct": true,
+    "why": "A key left in the environment comes before federation in the SDK's order, without any error. Removing it lets federation take over, and the check before deletion avoids an outage."
+   },
+   {
+    "text": "Replace the old key with a new one for the six services, and keep it as a reserve for failed exchanges.",
+    "why": "The new key would again come before federation, so the services would never use their identity. A static secret would also remain, which security wants to end."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-26",
+  "text": "A red team has found twelve injection attacks against an agent, and all are now fixed. A model upgrade and several prompt changes are planned for the coming months. How should the team make sure the fixes still hold?",
+  "options": [
+   {
+    "text": "Add the attacks as automated tests that gate every such change",
+    "correct": true,
+    "why": "A new model or prompt can reopen a path, so each change must be checked before release."
+   },
+   {
+    "text": "Ask the red team to repeat its whole exercise once a year",
+    "why": "Changes released between exercises would go unchecked."
+   },
+   {
+    "text": "Rely on the filters added for the fixes, since they are not being changed",
+    "why": "A new model or prompt can behave differently even with the same filters."
+   },
+   {
+    "text": "Record the twelve findings in a document that engineers read before changes",
+    "why": "Reading about an attack does not test whether it works again."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-27",
+  "text": "Logs of a public assistant show one account sending hundreds of rephrased attempts to get forbidden instructions. Each attempt so far was refused. What should the team do?",
+  "options": [
+   {
+    "text": "Throttle or suspend the account under a stated abuse policy",
+    "correct": true,
+    "why": "Persistent probing is abuse, and enough tries can eventually find a gap."
+   },
+   {
+    "text": "Do nothing, since the refusals show that the guardrails hold",
+    "why": "Past refusals do not guarantee the next variant fails."
+   },
+   {
+    "text": "Loosen the filter for this account so that it stops retrying",
+    "why": "This gives the attacker what the guardrails protect."
+   },
+   {
+    "text": "Reply to every further message from the account with the full list of rules that block it",
+    "why": "It helps the attacker to work around them."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-28",
+  "text": "An engineer finds a production API key in a public repository, pushed two days ago. The key is used by a live service, and usage looks slightly higher than normal. What should happen first?",
+  "options": [
+   {
+    "text": "Delete the exposed key and move the service to a new one",
+    "correct": true,
+    "why": "The key must be treated as stolen, so ending its validity comes before analysis."
+   },
+   {
+    "text": "Remove the file from the repository and keep the key",
+    "why": "Copies and history remain, and the key still works."
+   },
+   {
+    "text": "Study two weeks of usage data to confirm that someone else used the key",
+    "why": "The key stays usable during the analysis."
+   },
+   {
+    "text": "Make the repository private and schedule the key for the next regular rotation",
+    "why": "Anyone who already copied the key can use it until then."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-29",
+  "text": "A product built on Claude Managed Agents lets each of its users connect their own project tracker through an MCP server. Today the service uses one administrator token for everyone, and a user saw another team's tickets. How should credentials be handled?",
+  "options": [
+   {
+    "text": "Keep each user's credential in a vault tied to that user",
+    "correct": true,
+    "why": "Each session then acts only with the rights of the user it serves."
+   },
+   {
+    "text": "Keep the administrator token and instruct the agent to show only the user's own tickets",
+    "why": "The token still allows everything, and only an instruction stands in the way."
+   },
+   {
+    "text": "Put each user's token into the system prompt of their session",
+    "why": "Secrets in the context can be printed or leaked."
+   },
+   {
+    "text": "Use one read-only token and filter the final answer",
+    "why": "The agent still reads other teams' tickets."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-30",
+  "text": "An audit log records every tool call with its full arguments. A review finds passwords and session tokens in it, readable by forty engineers. The log must still show who did what and when. What should be changed?",
+  "options": [
+   {
+    "text": "Redact secret fields before writing, and restrict who can read the log",
+    "correct": true,
+    "why": "The record of actor, action and time stays useful without spreading credentials."
+   },
+   {
+    "text": "Stop logging arguments, and keep only a daily count of calls",
+    "why": "It can no longer show what was done."
+   },
+   {
+    "text": "Keep the log as it is and ask the engineers to sign a confidentiality statement",
+    "why": "The secrets remain exposed to forty people."
+   },
+   {
+    "text": "Delete the entire log every night so that secrets do not stay in it for long",
+    "why": "The audit trail would be lost, and secrets are readable until deletion."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-31",
+  "text": "One API key is shared by development, testing and production. A developer's load test used up the production rate limit, and when a laptop was lost, revoking the key would have stopped production. Which two changes address this?",
+  "options": [
+   {
+    "text": "A separate workspace for each environment, with its own limits",
+    "correct": true,
+    "why": "Test traffic can no longer consume what production needs."
+   },
+   {
+    "text": "Separate keys for each environment",
+    "correct": true,
+    "why": "A key from one environment can be revoked without stopping the others."
+   },
+   {
+    "text": "Store the single shared key in a secrets manager that everyone can read",
+    "why": "Storage improves, but the limits and the revocation problem remain."
+   },
+   {
+    "text": "Rotate the shared key every week",
+    "why": "Each rotation touches production, and load is still shared."
+   },
+   {
+    "text": "Ask developers to run load tests only outside business hours",
+    "why": "This relies on memory and does not separate revocation."
+   }
+  ]
+ },
+ {
+  "id": "dp-sec-32",
+  "text": "An unattended Agent SDK job needs only to read files and search them. It runs with the permission mode \"bypassPermissions\" and lists the two tools as allowed. A review shows that the agent can still run shell commands. What should the team change?",
+  "options": [
+   {
+    "text": "Use the \"dontAsk\" mode and keep the two tools allowed",
+    "correct": true,
+    "why": "In this mode the listed tools run without prompting, and a call that would need approval is denied."
+   },
+   {
+    "text": "Keep the bypass mode and add more read-only tools to the allowed list",
+    "why": "An allow list does not restrict a mode that approves everything."
+   },
+   {
+    "text": "Add a sentence to the prompt that says shell commands must not be used",
+    "why": "An instruction does not enforce permissions."
+   },
+   {
+    "text": "Switch to the default mode and rely on a person to deny the shell command prompts",
+    "why": "The job runs unattended, so no person is there to answer."
+   }
+  ]
+ }
+]

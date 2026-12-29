@@ -1,0 +1,569 @@
+[
+ {
+  "id": "d-agt-25",
+  "text": "A software vendor's support bot uses one long prompt for refund requests, technical faults and sales questions. Each time the team improves the handling of technical faults, the answers to refund requests get worse. The kind of request is easy to recognise. What should the team build?",
+  "options": [
+   {
+    "text": "Classify each request first, then send it to a prompt written for that category",
+    "correct": true,
+    "why": "Routing separates the concerns, so each prompt can be improved without harming the others."
+   },
+   {
+    "text": "Run all three kinds of prompt on every request and let a fourth call merge the answers",
+    "why": "This costs far more and mixes instructions that do not apply to the request."
+   },
+   {
+    "text": "Give an agent the whole prompt and let it plan its own steps for every request",
+    "why": "The problem is that instructions interfere with each other, and more autonomy does not separate them."
+   },
+   {
+    "text": "Add more examples of refund requests to the single prompt after each change",
+    "why": "The one prompt stays shared, so improving one category can still disturb another."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-26",
+  "text": "A platform team lets Claude screen every code change for security flaws before a human review. Missing a flaw is much worse than a false alarm. A single review call misses some flaws that another attempt on the same change would find. Which workflow fits?",
+  "options": [
+   {
+    "text": "Chain two calls, where the second one rewrites the findings of the first more clearly",
+    "why": "Rewriting findings cannot add a flaw that the first call never saw."
+   },
+   {
+    "text": "Route each change to one reviewer prompt according to its programming language",
+    "why": "Routing still gives each change only one attempt at finding flaws."
+   },
+   {
+    "text": "Run several independent reviews of the change and flag it if any one reports a flaw",
+    "correct": true,
+    "why": "Voting with a low threshold raises the chance of catching a flaw and accepts more false alarms."
+   },
+   {
+    "text": "Run several independent reviews and flag the change only if most of them agree",
+    "why": "A majority rule suppresses findings that only one review saw, which increases misses."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-27",
+  "text": "A library wants to answer visitors' questions about opening hours, fees and loan rules. All answers are in a 20-page handbook that fits easily into the prompt. A vendor proposes an agent with a planner and three subagents. What should you recommend?",
+  "options": [
+   {
+    "text": "One call with the handbook in the context, tested against real visitor questions",
+    "correct": true,
+    "why": "A single well-supplied call is the simplest design that meets the need; add complexity only if evaluations show a gap."
+   },
+   {
+    "text": "The proposed agent, because visitors may start asking new kinds of questions in the future",
+    "why": "Building for hypothetical questions adds cost, latency and failure points now."
+   },
+   {
+    "text": "A chain of calls that plans, drafts, reviews and then polishes each answer",
+    "why": "The task is a simple lookup, so the extra steps add delay without a shown quality gain."
+   },
+   {
+    "text": "A single subagent that reads the handbook and reports back to a main agent",
+    "why": "The handbook already fits into one context, so splitting it off isolates nothing useful."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-28",
+  "text": "A consultancy wants Claude to answer due-diligence requests about companies. Which topics need research depends on the company: one case needs patent disputes, another needs supplier risks. The topics can be researched independently once they are known. Which design fits?",
+  "options": [
+   {
+    "text": "A fixed set of five parallel calls, one for each of the most common topics",
+    "why": "Fixed sections miss unusual topics and waste work on topics that do not apply."
+   },
+   {
+    "text": "An orchestrator that decides the topics for each case and delegates them to workers",
+    "correct": true,
+    "why": "Orchestrator-workers suits tasks where the subtasks cannot be listed before the input is seen."
+   },
+   {
+    "text": "A fixed chain that works through a long checklist of every possible topic, one after another",
+    "why": "This works on irrelevant topics, takes longer and still misses anything not on the list."
+   },
+   {
+    "text": "A classifier that routes each company to exactly one of several topic prompts",
+    "why": "A case can need several topics, and routing picks only one path."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-29",
+  "text": "A biotech firm wants Anthropic to run the agent loop and keep the sessions, because it has no team to build a harness. However, the agent's commands must run on the firm's own servers, next to large data files that may not be copied to a cloud sandbox. Which setup fits?",
+  "options": [
+   {
+    "text": "Claude Managed Agents with the default cloud environment and uploaded files",
+    "why": "The data files would have to be copied into Anthropic's sandbox, which is not allowed."
+   },
+   {
+    "text": "A custom loop on the Messages API that the firm writes and runs itself",
+    "why": "This keeps the data local but requires the harness that the firm cannot build."
+   },
+   {
+    "text": "The Claude Agent SDK hosted in containers on the firm's own servers",
+    "why": "The firm would then have to host and operate the agent process and its sessions itself."
+   },
+   {
+    "text": "Claude Managed Agents with a self-hosted sandbox on the firm's own servers",
+    "correct": true,
+    "why": "The loop stays on Anthropic's side, while bash and file tools run in the firm's infrastructure."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-30",
+  "text": "A team has budget to build one multi-agent system, which will use far more tokens than a single agent. Which of these tasks justifies it best?",
+  "options": [
+   {
+    "text": "Fixing one bug whose cause runs through several tightly coupled modules",
+    "why": "The steps depend on a shared understanding, which separate agents would lack."
+   },
+   {
+    "text": "Converting 500 files with one fixed rule that a script can already apply",
+    "why": "Deterministic work should be done by code, without any agents."
+   },
+   {
+    "text": "Answering single factual questions from one internal wiki page each",
+    "why": "A single call or agent handles this, so extra agents only add cost."
+   },
+   {
+    "text": "Surveying forty unrelated markets for a high-value acquisition decision",
+    "correct": true,
+    "why": "The directions are independent, can run in parallel, exceed one context and are valuable enough to pay for."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-31",
+  "text": "A publisher generates a long product manual with Claude: first an outline, then the full text. When the outline misses a mandatory safety chapter, the error is noticed only after the full text has been paid for. The list of mandatory chapters is fixed. What should the workflow add?",
+  "options": [
+   {
+    "text": "A final call that reads the finished manual and appends any missing chapter",
+    "why": "The full text has already been produced, and appended chapters may not fit the structure."
+   },
+   {
+    "text": "A code check of the outline before the writing step, which sends back a failed one",
+    "correct": true,
+    "why": "A programmatic gate between chained steps stops a bad intermediate result before expensive work starts."
+   },
+   {
+    "text": "A stronger instruction in the writing step to include all mandatory chapters",
+    "why": "This relies on the model and does not verify the outline."
+   },
+   {
+    "text": "Three parallel writers that each produce the full manual, after which the longest one is kept",
+    "why": "Length says nothing about completeness, and the cost triples."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-32",
+  "text": "A company offers an Agent SDK assistant to many customer companies. The agent runs shell commands and writes files. At present, all customers share one long-running server process and one working directory. What is the most important change?",
+  "options": [
+   {
+    "text": "Tell each agent in its system prompt to stay inside its own customer's folder",
+    "why": "A prompt is not an isolation boundary, especially for shell commands."
+   },
+   {
+    "text": "Give each customer a different session ID while keeping the shared directory",
+    "why": "Separate conversations do not stop one agent from reading another customer's files."
+   },
+   {
+    "text": "Run each customer's agent in its own sandboxed container with its own files",
+    "correct": true,
+    "why": "Process and filesystem isolation per tenant prevents one customer's agent from reaching another's data."
+   },
+   {
+    "text": "Use a separate API key for each customer so that usage can be traced",
+    "why": "This helps with accounting but leaves files and processes shared."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-33",
+  "text": "An Agent SDK application should ask the user before each shell command. The team wrote a canUseTool callback that shows a dialog, and listed Bash in allowedTools so that Claude can use it. The dialog never appears. What is wrong?",
+  "options": [
+   {
+    "text": "The callback is used only in plan mode, so the mode must be changed",
+    "why": "The callback handles calls that need approval in other modes too."
+   },
+   {
+    "text": "Claude does not use Bash at all until the callback has approved the tool once",
+    "why": "There is no one-time approval of the tool; calls are checked one by one."
+   },
+   {
+    "text": "The system prompt must tell Claude to request approval for each command",
+    "why": "Approval is decided by the permission system, not by what the model says."
+   },
+   {
+    "text": "The allow rule approves Bash calls before they reach the callback",
+    "correct": true,
+    "why": "Calls that match an allow rule are approved at that step, so Bash should be removed from allowedTools."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-34",
+  "text": "A developer defines a get_stock function with the Agent SDK's tool helper. Her agent answers stock questions from memory and never calls it. The function itself works in unit tests, and the run has no option that mentions it. Which changes make the tool usable without a permission prompt?",
+  "options": [
+   {
+    "text": "Wrap the tool in an SDK MCP server and pass that server in mcpServers",
+    "correct": true,
+    "why": "A custom tool reaches Claude only through an in-process MCP server that is registered for the query."
+   },
+   {
+    "text": "Add the tool's mcp__server__tool name to allowedTools",
+    "correct": true,
+    "why": "The full MCP tool name in allowedTools lets the call run without approval."
+   },
+   {
+    "text": "Add the plain function name get_stock to allowedTools and nothing else",
+    "why": "Custom tools are exposed under an MCP-style name, and the server is still not registered."
+   },
+   {
+    "text": "Start the function as a separate HTTP server and enter its address in the system prompt",
+    "why": "A URL in a prompt does not register any tool, and a separate process is not needed."
+   },
+   {
+    "text": "Describe the function and its arguments in CLAUDE.md so that Claude can call it",
+    "why": "Text in CLAUDE.md gives information but creates no callable tool."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-35",
+  "text": "A SaaS product runs the Agent SDK on build servers. On one server the agent behaves differently, because it picks up CLAUDE.md files and settings that someone left on that machine. The product must take its configuration only from code. What should the team do?",
+  "options": [
+   {
+    "text": "Set settingSources to an empty list and pass the configuration in the options",
+    "correct": true,
+    "why": "This stops the SDK from loading user, project and local settings from the filesystem."
+   },
+   {
+    "text": "Put a line in the system prompt that says to ignore any local instruction files",
+    "why": "The files are still loaded, and their settings still apply regardless of the prompt."
+   },
+   {
+    "text": "Delete the local files on that one server and keep the default options",
+    "why": "The next stray file on any server causes the same problem."
+   },
+   {
+    "text": "Use a new session ID for every request so that nothing carries over",
+    "why": "The files are read from disk in each new session."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-36",
+  "text": "An SDK agent uses a strong model for design decisions. It delegates thousands of simple file searches to a subagent, which runs on the same model and drives most of the bill. Evaluations show that a small model does the searches just as well. What should you change?",
+  "options": [
+   {
+    "text": "Switch the whole agent to the small model for all of its work",
+    "why": "The design decisions would also move to the weaker model, which was not evaluated."
+   },
+   {
+    "text": "Ask the main agent in its prompt to delegate fewer searches",
+    "why": "The searches would then fill the main context and still use the expensive model."
+   },
+   {
+    "text": "Set the model field in the search subagent's definition to the small model",
+    "correct": true,
+    "why": "Each subagent can have its own model, so only the simple work becomes cheaper."
+   },
+   {
+    "text": "Lower max_turns for the main agent so that runs end sooner",
+    "why": "This cuts off work and does not change the price of each search."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-37",
+  "text": "In your own agent loop on the Messages API, Claude often asks for several read-only lookups in one response. Your code runs them one after another and sends the results back only when the last one is done, so answers are slow. What is the right change?",
+  "options": [
+   {
+    "text": "Set tool_choice so that Claude can request only one tool in each response",
+    "why": "This forces even more round trips for the same lookups."
+   },
+   {
+    "text": "Run the requested lookups concurrently and return all results in one user message",
+    "correct": true,
+    "why": "Independent read-only calls can run at once, and one message with all results continues the turn."
+   },
+   {
+    "text": "Return the first result at once and add the others in later user messages",
+    "why": "Each tool call needs its result in the next message, so splitting them causes errors."
+   },
+   {
+    "text": "Start a separate conversation for each lookup and join the separate answers together afterwards",
+    "why": "This loses the shared reasoning and multiplies the model calls."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-38",
+  "text": "An SDK agent may not write to the folder config/prod. A PreToolUse hook enforces this by stopping the whole run when it sees such a write. Users complain that long tasks are lost, although the agent could have written to config/staging instead. How should the hook behave?",
+  "options": [
+   {
+    "text": "Allow the write and let a PostToolUse hook delete the file again afterwards",
+    "why": "The protected file would still be changed or overwritten for a time."
+   },
+   {
+    "text": "Silently replace the call with an empty one that reports success",
+    "why": "Claude would believe that the write happened and continue on a false basis."
+   },
+   {
+    "text": "Remove the hook and describe the protected folder in the system prompt",
+    "why": "This gives up deterministic enforcement."
+   },
+   {
+    "text": "Deny that single call and give a reason that names the allowed alternative",
+    "correct": true,
+    "why": "The write is still blocked in code, and Claude reads the reason and can adapt."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-39",
+  "text": "A web app built on the Agent SDK lets users ask Claude to refactor documents. Users want a button that restores the files as they were before a given request. The agent changes files only with the Write and Edit tools. Which feature supports this?",
+  "options": [
+   {
+    "text": "Resume an earlier session, which puts the files back to that point",
+    "why": "Resuming restores the conversation, not the files on disk."
+   },
+   {
+    "text": "Fork the session before each request and discard the fork on undo",
+    "why": "A fork branches the conversation history, while both branches share the same files."
+   },
+   {
+    "text": "Enable file checkpointing and rewind the files to the chosen user message",
+    "correct": true,
+    "why": "Checkpoints record changes made by the editing tools and can restore them."
+   },
+   {
+    "text": "Ask Claude to remember the old contents and write them back on request",
+    "why": "The model can misremember or lose the old content after compaction."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-40",
+  "text": "A desktop tool uses the Agent SDK. While the agent works on a long task, users want to add a screenshot as a follow-up or stop it and redirect it, without losing the session. How should the application send input?",
+  "options": [
+   {
+    "text": "Use streaming input, which keeps one session open for further messages",
+    "correct": true,
+    "why": "Streaming input supports follow-up messages, image attachments and interrupts."
+   },
+   {
+    "text": "Call query with a single string and start a new call for each follow-up",
+    "why": "Single-message input cannot attach to or interrupt the run in progress."
+   },
+   {
+    "text": "Write follow-ups into CLAUDE.md so that the running agent reads them",
+    "why": "The file is not a channel to a running turn."
+   },
+   {
+    "text": "Enable partial message streaming so that output arrives as it is written",
+    "why": "That changes how output is received, not how input is sent."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-41",
+  "text": "A trading desk's SDK assistant must see the current risk limits with every user request. The limits change during the day and live in a database. A tool for reading them exists, but Claude sometimes answers without calling it. Which construction guarantees that they are present?",
+  "options": [
+   {
+    "text": "Write the limits into the system prompt once when the service starts",
+    "why": "The values become stale as soon as they change during the day."
+   },
+   {
+    "text": "A UserPromptSubmit hook that loads the limits and adds them as context",
+    "correct": true,
+    "why": "The hook runs on every submitted prompt, so current limits are always supplied by code."
+   },
+   {
+    "text": "A sharper tool description that says to call the tool before every answer",
+    "why": "The call still depends on the model's decision."
+   },
+   {
+    "text": "A Stop hook that loads the limits after Claude has finished its answer",
+    "why": "They arrive after the answer was already written."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-42",
+  "text": "A support agent follows a detailed refund policy while calling several tools in a row. Traces show that right after a tool returns order data, it often issues the next call at once and breaks a policy rule that depends on that data. Each call runs correctly. What addresses this best?",
+  "options": [
+   {
+    "text": "Have it stop after tool results to check them against the policy before it acts",
+    "correct": true,
+    "why": "A thinking step between tool calls, such as a think tool or interleaved thinking, helps with policy-heavy chains."
+   },
+   {
+    "text": "Return the order data in a shorter form so that the next call follows sooner",
+    "why": "The agent already moves too fast; less data does not make it apply the rules."
+   },
+   {
+    "text": "Force the next tool with tool_choice after every result that comes back",
+    "why": "This removes even more room for deciding what the policy allows."
+   },
+   {
+    "text": "Split the policy into one subagent for each rule and let them run in parallel",
+    "why": "Rules that depend on the same order data would be judged without the whole picture."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-43",
+  "text": "A research system's lead agent starts ten subagents even for a simple fact check. In larger studies, several subagents search for the same thing while other aspects are never covered. Which changes to the lead agent's instructions help most?",
+  "options": [
+   {
+    "text": "Give rules that match the number of subagents and searches to the query's complexity",
+    "correct": true,
+    "why": "Explicit effort scaling stops the lead from over-investing in simple questions."
+   },
+   {
+    "text": "Require each task to state its objective, its boundaries and the expected output",
+    "correct": true,
+    "why": "Clearly divided tasks prevent duplicate work and gaps."
+   },
+   {
+    "text": "Tell the lead agent to always use exactly three subagents for every question it receives",
+    "why": "A fixed number is too many for a fact check and too few for a broad study."
+   },
+   {
+    "text": "Let subagents choose their own topics after reading the user's question",
+    "why": "Without division of work they are even more likely to overlap."
+   },
+   {
+    "text": "Ask each subagent to be as thorough as possible on the whole question",
+    "why": "Each would then cover the same ground as all the others."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-44",
+  "text": "An orchestrator sends five subagents to search contracts. Each one returns every page it read. The orchestrator's context fills up, and its final analysis misses points that the subagents had found. What should change?",
+  "options": [
+   {
+    "text": "Give the orchestrator a larger output limit for its final analysis",
+    "why": "The problem is the flood of input, not the length of the answer."
+   },
+   {
+    "text": "Have the five subagents run one after another instead of all of them running at the same time",
+    "why": "The same amount of raw text still reaches the orchestrator."
+   },
+   {
+    "text": "Ask each subagent for a short summary of relevant findings with source references",
+    "correct": true,
+    "why": "The exploration stays in the subagent's context and only the useful result comes back."
+   },
+   {
+    "text": "Merge the five subagents into one that reads all contracts in turn",
+    "why": "One context would then hold all the raw pages."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-45",
+  "text": "An account agent keeps notes across sessions. A note from March says that a customer is on the basic plan. The customer upgraded in June, but the agent still refuses premium features, although its account tool returns the current plan. It does not call the tool because the note answers the question. What is the right fix?",
+  "options": [
+   {
+    "text": "Delete all stored notes at the start of each new session",
+    "why": "Useful preferences and history would be lost along with the outdated fact."
+   },
+   {
+    "text": "Increase the context window so that older conversations also fit",
+    "why": "More history does not make an old note current."
+   },
+   {
+    "text": "Treat changeable facts in memory as hints and verify them with the live tool",
+    "correct": true,
+    "why": "Memory can go out of date, so facts from a system of record should be read from that system."
+   },
+   {
+    "text": "Ask the customer to confirm the current plan at the start of every new conversation with the agent",
+    "why": "The system already knows the answer, and users can be wrong about it."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-46",
+  "text": "A trace of a custom agent shows that a database tool is called again and again with the same query. The history is sent correctly. The tool code catches every exception and returns an empty string, and the database log shows a syntax error for each call. What is the fix?",
+  "options": [
+   {
+    "text": "Lower the turn limit so that the loop ends after three identical calls",
+    "why": "This ends the waste but Claude still never learns why the query fails."
+   },
+   {
+    "text": "Return the error message in a tool_result marked with is_error",
+    "correct": true,
+    "why": "Claude can only correct the query if it can see that it failed and why."
+   },
+   {
+    "text": "Add an instruction never to repeat a tool call with the same arguments",
+    "why": "The model sees only empty results and cannot know that the query is wrong."
+   },
+   {
+    "text": "Drop the empty results from the history before the next request",
+    "why": "Each tool call needs a result, and removing it hides even more."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-47",
+  "text": "A coding agent builds features for a web shop and marks each one done when its unit tests pass. Testers then find that several features fail when used in the browser, for example because a button is not connected. What should the harness add?",
+  "options": [
+   {
+    "text": "A browser automation tool and a rule to test each feature as a user would",
+    "correct": true,
+    "why": "End-to-end verification exposes faults that unit tests of isolated parts cannot see."
+   },
+   {
+    "text": "More unit tests written by the same agent for each function it creates",
+    "why": "More isolated tests still do not show that the parts are connected."
+   },
+   {
+    "text": "A final instruction to reread the code carefully before marking it done",
+    "why": "Reading code is weaker than running the feature."
+   },
+   {
+    "text": "A second agent that reviews the unit test results and confirms them",
+    "why": "It would confirm the same results, which never exercised the interface."
+   }
+  ]
+ },
+ {
+  "id": "d-agt-48",
+  "text": "An SDK agent sets up cloud resources for staff. When a request leaves open which region or size is meant, it picks one and builds, which causes rework. Users are present at the screen. Which changes add the missing checkpoint?",
+  "options": [
+   {
+    "text": "State in the instructions that missing region or size must be asked about first",
+    "correct": true,
+    "why": "Claude needs to know which gaps are important enough to stop for."
+   },
+   {
+    "text": "Handle AskUserQuestion in the canUseTool callback and return the user's choice",
+    "correct": true,
+    "why": "The callback is how the application shows Claude's question and sends the answer back."
+   },
+   {
+    "text": "Switch to bypassPermissions so that the agent is not interrupted while it builds resources",
+    "why": "This removes checks and does nothing to resolve unclear requirements."
+   },
+   {
+    "text": "Lower max_turns so that the agent has no time to build the wrong thing",
+    "why": "A turn limit cuts runs off without asking the user anything."
+   },
+   {
+    "text": "Tell the agent to choose the cheapest region and size in every unclear case",
+    "why": "A silent default still guesses what the user wants."
+   }
+  ]
+ }
+]

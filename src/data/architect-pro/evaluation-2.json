@@ -1,0 +1,564 @@
+[
+ {
+  "id": "ap-eva-25",
+  "text": "A research agent passed release with 93% accuracy against a 90% target, and p95 latency within limits, on 200 tasks. In production it often runs 40 searches where 8 would do, and the monthly bill is four times the forecast. What was missing from the evaluation?",
+  "options": [
+   {
+    "text": "A target for calls, tokens and cost per task in the gate.",
+    "correct": true,
+    "why": "The waste was visible on the test tasks, but no metric measured resource use, so nothing could fail on it."
+   },
+   {
+    "text": "A set of 2,000 tasks to narrow the margin on accuracy.",
+    "why": "A more precise accuracy figure still says nothing about how many searches each task used."
+   },
+   {
+    "text": "A groundedness grader that checks each claim in the report against its sources.",
+    "why": "It measures support for claims, not the cost of finding them."
+   },
+   {
+    "text": "A judge that rates how professional each report sounds to a reader.",
+    "why": "Style has no connection with the number of searches."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-26",
+  "text": "A checkout assistant passed its gate, \"average response time below 2 s\", with 1.4 s. After release, about one customer in twenty waits more than 9 s and abandons the order. Average latency in production is still 1.5 s. Which change to the evaluation would have caught this?",
+  "options": [
+   {
+    "text": "Gate on a high percentile of latency, such as p95 or p99, measured on a realistic mix of requests.",
+    "correct": true,
+    "why": "An average hides a slow tail; a percentile target states how slow the worst common cases may be."
+   },
+   {
+    "text": "Lower the average latency target from 2 s to 1.5 s and keep the same test requests.",
+    "why": "The average already meets 1.5 s in production while the slow tail remains."
+   },
+   {
+    "text": "Run the same average-latency test ten times before each release and use the best of the ten results.",
+    "why": "Picking the best run hides slowness even more."
+   },
+   {
+    "text": "Add an accuracy target for long customer questions.",
+    "why": "It does not measure how long anyone waits."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-27",
+  "text": "A pharmacy assistant's safety suite holds 200 harmful requests, and the gate is \"100% refused\". After a prompt change it scores 100%, but in production it now also refuses ordinary questions about taking two common medicines together. What was missing from the suite?",
+  "options": [
+   {
+    "text": "Harmless requests near risky topics, with an answer-rate target.",
+    "correct": true,
+    "why": "A one-sided suite rewards refusing everything; balanced cases show when caution blocks real use."
+   },
+   {
+    "text": "Five times as many harmful requests in more languages.",
+    "why": "More harmful cases still cannot show that harmless questions are being refused."
+   },
+   {
+    "text": "A latency target for refusals.",
+    "why": "The problem is which requests are refused, not how fast."
+   },
+   {
+    "text": "A rule that any refusal in production is reviewed by a developer within a week.",
+    "why": "It finds the problem only after release, and the suite stays one-sided."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-28",
+  "text": "A team has 300 cases for its booking agent. 220 cover behaviour that has worked for months, and 80 describe harder abilities that pass only 40% of the time. The team requires \"85% overall\" to release. A release passed although 15 old cases broke. How should the gate be restructured?",
+  "options": [
+   {
+    "text": "Gate established cases at near 100%, and track the harder ones separately.",
+    "correct": true,
+    "why": "Regression cases protect what users rely on; mixing them with unsolved cases lets losses hide behind gains."
+   },
+   {
+    "text": "Raise the overall threshold from 85% to 90% and keep one combined suite for simplicity.",
+    "why": "With the hard cases included, the threshold may block good releases and can still hide broken basics."
+   },
+   {
+    "text": "Remove the 80 hard cases from the project until the agent is able to pass them.",
+    "why": "The team would lose its measure of progress on those abilities."
+   },
+   {
+    "text": "Weight each case by the length of its conversation in the combined score.",
+    "why": "Length is unrelated to whether a behaviour regressed."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-29",
+  "text": "A model screens payments for fraud. About 1% of payments are fraudulent. A missed fraud costs about 100 times more than a false alarm, which a clerk clears in a minute. The release criterion is \"accuracy at least 98%\". Which criterion should replace it?",
+  "options": [
+   {
+    "text": "A floor on frauds caught and a ceiling on false alarms.",
+    "correct": true,
+    "why": "It reflects the unequal costs and the clerks' capacity, which overall accuracy hides."
+   },
+   {
+    "text": "Accuracy of at least 99.5% on a much larger random sample.",
+    "why": "Approving everything already gives 99% accuracy, and the measure still weighs both errors equally."
+   },
+   {
+    "text": "No missed fraud at all, whatever the number of false alarms.",
+    "why": "The clerks would be flooded, and flagging every payment would pass."
+   },
+   {
+    "text": "The average confidence that the model reports for its decisions.",
+    "why": "Self-reported confidence is not the business outcome."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-30",
+  "text": "A support team must decide whether to move to a more expensive model tier. Its suite of 150 cases passes at 99% with the current model and 100% with the new one. Production still logs a steady share of failed conversations. What should the team do before it decides?",
+  "options": [
+   {
+    "text": "Add cases from the failed production conversations and compare both models on them.",
+    "correct": true,
+    "why": "The suite is saturated and cannot separate the models; real failures supply cases that can."
+   },
+   {
+    "text": "Move to the new model, since it reached the top score.",
+    "why": "A one-point gap on a saturated suite gives no evidence about the failures that remain."
+   },
+   {
+    "text": "Stay on the current model, because one point is too small to matter.",
+    "why": "The suite cannot show whether the new model would fix the production failures."
+   },
+   {
+    "text": "Run the same 150 cases ten more times with each model.",
+    "why": "It measures variation on cases that both models already solve."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-31",
+  "text": "A travel agent is evaluated with single complete requests, and every tool call succeeds in the test harness. In production, users change their minds during the conversation, and booking tools sometimes time out. Failures happen mostly then. Which two additions make the evaluation cover the deployed behaviour?",
+  "options": [
+   {
+    "text": "Multi-turn cases where a simulated user revises requests.",
+    "correct": true,
+    "why": "They exercise state tracking across turns, where part of the failures occur."
+   },
+   {
+    "text": "Cases that inject tool timeouts and errors and grade the resulting state and the message to the user.",
+    "correct": true,
+    "why": "They test recovery behaviour under the faults that production actually has."
+   },
+   {
+    "text": "Three times as many single requests with more destinations.",
+    "why": "More of the same shape still never revises a request or breaks a tool."
+   },
+   {
+    "text": "A judge that rates the friendliness of the final message in each existing case.",
+    "why": "Tone on successful runs says nothing about revisions or tool failures."
+   },
+   {
+    "text": "A check that each case's final answer matches a stored reference answer word for word.",
+    "why": "Exact matching adds brittleness without adding the missing situations."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-32",
+  "text": "One judge prompt scores each answer from 1 to 10 for \"overall quality: accuracy, tone and completeness\". Human reviewers find polite but wrong answers with scores of 8. The team must know which property failed when a score is low. What should change?",
+  "options": [
+   {
+    "text": "Score each property in its own judge call and rubric.",
+    "correct": true,
+    "why": "Each property is judged alone, so good tone cannot offset wrong facts and the failing dimension is visible."
+   },
+   {
+    "text": "Keep one judge call and weigh accuracy twice as heavily.",
+    "why": "The single number still mixes the properties and does not show which one failed."
+   },
+   {
+    "text": "Widen the scale from 1-10 to 1-100 so that the judge can express finer differences.",
+    "why": "Finer numbers do not separate the dimensions."
+   },
+   {
+    "text": "Show the judge the five highest-scored answers as examples of good quality.",
+    "why": "Examples of high scores keep the same blended judgement."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-33",
+  "text": "A judge checks answers about a company's own product settings. It accepts fluent answers that name settings which do not exist, while product experts reject them. The judge receives only the question and the answer. What is the best correction?",
+  "options": [
+   {
+    "text": "Give the judge the docs and let it answer \"unknown\".",
+    "correct": true,
+    "why": "The judge lacks the facts to check against; a reference and a way out stop it from guessing that fluent claims are right."
+   },
+   {
+    "text": "Tell the judge to reject any answer that it has doubts about.",
+    "why": "Without the facts it cannot tell real settings from invented ones, so it rejects or accepts by guess."
+   },
+   {
+    "text": "Ask the judge to write a longer explanation before it gives its verdict.",
+    "why": "More reasoning does not supply knowledge that the judge lacks."
+   },
+   {
+    "text": "Use three copies of the judge without documentation and take the majority.",
+    "why": "Copies share the same gap and tend to agree on the same mistake."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-34",
+  "text": "The same 50 answers are judged three times with the same model and prompt. About 30% change between pass and fail. The rubric says: \"Pass if the answer is helpful and appropriately detailed.\" Two human experts also disagree with each other on many of these answers. What should be fixed first?",
+  "options": [
+   {
+    "text": "Rewrite the rubric as concrete pass conditions on which the experts agree.",
+    "correct": true,
+    "why": "When experts cannot agree on the criterion, the task definition is ambiguous, and the judge's noise follows from it."
+   },
+   {
+    "text": "Take the majority of five judge runs as the label.",
+    "why": "Voting smooths the numbers but the thing being measured stays undefined."
+   },
+   {
+    "text": "Move the judge to a larger model tier and keep the rubric.",
+    "why": "A stronger model still has to guess what appropriately detailed means."
+   },
+   {
+    "text": "Remove the answers on which the verdict changes from the test set.",
+    "why": "It hides the ambiguity and drops the hardest real cases."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-35",
+  "text": "A team tuned its judge rubric against 50 expert-labelled answers until agreement reached 96%. The judge will now gate releases. What should the team do before it relies on the 96%?",
+  "options": [
+   {
+    "text": "Check agreement on fresh expert labels not used in tuning.",
+    "correct": true,
+    "why": "The rubric was fitted to those 50 answers, so only held-out labels show how it generalises."
+   },
+   {
+    "text": "Tune on the same 50 answers until agreement is 100%.",
+    "why": "This fits the rubric more tightly to one small set and overstates its quality."
+   },
+   {
+    "text": "Ask the judge to report its confidence in each of the 50 verdicts.",
+    "why": "Self-reported confidence on tuning data is not evidence of agreement with experts."
+   },
+   {
+    "text": "Start gating releases and check the judge only if a user complains.",
+    "why": "A gate that was never validated on unseen answers can pass bad releases."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-36",
+  "text": "A team runs a live A/B test of two support prompts. It assigns each message at random to A or B, looks at the results every morning and will stop as soon as one side leads. The measure is whether the customer's issue is resolved in the conversation. Which two changes are needed for a trustworthy result?",
+  "options": [
+   {
+    "text": "Assign the variant per conversation or per user instead of per message.",
+    "correct": true,
+    "why": "The outcome belongs to a whole conversation, which cannot be credited to one prompt when turns are mixed."
+   },
+   {
+    "text": "Fix the sample size and success metric before the test, and judge the result only when it is reached.",
+    "correct": true,
+    "why": "Stopping at the first lead often picks up random swings and overstates the winner."
+   },
+   {
+    "text": "Check the results hourly so that a leader ships sooner.",
+    "why": "More frequent peeking makes a chance lead even more likely to end the test."
+   },
+   {
+    "text": "Send prompt A in the mornings and prompt B in the afternoons to keep the two apart.",
+    "why": "Time of day then differs together with the prompt."
+   },
+   {
+    "text": "Give variant B to the customers with the hardest issues to see its limits.",
+    "why": "The groups would no longer be comparable."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-37",
+  "text": "Two prompts are compared on 80 cases with a code grader that passes an answer if it contains the expected term. Prompt A passes 64, and its repeat runs range from 61 to 68. Prompt B passes 74. B's answers are much longer and often list several alternative terms. What should the architect do before reporting that B is better?",
+  "options": [
+   {
+    "text": "Read the answers of the cases that changed verdict and check that B really solved them.",
+    "correct": true,
+    "why": "A grader can be satisfied without the task being done; reading the flipped cases shows whether the gain is real or an artefact of listing many terms."
+   },
+   {
+    "text": "Report the gain, because 74 lies clearly outside the range that repeat runs of A produced.",
+    "why": "Being outside run-to-run noise shows a real difference in grader results, not that the answers are better."
+   },
+   {
+    "text": "Run prompt B five more times with the same grader and report the average number of passes.",
+    "why": "Repetition measures variance but repeats any flaw in the grader."
+   },
+   {
+    "text": "Add 80 more cases of the same kind, graded in the same way, so that the margin is narrower.",
+    "why": "A larger sample makes a flawed measurement more precise, not more valid."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-38",
+  "text": "A coding agent's eval shows better results for later cases in each run, and scores change when the order of cases changes. The harness reuses one working directory and Git repository for all trials. What should be changed?",
+  "options": [
+   {
+    "text": "Start every trial from a fresh, identical environment.",
+    "correct": true,
+    "why": "Leftover files and history let one trial influence the next, so trials are not independent."
+   },
+   {
+    "text": "Run the cases in the same fixed order every time.",
+    "why": "The scores become repeatable but still measure help from earlier trials."
+   },
+   {
+    "text": "Run each case many more times in the shared directory and average the scores.",
+    "why": "Averaging contaminated trials keeps the contamination."
+   },
+   {
+    "text": "Instruct the agent to ignore any files that it did not create itself.",
+    "why": "The environment still differs between trials, and the instruction may not be followed."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-39",
+  "text": "A policy assistant gave wrong answers in 40 of 500 test questions. The team proposes to move to a larger model. The test set lists the passage that answers each question, and the log looks like this:\n\nq017 retrieved=[p81,p12,p40] answer=wrong\nq052 retrieved=[p07,p33,p90] answer=wrong\nq058 retrieved=[p15,p02,p61] answer=right\n\nWhat should the architect do first?",
+  "options": [
+   {
+    "text": "Check whether each failure retrieved its listed passage.",
+    "correct": true,
+    "why": "This separates retrieval failures from generation failures, which need different fixes."
+   },
+   {
+    "text": "Run the 40 failures on the larger model and compare.",
+    "why": "It tests one remedy before knowing the cause, and a model cannot use a passage that was never retrieved."
+   },
+   {
+    "text": "Double the number of retrieved passages for all questions and measure accuracy again.",
+    "why": "It changes cost and context before the failure type is known."
+   },
+   {
+    "text": "Add an instruction telling the model to read the passages more carefully.",
+    "why": "It assumes a generation fault that has not been shown."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-40",
+  "text": "An agent has tools named search and lookup, both described as \"Finds customer information\". One searches support tickets, the other the billing system. Billing questions often end like this:\n\nuser: \"Was my March invoice paid?\"\ncall: search(\"March invoice\") -> 0 results\nanswer: \"There is no record of a March invoice.\"\n\nWhat is the root cause and fix?",
+  "options": [
+   {
+    "text": "Rename the tools and describe what each one searches.",
+    "correct": true,
+    "why": "The model chooses from names and descriptions, so overlapping ones cause wrong tool selection."
+   },
+   {
+    "text": "The model tier is too weak; move to the largest tier.",
+    "why": "Nothing in the context tells any model which tool is which."
+   },
+   {
+    "text": "The billing data is missing; load an export of it into the system prompt.",
+    "why": "The data exists in the billing system; the agent searched the wrong place."
+   },
+   {
+    "text": "The answers are hallucinated; forbid the agent to say that no record exists.",
+    "why": "The statement followed from an empty search of the wrong system."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-41",
+  "text": "A team builds a test suite for a finance agent. Each of 60 tasks runs 20 times:\n\n55 tasks: 80% to 100% passed\n5 tasks: 0 of 20 passed, also with the largest model\n\nOne of the five looks like this:\n\ntask text: \"Export the overdue invoices to a file.\"\nagent: wrote invoices_overdue.csv, 31 rows, all correct\ngrader: failed, out/overdue.csv not found\n\nWhat should the team do about the five tasks?",
+  "options": [
+   {
+    "text": "State in the task text what the grader checks, and prove each task with a reference solution.",
+    "correct": true,
+    "why": "Zero passes in all runs on every model usually point to a broken task. A passing reference solution shows that the task can be solved and that the grader works."
+   },
+   {
+    "text": "Tell the agent in its system prompt to save every export as out/overdue.csv.",
+    "why": "This fits the agent to one hidden test detail. The task stays unclear, and real users may want other file names."
+   },
+   {
+    "text": "Keep them unchanged as a measure of hard abilities, and expect progress with the next model version.",
+    "why": "The agent did the work correctly in the example. A better model still could not guess an unstated path."
+   },
+   {
+    "text": "Delete the five tasks, because a task that no model passes gives no information about the agent.",
+    "why": "The business cases behind them would go untested, although a clear task text and a corrected grader make them useful."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-42",
+  "text": "A team plans to move a contract service to a successor model in three weeks. The regression run on 300 short cases meets the quality and latency targets. The cost forecast and the input size limits use token counts that were stored under the present model. The migration notes say that the successor uses a new tokenizer, which produces more tokens from the same text, and that the increase depends on the content. Real contracts are long, and the monthly budget has little room. What should the team do before it switches?",
+  "options": [
+   {
+    "text": "Count a sample of real requests with the successor's model ID, then redo the forecast and the limits.",
+    "correct": true,
+    "why": "Token counts belong to the model they were measured on. Counting the team's own requests on the successor shows the real increase in cost and in context use."
+   },
+   {
+    "text": "Keep the stored counts, because the prompts and contracts do not change with the model.",
+    "why": "The text is the same, but the new tokenizer splits it into more tokens, so cost and context use both rise."
+   },
+   {
+    "text": "Add the average increase from the migration notes to the stored counts, and approve the switch on that basis.",
+    "why": "The increase depends on the content. With little room in the budget, an average from other texts can be wrong for these contracts."
+   },
+   {
+    "text": "Switch now, because the regression run has passed, and correct the forecast after the first monthly invoice.",
+    "why": "The run used short cases and did not test size or cost. Long contracts could exceed the limits and the budget before the invoice arrives."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-43",
+  "text": "An assistant's telemetry shows almost no cache reads, although the team believes that the system prompt and tools are identical in every request. Two calls 20 seconds apart report:\n\ncall 1: cache_creation=9,000 cache_read=0\ncall 2: cache_creation=9,000 cache_read=0\n\nA large team contributes to the request-building code. What is the most efficient next step?",
+  "options": [
+   {
+    "text": "Use cache diagnostics to compare consecutive requests and find where the prefix first differs.",
+    "correct": true,
+    "why": "It points to the diverging part, such as tools or system prompt, so the team can fix the cause without guessing."
+   },
+   {
+    "text": "Switch to the one-hour cache lifetime and compare bills.",
+    "why": "A longer lifetime cannot help if the prefixes are not identical."
+   },
+   {
+    "text": "Add a second and third cache breakpoint further down in each request.",
+    "why": "Later breakpoints still include the prefix that differs."
+   },
+   {
+    "text": "Rewrite the system prompt to half its length.",
+    "why": "It lowers cost a little but does not explain or fix the misses."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-44",
+  "text": "Monthly telemetry shows:\n\nnightly classification: 200,000 real-time calls, large model, 60% of spend\ninteractive assistant: 25%\nother jobs: 15%\n\nResults are read two days later. Tests show that only the large model meets the quality floor. What should be changed?",
+  "options": [
+   {
+    "text": "Submit the job through the Message Batches API.",
+    "correct": true,
+    "why": "Batch processing has a lower price for the same model and fits a result that can wait many hours."
+   },
+   {
+    "text": "Move the classification to the small model tier and add a note to the prompt asking it to be especially careful.",
+    "why": "Tests show that the smaller model misses the quality floor, and a note does not change that."
+   },
+   {
+    "text": "Spread the same real-time calls evenly over the whole night.",
+    "why": "It smooths rate use but the price per token is unchanged."
+   },
+   {
+    "text": "Lower max_tokens to half of the current value.",
+    "why": "If labels are already short this saves little, and it may cut outputs off."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-45",
+  "text": "A telecom company compares two configurations of a self-service agent. Each of 200 request types ran five times:\n\nconfiguration | average pass rate | passed at least once | passed all five\nA | 91% | 99% | 62%\nB | 88% | 92% | 84%\n\nThe company will automate only request types that the agent solves every time. Staff keep all others. It wants to automate as many request types as possible. Cost and latency are equal. What should the architect recommend?",
+  "options": [
+   {
+    "text": "Configuration B, because more request types passed in all five runs",
+    "correct": true,
+    "why": "The business rule asks for consistent success, so the share that passed every run is the matching measure. B qualifies 84% of the request types and A only 62%."
+   },
+   {
+    "text": "Configuration A, because its average pass rate over all runs is three points higher",
+    "why": "The average hides that 38% of A's request types failed at least once. Under the rule, those stay with staff."
+   },
+   {
+    "text": "Configuration A, because it can solve almost every request type",
+    "why": "Passing at least once fits tools that may try several times and keep the best result. Here one failure excludes the request type."
+   },
+   {
+    "text": "Neither yet; run each request type once on both and compare the pass rates",
+    "why": "A single run cannot show whether a request type succeeds every time, so it removes the evidence that the decision needs."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-46",
+  "text": "A service prefills the assistant turn with \"{\" to force JSON output. In the migration test to the successor model, every request returns a 400 error. The old model retires in three weeks. What should the team do?",
+  "options": [
+   {
+    "text": "Replace the prefill with structured outputs, then run the regression evaluation on the new model.",
+    "correct": true,
+    "why": "The successor rejects a prefilled last turn; structured outputs give the JSON guarantee, and quality must then be re-measured."
+   },
+   {
+    "text": "Stay on the old model until the successor accepts prefill.",
+    "why": "Requests to a retired model fail, and waiting is not a plan that the timeline allows."
+   },
+   {
+    "text": "Retry each request that returns 400 with exponential backoff.",
+    "why": "The request is invalid, so every retry fails in the same way."
+   },
+   {
+    "text": "Move the opening brace to the end of the system prompt and ship without tests.",
+    "why": "It does not guarantee valid JSON, and behaviour on the new model is unmeasured."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-47",
+  "text": "A model used by a company has a retirement date in eight weeks. Several teams have built scripts and services over two years, and no one has a complete list of which of them call that model. What is the first step toward migration readiness?",
+  "options": [
+   {
+    "text": "Export the API usage from the Claude Console and break it down by model and API key.",
+    "correct": true,
+    "why": "Actual usage shows which keys, and so which teams, still call the deprecated model."
+   },
+   {
+    "text": "Ask each team lead whether their systems use the model.",
+    "why": "Forgotten scripts are exactly what people do not remember."
+   },
+   {
+    "text": "Run the evaluation suite of the main product on the successor.",
+    "why": "It tests one known system and finds no unknown callers."
+   },
+   {
+    "text": "Search the main code repository for the name of the old model.",
+    "why": "It misses scripts that live elsewhere and names that come from configuration."
+   }
+  ]
+ },
+ {
+  "id": "ap-eva-48",
+  "text": "A team must move off a model before it retires. On the successor, at default settings, the regression run shows:\n\n| old | successor | requirement\naccuracy | 92% | 95% | at least 90%\np95 latency | 3.1 s | 6.4 s | at most 4 s\n\nFive weeks remain. What should the team do?",
+  "options": [
+   {
+    "text": "Test lower effort settings on the successor, and re-run the evaluation for both limits.",
+    "correct": true,
+    "why": "Quality has headroom, and effort trades some of it for speed; the new setting has to be measured before release."
+   },
+   {
+    "text": "Switch now, because the successor is more accurate and latency will settle after launch.",
+    "why": "The measured latency breaks a requirement, and nothing suggests it will fall by itself."
+   },
+   {
+    "text": "Stay on the old model and ask the business to postpone the migration past the retirement.",
+    "why": "Requests to a retired model fail, so postponing past that date is not possible."
+   },
+   {
+    "text": "Cut max_tokens sharply on the successor until the p95 latency is below four seconds.",
+    "why": "A hard output cap truncates answers instead of making the model work more efficiently."
+   }
+  ]
+ }
+]

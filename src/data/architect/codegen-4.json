@@ -1,0 +1,986 @@
+[
+ {
+  "id": "a-gen-42",
+  "domain": "agents",
+  "text": "You ask Claude Code to add one optional field to an API. The change touches the handler, its type and its test, and each edit depends on the exact names chosen in the one before. A teammate suggests one subagent per file. What is the better approach?",
+  "options": [
+   {
+    "text": "Use three subagents in parallel and merge their results at the end.",
+    "why": "Each would choose names without seeing the others, which invites mismatches that need repair."
+   },
+   {
+    "text": "Use three subagents one after another, each reporting the names it chose.",
+    "why": "This recreates shared context through summaries, with more cost and a chance to lose detail."
+   },
+   {
+    "text": "Fork the session three times and give one file to each fork.",
+    "why": "Forks do not see each other after they branch, so they cannot agree on names."
+   },
+   {
+    "text": "Let the main conversation make all three edits itself.",
+    "correct": true,
+    "why": "The edits are small and tightly coupled, so one context that sees every name is simplest and safest."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-43",
+  "domain": "agents",
+  "text": "For two hours, Claude Code has chased a memory leak on the assumption that a cache causes it. A measurement now proves the cache is innocent. The session is full of cache theories, and Claude keeps returning to them. What should you do?",
+  "options": [
+   {
+    "text": "Start a new session with a short summary of the facts and what is ruled out.",
+    "correct": true,
+    "why": "A clean context drops the misleading history, while the summary keeps what was actually learned."
+   },
+   {
+    "text": "Resume the same session tomorrow, when the earlier theories are less fresh.",
+    "why": "The history is stored as it is. Waiting changes nothing in the context."
+   },
+   {
+    "text": "Fork the current session and continue the investigation in the fork.",
+    "why": "A fork starts with a copy of the same history, including the cache theories."
+   },
+   {
+    "text": "Add to the same session, several times, that the cache is not the cause.",
+    "why": "The long record of theories stays in context and keeps pulling the reasoning back."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-44",
+  "domain": "tools",
+  "text": "Your project's .mcp.json defines a server named \"docs\" that points at the team's current documentation service. One developer's Claude Code still returns pages from the retired service. Months ago she added a server with the same name in local scope. What is happening?",
+  "options": [
+   {
+    "text": "Claude Code merges both entries, and the older address wins.",
+    "why": "Entries from different scopes are not merged, and the order of adding does not decide. The scope does."
+   },
+   {
+    "text": "Her local-scoped entry takes precedence over the project's, so only hers is used.",
+    "correct": true,
+    "why": "When one name is defined in several scopes, local scope ranks above project scope. Removing her old entry restores the team server."
+   },
+   {
+    "text": "Both servers are connected, and the model happens to choose the old one for each request she makes.",
+    "why": "A server defined twice under one name is connected once, from the highest-ranking scope."
+   },
+   {
+    "text": "The project file is read only after a fresh clone, so her checkout still uses the old address.",
+    "why": "The project file is read from the checkout when Claude Code starts. A fresh clone is not needed."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-45",
+  "domain": "tools",
+  "text": "Claude is debugging a failure inside generated client code. The file sits in a build folder that is listed in .gitignore. A Grep over the repository for the failing method name finds only the callers, not the generated method, although you can see the file on disk. What should Claude do?",
+  "options": [
+   {
+    "text": "Run Grep again and give it the generated file itself as the path to search in.",
+    "correct": true,
+    "why": "Grep skips gitignored files in a repository-wide search. Naming the path makes it search there."
+   },
+   {
+    "text": "Repeat the same repository-wide Grep with a regular expression that ignores upper and lower case.",
+    "why": "Case is not the reason. The search never looks inside the ignored folder."
+   },
+   {
+    "text": "Delete the .gitignore entry, commit that change, and then run the repository-wide search again.",
+    "why": "This changes the repository's version control rules just to read a file."
+   },
+   {
+    "text": "Conclude that the method is not generated and write it by hand next to the callers.",
+    "why": "The file exists on disk. An empty search result here only reflects what the search excluded."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-46",
+  "domain": "tools",
+  "text": "Claude Code must raise the number of replicas for the payments service in deploy.yaml. The line \"replicas: 2\" appears in four service blocks, and each block begins with the name of its service. The other three must not change. An Edit call with \"replicas: 2\" as the old text fails because the text is not unique. What should Claude do next?",
+  "options": [
+   {
+    "text": "Call Edit with a longer old text that starts at the payments service's name.",
+    "correct": true,
+    "why": "Edit needs a text that occurs exactly once. The service name at the start of the block makes the longer text unique."
+   },
+   {
+    "text": "Call Edit again with the same old text and with replace_all switched on.",
+    "why": "This changes the number of replicas for all four services, although only payments may change."
+   },
+   {
+    "text": "Call Edit again with the same old text and add the line number that Grep reports.",
+    "why": "Edit finds its place by matching text and does not accept a line number, so the text would still not be unique."
+   },
+   {
+    "text": "Read the whole file and write it again with Write, changing only that one number.",
+    "why": "This is the fallback when no unique text exists. Here it does exist, and writing the whole file again risks accidental changes."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-47",
+  "domain": "context",
+  "text": "Early in a Claude Code session you notice that the context is already far fuller than your short conversation explains. Several MCP servers, memory files and skills are configured. What should you do first?",
+  "options": [
+   {
+    "text": "Run /compact, which summarises the conversation and should free most of the space.",
+    "why": "The conversation is short, so the space is probably taken by something else."
+   },
+   {
+    "text": "Remove all MCP servers from the project, since their tools are the usual cause.",
+    "why": "That may delete useful tools without touching the actual cause."
+   },
+   {
+    "text": "Run /context to see what is currently taking up the space.",
+    "correct": true,
+    "why": "It shows the usage by category, so the fix can target the real cause."
+   },
+   {
+    "text": "Run /clear after every prompt so that the usage can never grow large.",
+    "why": "It discards your work each time and leaves the startup content in place."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-48",
+  "domain": "context",
+  "text": "Claude spent many turns on an approach that turned out to be a dead end, after a good initial analysis you want to keep. You would like the context to hold that analysis in full and only a short account of the failed attempt. What should you use?",
+  "options": [
+   {
+    "text": "Run /clear and describe the analysis again from memory in your next message.",
+    "why": "The analysis would be lost and only partly reconstructed."
+   },
+   {
+    "text": "Open the rewind menu, pick the point where the attempt began, and summarise from there.",
+    "correct": true,
+    "why": "Earlier turns stay as they are and the later detour is compressed into a summary."
+   },
+   {
+    "text": "Run /compact with no instructions, so that the whole conversation is condensed evenly.",
+    "why": "The good analysis would be compressed as well."
+   },
+   {
+    "text": "Tell Claude to forget the failed attempt and to carry on as though it had never happened.",
+    "why": "The text stays in context and keeps taking space and influencing answers."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-49",
+  "domain": "context",
+  "text": "A migration of a large codebase will take several days, each day in a new Claude Code session. Each new session currently spends its first hour working out what was already done. What should each session leave behind?",
+  "options": [
+   {
+    "text": "A progress file listing what is done, what is next and known problems, alongside commits.",
+    "correct": true,
+    "why": "A new session can read it with the git history and continue at once."
+   },
+   {
+    "text": "A full export of the day's conversation, which the next session reads from start to finish.",
+    "why": "It is long and full of dead ends, and it fills the new context."
+   },
+   {
+    "text": "A longer CLAUDE.md in which every command run that day is recorded permanently.",
+    "why": "CLAUDE.md loads in every session and is meant for lasting rules, not a daily log."
+   },
+   {
+    "text": "Nothing extra, since the next session can infer progress from the files on disk.",
+    "why": "That inference is exactly the hour being lost, and intentions are not visible in files."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-50",
+  "domain": "context",
+  "text": "Claude keeps a notes file of where things live in the codebase. After a large reorganisation was merged from another team, Claude cites paths from the notes that no longer exist and builds on them. What should you have it do?",
+  "options": [
+   {
+    "text": "Delete the notes and stop writing any, because notes can always become out of date.",
+    "why": "It gives up the protection against context loss for a problem that checking solves."
+   },
+   {
+    "text": "Treat the notes as the source of truth and recreate the old paths where needed.",
+    "why": "The code is what is real, and the reorganisation was intentional."
+   },
+   {
+    "text": "Run /compact, which will correct the outdated paths while it summarises.",
+    "why": "Compaction condenses the conversation and does not check facts against the disk."
+   },
+   {
+    "text": "Check the noted locations against the current code and update the file before relying on it.",
+    "correct": true,
+    "why": "Notes are a snapshot. Verifying them after a large change removes the stale entries."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-51",
+  "domain": "context",
+  "text": "In your long refactoring sessions, automatic compaction repeatedly loses the list of files already modified and the command used to run the tests. You want every future compaction in this project to keep them, without typing anything each time. What should you do?",
+  "options": [
+   {
+    "text": "Run /compact with a focus on those two items as soon as you notice that they are gone.",
+    "why": "A focus applies to that manual run, and it cannot bring back what was already dropped."
+   },
+   {
+    "text": "Ask Claude at the start of each session to remember these two things for later.",
+    "why": "A chat request can itself be summarised away, and it must be repeated every session."
+   },
+   {
+    "text": "Add compaction instructions to CLAUDE.md saying what summaries must preserve.",
+    "correct": true,
+    "why": "The guidance is in place whenever compaction happens, including the automatic kind."
+   },
+   {
+    "text": "Run /clear whenever the context gets large, so that compaction never takes place.",
+    "why": "Clearing loses far more than compaction does."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-52",
+  "domain": "context",
+  "text": "Which of these pieces of work in your Claude Code session is the best one to hand to a subagent in order to protect the main context?",
+  "options": [
+   {
+    "text": "Deciding with you, over several exchanges, how the new module's interface should look.",
+    "why": "It depends on the ongoing discussion, which a separate context does not have."
+   },
+   {
+    "text": "Reading through the logs of 40 failed builds to report which error messages recur.",
+    "correct": true,
+    "why": "It is self-contained, produces a great deal of text and returns a short answer."
+   },
+   {
+    "text": "Changing one line in a file that is already open in the main conversation.",
+    "why": "The delegation would cost more than the edit."
+   },
+   {
+    "text": "Answering your question about why Claude chose the approach it just implemented.",
+    "why": "The reasoning is in the main conversation, not in a fresh subagent."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-53",
+  "domain": "context",
+  "text": "A script asks Claude to update a client library. Each prompt starts with the task and six rules, followed by a very long API specification and the old client code. The output is usually correct, but it often breaks one or two of the rules. All of the material is needed and fits into the context window. What should you change first?",
+  "options": [
+   {
+    "text": "Put the specification and the code first, and place the task and the rules at the end.",
+    "correct": true,
+    "why": "With long inputs, Claude works better when the material comes first and the request last. The rules are then close to the point where the answer begins."
+   },
+   {
+    "text": "Replace the specification with a one-page summary, so that the rules carry more weight.",
+    "why": "The task needs the exact fields and types of the specification, and a summary would drop many of them."
+   },
+   {
+    "text": "Send the material in one request and the task with its rules in a separate new request.",
+    "why": "A new request knows nothing about an earlier one unless its content is sent again, so Claude would have no specification."
+   },
+   {
+    "text": "Place the rules in the middle, between the specification and the old client code.",
+    "why": "The middle of a long input is where details are most easily overlooked, so the rules would probably be followed less often."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-54",
+  "domain": "context",
+  "text": "Before a refactoring, two subagents explored your codebase. One reports that rebuildIndex() is called only at start-up. The other reports that a nightly job calls it too. Each names a file and a line in the repository, and the two passages are short. The refactoring plan depends on the answer. What should the main session do?",
+  "options": [
+   {
+    "text": "Open the two cited passages and settle the question from the code.",
+    "correct": true,
+    "why": "The code itself is the primary source, it is available, and reading it costs little. A contradiction that can be checked should be checked."
+   },
+   {
+    "text": "Write both statements into the plan with their sources, and mark the point as contested.",
+    "why": "This is right when sources cannot be reconciled. Here a short look at the code decides which statement is true."
+   },
+   {
+    "text": "Start a third subagent on the same question and accept the answer that two of them give.",
+    "why": "A majority can still be wrong, and it costs more than reading two short passages that are already located."
+   },
+   {
+    "text": "Follow the report that contains more detail, because it is based on more reading.",
+    "why": "The amount of detail says nothing about whether the claim is correct. The cited code does."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-55",
+  "domain": "context",
+  "text": "Halfway through a long debugging task in Claude Code, you want to ask what a configuration file you saw earlier was called. You do not want the question and answer to take up space in the conversation. What should you use?",
+  "options": [
+   {
+    "text": "A normal prompt, followed by /compact to remove the exchange afterwards.",
+    "why": "Compaction rewrites the whole conversation and can lose debugging detail."
+   },
+   {
+    "text": "The /clear command, and then the question in the empty conversation.",
+    "why": "Clearing discards the task, and the earlier file would be unknown."
+   },
+   {
+    "text": "A new subagent that is asked for the name of the file you saw.",
+    "why": "A fresh subagent does not have your conversation."
+   },
+   {
+    "text": "The /btw command, which is meant for a side question.",
+    "correct": true,
+    "why": "It answers from what the session already contains without adding the exchange to the history."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-56",
+  "domain": "context",
+  "text": "You ask Claude Code to \"fix the date bug in the report\". While looking, it finds two separate date problems in the reporting code, each needing a different change with visible effects for users. Nothing indicates which one you meant. What should it do?",
+  "options": [
+   {
+    "text": "Fix the one that looks more severe and mention the other one only if you ask about it.",
+    "why": "It guesses your intent and hides a relevant finding."
+   },
+   {
+    "text": "Describe both date problems briefly and ask which of them you meant.",
+    "correct": true,
+    "why": "The request has two real readings, and one short question avoids changing the wrong behaviour."
+   },
+   {
+    "text": "Fix both at once, so that whichever you meant is certainly covered.",
+    "why": "One of the changes alters behaviour that you may not want altered."
+   },
+   {
+    "text": "Reply that the request is too vague and stop without looking any further.",
+    "why": "It already has concrete candidates and can ask a precise question."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-57",
+  "domain": "context",
+  "text": "Claude splits a code audit into six subagents, one per package. Five return findings. One fails with a clear error: the package's dependencies could not be installed, so its checks did not run. What should the main session do?",
+  "options": [
+   {
+    "text": "Keep the five results, resolve the install problem and rerun only the failed package.",
+    "correct": true,
+    "why": "Finished work is not repeated, and the gap is closed where it occurred."
+   },
+   {
+    "text": "Discard everything and rerun all six, so that the report is based on a single run.",
+    "why": "It wastes five good results for one local failure."
+   },
+   {
+    "text": "Report the audit as complete, since five of the six packages are enough to judge quality.",
+    "why": "The unchecked package would be presented as audited."
+   },
+   {
+    "text": "Have the main session describe the sixth package's likely issues from the patterns in the other five.",
+    "why": "Inferred findings are not the result of an audit."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-58",
+  "domain": "context",
+  "text": "Subagents analyse several subsystems. Returning everything floods the main context, but later you often ask follow-up questions about details that a one-paragraph summary left out, forcing a new exploration. What should the subagents do?",
+  "options": [
+   {
+    "text": "Return their full working output, so that no detail ever has to be explored again.",
+    "why": "The main context would fill with material that is mostly never used."
+   },
+   {
+    "text": "Return a shorter summary still, so that there is more room for your follow-up questions.",
+    "why": "Even less detail survives, so more exploration has to be repeated."
+   },
+   {
+    "text": "Stay running until the end of your session in case you have further questions.",
+    "why": "Nothing is written down, so the main session would have to go back to each subagent for every detail."
+   },
+   {
+    "text": "Write detailed notes to files and return a short summary that names those files.",
+    "correct": true,
+    "why": "The main context stays small and details can be read when a question needs them."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-59",
+  "domain": "claude-code",
+  "text": "Your repository has docs/CLAUDE-api.md and, next to it, docs/errors.md. You import the first from the root CLAUDE.md, and inside it you write @docs/errors.md. The error conventions never reach Claude. What is wrong?",
+  "options": [
+   {
+    "text": "The inner import is resolved from docs/, so the path should be @errors.md.",
+    "correct": true,
+    "why": "A relative import is resolved from the folder of the file that contains it, not from the project root."
+   },
+   {
+    "text": "An imported file cannot import further files, so both must be imported from the root.",
+    "why": "Imported files can import others, up to a limited depth. One level of nesting is fine."
+   },
+   {
+    "text": "Imports work only for files stored under .claude/.",
+    "why": "A CLAUDE.md file can import files from other folders of the repository."
+   },
+   {
+    "text": "The imported file must itself be named CLAUDE.md.",
+    "why": "Any file name can be imported with the @ syntax."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-60",
+  "domain": "claude-code",
+  "text": "A developer writes this line in the root CLAUDE.md: \"Follow the rules in `@docs/security.md` for all handlers.\" Claude does not apply the rules unless someone asks it to read the file. The file exists at that path. What should you change?",
+  "options": [
+   {
+    "text": "Replace the relative path with an absolute path to the file on the developer's machine.",
+    "why": "A relative path is correct here. An absolute path would also break for colleagues."
+   },
+   {
+    "text": "Remove the backticks around the path.",
+    "correct": true,
+    "why": "Import parsing skips code spans, so a path in backticks stays ordinary text and the file is not loaded."
+   },
+   {
+    "text": "Move the line to the top of CLAUDE.md so that the import is processed first.",
+    "why": "The position of the line does not matter. The code formatting is what stops the import."
+   },
+   {
+    "text": "Add the word IMPORTANT in front of the sentence.",
+    "why": "Emphasis does not load a file that was never imported."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-61",
+  "domain": "claude-code",
+  "text": "To shrink a 600-line CLAUDE.md, a developer moved 450 lines into three files and imported them with @path. The file is now easy to read, but sessions use as much context as before. What would actually reduce the load?",
+  "options": [
+   {
+    "text": "Split the three imported files into twelve smaller imported files.",
+    "why": "All imports are still loaded, so the total text stays the same."
+   },
+   {
+    "text": "Import the three files from a CLAUDE.local.md instead.",
+    "why": "The imports would still load in every session, and only for the developer who has that file."
+   },
+   {
+    "text": "Turn the parts that apply only to certain files into path-scoped rules.",
+    "correct": true,
+    "why": "Imported files load together with the CLAUDE.md that names them. Path-scoped rules load only when matching files are worked on."
+   },
+   {
+    "text": "Move the imports to the end of CLAUDE.md so that they are read only when needed.",
+    "why": "Imports are expanded at load time wherever they stand in the file."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-62",
+  "domain": "claude-code",
+  "text": "Your React repository keeps each test next to its component, in many folders. Testing conventions should apply whenever Claude works on a test file, including one it is creating, and at no other time. What should you write?",
+  "options": [
+   {
+    "text": "A rule file with the path pattern src/components/**/*.",
+    "why": "This loads for every component file and misses tests kept elsewhere."
+   },
+   {
+    "text": "A CLAUDE.md file in each component folder.",
+    "why": "It would repeat the text many times and also load for component work."
+   },
+   {
+    "text": "A testing section in the root CLAUDE.md.",
+    "why": "It would load in all sessions, including those without tests."
+   },
+   {
+    "text": "A rule file with the path pattern **/*.test.tsx.",
+    "correct": true,
+    "why": "The pattern selects test files by name wherever they are, and leaves the components' own editing unaffected."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-63",
+  "domain": "claude-code",
+  "text": "A generated CLAUDE.md lists every folder, every dependency and an overview of the architecture. It is long, parts are already outdated, and Claude still misses that integration tests need a local queue to be started first. How should you revise it?",
+  "options": [
+   {
+    "text": "Cut what Claude can learn from the code and keep pitfalls and conventions it cannot discover.",
+    "correct": true,
+    "why": "Folder lists and dependencies are visible in the repository. The queue requirement is the kind of knowledge that only the file can give."
+   },
+   {
+    "text": "Add the queue requirement at the very end of the file and keep every existing list and overview, so that nothing Claude might need is lost.",
+    "why": "A longer file with outdated parts reduces adherence, and the important line gets lost."
+   },
+   {
+    "text": "Update the folder list and dependency list by hand after each change.",
+    "why": "This spends effort and context on facts that Claude can read directly."
+   },
+   {
+    "text": "Delete CLAUDE.md and describe the queue in each prompt that runs tests.",
+    "why": "The requirement applies to everyone and every session, which is what CLAUDE.md is for."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-64",
+  "domain": "claude-code",
+  "text": "Your team wrote a skill named helper-3 with the description \"Utilities\". It contains the steps for adding a feature flag. Developers can run it by name, but Claude never picks it up when they ask for a feature flag in plain words. What should you change?",
+  "options": [
+   {
+    "text": "Set user-invocable to false in the frontmatter.",
+    "why": "This hides the skill from developers and does not help Claude recognise when it fits."
+   },
+   {
+    "text": "Write a description that says what the skill does and when to use it.",
+    "correct": true,
+    "why": "Claude decides from the description whether a skill fits a request. \"Utilities\" gives it no reason to choose this one."
+   },
+   {
+    "text": "Add an argument-hint that shows the flag name as a parameter.",
+    "why": "The hint helps a person who types the command. It does not tell Claude when to use the skill."
+   },
+   {
+    "text": "Add context: fork so that the skill runs in a subagent.",
+    "why": "This changes where the skill runs, not when it is selected."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-65",
+  "domain": "claude-code",
+  "text": "A /describe-change skill asks Claude to summarise the current diff. In some runs Claude describes files from memory of the conversation and leaves out recent edits. The skill should always start from the real current diff. What fits best?",
+  "options": [
+   {
+    "text": "Add the sentence \"Remember to look at the latest changes\" to the skill.",
+    "why": "A reminder leaves it to Claude whether to run a command and can be skipped."
+   },
+   {
+    "text": "Ask developers to paste the diff after the command name.",
+    "why": "This adds manual work and can include a stale or partial diff."
+   },
+   {
+    "text": "Inject the output of git diff into the skill with the !`command` syntax.",
+    "correct": true,
+    "why": "The command runs before Claude sees the skill, so the current diff is in the content every time."
+   },
+   {
+    "text": "Add context: fork to the skill so that the conversation memory is not available.",
+    "why": "A forked skill loses the history but still has no diff unless one is supplied."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-66",
+  "domain": "claude-code",
+  "text": "A /port-component command is run as \"/port-component DatePicker legacy modern\". Its text must use the component name in one place, and the source and target folders in others. How should the command file refer to the three values?",
+  "options": [
+   {
+    "text": "With $ARGUMENTS in each of the three places.",
+    "why": "$ARGUMENTS expands to the whole argument string, so every place would receive all three words."
+   },
+   {
+    "text": "With three argument-hint entries in the frontmatter.",
+    "why": "An argument hint is help text for the person typing. It does not insert values."
+   },
+   {
+    "text": "With environment variables that developers set before they start Claude Code.",
+    "why": "The values change with each call and are already given on the command line."
+   },
+   {
+    "text": "With positional placeholders such as $0, $1 and $2.",
+    "correct": true,
+    "why": "Positional placeholders give each argument separately, so each one can be used where it belongs."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-67",
+  "domain": "claude-code",
+  "text": "One developer says that /release-check behaves differently for her than for everyone else. The team skill in .claude/skills/release-check/ is identical in all checkouts. What is the most likely cause?",
+  "options": [
+   {
+    "text": "She has a skill with the same name in ~/.claude/skills/.",
+    "correct": true,
+    "why": "A personal skill takes precedence over a project skill of the same name, so she runs her own version."
+   },
+   {
+    "text": "Her root CLAUDE.md is loaded after the skill and overrides its steps.",
+    "why": "The CLAUDE.md file is part of the same repository as the skill, so it is identical for everyone."
+   },
+   {
+    "text": "Project skills load only for the person who created them.",
+    "why": "Project skills are shared through version control and load for everyone who works in the repository."
+   },
+   {
+    "text": "Skills run in a random order when several match.",
+    "why": "Names are resolved by fixed precedence rules, not at random."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-68",
+  "domain": "claude-code",
+  "text": "You have never used a message queue and want Claude Code to add one. After an interview session you and Claude have settled retries, ordering and failure handling, but the conversation is now long and full of discarded ideas. How should you proceed?",
+  "options": [
+   {
+    "text": "Start implementing at once in the same session, without writing anything down.",
+    "why": "The discarded ideas stay in context and can leak into the code."
+   },
+   {
+    "text": "Have Claude write the agreed design to a spec file, then implement it from a fresh session.",
+    "correct": true,
+    "why": "The new session starts with a clean context and a written definition of the work."
+   },
+   {
+    "text": "Run /clear now and describe the feature again in one sentence.",
+    "why": "This throws away the decisions that the interview produced."
+   },
+   {
+    "text": "Repeat the interview in a second session and compare the two sets of answers.",
+    "why": "The questions are already settled. A second interview adds work and possible contradictions."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-69",
+  "domain": "claude-code",
+  "text": "A rule file has a paths field for src/payments/**. Developers notice that it is loaded in every session, even when they only edit documentation. The pattern itself is correct. What should you check first?",
+  "options": [
+   {
+    "text": "Whether the file is named after the folder that it applies to.",
+    "why": "The file name has no effect on when a rule loads."
+   },
+   {
+    "text": "Whether a subfolder of .claude/rules/ would give the file a lower priority.",
+    "why": "Subfolders only organise rules. They do not change a paths condition."
+   },
+   {
+    "text": "Whether the YAML frontmatter of the file parses.",
+    "correct": true,
+    "why": "If the frontmatter cannot be parsed, it is ignored and the rule loads as if it had no paths field."
+   },
+   {
+    "text": "Whether the rule is shorter than the other rule files.",
+    "why": "The length of a rule has no effect on its path condition."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-70",
+  "domain": "claude-code",
+  "text": "One convention applies to TypeScript and TSX files under both src/ and packages/, and to no files outside these two folders. You want one rule file. How should you write its paths field?",
+  "options": [
+   {
+    "text": "Use the single pattern **/* and state the folders and extensions in the text of the rule.",
+    "why": "The rule would then load for every file, which defeats path scoping."
+   },
+   {
+    "text": "Use the single pattern **/*.ts so that all TypeScript files are covered.",
+    "why": "This misses TSX files and also matches files outside the two folders."
+   },
+   {
+    "text": "Leave the paths field out and rely on Claude to judge when the convention applies.",
+    "why": "An unscoped rule loads in every session regardless of the files."
+   },
+   {
+    "text": "List two patterns, one for src/ and one for packages/, each matching both extensions.",
+    "correct": true,
+    "why": "A rule accepts several patterns, and brace expansion can match both extensions, so the scope is exactly the two trees."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-71",
+  "domain": "claude-code",
+  "text": "A ticket says to split the order module out of your monolith into its own service. A colleague suggests starting in direct execution and switching to plan mode only if it turns out to be complicated. What is the best answer?",
+  "options": [
+   {
+    "text": "Start in plan mode, because the ticket already implies architectural choices across many files.",
+    "correct": true,
+    "why": "Service boundaries, data ownership and communication are decisions to make before editing. The complexity is known from the start."
+   },
+   {
+    "text": "Agree, because plan mode only pays off once a first attempt in direct execution has shown where the real problems with the split are.",
+    "why": "The problems are already visible in the ticket. A first attempt would create rework."
+   },
+   {
+    "text": "Use direct execution with a very detailed prompt that names every file to move.",
+    "why": "Writing that prompt would require the analysis and design that plan mode is meant to produce."
+   },
+   {
+    "text": "Use direct execution and ask Claude to commit after each file so that changes can be undone.",
+    "why": "Undo points do not replace a design. The wrong boundary would be spread over many commits."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-72",
+  "domain": "claude-code",
+  "text": "In plan mode, Claude proposes a data migration that assumes customer IDs are unique across regions. You know that they are unique only within a region. What should you do?",
+  "options": [
+   {
+    "text": "Approve the plan and correct the ID handling when the code reaches it.",
+    "why": "The assumption shapes the whole design, so late correction causes rework."
+   },
+   {
+    "text": "Keep planning: state the constraint and have Claude revise the plan before you approve it.",
+    "correct": true,
+    "why": "The plan is the cheapest place to correct a wrong assumption, because no file has changed yet."
+   },
+   {
+    "text": "Approve the plan and add a note about the ID rule to CLAUDE.md for later sessions.",
+    "why": "The note does not change the approved plan that is about to be executed."
+   },
+   {
+    "text": "Reject the plan and do the migration in direct execution instead.",
+    "why": "Leaving planning does not remove the wrong assumption and loses the safe stage for fixing it."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-73",
+  "domain": "claude-code",
+  "text": "Your CLAUDE.md says to ignore the legacy/ folder. When Claude delegates a code search to the built-in Explore subagent, the summary is full of matches from legacy/. The main session itself respects the rule. What should you do?",
+  "options": [
+   {
+    "text": "State the exclusion in the request that asks for the search, so that it reaches the subagent.",
+    "correct": true,
+    "why": "Explore starts without the CLAUDE.md files, so a rule it needs has to be part of what it is asked to do."
+   },
+   {
+    "text": "Repeat the rule in CLAUDE.md in capital letters and mark it as important.",
+    "why": "Stronger wording in a file that the subagent does not load changes nothing."
+   },
+   {
+    "text": "Run /clear so that CLAUDE.md is loaded again before the next search.",
+    "why": "The main session already follows the rule. Reloading does not give the file to Explore."
+   },
+   {
+    "text": "Move the rule to a CLAUDE.md file inside the legacy/ folder.",
+    "why": "This is still a CLAUDE.md file, and the main session would see it only when working with files there."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-74",
+  "domain": "claude-code",
+  "text": "You ask Claude Code to build a settings page from a design image. You keep replying \"the spacing is off\" or \"it looks different\", and each round changes something else. What gives the fastest convergence?",
+  "options": [
+   {
+    "text": "Describe the design again in a longer paragraph with more adjectives.",
+    "why": "Prose about visual details is interpreted differently from run to run."
+   },
+   {
+    "text": "Ask Claude to generate five variants and pick the closest one.",
+    "why": "Picking among guesses does not tell Claude what differs from the design."
+   },
+   {
+    "text": "Ask for the whole page to be rewritten from the start after each round of feedback, so that earlier spacing mistakes cannot survive into the next one.",
+    "why": "Rewriting loses the parts that were already right."
+   },
+   {
+    "text": "Let Claude take screenshots of the result, compare them with the design and list the differences.",
+    "correct": true,
+    "why": "Claude then has a concrete check for each round and can see what is different instead of guessing from a short comment."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-75",
+  "domain": "claude-code",
+  "text": "Claude replaces a slow function with a new version. All unit tests pass, but in production the new version is slower than the old one for large inputs. The team needs this not to happen again in the next iteration. What should you add?",
+  "options": [
+   {
+    "text": "A test with a large input and a time limit, and give Claude the measured result.",
+    "correct": true,
+    "why": "The requirement becomes checkable, so Claude can iterate against a failing measurement."
+   },
+   {
+    "text": "The words \"make it fast and efficient\" to the request.",
+    "why": "The request gives no target and no way to check the result."
+   },
+   {
+    "text": "More unit tests for small inputs with unusual values.",
+    "why": "These check correctness, not the running time on large inputs."
+   },
+   {
+    "text": "A review step in which Claude estimates the complexity of its own code.",
+    "why": "An estimate is not a measurement, and the author tends to confirm its own choice."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-76",
+  "domain": "claude-code",
+  "text": "You want Claude Code to add a new API endpoint in the same style as your best existing one, including its validation, logging and error format. A written description of the style came out incomplete twice. What should you do?",
+  "options": [
+   {
+    "text": "Write a longer description of the style and ask Claude to follow it strictly.",
+    "why": "The description has already missed details twice."
+   },
+   {
+    "text": "Point Claude to the existing endpoint file and ask it to follow that pattern.",
+    "correct": true,
+    "why": "A real example in the codebase shows all details at once, including those the description forgot."
+   },
+   {
+    "text": "Ask Claude to use common REST conventions.",
+    "why": "General conventions differ from the team's own validation, logging and error format."
+   },
+   {
+    "text": "Generate the endpoint first and correct the differences one by one in later messages.",
+    "why": "This takes many rounds that a reference file would avoid."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-77",
+  "domain": "prompts",
+  "text": "Your CLAUDE.md says \"CRITICAL: ALWAYS add error handling!\" Claude now wraps even trivial getters in try blocks that swallow errors. How should you rewrite the rule?",
+  "options": [
+   {
+    "text": "Repeat the rule, and add \"IMPORTANT\" to say that the handling must also be of high quality.",
+    "why": "More emphasis makes the rule apply even more widely. \"High quality\" is not a criterion."
+   },
+   {
+    "text": "Say where errors can really occur, such as I/O and external calls, what to do there, and why.",
+    "correct": true,
+    "why": "A calm rule with a scope and a reason tells Claude when it applies and when it does not."
+   },
+   {
+    "text": "Replace the rule with \"Add error handling only when you are confident that it is needed\".",
+    "why": "Confidence is not a criterion for which code needs handling."
+   },
+   {
+    "text": "Delete the rule, and ask in each request for error handling where it is wanted.",
+    "why": "The team loses a standing convention, and each developer must remember to ask."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-78",
+  "domain": "prompts",
+  "text": "You want Claude to convert hundreds of old log calls to your structured logging format. Your written description of the mapping is long, and Claude still builds the field names differently each time. What should you try next?",
+  "options": [
+   {
+    "text": "Show two or three real calls together with their exact converted form, including one awkward case.",
+    "correct": true,
+    "why": "Input and output pairs show a transformation more precisely than prose, and the awkward case shows how to generalise."
+   },
+   {
+    "text": "Rewrite the description with more precise wording, and add a numbered rule for every kind of log call that appears in the code base.",
+    "why": "Prose has already failed here. A longer rule list is still open to interpretation."
+   },
+   {
+    "text": "Show one converted call without its original, so that Claude sees the target style.",
+    "why": "Without the original, Claude cannot see how the old message maps to the new fields."
+   },
+   {
+    "text": "Run the conversion several times, and keep the version that appears most often.",
+    "why": "A majority of inconsistent outputs is not the same as the format you want."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-79",
+  "domain": "prompts",
+  "text": "A script uses a model that accepts forced tool use and has manual extended thinking enabled. You add tool_choice {\"type\": \"tool\", \"name\": \"submit_plan\"} to get a plan as structured data, and the API returns an error. You want to keep the thinking. What should you do?",
+  "options": [
+   {
+    "text": "Keep the forced tool choice, and raise max_tokens so that there is room for both thinking and the tool call.",
+    "why": "The error comes from combining the two features, not from a lack of tokens."
+   },
+   {
+    "text": "Use tool_choice {\"type\": \"any\"}, which also forces a call but works with extended thinking.",
+    "why": "The any type is forced tool use too, so it is rejected in the same way."
+   },
+   {
+    "text": "Use tool_choice auto, tell Claude to call submit_plan, and check that the call was made.",
+    "correct": true,
+    "why": "Forced tool use does not work with manual extended thinking. With auto it is allowed, and code must cover a missing call."
+   },
+   {
+    "text": "Remove the tool, and parse the plan out of the thinking text.",
+    "why": "Thinking text has no fixed structure and is not meant to be the output."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-80",
+  "domain": "prompts",
+  "text": "A script asks Claude to fix a repository until the integration tests pass. After each failure it sends the test output back. In this run every test fails with \"connection refused\" to the database, and Claude keeps rewriting query code. What should the script do?",
+  "options": [
+   {
+    "text": "Send the full output of all earlier attempts, so that Claude can see the history of its fixes.",
+    "why": "History does not help when the cause is outside the code that Claude is editing."
+   },
+   {
+    "text": "Lower the number of retries to two, and accept the last version of the code.",
+    "why": "This limits the waste but accepts edits made for the wrong reason."
+   },
+   {
+    "text": "Ask Claude to skip the database calls until the tests can run again.",
+    "why": "The code would be changed to hide an environment fault, and the tests would no longer test it."
+   },
+   {
+    "text": "Recognise it as an environment failure, stop retrying, and report that the database is not reachable.",
+    "correct": true,
+    "why": "Retries help with faults that the model can fix. No code change starts a missing database."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-81",
+  "domain": "prompts",
+  "text": "Which of these code generation jobs is the best fit for the Message Batches API?",
+  "options": [
+   {
+    "text": "A check before each commit that writes a missing docstring while the developer waits.",
+    "why": "A developer is blocked, and a batch gives no guarantee of a fast answer."
+   },
+   {
+    "text": "Drafting unit test files for 600 legacy modules, to be reviewed during next week.",
+    "correct": true,
+    "why": "The requests are independent, nobody waits, and the deadline is far longer than the processing window."
+   },
+   {
+    "text": "A debugging task in which Claude runs the tests, reads the output, and edits again until they pass.",
+    "why": "A batch request cannot pause for your tools and continue with their results."
+   },
+   {
+    "text": "A fix for a production outage that an on-call engineer is working on now.",
+    "why": "This is urgent work, and results may take up to 24 hours."
+   }
+  ]
+ },
+ {
+  "id": "a-gen-82",
+  "domain": "prompts",
+  "text": "A script asks Claude to write documentation for a module. The prompt contains the task, then the source code, then the format rules, all as plain text one after another. Some modules contain comments such as \"TODO: rewrite this in Rust\", and Claude then writes Rust code instead of documentation. The comments are useful for the documentation. What is the best change to the prompt?",
+  "options": [
+   {
+    "text": "Wrap the source code in XML tags, and say that it is material to document.",
+    "correct": true,
+    "why": "Tags show where the material begins and ends, and the sentence gives it a role. Claude is then less likely to read a comment as part of the task."
+   },
+   {
+    "text": "Remove all comments from the source code before the script inserts it into the prompt.",
+    "why": "The unwanted requests disappear, but so does the information that the documentation should use."
+   },
+   {
+    "text": "List the phrases that Claude should not act on, such as \"TODO\" and \"rewrite\".",
+    "why": "Other comments will use other words. The cause is that the prompt does not separate the material from the task."
+   },
+   {
+    "text": "Give the task a second time in capital letters, directly before the source code.",
+    "why": "Emphasis does not show where the code starts and ends, so a comment inside it can still look like a later instruction."
+   }
+  ]
+ }
+]

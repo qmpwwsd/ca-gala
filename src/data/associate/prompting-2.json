@@ -1,0 +1,518 @@
+[
+ {
+  "id": "s-pro-23",
+  "text": "A museum guide uses Claude to write texts that visitors hear through a headset, read by a text-to-speech voice. She added \"Never use brackets or abbreviations\" to her prompt. Most texts now follow this, but some still contain symbols and Roman numerals that the voice reads badly. What change to the prompt is most likely to fix this?",
+  "options": [
+   {
+    "text": "Repeat the rule about brackets and abbreviations at the start and again at the end, in capital letters, so that Claude gives it more weight.",
+    "why": "Louder repetition stresses only the two listed items. It gives Claude nothing to apply to symbols or numerals."
+   },
+   {
+    "text": "Say that the text will be read aloud by a speech engine, so everything must be easy to pronounce.",
+    "correct": true,
+    "why": "The reason lets Claude apply the rule to cases that were not listed, such as symbols and Roman numerals."
+   },
+   {
+    "text": "Add every symbol and number form that has caused trouble to the list of forbidden items.",
+    "why": "The list will always lag behind the next problem case, because Claude still does not know why the items are banned."
+   },
+   {
+    "text": "Ask for shorter texts, so that fewer unsuitable characters can appear in each one.",
+    "why": "Length is not the cause. A short text can contain the same unreadable numeral."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-24",
+  "text": "A housing officer asks Claude for notices to tenants. She wrote \"Do not use bullet points or headings\". The drafts have no bullets now, but they use numbered lines and bold mini-titles instead. She wants them to read like a normal letter. What should she write?",
+  "options": [
+   {
+    "text": "\"Do not use bullet points, headings, numbered lists, bold titles, tables or any other kind of list or formatting device.\"",
+    "why": "A longer list of bans still does not say what the notice should look like, so another layout device can appear."
+   },
+   {
+    "text": "\"Please take formatting seriously and keep it to the absolute minimum in every notice.\"",
+    "why": "\"Minimum\" is open to interpretation and does not describe the wanted layout."
+   },
+   {
+    "text": "\"Write the notice as a letter in short paragraphs of connected sentences.\"",
+    "correct": true,
+    "why": "Describing the wanted form gives Claude a target. A ban only rules out one form and leaves many others open."
+   },
+   {
+    "text": "\"Think carefully about the layout before you start writing.\"",
+    "why": "Careful thought does not tell Claude which layout she wants."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-25",
+  "text": "A tenant association asks Claude whether an 80-page management contract lets the owner raise service fees during the year. The first answers sound plausible but speak generally about such contracts. The full contract is attached. Which change to the prompt is most useful?",
+  "options": [
+   {
+    "text": "Ask Claude to first quote the passages of the contract that concern fees, and then answer from those quotes.",
+    "correct": true,
+    "why": "Pulling out the relevant passages first ties the answer to this contract, and the members can check the quotes."
+   },
+   {
+    "text": "Ask Claude to answer as a very experienced property lawyer who has seen many management contracts of this kind and knows the usual clauses well.",
+    "why": "Experience with usual clauses invites the same general answer. The question is about what this contract says."
+   },
+   {
+    "text": "Ask for a much longer and more detailed answer that covers every aspect of service fees.",
+    "why": "More length can add more general text without using the contract better."
+   },
+   {
+    "text": "Remove the contract and describe the fee clause from memory, so that Claude has less text to search.",
+    "why": "A description from memory can be wrong or incomplete, and other relevant clauses would be lost."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-26",
+  "text": "A research assistant wants a briefing in flowing prose for her director. Her prompt is a long list of nested bullets with bold labels, and every draft comes back as nested bullets with bold labels, although one line asks for \"a readable text\". What should she try first?",
+  "options": [
+   {
+    "text": "Keep the prompt as it is and ask Claude after each draft to turn the bullets into paragraphs.",
+    "why": "This works once at a time but leaves the cause in place, so every new request needs the same repair."
+   },
+   {
+    "text": "Add a second bold line that says the output must be very readable and must be easy for a busy director to follow.",
+    "why": "\"Readable\" already failed, because it does not say which form she wants. Another bold label adds to the pattern."
+   },
+   {
+    "text": "Ask for a shorter briefing, since bullets appear mainly in long documents.",
+    "why": "Short outputs can be bulleted too. The length is not what shapes the layout here."
+   },
+   {
+    "text": "Rewrite the prompt itself as plain paragraphs and say that the briefing should be prose.",
+    "correct": true,
+    "why": "The style of a prompt tends to carry into the output, so a prose prompt that names the wanted form works on both counts."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-27",
+  "text": "A volunteer coordinator pastes a welcome letter and writes: \"Could you suggest how this might be made shorter?\" Claude returns a list of six ideas. She has ten minutes and wants a finished shorter letter that she can send today. What should she have written?",
+  "options": [
+   {
+    "text": "\"Shorten this letter to about half and give me the revised text.\"",
+    "correct": true,
+    "why": "It asks for the action itself and states the target, so the reply can be a finished letter."
+   },
+   {
+    "text": "\"Could you please suggest, in as much detail as you can, some concrete ways in which this letter might be made shorter and clearer for new volunteers?\"",
+    "why": "This still asks for suggestions, only more of them, so she would have to do the editing herself."
+   },
+   {
+    "text": "\"What do you think about the length of this letter?\"",
+    "why": "This asks for an opinion and would probably produce a comment, not a new letter."
+   },
+   {
+    "text": "\"Is there anything in this letter that new volunteers may not need?\"",
+    "why": "This may produce a list of candidates for removal, but it does not ask Claude to edit the letter."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-28",
+  "text": "A researcher wants to rehearse for a funding interview. She asks Claude to \"help me practise for the interview\", and gets a long list of likely questions with model answers. She wants it to feel like the real conversation. What should her prompt say?",
+  "options": [
+   {
+    "text": "\"Act as a panel member. Ask one question, wait for my answer, then follow up on it.\"",
+    "correct": true,
+    "why": "It gives Claude a role and describes how the exchange should run, which a general request does not."
+   },
+   {
+    "text": "\"Give me the thirty most likely questions, each with a strong model answer that I can learn by heart before the day.\"",
+    "why": "This produces more of the same list and no conversation."
+   },
+   {
+    "text": "\"You are a world-leading expert on funding interviews. Help me prepare as well as you possibly can.\"",
+    "why": "A role without a description of the interaction would likely give the same kind of advice."
+   },
+   {
+    "text": "\"Write out a realistic script of a whole interview, including both sides.\"",
+    "why": "She would read her answers instead of giving them."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-29",
+  "text": "A community centre manager asks Claude for ideas to bring more people in on weekday mornings. The ideas are sensible: a coffee morning, a flyer, a seniors' exercise class. She has tried all three already, and the building cannot open before nine. What should she do to get useful ideas?",
+  "options": [
+   {
+    "text": "Ask the same question several times and collect the ideas that appear most often.",
+    "why": "Repeated runs tend to return the most common ideas, which are exactly the ones she has used."
+   },
+   {
+    "text": "Ask Claude to be more creative and original, and to avoid anything that an ordinary community centre would normally think of doing.",
+    "why": "This asks for novelty without saying what she has tried or what limits exist, so ideas may repeat or be impractical."
+   },
+   {
+    "text": "Ask for thirty ideas instead of five, so that some new ones are bound to be among them.",
+    "why": "A longer list may still include the failed ideas and ignores the opening time."
+   },
+   {
+    "text": "Add what she has already tried, how it went, and the opening limit.",
+    "correct": true,
+    "why": "This is context Claude cannot know, and it steers the ideas away from failures and impossible options."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-30",
+  "text": "A legal assistant has to prepare a client information pack with Claude. She can ask for the whole pack in one prompt or work through it in stages, which takes longer. Which facts about the task are the strongest reasons for separate stages?",
+  "options": [
+   {
+    "text": "A solicitor must approve the list of applicable rules before any client text is based on it.",
+    "correct": true,
+    "why": "A required decision in the middle of the work is a natural break, so that nothing is built on an unapproved list."
+   },
+   {
+    "text": "The later sections are calculated from figures that are first extracted from a long file.",
+    "correct": true,
+    "why": "When later work depends on an earlier result, checking that result separately stops errors from spreading."
+   },
+   {
+    "text": "The pack is important to the firm, and the client is one of its oldest and largest.",
+    "why": "Importance calls for careful review, but it does not show where the work divides."
+   },
+   {
+    "text": "The prompt needs several paragraphs to describe the audience, the tone and the background.",
+    "why": "A long, rich prompt is normal and can still describe a single task."
+   },
+   {
+    "text": "The assistant would like the pack to be written in a warm and clear style.",
+    "why": "A style requirement can be stated once in any prompt and gives no reason to split."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-31",
+  "text": "An archivist wants Claude to restructure an inventory of 900 entries: new categories, merged duplicates and new reference numbers. Undoing a wrong structure would take days, and she has her own views that are hard to list in advance. How should she begin?",
+  "options": [
+   {
+    "text": "Ask for the finished inventory with a precise instruction to get the categories right the first time.",
+    "why": "No instruction can guarantee a match with views she has not yet expressed, and a wrong result is costly here."
+   },
+   {
+    "text": "Ask for a proposed plan with categories and merge rules, correct it, and only then have it applied.",
+    "correct": true,
+    "why": "Her judgment enters while changes are still cheap, and the plan exposes views she could not list in advance."
+   },
+   {
+    "text": "Start with new reference numbers for all 900 entries, and decide on the categories after seeing how the numbers look.",
+    "why": "Numbers depend on the structure, so they would have to be redone when categories change."
+   },
+   {
+    "text": "Ask for three complete restructured inventories and keep the best one.",
+    "why": "This produces much text to compare, and errors in merge rules stay hidden inside 900 entries."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-32",
+  "text": "Claude has drafted a fundraising appeal. The director sees three problems: the argument starts with the wrong point, two paragraphs repeat each other, and some wording is stiff. She expects the first fix to move and cut much of the text. What order of follow-ups makes the most sense?",
+  "options": [
+   {
+    "text": "Polish the stiff wording first, then remove the repetition, and finally change which point opens the appeal.",
+    "why": "Polished sentences may be moved or cut by the later structural change, so the effort is partly lost."
+   },
+   {
+    "text": "Ask only for \"a better version\" and see whether all three problems disappear together.",
+    "why": "This does not tell Claude what is wrong, so the changes may miss her points."
+   },
+   {
+    "text": "First fix the opening argument, then remove repetition, and polish the wording last.",
+    "correct": true,
+    "why": "Large structural changes come first, so later work is done on text that will stay."
+   },
+   {
+    "text": "Start a new chat for each of the three problems and merge the three texts by hand afterwards.",
+    "why": "The three versions would differ in structure, and merging them by hand is extra work."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-33",
+  "text": "A grants officer's award letters must each contain five items: amount, period, conditions, contact and appeal right. Claude's drafts sometimes miss one. She can spare a short check before each letter is finished and wants to see what was wrong as well as get it fixed. Which workflow fits?",
+  "options": [
+   {
+    "text": "Ask Claude at the end of the drafting prompt to write a really complete letter that leaves nothing of importance out.",
+    "why": "\"Complete\" does not name the five items, and she cannot see any check."
+   },
+   {
+    "text": "Generate two letters for each award and send whichever of them is longer.",
+    "why": "Length does not show that the five items are present."
+   },
+   {
+    "text": "Split the drafting into five prompts, one for each item, and paste the five parts together.",
+    "why": "This takes far more than one extra step and risks a letter that does not read as a whole."
+   },
+   {
+    "text": "Draft, then have Claude review the draft against the five items and report gaps, then have it revise.",
+    "correct": true,
+    "why": "A separate review step checks against explicit criteria and shows her the findings before the revision."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-34",
+  "text": "A new team leader has to write her first performance feedback. She wants to become able to do this herself, and the conversations will be hers to hold. So far she has asked Claude to write the feedback, and she learns little from the results. What should she ask for instead?",
+  "options": [
+   {
+    "text": "Ask Claude to question her about the evidence and to comment on a draft that she writes herself.",
+    "correct": true,
+    "why": "The strategy matches the goal of learning: she does the thinking and writing, and Claude coaches."
+   },
+   {
+    "text": "Ask Claude to write three versions of the feedback in different tones, so that she can pick the one she likes best each time.",
+    "why": "Choosing among finished texts still leaves the skill of writing feedback to Claude."
+   },
+   {
+    "text": "Ask Claude for a longer finished text with very detailed wording that she can read out in the meeting.",
+    "why": "Reading out a script neither builds her skill nor prepares her for the reply."
+   },
+   {
+    "text": "Ask Claude for a standard template and fill in the employee's name.",
+    "why": "A template hides the judgment she wants to learn and fits no one in particular."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-35",
+  "text": "A finance assistant asks in one prompt for a quarterly note: exact variances for 40 budget lines, then a short commentary on the causes. The commentary reads well, but some variances are wrong. The department's explanations are available in a separate memo. How should she restructure the request?",
+  "options": [
+   {
+    "text": "Ask for the commentary first and have the variances filled in afterwards so that they match the story.",
+    "why": "The commentary would be written before the facts, and numbers must not be fitted to a story."
+   },
+   {
+    "text": "Have the variances calculated by code and check them, then draft the commentary from them and the memo.",
+    "correct": true,
+    "why": "Exact arithmetic and explanatory writing are different kinds of work, so each gets a suitable method and a checkpoint between them."
+   },
+   {
+    "text": "Ask Claude to be especially precise with all the numbers and to keep the commentary short so that more effort goes into the arithmetic.",
+    "why": "A request for precision does not change how the arithmetic is done, and there is no point to check it."
+   },
+   {
+    "text": "Remove the variances from the note and describe the trends in words.",
+    "why": "The note needs exact figures, and vague words would hide the errors instead of fixing them."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-36",
+  "text": "A librarian has a prompt that writes catalogue summaries. It worked well on the one novel she tested. She now wants to run it on 700 items, including reference works, children's books and damaged scans. What should she do before the full run?",
+  "options": [
+   {
+    "text": "Run all 700 items at once and correct the weak summaries as readers report them.",
+    "why": "Problems that a small trial would show are then repeated across the whole catalogue."
+   },
+   {
+    "text": "Test the same novel again several times to make sure that the result stays good.",
+    "why": "This shows stability for one easy case and nothing about the other kinds of items."
+   },
+   {
+    "text": "Try it on a small, mixed sample that includes the difficult kinds, and adjust the prompt.",
+    "correct": true,
+    "why": "A varied pilot shows where the prompt fails while changes are still cheap."
+   },
+   {
+    "text": "Ask Claude whether the prompt will work for all kinds of items in the catalogue.",
+    "why": "A prediction is not a test, and real outputs can differ from it."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-37",
+  "text": "A clinic's prompt for appointment letters says \"Include all preparation steps in full detail\" and, further down, \"Never exceed 80 words\". For long procedures, Claude sometimes drops steps and sometimes exceeds the limit. Patients must receive every step. What is the best correction?",
+  "options": [
+   {
+    "text": "Move the word limit to the top of the prompt so that Claude reads it first and gives it priority over everything else.",
+    "why": "A firm priority for the limit would cause steps to be dropped, which patients cannot afford."
+   },
+   {
+    "text": "Keep both lines and add that Claude should try its best to satisfy each of them.",
+    "why": "The two demands cannot both be met for long procedures, so the conflict remains."
+   },
+   {
+    "text": "Run each letter twice and pick the version that has the most steps.",
+    "why": "This leaves the contradiction in place and gives no assurance that any version is complete."
+   },
+   {
+    "text": "Say that all steps must appear and that the 80-word limit applies only to the introduction.",
+    "correct": true,
+    "why": "The conflict is removed by deciding which requirement wins and where the other one still applies."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-38",
+  "text": "A shop owner gave Claude one product text she liked: it opened with a question, mentioned oak and ended with \"Made to last\". All 20 new texts now open with a question, mention wood even for glassware and end with the same phrase. She likes the length and the friendly tone of her sample. What is the best change?",
+  "options": [
+   {
+    "text": "Remove the example and give no style guidance at all.",
+    "why": "The length and tone she likes would no longer be guided, and the drafts could drift."
+   },
+   {
+    "text": "Keep the single example and add \"Do not copy it\" at the end of the prompt.",
+    "why": "Claude still has only one model of a good text, and it cannot tell which features she wants to keep."
+   },
+   {
+    "text": "Give several varied examples and say which qualities to keep and which may differ.",
+    "correct": true,
+    "why": "Variety shows what is essential, and the note stops incidental features from being treated as rules."
+   },
+   {
+    "text": "Ask for the 20 texts one at a time in new chats with the same example.",
+    "why": "Each chat would see the same single model, so the same features would return."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-39",
+  "text": "A conference organiser pasted twelve speaker biographies and wrote: \"Cut the first biography to 50 words and use the third person.\" Claude changed only the first one. She wanted all twelve treated that way and will reuse the prompt next year. What is the cause and the fix?",
+  "options": [
+   {
+    "text": "The instruction named only one item; write that both rules apply to each of the twelve.",
+    "correct": true,
+    "why": "Claude did what was asked. Stating the scope removes the need to guess, this year and next."
+   },
+   {
+    "text": "Twelve biographies are too many for one request; send them one by one in twelve chats.",
+    "why": "Twelve short texts fit easily in one request. The wording, not the volume, limited the change."
+   },
+   {
+    "text": "Claude lost attention after the first one; repeat the whole instruction above every single biography in the pasted text.",
+    "why": "Nothing suggests lost attention. The instruction asked for the first only."
+   },
+   {
+    "text": "The prompt had no role; begin by saying that Claude is an experienced conference editor.",
+    "why": "A role does not change which items the instruction refers to."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-40",
+  "text": "A charity worker has asked Claude three times to \"make it better\" after drafts of a donor letter. Each version is different, but none is closer to what he wants. He thinks the donors will find the current one too long and too sad. What should he do next?",
+  "options": [
+   {
+    "text": "Ask for a much better version and say the earlier ones disappointed.",
+    "why": "It says that he is unhappy, but not what to change."
+   },
+   {
+    "text": "Say that it should be half as long and hopeful, with one story of a success.",
+    "correct": true,
+    "why": "Concrete feedback on length, tone and content gives Claude a direction for the revision."
+   },
+   {
+    "text": "Ask Claude to rate its draft and improve it until it scores ten.",
+    "why": "Claude's rating does not reflect his view of the donors, which it has not been told."
+   },
+   {
+    "text": "Switch to the most capable model and repeat the same words.",
+    "why": "A stronger model still cannot know what \"better\" means to him."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-41",
+  "text": "A training officer's prompt for quiz questions gives poor results. She suspects two causes: the pasted course text is outdated, and the prompt does not say how difficult the questions should be. She wants to know which one matters before she changes the shared template. What should she do?",
+  "options": [
+   {
+    "text": "Rewrite the whole prompt, add the new course text and a difficulty level, and compare the result.",
+    "why": "The result may improve, but she will not know which change did it."
+   },
+   {
+    "text": "Ask Claude which of the two causes is responsible and change only that one.",
+    "why": "Claude can offer a guess, but it cannot replace a comparison of actual outputs."
+   },
+   {
+    "text": "Run the unchanged prompt ten more times to see whether the poor results continue.",
+    "why": "This confirms that the problem exists but does not separate the two causes."
+   },
+   {
+    "text": "Change one of the two, run it, then change the other, comparing the results each time.",
+    "correct": true,
+    "why": "Changing one thing at a time shows which change makes the difference."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-42",
+  "text": "Every Monday a dispatcher uses a saved prompt to draft the week's driver notice. Every Monday he then types \"Use the 24-hour clock and put road closures first\". The result is right after that. What is the best improvement?",
+  "options": [
+   {
+    "text": "Keep the prompt and go on adding the follow-up.",
+    "why": "He repeats avoidable work, and a colleague using the saved prompt would not know about the correction."
+   },
+   {
+    "text": "Add \"Remember my corrections from last week\" to the saved prompt.",
+    "why": "This relies on something being carried over and does not state what the corrections are."
+   },
+   {
+    "text": "Write the clock format and the order of closures into the saved prompt.",
+    "correct": true,
+    "why": "A correction that is needed every time is a missing part of the specification and belongs in the reusable prompt."
+   },
+   {
+    "text": "Save last Monday's notice and ask Claude to copy it next week.",
+    "why": "Old content such as closures could be copied into the new week."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-43",
+  "text": "A hotel's prompt for guest replies says: \"CRITICAL: you MUST ALWAYS mention our cancellation policy!!!\" It was meant for booking changes. Now replies to thank-you notes and lost-property questions also quote the policy. What should the manager change?",
+  "options": [
+   {
+    "text": "Say in normal words that the policy is mentioned when a guest asks about changing or cancelling a booking.",
+    "correct": true,
+    "why": "Stating the condition shows when the rule applies. The forceful wording pushed Claude to apply it everywhere."
+   },
+   {
+    "text": "Add a second line in capitals that says never to mention the policy to guests who write to say thank you.",
+    "why": "This patches one case and leaves lost property and other topics open."
+   },
+   {
+    "text": "Delete every mention of the cancellation policy from the prompt.",
+    "why": "Replies about booking changes would then lack the policy, which was the original need."
+   },
+   {
+    "text": "Keep the line and ask staff to delete the policy paragraph from unrelated replies before they send them.",
+    "why": "This keeps producing the error and depends on staff noticing it each time."
+   }
+  ]
+ },
+ {
+  "id": "s-pro-44",
+  "text": "A colleague copies an event planner's prompt, which worked well in her chat for a sports day, and uses it in a new chat for a staff dinner. The draft mentions changing rooms and asks nothing about food. The prompt says: \"As discussed, plan the event like before and keep the changing rooms.\" What explains the failure?",
+  "options": [
+   {
+    "text": "The prompt relies on an earlier conversation that the new chat does not have.",
+    "correct": true,
+    "why": "\"As discussed\" and \"like before\" point to context that exists only in her original chat."
+   },
+   {
+    "text": "Details of the first event are written into the prompt as fixed requirements.",
+    "correct": true,
+    "why": "The changing rooms belong to the sports day, and nothing marks them as something to replace."
+   },
+   {
+    "text": "The colleague is using the prompt under his own account, which makes Claude follow prompts less closely.",
+    "why": "The account does not change how closely instructions are followed."
+   },
+   {
+    "text": "A chat about a dinner needs a more capable model than a chat about a sports day.",
+    "why": "Both are ordinary planning tasks. The fault lies in what the prompt says."
+   },
+   {
+    "text": "The prompt does not name Claude's role, so it cannot tell that an event is being planned.",
+    "why": "The draft plans an event, so the task was understood. The missing and misplaced details are the problem."
+   }
+  ]
+ }
+]

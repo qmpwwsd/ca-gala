@@ -1,0 +1,283 @@
+[
+ {
+  "id": "d-sec-13",
+  "text": "An agent for a research firm must read the complete text of downloaded reports, because summaries or extracted fields lose what analysts need. Some reports may carry hidden instructions. The team has already limited the agent's tools. Which further layer fits?",
+  "options": [
+   {
+    "text": "Cut each report to its first pages before the agent reads it",
+    "why": "The agent needs the whole text, and instructions can sit on the first page."
+   },
+   {
+    "text": "Screen each tool output with a small classifier before the agent receives it",
+    "correct": true,
+    "why": "A separate check can withhold injected content while the agent still gets clean reports in full."
+   },
+   {
+    "text": "Ask the agent at the end of each run whether it was manipulated",
+    "why": "An agent that followed an injection cannot be relied on to notice it, and the action has already happened."
+   },
+   {
+    "text": "Move the reports into the system prompt so that Claude knows them as trusted material",
+    "why": "This gives outside text the highest authority."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-14",
+  "text": "A chat assistant reads users' private documents and shows its answers as rendered Markdown. A tester plants text in a document that makes the answer include an image whose URL carries document contents to an outside server. The assistant has no tools. What should you add?",
+  "options": [
+   {
+    "text": "Nothing, because an assistant without tools cannot send data anywhere",
+    "why": "The user's browser sends the request when it loads the image."
+   },
+   {
+    "text": "A rule that the assistant may only answer in short sentences",
+    "why": "Even a short answer can contain a URL with data."
+   },
+   {
+    "text": "A limit on how many documents a user can attach to a question",
+    "why": "One document is enough for the attack."
+   },
+   {
+    "text": "Do not load external images or links from model output without an allowlist",
+    "correct": true,
+    "why": "Filtering in the rendering layer closes the exfiltration path regardless of what the model writes."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-15",
+  "text": "A procurement assistant fetches supplier e-mails through your own code. The code pastes each e-mail into the system prompt so that Claude \"knows it well\". One supplier's e-mail changed the assistant's behaviour. How should the code pass e-mails instead?",
+  "options": [
+   {
+    "text": "As content of tool results, clearly separated from your instructions",
+    "correct": true,
+    "why": "Claude treats instructions inside tool results with more caution, and the system prompt stays yours."
+   },
+   {
+    "text": "At the end of the system prompt, after a line that says they are untrusted",
+    "why": "The text still carries the authority of the system prompt."
+   },
+   {
+    "text": "As earlier assistant messages, so that Claude treats them as its own notes",
+    "why": "This gives outside text even more trust."
+   },
+   {
+    "text": "Split into several system blocks, one for each e-mail",
+    "why": "Splitting does not change that the content is in the system prompt."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-16",
+  "text": "A travel chatbot's system prompt contains the login of a partner booking system and the rule to use it for reservations. Users have started asking the bot to repeat its instructions, and one succeeded. What is the right correction?",
+  "options": [
+   {
+    "text": "Add a firmer rule that the bot must never reveal its instructions",
+    "why": "This reduces leaks but cannot be relied on to protect a secret."
+   },
+   {
+    "text": "Filter answers for the exact password text before showing them",
+    "why": "Users can ask for the password encoded or in pieces."
+   },
+   {
+    "text": "Move the login into the server code behind a booking tool, and change it",
+    "correct": true,
+    "why": "A secret that never enters the context cannot be extracted, and the exposed one must be replaced."
+   },
+   {
+    "text": "Move the login to the very end of the system prompt, so that it is harder to get the bot to quote it",
+    "why": "Position does not protect text from being repeated."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-17",
+  "text": "A support agent has a read_attachment tool that takes a file path from the model. Attachments lie in one folder per ticket. A crafted message makes Claude ask for ../../config/secrets.yaml, and the tool returns it. What is the correct fix?",
+  "options": [
+   {
+    "text": "Instruct Claude in the system prompt to read only files that lie inside the current ticket folder",
+    "why": "The crafted message can override or work around an instruction."
+   },
+   {
+    "text": "Reject any path that contains the word secrets",
+    "why": "Many other sensitive files have different names."
+   },
+   {
+    "text": "Resolve the path in the tool and refuse anything outside the ticket folder",
+    "correct": true,
+    "why": "The tool enforces the boundary on the real location, whatever the model requests."
+   },
+   {
+    "text": "Ask a second model whether the requested path looks safe",
+    "why": "A probabilistic check is weaker than a simple exact one here."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-18",
+  "text": "A nightly Claude Code job summarises issues. It runs unattended and processes text written by strangers. It needs to read files and run one reporting script, and anything else must be refused without waiting for an answer. Which configuration fits?",
+  "options": [
+   {
+    "text": "bypassPermissions with a deny rule for each command you can think of",
+    "why": "Everything not thought of would run."
+   },
+   {
+    "text": "The default mode with no rules, so that each call asks first",
+    "why": "Nobody is there to answer, and the needed calls are not approved in advance."
+   },
+   {
+    "text": "acceptEdits mode, so that the job is not blocked while it works",
+    "why": "This approves file changes that the job does not need."
+   },
+   {
+    "text": "dontAsk mode with allow rules for reading and for that one script",
+    "correct": true,
+    "why": "The allowed actions run, and every call that would need a prompt is denied at once."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-19",
+  "text": "A refund tool enforces in code a maximum of 50 euros per call. A user talks the agent into refunding one 400-euro order in eight calls of 50 euros each. What should be changed?",
+  "options": [
+   {
+    "text": "Lower the maximum per call to 20 euros",
+    "why": "More calls would simply reach the same total."
+   },
+   {
+    "text": "Make the tool check the total already refunded for the order before paying",
+    "correct": true,
+    "why": "The limit must apply to what matters, the order's total, and be checked by the backend."
+   },
+   {
+    "text": "Add to the system prompt that one refund must never be split into several smaller partial refunds",
+    "why": "The user has already shown that the agent can be talked into things."
+   },
+   {
+    "text": "Allow only one tool call in each model response",
+    "why": "The calls can still follow each other in later turns."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-20",
+  "text": "A developer finds a popular public skill that formats financial reports and includes several scripts. Her Claude Code setup can read the company's ledger files and has network access. What should she do before using it?",
+  "options": [
+   {
+    "text": "Read the skill's description and install it if it matches the task",
+    "why": "The description says nothing about what the scripts really do."
+   },
+   {
+    "text": "Run it once on real ledger files and watch whether the report looks right",
+    "why": "A correct report does not show that nothing else happened, and the real data is already exposed."
+   },
+   {
+    "text": "Add a CLAUDE.md line that forbids skills to send data over the network",
+    "why": "An instruction cannot stop code that a script runs."
+   },
+   {
+    "text": "Audit all bundled files for unexpected network calls or file access",
+    "correct": true,
+    "why": "A skill brings instructions and code, so one from an unknown source must be reviewed in full."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-21",
+  "text": "Three production services of a company share one API key that is written into their container images. The security team wants to stop any single leak from affecting all services and to keep keys out of images. Which changes meet these goals?",
+  "options": [
+   {
+    "text": "Create a separate key for each service",
+    "correct": true,
+    "why": "A leaked key can be revoked and its usage traced without stopping the other services."
+   },
+   {
+    "text": "Load each key at run time from a secrets manager",
+    "correct": true,
+    "why": "The key is not stored in the image and can be rotated without rebuilding it."
+   },
+   {
+    "text": "Encode the shared key in Base64 before writing it into each of the three images",
+    "why": "Encoding is not protection and the key stays shared."
+   },
+   {
+    "text": "Move the shared key into a configuration file in the source repository",
+    "why": "This spreads the key to everyone with repository access."
+   },
+   {
+    "text": "Use one Admin API key for all services so that there is only one to watch",
+    "why": "An admin credential is far more powerful than a service needs."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-22",
+  "text": "A finance dashboard must list the organization's workspaces and members through the Admin API. The application server that answers customer questions runs on the same team's infrastructure. How should credentials be assigned?",
+  "options": [
+   {
+    "text": "Give both services one Admin API key to keep the setup simple",
+    "why": "The customer-facing service would hold the power to manage the organization."
+   },
+   {
+    "text": "Give the dashboard a normal API key and add workspace permissions in its prompt",
+    "why": "Prompts grant no rights, and a normal key does not manage the organization."
+   },
+   {
+    "text": "Store the Admin API key in the dashboard's browser code for direct calls",
+    "why": "Anyone who opens the page could take the key."
+   },
+   {
+    "text": "Keep an admin credential only in the dashboard backend; the app gets a normal key",
+    "correct": true,
+    "why": "Each service holds only the rights its job needs."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-23",
+  "text": "A company's build jobs call the Claude API from a cloud platform that gives each job a signed identity token. The security policy forbids long-lived secrets in the pipeline. What should the team use?",
+  "options": [
+   {
+    "text": "An API key stored as a masked pipeline variable, restricted to one workspace and rotated once a year",
+    "why": "It is still a long-lived secret."
+   },
+   {
+    "text": "An API key kept in a private repository that only the jobs can read",
+    "why": "This is a long-lived secret in a place that is easy to copy."
+   },
+   {
+    "text": "Workload identity federation, which trades the job's token for short-lived access",
+    "correct": true,
+    "why": "No static API key is stored, and the access expires quickly."
+   },
+   {
+    "text": "An Admin API key that the job uses to create a new key on each run",
+    "why": "The admin key would be a more powerful long-lived secret."
+   }
+  ]
+ },
+ {
+  "id": "d-sec-24",
+  "text": "Policy requires a routine change of a production API key. Nothing suggests that the key has leaked, and the service must not be interrupted. In which order should the team proceed?",
+  "options": [
+   {
+    "text": "Delete the old key, create a new one and then deploy it",
+    "why": "The service fails between the deletion and the deployment."
+   },
+   {
+    "text": "Create the new key, deploy it, confirm it is in use, then disable the old one",
+    "correct": true,
+    "why": "Both keys work during the switch, and the old one is closed only after nothing depends on it."
+   },
+   {
+    "text": "Disable the old key first and re-enable it if errors appear",
+    "why": "This causes the outage that must be avoided."
+   },
+   {
+    "text": "Create the new key, deploy it to the service and keep the old key active as a permanent backup",
+    "why": "The rotation is pointless if the old key keeps working."
+   }
+  ]
+ }
+]

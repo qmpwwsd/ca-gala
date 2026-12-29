@@ -17,7 +17,7 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
 - **Finish exam** opens the results page, which leads back to the main menu.
 - Results: percentage, percentage per domain, and for every question why the right answer is right and why each other
   option is wrong.
-- Question bank: two full mocks without a repeat for each exam. 270 questions for CCAR-F and 140 for each other
+- Question bank: four full mocks without a repeat for each exam. 540 questions for CCAR-F and 280 for each other
   exam.
 - Study links: one or two official pages for every question, after each submitted answer and on the results page. A question
   without a fitting page links the official exam guide.
@@ -54,7 +54,7 @@ Domain weights and the number of questions per mock are in `src/data/<exam>.js`.
 
 Every CCAR-F mock has 16/11/12/12/9 questions for domains 1-5, whichever four scenarios are drawn
 (`src/lib/scenario-mock.js`). The guide does not say how many questions a scenario gets; 15 each is the app's choice.
-The bank therefore has more questions than two mocks need, so that any four scenarios can meet the weights twice.
+The bank therefore has more questions than four mocks need, so that any four scenarios can meet the weights four times.
 
 ## Approaches
 

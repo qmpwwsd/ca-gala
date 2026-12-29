@@ -1,0 +1,385 @@
+[
+ {
+  "id": "dp-eva-17",
+  "text": "A golden set was built at launch. Since then, the product added two languages and a returns feature, which now make up 40% of traffic. The suite still passes at 95% while complaints rise. What should the team do?",
+  "options": [
+   {
+    "text": "Add cases sampled from current production traffic for the missing categories",
+    "correct": true,
+    "why": "The suite cannot report on what it does not contain, so it must follow the real mix of requests."
+   },
+   {
+    "text": "Raise the pass mark of the existing suite from 95% to 98%",
+    "why": "A stricter mark on the old cases says nothing about the new languages or returns."
+   },
+   {
+    "text": "Run the existing suite several times per release and average the results",
+    "why": "Repetition reduces noise but adds no coverage."
+   },
+   {
+    "text": "Translate the existing billing cases into the two new languages and keep the set otherwise unchanged",
+    "why": "This ignores the returns feature and what users of the new languages actually ask."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-18",
+  "text": "A company changed its cancellation policy last month, and the assistant's knowledge base was updated. A new candidate release now \"fails\" 18 cancellation cases in the golden set, although reviewers find its answers correct. What should the team do?",
+  "options": [
+   {
+    "text": "Update the expected answers to the new policy and track which policy each case assumes",
+    "correct": true,
+    "why": "The cases are now wrong, and linking them to a policy version shows which to revisit after the next change."
+   },
+   {
+    "text": "Change the prompt until the candidate gives the old answers and passes",
+    "why": "This would teach the assistant an outdated policy."
+   },
+   {
+    "text": "Delete all cancellation cases so that they cannot block future releases",
+    "why": "The team would lose coverage of an area that has just proved to be changeable."
+   },
+   {
+    "text": "Lower the pass threshold, and keep the old answers",
+    "why": "Real errors could then pass, and the wrong labels remain."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-19",
+  "text": "An agent evaluation books appointments in a shared test database. Cases pass when run alone but fail at random in the full run, and failures often mention a slot that is already taken. What should be changed?",
+  "options": [
+   {
+    "text": "Reset the database to a known state for every trial",
+    "correct": true,
+    "why": "Trials then start from the same clean environment and cannot affect each other."
+   },
+   {
+    "text": "Run each failing case again until it passes, and record only the last result",
+    "why": "This hides real instability together with the test interference."
+   },
+   {
+    "text": "Accept any answer in which the agent says the slot is unavailable",
+    "why": "The case would no longer test whether a booking can be made."
+   },
+   {
+    "text": "Run the cases strictly in alphabetical order so that conflicts happen in the same places every time",
+    "why": "Failures become repeatable but the cases still depend on each other."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-20",
+  "text": "An agent may search the web or answer from its own knowledge. All evaluation cases are questions that need a search. After several prompt changes the pass rate is 99%, but users report slow and costly searches for simple questions. Which two changes fix the evaluation?",
+  "options": [
+   {
+    "text": "Add cases in which the agent should answer without searching",
+    "correct": true,
+    "why": "A one-sided set rewards searching every time, so the opposite behaviour must be tested too."
+   },
+   {
+    "text": "Report search and no-search accuracy separately",
+    "correct": true,
+    "why": "One combined figure can hide that one side improves at the cost of the other."
+   },
+   {
+    "text": "Add more questions that need a search, especially difficult ones",
+    "why": "The set already tests only this side."
+   },
+   {
+    "text": "Require every correct trial to use exactly the same search query",
+    "why": "Many queries can be valid, and this does not test when to search."
+   },
+   {
+    "text": "Grade only the final answer and ignore whether the agent used a tool",
+    "why": "Unneeded searches give correct answers too and would stay invisible."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-21",
+  "text": "The full evaluation suite takes two hours and costs a noticeable amount per run. Developers make many small prompt edits a day and have started to skip it. Releases go out twice a week. What is the best arrangement?",
+  "options": [
+   {
+    "text": "Run a small representative subset on every change, and the full suite before each release",
+    "correct": true,
+    "why": "Fast feedback keeps developers testing, and nothing ships without the full check."
+   },
+   {
+    "text": "Run the full suite once a month and rely on user reports in between",
+    "why": "Several releases would go out unchecked."
+   },
+   {
+    "text": "Permanently shrink the suite to the cases that run fastest",
+    "why": "Speed is no guide to which cases matter, so coverage is lost at release time."
+   },
+   {
+    "text": "Block every commit until the full suite passes",
+    "why": "This stops daily work and invites people to batch many edits, which are harder to diagnose."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-22",
+  "text": "An LLM judge rates answers of an insurance assistant for factual correctness. It sees only the question and the answer. It passes fluent answers that state a wrong deductible. What should be changed?",
+  "options": [
+   {
+    "text": "Give the judge the relevant policy text and ask whether each claim agrees with it",
+    "correct": true,
+    "why": "The judge cannot know company-specific facts, so it needs the reference to check them."
+   },
+   {
+    "text": "Ask the judge to be much stricter about any answer that contains a number",
+    "why": "It still cannot tell a right deductible from a wrong one."
+   },
+   {
+    "text": "Use a second judge without the policy text and accept only answers both pass",
+    "why": "Both judges lack the same facts."
+   },
+   {
+    "text": "Let the judge weigh the assistant's own confidence score",
+    "why": "A confident wrong answer would then pass even more easily."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-23",
+  "text": "A judge prompt asks only for \"pass\" or \"fail\" on answers that must follow a multi-part refund rule. It errs often on cases where several conditions interact, and nobody can see why. What is the best first change?",
+  "options": [
+   {
+    "text": "Ask the judge to reason through the conditions first and then give the verdict",
+    "correct": true,
+    "why": "Working through the rule helps on complex judgments and leaves a trail that can be checked."
+   },
+   {
+    "text": "Ask for the verdict first and for a justification afterwards",
+    "why": "A justification written after the verdict does not improve it."
+   },
+   {
+    "text": "Ask the judge for a score from 0 to 100 instead of pass or fail",
+    "why": "A finer number adds apparent precision without better judgment."
+   },
+   {
+    "text": "Run the same prompt five times and take the majority",
+    "why": "Voting reduces random noise but not a consistent misreading of the rule."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-24",
+  "text": "A judge checks whether support answers match the customer's account history, which is attached to each case. In some cases the history is missing because an export failed. The judge still returns \"correct\" or \"incorrect\" for them. How should this be handled?",
+  "options": [
+   {
+    "text": "Let the judge return \"unknown\" when it lacks the data, and review those cases",
+    "correct": true,
+    "why": "Without a way out the judge guesses; a separate class exposes the broken inputs."
+   },
+   {
+    "text": "Count these cases as incorrect, and report one combined score",
+    "why": "This mixes export failures into the quality score of the assistant."
+   },
+   {
+    "text": "Tell the judge to assume the answer is right when it cannot check it",
+    "why": "Unchecked answers would inflate the score."
+   },
+   {
+    "text": "Keep both verdicts but give cases with a missing history a lower weight in the average",
+    "why": "Guesses still enter the score, and nobody learns that the export fails."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-25",
+  "text": "An LLM judge checks every reply of a system for two release conditions: the reply is valid JSON matching a schema, and it contains a fixed legal disclaimer word for word. The judge is slow and now and then passes replies with a changed disclaimer. What should the team do?",
+  "options": [
+   {
+    "text": "Replace the judge for these two conditions with checks written in code",
+    "correct": true,
+    "why": "Both conditions are exact and can be tested deterministically, quickly and cheaply."
+   },
+   {
+    "text": "Use a more capable model as the judge for the two conditions",
+    "why": "It remains slower and less reliable than an exact comparison."
+   },
+   {
+    "text": "Add examples of altered disclaimers to the judge prompt",
+    "why": "It may err less often but still cannot guarantee an exact match."
+   },
+   {
+    "text": "Have human reviewers check the two conditions on every reply before each release goes out",
+    "why": "People are slow and miss small wording changes that code always finds."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-26",
+  "text": "One judge call scores accuracy, tone and completeness of each answer. The three scores almost always move together: a friendly answer with a wrong fact still gets high accuracy. Which two changes address this?",
+  "options": [
+   {
+    "text": "Grade each dimension in its own call with its own rubric",
+    "correct": true,
+    "why": "Separate calls keep the impression from one quality from spilling into the others."
+   },
+   {
+    "text": "Check each dimension's scores against human labels for that dimension",
+    "correct": true,
+    "why": "This shows whether accuracy is now really measured and which grader still needs work."
+   },
+   {
+    "text": "Combine the three scores into one overall score before reporting",
+    "why": "Merging hides which quality is wrong and does not remove the spill-over."
+   },
+   {
+    "text": "Add the sentence \"score each item independently\" and keep the single call",
+    "why": "One response still produces all scores from the same overall impression."
+   },
+   {
+    "text": "List accuracy last in the rubric",
+    "why": "The order does not separate the judgments, and tone would be read first."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-27",
+  "text": "A team A/B tests two versions of a tutoring assistant and assigns a version at random for each message. Sessions have about 20 turns, and the main metric is whether students solve the exercise. What is wrong with the design?",
+  "options": [
+   {
+    "text": "Students see both versions in one session, so assignment should be per student",
+    "correct": true,
+    "why": "The outcome depends on the whole session, which must belong to a single version."
+   },
+   {
+    "text": "Random assignment is unsuited to language models, so versions should alternate by day",
+    "why": "Alternating by day mixes in day-of-week effects and is not needed."
+   },
+   {
+    "text": "The groups are too large, because each student contributes about 20 assignments",
+    "why": "Messages within a session are not independent samples, and the number is not the main flaw."
+   },
+   {
+    "text": "The metric should be the average length of the messages, which can be measured per message",
+    "why": "Length does not show whether students solve the exercise."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-28",
+  "text": "An A/B test splits users 50/50. After two weeks, the completion rate of version B is higher. The group sizes are 50,200 for A and 44,100 for B. Version B is known to have a heavier first screen, and only users whose first request finished are counted. What should the team do?",
+  "options": [
+   {
+    "text": "Treat the result as invalid and fix how users are counted",
+    "correct": true,
+    "why": "The missing users of B are probably those with slow or failed starts, so the remaining group is biased."
+   },
+   {
+    "text": "Release B, since rates are percentages and unaffected by group size",
+    "why": "The rates come from groups that were filtered differently."
+   },
+   {
+    "text": "Randomly delete users from A until both groups are equally large, then compare again",
+    "why": "This equalises numbers without restoring the users who dropped out of B."
+   },
+   {
+    "text": "Extend the test by two more weeks so that the higher rate becomes more certain",
+    "why": "More data with the same filter gives a more precise but still biased number."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-29",
+  "text": "A payroll agent repeats the same correction task for each office every week. By contract, an office's month counts as failed if any one of its four weekly runs is wrong. Nobody can recognise a wrong run before the money is paid. The team tries every evaluation task four times and releases a version when at least 95% of the tasks were solved in one or more tries. The last version reached 98%, but a third of the offices had a failed month. Which measure should decide the release?",
+  "options": [
+   {
+    "text": "The share of tasks that were solved correctly in all four tries.",
+    "correct": true,
+    "why": "The contract asks for four correct runs in a row, and this measure asks for the same. It falls quickly when the agent is only right most of the time, which is the problem the offices see."
+   },
+   {
+    "text": "The share of single tries that were correct, averaged over all tasks.",
+    "why": "An average hides how errors are spread. With 90% correct tries, a few tasks may always fail, or many tasks may fail once, and the second case ruins far more months."
+   },
+   {
+    "text": "The share of tasks solved in one or more tries, with ten tries for each task.",
+    "why": "More tries make this figure rise even if the agent does not improve. It suits work where one good result can be picked out, and here nobody can recognise the good run."
+   },
+   {
+    "text": "The share of tasks for which most of the four tries were correct.",
+    "why": "A task with three correct tries out of four would pass. For the office, the fourth run already means a failed month."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-30",
+  "text": "A documentation assistant answers from retrieved passages. In live traffic there are no reference answers, and users rarely rate replies. Which online metric best shows whether answers can be trusted?",
+  "options": [
+   {
+    "text": "The share of claims in sampled answers that the retrieved passages support",
+    "correct": true,
+    "why": "It fits a retrieval-grounded task and needs only what is available at run time."
+   },
+   {
+    "text": "The similarity of each answer to the wording of the user's question",
+    "why": "An answer can echo the question and still be unsupported."
+   },
+   {
+    "text": "The average number of passages retrieved per question",
+    "why": "Retrieving more says nothing about whether the answer follows them."
+   },
+   {
+    "text": "The share of answers that are delivered without an error and within the latency target",
+    "why": "This measures service health, not whether the content is true."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-31",
+  "text": "A claims assistant automatically adds every answer with a thumbs-up to its set of prompt examples. Over two months, ratings rose, and so did the number of claims it wrongly described as covered. What should be changed?",
+  "options": [
+   {
+    "text": "Add an example only after a check confirms that the answer is correct",
+    "correct": true,
+    "why": "Users reward welcome answers, so approval must not be treated as proof of correctness."
+   },
+   {
+    "text": "Add more thumbs-up answers for more variety",
+    "why": "More of the same biased signal strengthens the drift."
+   },
+   {
+    "text": "Ask users to rate on a five-point scale instead of thumbs",
+    "why": "A finer scale still measures how pleased the user is."
+   },
+   {
+    "text": "Keep the automatic feed but remove the oldest examples first",
+    "why": "Newer examples carry the same bias, or more of it."
+   }
+  ]
+ },
+ {
+  "id": "dp-eva-32",
+  "text": "A team plans an A/B test. Earlier tests ended in arguments because people looked at ten metrics afterwards and each found one that supported their view. Traffic is limited. Which two things should be fixed before the next test starts?",
+  "options": [
+   {
+    "text": "One primary metric, with the smallest difference worth acting on",
+    "correct": true,
+    "why": "It fixes in advance what counts as success and removes the choice of a favourable metric later."
+   },
+   {
+    "text": "The number of users needed to detect that difference",
+    "correct": true,
+    "why": "It tells whether limited traffic can answer the question and how long the test must run."
+   },
+   {
+    "text": "A rule to stop as soon as any metric shows a clear lead",
+    "why": "With many metrics, one will lead by chance."
+   },
+   {
+    "text": "The order in which the ten metrics will be shown on the final slide",
+    "why": "Presentation order does not decide which result counts."
+   },
+   {
+    "text": "A plan to add further metrics during the test if the first ones show no difference",
+    "why": "This repeats the search for a supporting number."
+   }
+  ]
+ }
+]

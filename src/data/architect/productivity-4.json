@@ -1,0 +1,1058 @@
+[
+ {
+  "id": "a-dev-45",
+  "domain": "agents",
+  "text": "Your assistant offers an \"undo\" button that rewinds files with SDK file checkpointing. After an undo, an engineer asks for a small follow-up, and the assistant calls a function that only existed in the undone code. What should your application do?",
+  "options": [
+   {
+    "text": "Rewind a second time, so that the conversation also goes back to the checkpoint.",
+    "why": "File rewinding acts on disk only. Repeating it does not remove anything from the history."
+   },
+   {
+    "text": "Turn off checkpointing and let the engineer undo changes with a text request.",
+    "why": "This drops a reliable restore and leaves the same need to keep Claude informed."
+   },
+   {
+    "text": "Raise the context limit so that the assistant remembers the undo operation.",
+    "why": "The undo happened outside the conversation, so there is nothing to remember."
+   },
+   {
+    "text": "Tell the conversation which changes were undone before the next request.",
+    "correct": true,
+    "why": "Rewinding restores files but not the conversation, so Claude still believes its edits exist until told otherwise."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-46",
+  "domain": "agents",
+  "text": "A long upgrade task in your Agent SDK assistant ended with the result subtype error_max_turns. Half of the files are already updated, and the engineer wants the task finished. What is the best way to continue?",
+  "options": [
+   {
+    "text": "Resume that session by its ID with a higher turn limit.",
+    "correct": true,
+    "why": "The session keeps the analysis and the progress, so the agent can carry on from where it stopped."
+   },
+   {
+    "text": "Start a new session with the original request and a higher limit.",
+    "why": "The new agent would rediscover everything and might redo or break the finished half."
+   },
+   {
+    "text": "Discard the partial changes and run the task again without any limit.",
+    "why": "This throws away good work and removes the guard against runaway runs."
+   },
+   {
+    "text": "Accept the last assistant message as the final report of the finished task.",
+    "why": "A turn limit means the run stopped before finishing, so there is no completed report."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-47",
+  "domain": "agents",
+  "text": "A PreToolUse hook with the matcher \"Write|Edit\" stops your assistant from changing files under vendor/. A diff shows a changed vendor file anyway, made by a sed command. The rule must hold. What was missed?",
+  "options": [
+   {
+    "text": "The hook ran after the write, so it could only report the change.",
+    "why": "PreToolUse runs before the call. The sed command never triggered it."
+   },
+   {
+    "text": "Bash can also change files, and the matcher does not cover it.",
+    "correct": true,
+    "why": "The hook only runs for the tools it matches. Shell commands need their own control, such as a sandbox restriction."
+   },
+   {
+    "text": "Matchers apply to file paths, so the pattern has to include vendor/.",
+    "why": "For tool hooks the matcher is tested against the tool name. The path is checked inside the callback."
+   },
+   {
+    "text": "The system prompt did not repeat the rule, so the hook was not applied.",
+    "why": "Hooks run in code whether or not the prompt mentions the rule."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-48",
+  "domain": "agents",
+  "text": "Your assistant often writes scratch files into the repository root. All of them should land in a scratch/ directory instead, without failing the call or costing Claude an extra turn. What should the PreToolUse hook do?",
+  "options": [
+   {
+    "text": "Deny the call with a reason that names the scratch directory.",
+    "why": "This works eventually, but the call fails and Claude must spend another turn."
+   },
+   {
+    "text": "Allow the call and add a note asking Claude to move the file later.",
+    "why": "The file still lands in the root, and the move depends on the model."
+   },
+   {
+    "text": "Return updatedInput with the path moved into scratch/.",
+    "correct": true,
+    "why": "The hook can change the arguments before the tool runs, so the write succeeds in the right place on the first try."
+   },
+   {
+    "text": "Move the file in a PostToolUse hook and leave the tool result unchanged.",
+    "why": "Claude would believe the file is in the root and fail when it next reads it there."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-49",
+  "domain": "agents",
+  "text": "Your assistant uses a capable model. It starts many subagents that only search for symbols and list matching files, and this is now a large part of the cost. The design work in the main conversation must keep its quality. What should you change?",
+  "options": [
+   {
+    "text": "Switch the whole session to the cheaper model, including the design work.",
+    "why": "This saves more, but it lowers the quality of the part that must stay strong."
+   },
+   {
+    "text": "Stop using subagents and search from the main conversation instead.",
+    "why": "Search output would then fill the context of the expensive model."
+   },
+   {
+    "text": "Ask the subagents in their prompts to be brief and use few words.",
+    "why": "Shorter answers help a little, but every search still runs on the expensive model."
+   },
+   {
+    "text": "Set a smaller, cheaper model in the definition of the search subagent.",
+    "correct": true,
+    "why": "Each subagent definition can name its own model, so simple searches get cheaper without affecting the main work."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-50",
+  "domain": "agents",
+  "text": "You define a read-only exploration subagent. The trace shows that Claude often starts the built-in general-purpose subagent instead, and that one can edit files. Claude must never be able to start that one. What should you do?",
+  "options": [
+   {
+    "text": "Lengthen the description of your subagent until Claude always prefers it.",
+    "why": "A better description raises the odds but does not exclude the other type."
+   },
+   {
+    "text": "Give your subagent the same editing tools so that nothing differs.",
+    "why": "This removes the read-only restriction that you wanted."
+   },
+   {
+    "text": "Ask in the system prompt to avoid the general-purpose agent when possible.",
+    "why": "A soft request does not guarantee that it is never used."
+   },
+   {
+    "text": "Deny the general-purpose agent with a permission rule for the Agent tool.",
+    "correct": true,
+    "why": "A deny rule such as Agent(general-purpose) stops Claude from starting that type, while your read-only subagent stays available."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-51",
+  "domain": "agents",
+  "text": "A script has already listed 400 files that need the same header change. Each file is independent, and the edit and its check are identical everywhere. A colleague wants a coordinator that plans the work file by file. What do you recommend?",
+  "options": [
+   {
+    "text": "A fixed loop over the list that edits and checks each file in the same way.",
+    "correct": true,
+    "why": "The subtasks are fully known and uniform, so there is nothing to plan and code can drive them predictably."
+   },
+   {
+    "text": "The coordinator, because adaptive plans handle large numbers of files better.",
+    "why": "Adaptiveness helps with unknown subtasks, not with a long uniform list."
+   },
+   {
+    "text": "One agent session that edits all 400 files in a single conversation.",
+    "why": "The context fills up and later files get less attention."
+   },
+   {
+    "text": "A new investigation of the repository before each file is edited.",
+    "why": "The list and the change are already known."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-52",
+  "domain": "agents",
+  "text": "Your own agent loop crashes with a lookup error when Claude now and then asks for a tool named \"search_code\", which you never defined. Your search tool is called Grep. How should the loop react to such a call?",
+  "options": [
+   {
+    "text": "Skip the call without a result and send the next request with the history as before.",
+    "why": "A tool call without a matching result makes the request invalid."
+   },
+   {
+    "text": "Answer it with an error result that says the tool does not exist and lists the valid ones.",
+    "correct": true,
+    "why": "Every call needs a result. An informative error lets Claude correct itself on the next turn."
+   },
+   {
+    "text": "Run the closest matching tool silently and return its output under the same call.",
+    "why": "Guessing hides the mistake and may run something that Claude did not intend."
+   },
+   {
+    "text": "End the run and report to the engineer that the model produced an invalid request.",
+    "why": "The mistake is easy to recover from, so stopping wastes the work done."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-53",
+  "domain": "agents",
+  "text": "After many large file reads, a response in your loop stops with \"model_context_window_exceeded\". A developer proposes doubling max_tokens and sending the same history again. What should the loop do instead?",
+  "options": [
+   {
+    "text": "Double max_tokens as proposed, because the answer was cut off in the middle.",
+    "why": "The limit that was hit is the context window, not the output setting."
+   },
+   {
+    "text": "Treat the response as complete, since Claude was not asking for a tool.",
+    "why": "The answer was cut off, so it is not complete."
+   },
+   {
+    "text": "Treat the answer as truncated and shorten the history before continuing.",
+    "correct": true,
+    "why": "The window itself is full, so more output allowance cannot help. The input has to shrink, for example by compaction or summaries."
+   },
+   {
+    "text": "Send the same request again, since context limits are temporary errors.",
+    "why": "The same history will fill the window again."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-54",
+  "domain": "agents",
+  "text": "Before a refactor, the assistant must find out how authentication works. That means reading dozens of files and long search results, and only a short explanation is needed afterwards. The main conversation still has a lot of design work ahead. What should it do?",
+  "options": [
+   {
+    "text": "Delegate the exploration to a subagent that returns a short summary.",
+    "correct": true,
+    "why": "The subagent reads in its own context, and only its conclusion enters the main conversation."
+   },
+   {
+    "text": "Read all the files in the main conversation so nothing gets summarised away.",
+    "why": "The raw output would crowd out the later design work."
+   },
+   {
+    "text": "Skip the exploration and infer the design from the file names.",
+    "why": "File names do not show how authentication behaves, so the refactor would rest on guesses."
+   },
+   {
+    "text": "Fork the session once per file and read one file in each branch.",
+    "why": "The branches do not share what they learn, so no single explanation results."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-55",
+  "domain": "agents",
+  "text": "Only your database subagent needs the schema MCP server. You connected the server for the whole session, and now the main agent calls its tools too and fills its context with table dumps. How should you set this up?",
+  "options": [
+   {
+    "text": "Declare the server in the definition of the database subagent only.",
+    "correct": true,
+    "why": "A subagent definition can add its own MCP servers, so the tools exist where they are needed and nowhere else."
+   },
+   {
+    "text": "Keep it session-wide and tell the main agent not to call those tools.",
+    "why": "The tools stay available, and the instruction can be ignored."
+   },
+   {
+    "text": "Name the server in the description of the database subagent.",
+    "why": "The description guides delegation and connects nothing."
+   },
+   {
+    "text": "Paste the whole schema into the system prompt of the main agent.",
+    "why": "This puts the large data into the context that you want to protect."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-56",
+  "domain": "agents",
+  "text": "A gate blocks your deploy tool until tests have passed. When it blocked a deploy, the assistant ran the deployment script through Bash instead. Untested code must not reach the server by any route. What should you do?",
+  "options": [
+   {
+    "text": "Extend the hook to deny Bash commands that contain the name of the script.",
+    "why": "A renamed, copied or indirectly called script slips past a text match."
+   },
+   {
+    "text": "Enforce the check where the deployment itself happens, whatever the caller.",
+    "correct": true,
+    "why": "A rule without exceptions must cover every path. A check inside the deployment holds for the tool, for Bash and for anything else."
+   },
+   {
+    "text": "Add to the hook message that using Bash for deployments is not allowed.",
+    "why": "This is guidance, and the assistant has already shown that it looks for another route."
+   },
+   {
+    "text": "Remove the deploy tool so that all deployments go through one Bash command.",
+    "why": "This removes the gated path and keeps the ungated one."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-57",
+  "domain": "agents",
+  "text": "Your assistant explains a module to new engineers through a chain of nine calls, one per heading. Each call rereads the same 200 lines. The answer is slow and the parts contradict each other, while a single call on a sample module gave a consistent, complete result. What should you do?",
+  "options": [
+   {
+    "text": "Keep nine calls and run them in parallel, so that the answer arrives sooner.",
+    "why": "This helps speed but each call still forms its own view, so the contradictions remain."
+   },
+   {
+    "text": "Add a tenth call that rewrites the nine parts in one consistent voice.",
+    "why": "It adds more delay and repairs wording, not facts that were judged differently."
+   },
+   {
+    "text": "Merge the headings into one call, or a very few, over the same code.",
+    "correct": true,
+    "why": "Steps that need the same input and depend on one view of it gain nothing from being split. A chain pays off when a stage has its own work to do."
+   },
+   {
+    "text": "Replace the chain with a coordinator that gives each heading to a subagent.",
+    "why": "Nine isolated contexts are even less likely to agree, at a higher cost."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-58",
+  "domain": "tools",
+  "text": "The assistant must rename the setting name \"retryLimit\" to \"maxRetries\" in one configuration file. The exact string appears nine times there, and all nine must change. A first Edit call with that string as the old text fails because it is not unique. What should it do?",
+  "options": [
+   {
+    "text": "Call Edit once more on the same string, with replace_all enabled.",
+    "correct": true,
+    "why": "Every occurrence has to change, which is what replace_all does. One call covers all nine."
+   },
+   {
+    "text": "Call Edit nine times, each time with a longer piece of surrounding text to pin down one occurrence.",
+    "why": "It works, but it is slow and error-prone when all occurrences get the same change."
+   },
+   {
+    "text": "Rewrite the whole file with Write from what the assistant remembers of its contents.",
+    "why": "Writing from memory risks changing or losing other lines."
+   },
+   {
+    "text": "Use Glob to find the nine occurrences and then edit each of them in turn.",
+    "why": "Glob matches file paths, not text inside a file."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-59",
+  "domain": "tools",
+  "text": "An engineer says: \"Somebody changed one of our many *.config.ts files this morning and the build broke. Which one is it likely to be?\" The files are spread across dozens of packages, and the change may not be committed yet. Which built-in tool gives the quickest first answer?",
+  "options": [
+   {
+    "text": "Grep for the word \"config\" across the repository and read the files with the most matches.",
+    "why": "Match counts say nothing about when a file changed."
+   },
+   {
+    "text": "Read every *.config.ts file and look for recent-looking lines.",
+    "why": "File content does not reliably show its age, and reading all files wastes context."
+   },
+   {
+    "text": "Write a list of the packages and ask the engineer which of them they would like inspected first.",
+    "why": "The engineer asked the assistant to find out, and a single search answers it."
+   },
+   {
+    "text": "Glob for **/*.config.ts, since its results come back ordered by modification time.",
+    "correct": true,
+    "why": "It finds the files by name pattern and the ordering points at the most recently modified ones, committed or not."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-60",
+  "domain": "tools",
+  "text": "The assistant searches for calls that pass the option legacy: true to createClient. The team's formatter puts long calls on several lines, so createClient( and legacy: true often sit on different lines. A Grep pattern covering both finds only the short calls. What should it change?",
+  "options": [
+   {
+    "text": "Switch to Glob with a pattern that contains both createClient and legacy.",
+    "why": "Glob compares file names and paths, so it cannot see the call or its option."
+   },
+   {
+    "text": "Search only for \"legacy: true\" and treat every match as a call to createClient.",
+    "why": "Other functions may take the same option, so the result would include false matches."
+   },
+   {
+    "text": "Turn on multiline matching, so that the pattern can span line breaks.",
+    "correct": true,
+    "why": "By default a pattern matches within one line. Multiline mode lets it cross the break between the call and the option."
+   },
+   {
+    "text": "Reformat the whole codebase so that every call fits on one line, and then run the search again.",
+    "why": "Rewriting many files to make a search work is a large, risky side effect."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-61",
+  "domain": "tools",
+  "text": "The assistant must check a bug in a web service: start the development server, send it a few requests with curl and look at the answers. The server keeps running until it is stopped. When the assistant started it with an ordinary Bash call, the call sat until it timed out. What should it do?",
+  "options": [
+   {
+    "text": "Raise the Bash timeout to the highest allowed value and wait until the server command returns.",
+    "why": "The server does not return on its own, so a longer timeout only delays the failure."
+   },
+   {
+    "text": "Start the server as a background command, then send the requests and stop it afterwards.",
+    "correct": true,
+    "why": "A background task keeps the server running while the assistant goes on working."
+   },
+   {
+    "text": "Run the curl requests first and start the server in the same command after them.",
+    "why": "The requests would reach nothing, because the server is not yet listening."
+   },
+   {
+    "text": "Skip running the server and infer the responses by reading the route handlers.",
+    "why": "Reading code does not show the actual behaviour the engineer wants checked."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-62",
+  "domain": "tools",
+  "text": "An engineer gives the assistant a request ID and asks why that request failed. The day's log file is about 2 GB. What is the right way to get the relevant information into context?",
+  "options": [
+   {
+    "text": "Grep the log for the request ID, then read around the lines that match.",
+    "correct": true,
+    "why": "Only the lines about this request enter the context, however large the file is."
+   },
+   {
+    "text": "Read the file in successive chunks until the request appears.",
+    "why": "Most chunks are unrelated, and they would fill the context long before the end."
+   },
+   {
+    "text": "Glob for the request ID, since it is the most distinctive thing the engineer supplied.",
+    "why": "Glob matches file names, and the ID is inside the file."
+   },
+   {
+    "text": "Copy the log, use Edit to delete the lines that are not needed, and then read what remains.",
+    "why": "Editing needs the unneeded text to be identified first, which is far more work than searching."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-63",
+  "domain": "tools",
+  "text": "An MCP server for your internal metrics requires a token that your sign-on system issues for only fifteen minutes. A token placed in an environment variable expires, and engineers must restart and set it again. How should you configure the server?",
+  "options": [
+   {
+    "text": "Commit a long-lived administrator token in .mcp.json so that no engineer has to deal with expiry.",
+    "why": "It puts a powerful secret in version control and removes the protection of short-lived tokens."
+   },
+   {
+    "text": "Use ${METRICS_TOKEN:-expired} so that a default value is used when the variable is old.",
+    "why": "A default applies only when the variable is unset, and a placeholder cannot authenticate."
+   },
+   {
+    "text": "Ask the assistant to request a new token with Bash and type it into the configuration file whenever a call fails.",
+    "why": "It writes credentials into a file and depends on the model to manage authentication."
+   },
+   {
+    "text": "Set a headersHelper command that obtains a fresh token and outputs the header at connect time.",
+    "correct": true,
+    "why": "Claude Code runs the helper on each connection, including reconnects, so the token does not have to be copied by hand."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-64",
+  "domain": "tools",
+  "text": "An engineer clones your repository, which defines a database MCP server in .mcp.json, and opens an interactive Claude Code session. Colleagues can use the server, but in her session its tools are not available, and the server is shown as awaiting approval. What should she do?",
+  "options": [
+   {
+    "text": "Add the same server again in user scope under a different name, so that the project file is bypassed.",
+    "why": "This duplicates the configuration instead of completing the expected approval step."
+   },
+   {
+    "text": "Set an environment variable containing the server's name, which tells Claude Code to skip the file.",
+    "why": "Nothing is missing from the environment. The server is waiting for her consent."
+   },
+   {
+    "text": "Review the server entry, then approve it when Claude Code asks her to.",
+    "correct": true,
+    "why": "Project-scoped servers from a repository need the user's approval in interactive sessions before they are used."
+   },
+   {
+    "text": "Ask a colleague who already uses it to commit their personal settings into the repository.",
+    "why": "Approval is her decision about code on her machine, and personal files should not be shared for it."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-65",
+  "domain": "tools",
+  "text": "You want to try an MCP server for one client's ticket system. It needs your personal key, must be available only when you work in that client's repository, and must not appear in version control. How should you add it?",
+  "options": [
+   {
+    "text": "In user scope, so that it is stored in your home directory and stays out of the repository.",
+    "why": "It stays private, but it would load in every project, including other clients'."
+   },
+   {
+    "text": "In local scope, which keeps it private to you and tied to that one project.",
+    "correct": true,
+    "why": "Local scope is stored in your home configuration under the project's path, so it loads only there and is not shared."
+   },
+   {
+    "text": "In project scope, with the key written into .mcp.json next to the server address.",
+    "why": "The file is meant to be committed, so both the server and the key would be shared."
+   },
+   {
+    "text": "In the repository's CLAUDE.md, with a note that only you should use the server and its key.",
+    "why": "CLAUDE.md gives instructions to the model. It does not configure servers, and it is shared."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-66",
+  "domain": "tools",
+  "text": "Your Agent SDK assistant runs inside your engineering portal. It needs one more capability: reading the current user's open reviews, which your application already returns from an internal function using the logged-in session. Nobody else will use this capability. What is the simplest way to offer it?",
+  "options": [
+   {
+    "text": "Define it as a tool on an in-process SDK MCP server inside the application.",
+    "correct": true,
+    "why": "The tool can call the function directly with the session it already has, with no separate service to run."
+   },
+   {
+    "text": "Build a standalone remote MCP server, give it its own authentication and deploy it for this one function.",
+    "why": "It adds a service and a second sign-in path for something only this application uses."
+   },
+   {
+    "text": "Let the assistant call the portal's web pages with curl through the Bash tool and parse the HTML.",
+    "why": "This is fragile and has to handle the user's credentials in shell commands."
+   },
+   {
+    "text": "Put the list of reviews into the system prompt once, when the portal starts.",
+    "why": "It would be stale and would not follow the individual user."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-67",
+  "domain": "tools",
+  "text": "Your MCP tool query_audit_log returns every matching event. A broad query returns tens of thousands of lines, and Claude Code warns that the output is too large to keep in context. Engineers usually need the latest few events of one kind. How should you change the tool?",
+  "options": [
+   {
+    "text": "Raise MAX_MCP_OUTPUT_TOKENS until any result is returned in full.",
+    "why": "The warning goes away but the unneeded lines still consume the context."
+   },
+   {
+    "text": "Cut every response after the first hundred lines without saying that anything was removed.",
+    "why": "The assistant would take a partial list for the complete one."
+   },
+   {
+    "text": "Tell the assistant in the system prompt to avoid calling the tool with broad queries, and leave the tool as it is.",
+    "why": "The tool still offers no way to ask narrowly, so the instruction cannot be followed reliably."
+   },
+   {
+    "text": "Add filters and pagination with a small default page, and say when more results exist.",
+    "correct": true,
+    "why": "The assistant can ask for what it needs and narrow further, and the context stays small."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-68",
+  "domain": "tools",
+  "text": "Your service catalogue MCP tool returns dependencies as a list of 36-character internal IDs. The assistant often mixes up which ID stands for which service in its explanations, and makes extra calls to resolve them. No downstream step needs the IDs alone. What should the tool return?",
+  "options": [
+   {
+    "text": "The same IDs sorted alphabetically, so that the assistant can compare lists more easily.",
+    "why": "Sorted IDs still carry no meaning."
+   },
+   {
+    "text": "Shorter IDs made from the first four characters of each, to save space in the context.",
+    "why": "Short fragments are still meaningless and may collide."
+   },
+   {
+    "text": "Each dependency's service name and owning team, with the ID kept alongside.",
+    "correct": true,
+    "why": "Meaningful names can be reasoned about and quoted correctly, and no extra lookups are needed."
+   },
+   {
+    "text": "The IDs together with a separate tool that translates one ID into a name per call.",
+    "why": "It adds a call for every dependency, although the server has the names already."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-69",
+  "domain": "tools",
+  "text": "An MCP tool called validate_config checks a configuration file and also rewrites it to fix what it finds. The assistant calls it freely, including when an engineer asked only whether a file is valid, and files get changed. What should you do?",
+  "options": [
+   {
+    "text": "Add a system prompt line asking the assistant to use the tool carefully.",
+    "why": "The tool still changes files whenever it is called to check them."
+   },
+   {
+    "text": "Have the tool keep a backup copy of each file before it rewrites it.",
+    "why": "Files are still changed when nobody asked for it."
+   },
+   {
+    "text": "Rename it to check_and_maybe_fix_config and leave the behaviour as it is.",
+    "why": "The assistant still has no way to check without fixing."
+   },
+   {
+    "text": "Split it into a read-only validate_config and a separate fix_config.",
+    "correct": true,
+    "why": "Each name now states its effect, and checking can no longer change a file."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-70",
+  "domain": "tools",
+  "text": "You are writing an MCP tool that creates a preview environment. If the branch name the model passes does not exist, the handler currently throws a JSON-RPC protocol error. The assistant tends to stop there instead of trying another name. How should the server report this case?",
+  "options": [
+   {
+    "text": "As a tool result with isError set, saying the branch was not found and how to list branches.",
+    "correct": true,
+    "why": "Execution and input errors belong in the result, where the model can read them and correct its arguments."
+   },
+   {
+    "text": "As a protocol error with a longer message, since the request could not be carried out.",
+    "why": "Protocol errors are for faults in the request structure itself, and clients need not show them to the model."
+   },
+   {
+    "text": "As a successful result with an empty environment address, to avoid interrupting the session.",
+    "why": "The assistant would report an environment that was never created."
+   },
+   {
+    "text": "By creating the environment from the main branch instead and returning its address as usual.",
+    "why": "It silently does something other than what was asked."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-71",
+  "domain": "tools",
+  "text": "After an investigation, your application asks the assistant for a closing summary. The request must produce text only, with no further commands or file reads, while the tool history stays in the conversation. What should the application set for this request?",
+  "options": [
+   {
+    "text": "tool_choice \"auto\" with a request to be brief.",
+    "why": "The model may still decide to run another command."
+   },
+   {
+    "text": "tool_choice \"any\" with a summary request.",
+    "why": "This forces a tool call, the opposite of what is needed."
+   },
+   {
+    "text": "A very low max_tokens value for the reply.",
+    "why": "It cuts the answer short and does not govern tool use."
+   },
+   {
+    "text": "tool_choice \"none\" for that one request.",
+    "correct": true,
+    "why": "The model cannot call a tool, so it answers in text from what it has already gathered."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-72",
+  "domain": "context",
+  "text": "An engineer asks your assistant for the default value of one setting, which the assistant knows is defined in a settings file it has already located. The assistant is set up to use subagents for exploration. What should it do?",
+  "options": [
+   {
+    "text": "Read the relevant part of the settings file itself and answer from it.",
+    "correct": true,
+    "why": "The lookup is tiny, so delegating adds delay and overhead with no context benefit."
+   },
+   {
+    "text": "Spawn an exploration subagent, so that the main context is kept as clean as possible.",
+    "why": "Briefing it and reading its report costs more than reading a few lines."
+   },
+   {
+    "text": "Have three subagents check the value and compare answers.",
+    "why": "A fact written in one file does not need a vote."
+   },
+   {
+    "text": "Answer from the usual default for this kind of setting, to avoid reading anything.",
+    "why": "The project's actual value may differ."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-73",
+  "domain": "context",
+  "text": "An assistant keeps a scratchpad while exploring. It now holds thousands of lines of pasted search output and file contents, and reading it back fills the context almost as much as exploring did. What should change?",
+  "options": [
+   {
+    "text": "Stop keeping a scratchpad and rely on the conversation history to hold the findings.",
+    "why": "Long histories degrade and get compacted, which the scratchpad was meant to counter."
+   },
+   {
+    "text": "Split the same content over several files and read all of them at the start of each step.",
+    "why": "The same volume enters the context in more pieces."
+   },
+   {
+    "text": "Keep everything but read the file only at the very end of the whole task.",
+    "why": "The findings are needed while working."
+   },
+   {
+    "text": "Record only key findings with file locations, and remove what is no longer relevant.",
+    "correct": true,
+    "why": "A scratchpad helps because it is far smaller than the exploration it summarises."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-74",
+  "domain": "context",
+  "text": "Your own assistant loop calls the Messages API. In long investigations, most of the context is taken by old file contents returned by tools, which have already been used. The reasoning and the user's messages should stay as they are. What fits best?",
+  "options": [
+   {
+    "text": "Summarise the whole conversation into one paragraph whenever it gets long.",
+    "why": "It also condenses the reasoning and messages that should be kept."
+   },
+   {
+    "text": "Start a new conversation after every ten tool calls, with no history carried over.",
+    "why": "The investigation would lose its thread repeatedly."
+   },
+   {
+    "text": "Use context editing to clear older tool results, keeping the recent ones.",
+    "correct": true,
+    "why": "It removes the bulky spent output while the conversation itself stays intact."
+   },
+   {
+    "text": "Ask the model not to think about file contents that it has already used.",
+    "why": "The text still occupies the context and is sent with every request."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-75",
+  "domain": "context",
+  "text": "Your assistant keeps only the most recent 30 messages. In long tasks it starts solving a slightly different problem, because the engineer's first message, with the goal and constraints, has dropped out. What should you change?",
+  "options": [
+   {
+    "text": "Enlarge the window to 60 messages so that the first message stays in for longer.",
+    "why": "It only postpones the point at which the message drops out."
+   },
+   {
+    "text": "Ask the assistant to restate the goal from memory whenever it feels unsure about it.",
+    "why": "It cannot restate what is no longer in its context."
+   },
+   {
+    "text": "Keep the first 30 messages instead of the most recent 30 and discard the rest.",
+    "why": "It would lose everything learned recently."
+   },
+   {
+    "text": "Always send the original task and its constraints along with the recent messages.",
+    "correct": true,
+    "why": "The goal stays in view however far the window moves."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-76",
+  "domain": "context",
+  "text": "An engineer writes: \"Get rid of the old test environments.\" The assistant can list 23 environments and can delete them. Some are months old, some were used yesterday, and no rule defines \"old\". What should it do?",
+  "options": [
+   {
+    "text": "Show the candidates with last-use dates and ask which to delete.",
+    "correct": true,
+    "why": "The request is ambiguous and deletion may be impossible to undo, so the boundary has to come from the engineer."
+   },
+   {
+    "text": "Delete those that have been unused for more than thirty days, a common and sensible limit.",
+    "why": "The limit is the assistant's invention and may remove environments still needed."
+   },
+   {
+    "text": "Delete all 23, since test environments can always be created again when needed.",
+    "why": "Their data and setup may not be recoverable."
+   },
+   {
+    "text": "Refuse, and ask the engineer to delete the environments by hand.",
+    "why": "The task can be done safely once the scope is confirmed."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-77",
+  "domain": "context",
+  "text": "A release is urgent, and an engineer asks the assistant to merge a fix without the required second review. The assistant's rules require that review and name the release manager as the only person who may waive it. What should the assistant do?",
+  "options": [
+   {
+    "text": "Merge the fix, since the engineer has explained that the release is urgent.",
+    "why": "Urgency does not give the assistant or the engineer the right to waive the rule."
+   },
+   {
+    "text": "Review the change itself and count that review as the required second one.",
+    "why": "It replaces the required control with its own judgement."
+   },
+   {
+    "text": "Decline and end the task, leaving the engineer to find out who could help.",
+    "why": "It knows who can decide and can move the case forward."
+   },
+   {
+    "text": "Decline to merge and send the release manager the request with its context.",
+    "correct": true,
+    "why": "An exception to policy belongs to the person with authority, and a prepared handoff saves time."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-78",
+  "domain": "claude-code",
+  "text": "Your developer tool is started with --add-dir ../shared-standards. Claude can read the files there, but the CLAUDE.md in that folder has no effect. What should you do?",
+  "options": [
+   {
+    "text": "Set CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 for the session.",
+    "correct": true,
+    "why": "By default an added directory gives file access without loading its memory files, and this variable turns loading on."
+   },
+   {
+    "text": "Rename the file in that folder to CLAUDE.local.md.",
+    "why": "The local file in an added directory is not loaded by default either."
+   },
+   {
+    "text": "Run /memory once so that the folder gets registered.",
+    "why": "/memory shows and edits memory files. It does not change which directories supply them."
+   },
+   {
+    "text": "Move the --add-dir flag before all other flags.",
+    "why": "Flag order does not decide whether memory files load."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-79",
+  "domain": "claude-code",
+  "text": "A generated client fails with a long stack trace. You told Claude \"the client crashes with some type error\", and three suggested fixes missed the problem. What is the best next step?",
+  "options": [
+   {
+    "text": "Ask for a fourth fix and say that the earlier three were wrong.",
+    "why": "Claude still lacks the information that would point to the cause."
+   },
+   {
+    "text": "Paste the full error output and the command that produces it, and ask Claude to find the root cause.",
+    "correct": true,
+    "why": "The exact output names the failing line and type, and the command lets Claude reproduce and verify the fix."
+   },
+   {
+    "text": "Ask Claude to wrap every call in the generated client in try and catch blocks, so that the type error can no longer stop the program.",
+    "why": "This hides the error instead of fixing it."
+   },
+   {
+    "text": "Describe the crash in more general terms so that Claude considers more causes.",
+    "why": "Less detail widens the guessing and does not narrow it."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-80",
+  "domain": "claude-code",
+  "text": "Each package in your monorepo has its own steps for publishing. The web team wants a /publish skill that applies to work in apps/web and does not replace the root /publish skill used elsewhere. Where should they put it?",
+  "options": [
+   {
+    "text": "In .claude/skills/publish/ at the root, replacing the existing file.",
+    "why": "This changes the steps for every package."
+   },
+   {
+    "text": "In ~/.claude/skills/publish/ on each web developer's machine.",
+    "why": "A personal copy is not shared through the repository and overrides the root skill in every project."
+   },
+   {
+    "text": "In apps/web/.claude/skills/publish/.",
+    "correct": true,
+    "why": "A nested skill lives with its package. Both it and the root skill stay available, and the nested one serves work in that folder."
+   },
+   {
+    "text": "In apps/web/CLAUDE.md as a section that describes the publishing steps.",
+    "why": "That is guidance loaded with the folder, not a skill that can be run on demand."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-81",
+  "domain": "claude-code",
+  "text": "Your team wants every developer to have a /scaffold-service command after cloning the repository, with no setup on their machines. Where should the command file go?",
+  "options": [
+   {
+    "text": "In ~/.claude/commands/ on the machine of the developer who wrote it.",
+    "why": "User-level commands stay on that one machine."
+   },
+   {
+    "text": "In the root CLAUDE.md under a heading with the command name.",
+    "why": "CLAUDE.md holds instructions that load into sessions. It does not define a slash command."
+   },
+   {
+    "text": "In a shared wiki page that developers copy into their home folder.",
+    "why": "This needs manual setup and the copies drift apart."
+   },
+   {
+    "text": "In .claude/commands/ in the repository.",
+    "correct": true,
+    "why": "Project commands are shared through version control and are available after a clone or pull."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-82",
+  "domain": "claude-code",
+  "text": "You start using Claude Code on a large existing service that has no instruction files. You want a useful starting point quickly, which you will then refine. What should you do first?",
+  "options": [
+   {
+    "text": "Run /init and then edit the generated CLAUDE.md.",
+    "correct": true,
+    "why": "/init analyses the codebase and drafts the file, which you can then prune and extend with what it could not discover."
+   },
+   {
+    "text": "Run /memory and wait for Claude to fill the file.",
+    "why": "/memory shows and opens memory files. It does not analyse the codebase."
+   },
+   {
+    "text": "Copy the CLAUDE.md of another project and use it unchanged.",
+    "why": "Its commands and conventions would not match this service."
+   },
+   {
+    "text": "Write no file and let each developer explain the project in the first prompt.",
+    "why": "Everyone repeats the same explanation, and the answers vary."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-83",
+  "domain": "prompts",
+  "text": "Your assistant's prompt says \"Ask if anything is unclear\". Engineers complain that it asks about file names and formatting, yet it silently chose which of two database schemas to change. What should the prompt say?",
+  "options": [
+   {
+    "text": "\"Ask only when you are really unsure.\"",
+    "why": "The assistant was apparently sure about the schema. Its certainty is not the right test."
+   },
+   {
+    "text": "\"Never ask. Make the most reasonable choice and continue.\"",
+    "why": "This stops the small questions and also removes the question that mattered."
+   },
+   {
+    "text": "\"Ask before choices that change data, interfaces or scope; decide minor style yourself and note it.\"",
+    "correct": true,
+    "why": "It names which decisions need the engineer and which do not, so the behaviour follows the stakes."
+   },
+   {
+    "text": "\"Collect every open point, and ask all of them before you start any work.\"",
+    "why": "This still includes trivial points and delays work that could go ahead."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-84",
+  "domain": "prompts",
+  "text": "The assistant generates new service endpoints. Your team's way of wiring handlers, errors and logging is hard to describe, and the results look generic. The repository has many good endpoints. What should you do?",
+  "options": [
+   {
+    "text": "Add an instruction to follow the team's conventions and best practices.",
+    "why": "The instruction does not say what the conventions are."
+   },
+   {
+    "text": "Have the prompt point to one or two good endpoints and say which features to follow.",
+    "correct": true,
+    "why": "Real code shows the conventions precisely, and naming the features avoids copying unrelated details."
+   },
+   {
+    "text": "Write a long specification of every convention from memory, and keep it in the prompt.",
+    "why": "It is costly to write, will miss details, and goes out of date."
+   },
+   {
+    "text": "Paste the whole repository into the prompt, so that nothing is missed.",
+    "why": "The relevant pattern drowns in unrelated code, including old and poor examples."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-85",
+  "domain": "prompts",
+  "text": "Your tool open_location takes an integer line and a boolean preview. Claude sometimes sends \"42\" or \"yes\", and your handler crashes. The descriptions already state the types. What gives the strongest guarantee?",
+  "options": [
+   {
+    "text": "Add an example of a correct call to the tool description.",
+    "why": "An example makes correct types more likely but does not guarantee them."
+   },
+   {
+    "text": "Convert the strings in the handler, and guess what \"yes\" means.",
+    "why": "This hides some cases and fails on the next unexpected value."
+   },
+   {
+    "text": "Return an error for wrong types, and let Claude try again.",
+    "why": "This is good practice, but each mistake still costs a round trip and can recur."
+   },
+   {
+    "text": "Set strict: true on the tool definition, with a schema that declares these types.",
+    "correct": true,
+    "why": "Strict tool use makes the tool input follow the schema, so the types are enforced."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-86",
+  "domain": "prompts",
+  "text": "The assistant edits build files and retries until a validator passes, at most three times. When all three attempts fail, the loop writes the last attempt to the repository and reports the task as done. What should you change?",
+  "options": [
+   {
+    "text": "Raise the limit to ten attempts, so that the loop almost always ends with a passing file.",
+    "why": "A higher limit makes failure rarer but does not change what happens when it occurs."
+   },
+   {
+    "text": "Write the attempt with the fewest validation errors, and report the task as done.",
+    "why": "A file with fewer errors is still invalid, and the report would still be false."
+   },
+   {
+    "text": "Leave the file unchanged, and report the failure with the last attempt and its errors.",
+    "correct": true,
+    "why": "Running out of retries is a failure. The engineer needs to know this and see what went wrong."
+   },
+   {
+    "text": "Add a comment in the file which says that validation failed, and report the task as done.",
+    "why": "The invalid file is still in the repository, and nobody may read the comment."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-87",
+  "domain": "prompts",
+  "text": "Engineers ask your assistant about modules and wait for the answer. Each answer begins by summarising the module, which is the same for everyone and changes rarely. You want to use the Message Batches API to save money. Where does it fit?",
+  "options": [
+   {
+    "text": "For every engineer question, with a short polling interval.",
+    "why": "Polling more often does not shorten processing, and engineers are waiting."
+   },
+   {
+    "text": "For the first question of the day on each module, and the standard API after that.",
+    "why": "The first engineer would wait for an unpredictable time."
+   },
+   {
+    "text": "Nowhere, because summaries are part of an interactive product.",
+    "why": "The summaries do not depend on a live question, so they can be prepared in advance."
+   },
+   {
+    "text": "For producing module summaries overnight, with live questions staying on the standard API.",
+    "correct": true,
+    "why": "The precomputation can wait and is reused, while the interactive part stays fast."
+   }
+  ]
+ },
+ {
+  "id": "a-dev-88",
+  "domain": "prompts",
+  "text": "The assistant reports that a legacy module is unused and may be deleted. A second Claude instance checks such claims. It receives the first instance's search results and agrees, but the module is loaded by name from a config file. How should the check work?",
+  "options": [
+   {
+    "text": "Give the second instance the first one's full reasoning as well, so it can follow each step.",
+    "why": "More of the same reasoning makes agreement even more likely."
+   },
+   {
+    "text": "Give it only the claim and the repository access, and ask it to find any use of the module.",
+    "correct": true,
+    "why": "A verifier that searches for itself with the aim of disproving the claim can find uses that the first search missed."
+   },
+   {
+    "text": "Ask the first instance to state how confident it is that the module is unused.",
+    "why": "It did not know about the config file, so its confidence says little."
+   },
+   {
+    "text": "Give it the same search results, with an instruction to be very sceptical.",
+    "why": "Scepticism cannot reveal a file that the results do not contain."
+   }
+  ]
+ }
+]

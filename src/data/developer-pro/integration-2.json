@@ -1,0 +1,666 @@
+[
+ {
+  "id": "dp-int-29",
+  "text": "A streaming chat service shows partial text as it arrives. In one conversation the model declined a request in the middle of a response. The service kept the partial text in the history, and now many later, harmless questions in that conversation are declined too. What should the service do when a stream ends with a refusal?",
+  "options": [
+   {
+    "text": "Replace the partial text with a notice and remove the declined turn from the history before going on.",
+    "correct": true,
+    "why": "The declined exchange left in the history keeps influencing later turns. Removing it resets the context so that harmless requests can be answered."
+   },
+   {
+    "text": "Keep the history and resend the declined turn with backoff until it is answered.",
+    "why": "A refusal is not a temporary fault. Repeating it costs money and leaves the problem in the history."
+   },
+   {
+    "text": "Keep the partial text and add a system prompt line that tells the model to stop refusing.",
+    "why": "The refused content stays in the context, and an instruction does not reliably override a safety decision."
+   },
+   {
+    "text": "Raise max_tokens for the conversation, so that later responses have room to finish.",
+    "why": "The responses end because the model declines, not because they run out of space."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-30",
+  "text": "An agent writes files with a tool whose input contains the whole file content. For large files the service sometimes receives a tool call with incomplete input, runs it, and writes a broken file. The logs show stop_reason \"max_tokens\" for these responses. What should the harness do?",
+  "options": [
+   {
+    "text": "Do not run the incomplete call, and retry the request with a higher output limit.",
+    "correct": true,
+    "why": "The tool block was cut off by the output limit. Only a complete response gives valid input for the tool."
+   },
+   {
+    "text": "Run the call and then ask the model to append the rest of the file in a second call.",
+    "why": "The cut point is unreliable and the harness cannot know what is missing, so the file may stay corrupt."
+   },
+   {
+    "text": "Return a tool error that says the file system was unavailable, so that the model tries again.",
+    "why": "This misleads the model, and the same output limit cuts the next attempt in the same place."
+   },
+   {
+    "text": "Summarise the earlier conversation to free space in the context window, then retry.",
+    "why": "The stop reason points to the output limit, not to a full context window."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-31",
+  "text": "During a ten-minute overload, a document service sends about 20 times more requests to the API than usual. Its SDK client retries failed calls twice, the service wraps each call in its own loop of three attempts, and the job queue redelivers a failed job up to five times. What is the best fix?",
+  "options": [
+   {
+    "text": "Make one layer responsible for retries with backoff, and turn retries off or bound them in the others.",
+    "correct": true,
+    "why": "Retries in nested layers multiply each other. One owner of the retry budget keeps the load during an outage close to normal."
+   },
+   {
+    "text": "Add the same random delay logic to each of the three layers.",
+    "why": "Jitter spreads the attempts over time, but each job can still cause dozens of calls."
+   },
+   {
+    "text": "Raise the rate limit so that the extra requests are accepted.",
+    "why": "An overload is not a limit of your account, and the multiplied calls would still waste capacity and money."
+   },
+   {
+    "text": "Turn off redelivery in the job queue completely, and keep both the retries of the SDK client and the loop inside the service as they are today.",
+    "why": "Jobs that fail are then lost, and the two inner layers still multiply calls."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-32",
+  "text": "A bank calls Claude through a regional endpoint on a cloud platform, because data must be processed in the EU. The disaster plan says: if the region fails, switch to the platform's global endpoint. Compliance rejects the plan, and the service should still degrade as little as possible. What should replace it?",
+  "options": [
+   {
+    "text": "Fail over only to options that keep processing in the EU, and queue or degrade the feature if none is available.",
+    "correct": true,
+    "why": "A global endpoint may route a request to any region. A fallback must respect the same residency rule as the primary path."
+   },
+   {
+    "text": "Keep the global endpoint as fallback but use it only for short requests.",
+    "why": "The length of a request does not change where its data is processed."
+   },
+   {
+    "text": "Keep the global endpoint as the fallback, and encrypt all request bodies and stored logs with a key that is held only in the EU and rotated often.",
+    "why": "The model must read the request to answer it, so processing can still happen outside the EU."
+   },
+   {
+    "text": "Remove any fallback and return an error to users while the region is down.",
+    "why": "This is compliant but gives up EU alternatives and graceful degradation that could keep users served."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-33",
+  "text": "A service streams summaries and stores each one when the stream closes. It retries on any HTTP error status. After a busy afternoon, the database contains summaries that stop mid-sentence, while the request log shows status 200 for all of them. What is the most likely fix?",
+  "options": [
+   {
+    "text": "Handle error events inside the stream, and store a summary only after a normal final stop reason.",
+    "correct": true,
+    "why": "With streaming, an error such as an overload can arrive after the 200 status. The status code alone does not show that the response completed."
+   },
+   {
+    "text": "Retry every request that returns status 200 but has noticeably fewer words than the average summary for documents of a similar length.",
+    "why": "Length is a poor test. It repeats good short summaries and misses long broken ones."
+   },
+   {
+    "text": "Raise max_tokens so that summaries have more room.",
+    "why": "Cut-offs that cluster in a busy period point to stream errors, and a higher limit does not stop those."
+   },
+   {
+    "text": "Switch off the SDK's retries so that they do not interfere with the stream.",
+    "why": "Retries do not truncate a stored text. The service fails to notice that the stream ended with an error."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-34",
+  "text": "A gateway has one circuit breaker for all Claude traffic. When one model was overloaded, the breaker opened and also blocked calls to a second model that was healthy. After the wait time it closed and let the full queue through at once, which opened it again. Which changes address these two problems?",
+  "options": [
+   {
+    "text": "Keep a separate breaker state for each model and route.",
+    "correct": true,
+    "why": "A failure of one model then blocks only that path, and healthy models stay usable."
+   },
+   {
+    "text": "Let only a few probe requests through first, and open the traffic in steps when they succeed.",
+    "correct": true,
+    "why": "A half-open state tests recovery without hitting a recovering service with the whole backlog."
+   },
+   {
+    "text": "Make the wait time of the breaker ten times longer.",
+    "why": "The full queue still arrives at once when it closes, and users are blocked for longer."
+   },
+   {
+    "text": "Open the breaker only when every model returns errors at the same time.",
+    "why": "A single overloaded model would then never be protected and keeps receiving calls."
+   },
+   {
+    "text": "Let each client decide on its own whether to ignore an open breaker.",
+    "why": "This removes the protection, because every client with a waiting request has a reason to ignore it."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-35",
+  "text": "A report service sends non-streaming requests with a very large output limit. Short reports work, but long ones often fail after several minutes with a dropped connection, and the retries fail the same way. The service shows nothing until a report is complete. What should change?",
+  "options": [
+   {
+    "text": "Stream the responses, and assemble the report on the server before showing it.",
+    "correct": true,
+    "why": "A long silent HTTP connection can be dropped by networks. Streaming keeps data flowing, and the service can still wait for the final message."
+   },
+   {
+    "text": "Increase the number of retries with exponential backoff.",
+    "why": "Each attempt takes the same long time and breaks in the same way, so retries only add cost."
+   },
+   {
+    "text": "Lower the output limit until requests finish before the connection drops.",
+    "why": "Long reports are then truncated, which fails the requirement in a different way."
+   },
+   {
+    "text": "Send the same request to two regions at once and take the first complete answer.",
+    "why": "Both long silent connections are exposed to the same drop, and the cost doubles."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-36",
+  "text": "A nightly batch of 40,000 requests ends. The results show 39,200 succeeded, 500 errored with invalid_request_error because the input was too long, and 300 expired. All items are needed by the next run. What should the pipeline do with the failed items?",
+  "options": [
+   {
+    "text": "Resubmit the expired requests unchanged, and repair the invalid requests before resubmitting them.",
+    "correct": true,
+    "why": "Expired requests were never processed and can simply run again. An invalid request fails the same way until its input is changed."
+   },
+   {
+    "text": "Resubmit the whole batch of 40,000 requests unchanged, so that all results come from one run and the next pipeline step reads a single results file.",
+    "why": "This pays again for 39,200 results that are already there."
+   },
+   {
+    "text": "Resubmit all 800 failed requests unchanged with exponential backoff.",
+    "why": "The invalid ones are rejected again however long you wait."
+   },
+   {
+    "text": "Drop the 800 items and record them as permanently failed.",
+    "why": "Both groups can be recovered, and all items are needed."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-37",
+  "text": "A pipeline submits product descriptions as one message batch and writes the results to the catalogue in the order in which they appear in the results file. In production, many products show the description of another product, although each description is well written. What is the fix?",
+  "options": [
+   {
+    "text": "Give each request a unique custom_id for its product, and match results by that ID.",
+    "correct": true,
+    "why": "Batch results can come back in any order. The custom_id is the reliable link between a request and its result."
+   },
+   {
+    "text": "Submit smaller batches, so that the results keep the order of the requests.",
+    "why": "Order is not guaranteed at any batch size, so the error would only become rarer."
+   },
+   {
+    "text": "Ask the model to begin each description with the product name, and match on that text.",
+    "why": "Matching on generated text is fragile when names are similar or the model changes their wording."
+   },
+   {
+    "text": "Sort the results by their completion time before writing them.",
+    "why": "Completion order is not the order of submission either."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-38",
+  "text": "A moderation service classifies very short comments, one comment per request. At peak it hits 429 errors: requests per minute are at 100% while input and output tokens are below 15%. Answers are needed within a few seconds, and the limit cannot be raised. What should the team change?",
+  "options": [
+   {
+    "text": "Group several waiting comments into one request and return one labelled result for each.",
+    "correct": true,
+    "why": "The request count is the binding limit while token capacity is free. Small groups use fewer requests and still answer within seconds."
+   },
+   {
+    "text": "Shorten the classification instructions to save input tokens.",
+    "why": "Input tokens are far below their limit, so this does not reduce the number of requests."
+   },
+   {
+    "text": "Send all comments through the Message Batches API.",
+    "why": "A batch can take much longer than a few seconds, so it misses the response requirement."
+   },
+   {
+    "text": "Retry each rejected request at once and keep retrying without delay until it is accepted, so that no comment waits longer than necessary.",
+    "why": "The retries count as further requests and make the pressure on the limit worse."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-39",
+  "text": "A company runs its customer chat and an internal document re-indexing job under the same API workspace. When the job runs during the day, chat users receive 429 errors. The job may take longer, but it must keep running and must not require changes in the chat service. What should you do?",
+  "options": [
+   {
+    "text": "Move the job to its own workspace with a lower rate limit set below the organisation's limit.",
+    "correct": true,
+    "why": "A workspace limit caps what the job can consume, which keeps the remaining organisation capacity for chat."
+   },
+   {
+    "text": "Give the job its own API key in the same workspace.",
+    "why": "Rate limits apply to the organisation and workspace, not to each key, so both still compete."
+   },
+   {
+    "text": "Let the chat service retry more aggressively than the job.",
+    "why": "This changes the chat service and turns competition into more rejected requests."
+   },
+   {
+    "text": "Run the indexing job with many more parallel workers, so that it finishes much sooner and chat users are affected for a shorter time each day.",
+    "why": "A faster job takes even more of the shared limit while it runs."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-40",
+  "text": "A claims processor reads from a durable queue that holds up to 100,000 documents after an office upload. Nothing may be dropped, and finishing within the day is enough. The workers start as fast as they can, and most of their time is spent on 429 errors and backoff. What is the best design?",
+  "options": [
+   {
+    "text": "Let workers take items only while the remaining rate-limit capacity reported by the API allows it.",
+    "correct": true,
+    "why": "The response headers show the remaining capacity. Pacing intake to it gives steady throughput, and the durable queue safely holds the rest."
+   },
+   {
+    "text": "Set a maximum queue length and reject new documents once it is reached.",
+    "why": "Nothing may be lost, and the queue is durable. The problem is the rate of consumption, not the queue size."
+   },
+   {
+    "text": "Drop documents that have waited more than an hour from the queue and ask the office to upload them again later, so that the backlog shrinks.",
+    "why": "Every claim must be processed, so expiry is not acceptable here."
+   },
+   {
+    "text": "Add more workers, so that there is always one ready to use free capacity.",
+    "why": "The limit is already saturated. More workers cause more rejections."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-41",
+  "text": "A team plans to move a high-volume service from an older Claude model to a current one that uses a newer tokenizer. Their capacity and budget plan is based on token counts measured in production on the old model. What should they do before the rollout?",
+  "options": [
+   {
+    "text": "Count a representative sample with the token counting endpoint for the new model and redo the plan.",
+    "correct": true,
+    "why": "The same text can produce noticeably more tokens with a newer tokenizer. Counting with the target model gives the right basis for limits and cost."
+   },
+   {
+    "text": "Keep the old counts, because the text sent by the service does not change.",
+    "why": "Token counts depend on the model's tokenizer, not only on the text."
+   },
+   {
+    "text": "Estimate the new token counts from the character length of the prompts with a common rule of thumb and add a small safety margin of a few percent.",
+    "why": "A character rule of thumb does not reflect the tokenizer and can be far off for your content."
+   },
+   {
+    "text": "Roll out fully and adjust the plan from the first invoice.",
+    "why": "A rate limit that is too small would then fail real traffic before any invoice arrives."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-42",
+  "text": "Two services add requests to one nightly message batch. All 50,000 requests start with the same 40,000-token rulebook, byte for byte, followed by one contract. The batch runs for about three hours, and work on it often pauses for 10 to 20 minutes. The usage data shows:\n\nrequests from | cache_control on rulebook | cache write | cache read | uncached rulebook\nservice A     | yes, default lifetime     | 71%         | 29%        | 0%\nservice B     | no                        | 0%          | 0%         | 100%\n\nWhich changes raise the share of cache reads?",
+  "options": [
+   {
+    "text": "Use the one-hour cache duration for the rulebook instead of the default lifetime.",
+    "correct": true,
+    "why": "The default entry lives for five minutes, so each long pause ends in a new write. The one-hour duration covers these pauses, and the batch documentation suggests it for shared context."
+   },
+   {
+    "text": "Mark the rulebook in the requests of service B with the same cache_control block as in service A.",
+    "correct": true,
+    "why": "Service B never asks for caching, so it always pays the full input price for the rulebook. Identical cache_control blocks in every request let both services use the same entry."
+   },
+   {
+    "text": "Set the cache breakpoint after the contract instead of after the rulebook.",
+    "why": "Each contract is different, so an entry that ends after the contract matches no other request. The team would pay for writes that nobody reads."
+   },
+   {
+    "text": "Put a request with max_tokens 0 at the top of the batch to warm the cache.",
+    "why": "This kind of warm-up request is not supported inside a batch. Batch requests also run in any order, so a first line does not run first."
+   },
+   {
+    "text": "Sort the batch so that all requests of service A come before those of service B.",
+    "why": "The order in the file does not set the order of processing. Service B would also still send the rulebook without caching."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-43",
+  "text": "A company's MCP server for its ticket system runs as a local stdio process that each of 300 users installed. Fixes take weeks to reach everyone, and all copies use one shared service password that must go away. What is the best change?",
+  "options": [
+   {
+    "text": "Run one remote server over Streamable HTTP, and have each user authorise it through OAuth.",
+    "correct": true,
+    "why": "A central deployment is updated once for everyone, and OAuth replaces the shared password with access tied to each user."
+   },
+   {
+    "text": "Keep the local installs and add an updater that downloads the newest version every night.",
+    "why": "This shortens the delay but keeps 300 copies and the shared password."
+   },
+   {
+    "text": "Put the stdio server on a shared network drive, so that every user starts the same file.",
+    "why": "Each user still runs a local process with the shared password, and the drive becomes a new point of failure."
+   },
+   {
+    "text": "Run one stdio server on a central machine and let all clients start it over remote shell.",
+    "why": "stdio is meant for a local subprocess. This adds fragile remote access and still has no per-user authorisation."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-44",
+  "text": "An MCP tool that books meeting rooms rejects a date in the past. It currently returns a JSON-RPC protocol error with the text \"invalid request\". Agents usually give up or repeat the same call. How should the server report this case?",
+  "options": [
+   {
+    "text": "Return a tool result marked as an error that says why the date was rejected and what is accepted.",
+    "correct": true,
+    "why": "Tool execution errors reach the model, which can use the message to correct its input and try again."
+   },
+   {
+    "text": "Return a successful result with an empty booking list and no error flag, so that the agent does not stop and can go on with the rest of its task.",
+    "why": "A failure that looks like success makes the agent report a booking situation that is not true."
+   },
+   {
+    "text": "Keep the protocol error and use a different numeric error code for past dates.",
+    "why": "Protocol errors are for broken requests and often do not give the model something it can act on."
+   },
+   {
+    "text": "Silently move the date to the next day and book the room.",
+    "why": "This performs an action the user did not ask for."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-45",
+  "text": "An MCP server owner rewrites a tool description to make it shorter. No parameter or behaviour of the code changes, so it is released directly. The next day, several agents stop calling the tool for cases where they used it before. How should such changes be handled in future?",
+  "options": [
+   {
+    "text": "Version descriptions with the code, and run agent evaluations on any change before release.",
+    "correct": true,
+    "why": "The model chooses tools from their descriptions, so editing one changes behaviour as much as a prompt edit does."
+   },
+   {
+    "text": "Release description changes directly, but check that the server's unit tests pass.",
+    "why": "Unit tests check the code, not whether a model still selects the tool."
+   },
+   {
+    "text": "Never change a description after its first release.",
+    "why": "Descriptions need improving. The safe way is to test changes, not to forbid them."
+   },
+   {
+    "text": "Ask each agent team to copy the old description into its system prompt as a fallback.",
+    "why": "This creates conflicting and drifting copies and does not test anything before release."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-46",
+  "text": "A new prompt version goes to 10% of traffic. After two days the task success rate is slightly lower and the average cost slightly higher. The product owner wants to continue the rollout, an engineer wants to roll back, and nobody can say which is right. What should have been done before the rollout?",
+  "options": [
+   {
+    "text": "Agree on metrics, thresholds, sample size and observation time that decide promotion or rollback.",
+    "correct": true,
+    "why": "A rollout needs exit criteria that are fixed before the results are seen. Then the decision follows from the data."
+   },
+   {
+    "text": "Start with 50% of traffic, so that differences become visible faster.",
+    "why": "More traffic gives data sooner but exposes more users and still gives no rule for deciding."
+   },
+   {
+    "text": "Give the product owner the final say on every rollout.",
+    "why": "A named decider without criteria turns the decision into opinion."
+   },
+   {
+    "text": "Collect written comments from users who saw the new version and promote it if more of them are positive than negative after a week.",
+    "why": "Comments are a small and biased sample and do not say what level of success or cost is acceptable."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-47",
+  "text": "A team wants to see how a new agent version behaves on real traffic before any user is served by it. The agent's tools create refunds and send e-mails. What is the safest way to run this comparison?",
+  "options": [
+   {
+    "text": "Feed copies of live requests to the new version, with its writing tools replaced by stubs that only record calls.",
+    "correct": true,
+    "why": "A shadow run shows behaviour on real input, and stubbed writes prevent duplicate refunds and messages."
+   },
+   {
+    "text": "Feed copies of live requests to the new version with all of its tools connected to production, discard the answers it writes and compare them later.",
+    "why": "Discarding the text does not undo the refunds and e-mails that the tools have already caused."
+   },
+   {
+    "text": "Send 5% of live users to the new version and watch for complaints.",
+    "why": "That is a canary. Users are served by the new version, which the team wants to avoid at this stage."
+   },
+   {
+    "text": "Ask the new version to describe what it would do for each request, without giving it any tools.",
+    "why": "Without tools it does not go through the real decisions that depend on tool results, so behaviour differs."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-48",
+  "text": "A service forces JSON output by ending each request with an assistant message that contains \"{\". After changing to a newer model in staging, every call returns a 400 error. The downstream parser needs JSON that follows a fixed schema. What should the team do?",
+  "options": [
+   {
+    "text": "Remove the prefilled turn and request the format with structured outputs and the schema.",
+    "correct": true,
+    "why": "Newer models reject prefilled assistant turns. Structured outputs constrain the response to the schema directly."
+   },
+   {
+    "text": "Remove the prefilled turn, describe the schema in the system prompt, ask for JSON only and retry whenever the parser rejects the response.",
+    "why": "Retrying catches some bad output, but nothing guarantees the schema, and every rejected response costs another call."
+   },
+   {
+    "text": "Move the \"{\" to the end of the last user message.",
+    "why": "Text in the user turn does not start the model's answer, so it gives no format guarantee."
+   },
+   {
+    "text": "Keep the code and pin the service to the old model permanently.",
+    "why": "Old models are eventually retired, so this only postpones the change."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-49",
+  "text": "A remote MCP server for a CRM asks every client for full read, write and delete access at first connection. Security wants clients to start with read access only and to gain more when an operation needs it. Which server behaviour supports this?",
+  "options": [
+   {
+    "text": "Define separate scopes for read, write and delete operations, and ask only for read at first.",
+    "correct": true,
+    "why": "Narrow scopes are the basis of least privilege. The initial grant covers only what is needed to start."
+   },
+   {
+    "text": "Answer a call that lacks permission with 403 insufficient_scope and name the scope that is required.",
+    "correct": true,
+    "why": "This triggers step-up authorisation, so the client can request the extra scope when it is actually needed."
+   },
+   {
+    "text": "Answer a call that lacks permission with 401 and make the client register again from the start.",
+    "why": "401 signals a missing or invalid token. It does not tell the client which extra scope to request."
+   },
+   {
+    "text": "Keep one full-access scope and ask the model to use delete tools only when a user wants it.",
+    "why": "The token can still delete everything. An instruction is not a permission boundary."
+   },
+   {
+    "text": "Accept the read token for write calls and record them in an audit log.",
+    "why": "Logging after the fact does not enforce the permission the user granted."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-50",
+  "text": "A search over engineering reports uses chunks of 8,000 tokens, each covering many topics. For 40% of the test questions, the correct passage is not among the 50 best results. A colleague proposes adding a reranker on the 50 candidates. What should you do first?",
+  "options": [
+   {
+    "text": "Re-chunk the reports into smaller units that follow their sections, then measure recall again.",
+    "correct": true,
+    "why": "The passage does not reach the candidate set, probably because large mixed chunks give blurred embeddings. First-stage recall has to improve."
+   },
+   {
+    "text": "Add the reranker on the 50 candidates as proposed.",
+    "why": "A reranker only reorders what was retrieved, so it cannot help when the passage is not among the candidates."
+   },
+   {
+    "text": "Put only the top three results into the prompt, so that the model is less distracted.",
+    "why": "Fewer results make it even less likely that the correct passage reaches the model."
+   },
+   {
+    "text": "Instruct the model to answer from general engineering knowledge when the results seem weak.",
+    "why": "This hides the retrieval failure and risks answers that the reports do not support."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-51",
+  "text": "A team plans a retrieval pipeline for an assistant that answers from a product handbook of about 60,000 tokens. The handbook changes twice a year, questions often need information from several chapters, and there are many requests per hour. What is the best design?",
+  "options": [
+   {
+    "text": "Put the whole handbook into the prompt and use prompt caching.",
+    "correct": true,
+    "why": "A small, stable knowledge base fits in the context. This avoids missed passages, and caching keeps repeated use affordable."
+   },
+   {
+    "text": "Build a hybrid search with reranking and pass the five best chunks to the model.",
+    "why": "This adds a pipeline to maintain and can miss chapters that a question needs, for a corpus that fits in the prompt."
+   },
+   {
+    "text": "Give an agent file tools and let it read one chapter at a time for each question.",
+    "why": "Several tool rounds add latency and cost to every request although the whole text is small."
+   },
+   {
+    "text": "Fine-tune a model on the handbook so that no text has to be sent.",
+    "why": "This is costly, hard to update and gives no source text to ground the answers in."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-52",
+  "text": "A grounded assistant searches its index with the user's latest message. First questions work well, but follow-ups such as \"And what about the premium one?\" return unrelated passages. What is the best fix?",
+  "options": [
+   {
+    "text": "Let the model write a self-contained search query from the conversation and search with that.",
+    "correct": true,
+    "why": "The follow-up only makes sense with the earlier turns. A rewritten query carries the missing subject into the search."
+   },
+   {
+    "text": "Search with the whole conversation text as one long query.",
+    "why": "Older topics dilute the query, so results drift further as the conversation grows."
+   },
+   {
+    "text": "Return three times as many passages whenever the message is short, so that the passage about the premium product is likely to be among them.",
+    "why": "A query without a subject matches nothing in particular, however many results are returned."
+   },
+   {
+    "text": "Ask users to repeat the product name in every question.",
+    "why": "This pushes a system limitation onto users, and many will not do it."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-53",
+  "text": "A team switches to a newer embedding model for better quality. To save money, new documents are embedded with the new model and the existing index is kept. Queries use the new model, and old documents almost never appear in the results. What should they do?",
+  "options": [
+   {
+    "text": "Embed the whole corpus again with the new model in a new index, then switch queries to it.",
+    "correct": true,
+    "why": "Vectors from different embedding models are not comparable. Queries and documents must use the same model."
+   },
+   {
+    "text": "Add a fixed bonus to the similarity scores of old documents.",
+    "why": "The scores are meaningless across models, so shifting them does not restore relevance."
+   },
+   {
+    "text": "Embed each query with both the old and the new model, search both ways and merge the two result lists into one by sorting on the raw similarity score.",
+    "why": "Raw scores from two models are on different scales, so sorting them in one list gives a meaningless order. It also keeps two indexes and two models in use for good."
+   },
+   {
+    "text": "Return more results per query, so that some old documents are included.",
+    "why": "The old documents are ranked by a meaningless comparison, so more results do not find the right ones."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-54",
+  "text": "A legal tool must show, for each statement, the exact sentence of the uploaded contract that it comes from. Today the model types quotes into its answer, and some are slightly reworded or point to the wrong page. What should you use?",
+  "options": [
+   {
+    "text": "The citations feature, which returns the cited text and its location from the provided documents.",
+    "correct": true,
+    "why": "The API extracts the cited text from the document itself, so the pointers are valid and the quotes are not retyped by the model."
+   },
+   {
+    "text": "A stronger instruction to copy every quote character by character.",
+    "why": "The model still generates the text, so rewording can still happen and nothing checks the location."
+   },
+   {
+    "text": "A second model call that reads the contract and judges whether each typed quote sounds faithful enough, and drops the quotes that it does not accept.",
+    "why": "A judgment of likeness does not return the exact source sentence or its position."
+   },
+   {
+    "text": "Structured outputs with a required field for the quote and the page number.",
+    "why": "A schema fixes the shape of the answer, not whether the values in it are true."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-55",
+  "text": "An HR assistant retrieves policy passages. Old and new versions of a policy are both in the index, because staff need old versions for past cases. For current questions, the assistant sometimes answers from the old version. What is the best change?",
+  "options": [
+   {
+    "text": "Attach effective dates to each document and retrieve the version valid for the date in question.",
+    "correct": true,
+    "why": "Version metadata lets the system pick the applicable policy by rule, for current and past cases alike."
+   },
+   {
+    "text": "Delete all old versions from the index.",
+    "why": "Staff need old versions for past cases, so this breaks a stated requirement."
+   },
+   {
+    "text": "Instruct the model to prefer the longer passage, as newer policies are usually longer.",
+    "why": "Length says nothing reliable about which version applies."
+   },
+   {
+    "text": "Retrieve more passages, so that both versions are always included.",
+    "why": "The model then sees conflicting texts and still has no way to know which one applies."
+   }
+  ]
+ },
+ {
+  "id": "dp-int-56",
+  "text": "Users of a grounded assistant ask questions such as \"Compare the warranty terms of our four product lines.\" The single search returns five passages that are mostly about one line, and the answer covers only that one. Each line's terms are retrieved well when asked about alone. Which changes help?",
+  "options": [
+   {
+    "text": "Split such a question into one search for each product line before answering.",
+    "correct": true,
+    "why": "Each line then has its own result set, so one line cannot crowd out the others."
+   },
+   {
+    "text": "Let the model search again when it sees that evidence for a line is missing.",
+    "correct": true,
+    "why": "Iterative search lets the model close the gaps it notices before it writes the comparison."
+   },
+   {
+    "text": "Replace the embedding model with one that scores higher on benchmarks.",
+    "why": "Retrieval of each line already works. The failure is that one query has to cover four subjects."
+   },
+   {
+    "text": "Ask the model to fill in missing terms from the pattern of the line that was found.",
+    "why": "Warranty terms differ between lines, so this invents facts."
+   },
+   {
+    "text": "Put the lines into one large chunk each time any of them is updated.",
+    "why": "One oversized chunk mixes subjects and weakens retrieval for single-line questions that work today."
+   }
+  ]
+ }
+]

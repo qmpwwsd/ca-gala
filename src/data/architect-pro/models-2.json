@@ -1,0 +1,426 @@
+[
+ {
+  "id": "ap-mod-19",
+  "text": "A team automates a ten-step data reconciliation task. The quality floor is 95% of tasks completed correctly.\n\ntier | cost per call | calls per task | tasks correct\nsmall | $0.02 | 55 | 95.5%\nmiddle | $0.06 | 14 | 96%\nlarge | $0.20 | 11 | 97%\n\nFailed tasks are redone by hand, at about $3 each. Which tier should the architect select?",
+  "options": [
+   {
+    "text": "The small tier, because it meets the floor and its price per call is one third of that of the middle tier",
+    "why": "It meets the floor, but 55 calls make a task cost about $1.10, more than with the middle tier."
+   },
+   {
+    "text": "The middle tier, at about $0.84 per task and above the quality floor",
+    "correct": true,
+    "why": "Cost per task is what counts: 14 calls at $0.06 meet the floor far more cheaply than the large tier."
+   },
+   {
+    "text": "The large tier, because it needs the fewest calls and is the most accurate of the three",
+    "why": "It costs about $2.20 per task for one more point that the requirement does not ask for."
+   },
+   {
+    "text": "The small tier with a limit of 14 calls per task, so that each task costs less than on any other tier",
+    "why": "Cutting three quarters of the calls would likely lower completion below the floor, and this was not tested."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-20",
+  "text": "A team starts a new task: finding conflicting obligations across long supplier contracts. Missed conflicts are costly, so the reasoning matters more than the price. Nobody knows whether a model can do it well enough. There is no evaluation yet, and volume will be low in the first months. How should the team approach model selection?",
+  "options": [
+   {
+    "text": "Start with the smallest tier and add instructions until it works, moving up only when the prompt cannot grow further.",
+    "why": "If it fails, the team cannot tell whether the task is infeasible or the model is too small."
+   },
+   {
+    "text": "Start with a capable tier, build an evaluation, then test whether a cheaper one holds the quality.",
+    "correct": true,
+    "why": "This first shows that the quality is reachable, and the evaluation then makes any step down safe."
+   },
+   {
+    "text": "Fine-tune a small model on past contracts before trying any general model.",
+    "why": "This is a large investment before feasibility and a measure of success exist."
+   },
+   {
+    "text": "Use the tier that other teams in the company already use, so that results can be compared later.",
+    "why": "Another team's task says nothing about what this task needs."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-21",
+  "text": "A live chat product must answer within 3 seconds (p95). Testing shows that the small tier answers in 1 second and the large tier in 2.5 seconds. 20% of questions need the large tier. The budget allows large-tier calls for no more than a quarter of the questions. A proposal sends every question to the small tier first and repeats it on the large tier if a check fails. What is the best change?",
+  "options": [
+   {
+    "text": "Keep the proposal, because 80% of the questions are answered in one second and the average is well below the limit.",
+    "why": "The limit is p95, and the 20% that escalate take at least 3.5 seconds."
+   },
+   {
+    "text": "Decide the tier before answering, with a fast classifier, so that each question gets one model call.",
+    "correct": true,
+    "why": "Routing up front avoids adding the two response times, so hard questions stay inside the limit."
+   },
+   {
+    "text": "Send every question to both tiers at the same time and show the small tier's answer unless the check fails.",
+    "why": "This calls the large tier for every question, four times what the budget allows."
+   },
+   {
+    "text": "Raise the effort level of the small tier so that fewer of the questions have to be escalated.",
+    "why": "Higher effort adds latency and there is no evidence that it closes the quality gap."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-22",
+  "text": "A system prompt says: \"CRITICAL: You MUST ALWAYS search the knowledge base before you answer. If in doubt, search!\" After an upgrade to a newer model, the assistant searches even for greetings and simple arithmetic, which adds latency. Product questions are still answered well. Which revision is best?",
+  "options": [
+   {
+    "text": "Delete every mention of the knowledge base and let the tool description alone decide when it is used.",
+    "why": "This may lose the searches on product questions that work well today."
+   },
+   {
+    "text": "State in normal language that the search is for questions about the company's products and policies.",
+    "correct": true,
+    "why": "Newer models follow emphatic wording too eagerly; a calm statement of when the tool applies fixes the scope."
+   },
+   {
+    "text": "Add a second capital-letter rule: NEVER search for greetings, thanks or arithmetic.",
+    "why": "A list of exceptions does not cover other cases, and more forceful wording adds to the overreaction."
+   },
+   {
+    "text": "Limit the application to one search in every third turn of a conversation.",
+    "why": "A fixed quota blocks needed searches and allows useless ones."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-23",
+  "text": "A company moves its text assistant to a telephone line. The prompt says only: \"Answer clearly and helpfully.\" Callers now hear \"asterisk asterisk\", spoken web addresses and lists of eleven items. Which revision addresses the cause?",
+  "options": [
+   {
+    "text": "Add \"Never use asterisks\" and \"Never read web addresses aloud\" to the prompt.",
+    "why": "This patches two symptoms and leaves long lists and other screen habits in place."
+   },
+   {
+    "text": "Say that replies are spoken to a caller, so they must be short, plain speech that is easy to follow by ear.",
+    "correct": true,
+    "why": "The model lacks the fact that its words are heard, and that context lets it adapt format and length."
+   },
+   {
+    "text": "Strip all symbols from the output in code before it reaches the speech engine.",
+    "why": "Removing symbols does not shorten lists or make addresses usable by ear."
+   },
+   {
+    "text": "Add five examples of short, well written answers to the prompt, one for each of the five questions that callers ask most often.",
+    "why": "Examples of a few questions do not explain the constraint that applies to all of them."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-24",
+  "text": "An HR assistant answers from documents placed in its context. The prompt says: \"You are an HR expert. Answer every employee question completely.\" When the documents do not cover a question, the assistant gives a confident answer based on general practice that differs from company policy. Which revision is best?",
+  "options": [
+   {
+    "text": "Add \"Never guess and never be wrong\" after the sentence about being an HR expert.",
+    "why": "This does not say what counts as a basis for an answer or what to do without one."
+   },
+   {
+    "text": "Require answers to rest on the documents, and to say when they do not cover a question and whom to ask.",
+    "correct": true,
+    "why": "It defines the allowed source and gives a way out, which the current demand for complete answers removes."
+   },
+   {
+    "text": "Tell the assistant to refuse every question that does not use the exact words of a document.",
+    "why": "This blocks many questions that the documents do answer in other words."
+   },
+   {
+    "text": "Raise the effort level so that the assistant reasons for longer about what the company's policy probably says before it answers.",
+    "why": "More reasoning cannot recover a policy that is not in the context."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-25",
+  "text": "A team adds one example of a good product description to its prompt. Now almost every description has the same opening, three sentences and the same closing phrase, although the products differ widely. The team still wants a consistent house tone. Which change is best?",
+  "options": [
+   {
+    "text": "Remove the example and ask for \"creative and varied\" descriptions.",
+    "why": "The house tone that the example conveyed is lost."
+   },
+   {
+    "text": "Give several examples that differ in structure and product type, and name the qualities they share.",
+    "correct": true,
+    "why": "Varied examples show what is common (the tone) without teaching one fixed shape."
+   },
+   {
+    "text": "Repeat the single example twice in the prompt, so that the model learns the house tone more firmly than before.",
+    "why": "Repetition strengthens the copying of its shape."
+   },
+   {
+    "text": "Add \"Do not copy the example\" and list its opening and closing phrases as forbidden.",
+    "why": "The structure still anchors the output, and the model finds near-identical phrases."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-26",
+  "text": "A compliance check runs with thinking turned off to save latency. The output format is {\"verdict\": ..., \"reason\": ...}. Reviewers see that reasons often justify a wrong verdict in complex cases. A slightly longer response is acceptable. Which change is most likely to help?",
+  "options": [
+   {
+    "text": "Put a field for the step-by-step analysis before the verdict field in the output.",
+    "correct": true,
+    "why": "The model writes in order, so analysis written first can inform the verdict instead of defending it."
+   },
+   {
+    "text": "Ask for a longer reason after the verdict, with at least five sentences.",
+    "why": "Text after the verdict cannot change it; it only justifies it at more length."
+   },
+   {
+    "text": "Add a confidence number after the verdict and rerun all cases whose number is low.",
+    "why": "A self-rating does not improve the reasoning and doubles calls for some cases."
+   },
+   {
+    "text": "Add \"Think very carefully\" to the start of the prompt while keeping the same output order.",
+    "why": "With no room to reason before the verdict, the exhortation changes little."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-27",
+  "text": "A tool sends an 80-page lease and a question to Claude. The question comes first, then the lease. Answers often miss clauses from the middle of the document or mix up two similar ones. The team must keep the full lease in the request. Which two changes help most?",
+  "options": [
+   {
+    "text": "Place the lease at the top of the request and the question after it.",
+    "correct": true,
+    "why": "For long inputs, putting the data first and the query at the end improves answers."
+   },
+   {
+    "text": "Ask Claude to first quote the clauses that bear on the question, then answer from those quotes.",
+    "correct": true,
+    "why": "Extracting quotes first focuses the answer on the right passages and makes mix-ups visible."
+   },
+   {
+    "text": "Repeat the whole lease a second time after the question.",
+    "why": "This doubles the cost and adds more similar text to confuse."
+   },
+   {
+    "text": "Ask Claude to answer from its general knowledge of leases where a clause is hard to find.",
+    "why": "The question is about this lease, so general knowledge invites wrong answers."
+   },
+   {
+    "text": "Lower the maximum output length so that the model concentrates on the main clause.",
+    "why": "An output limit does not change how the input is read and can cut the answer."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-28",
+  "text": "An agent calls a customer lookup that returns a record of about 200 fields. It uses five of them. The record stays in the context for the rest of the conversation, and there are several lookups per case. The team owns the tool. What is the best change?",
+  "options": [
+   {
+    "text": "Keep the full record, and add prompt caching so that the repeated fields cost much less on every later turn of the conversation.",
+    "why": "The unused fields still fill the context and distract the model."
+   },
+   {
+    "text": "Make the tool return only the fields the task needs, with an option to ask for more.",
+    "correct": true,
+    "why": "Irrelevant data never enters the context, and nothing needed becomes unreachable."
+   },
+   {
+    "text": "Tell the agent in the prompt to ignore the other 195 fields of each record.",
+    "why": "The tokens are still paid for and occupy the context."
+   },
+   {
+    "text": "Summarise each record with a second model call before the agent sees it.",
+    "why": "This adds cost and may distort exact values when a simple field filter would do."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-29",
+  "text": "A classification prompt carries 60 examples, 18,000 tokens in total, and it is called two million times a month. On the test set, accuracy is 94.1% with all 60, 94.0% with 8 well-chosen examples and 88% with none. The floor is 93%. What should the team do?",
+  "options": [
+   {
+    "text": "Remove all the examples to save the most tokens and accept the lower accuracy.",
+    "why": "88% is below the floor."
+   },
+   {
+    "text": "Keep the 8 well-chosen examples and remove the rest.",
+    "correct": true,
+    "why": "Accuracy stays above the floor and practically unchanged while most of the example tokens disappear."
+   },
+   {
+    "text": "Keep all 60 examples, because the extra 0.1 point shows that each of them adds value.",
+    "why": "A 0.1 point difference does not justify thousands of tokens on every call."
+   },
+   {
+    "text": "Keep 60 examples but shorten each one to its first sentence.",
+    "why": "Truncated examples were not tested and may no longer show the right behaviour."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-30",
+  "text": "A Skill for financial reporting has one SKILL.md of 3,000 lines that covers five report types. Any request loads all of it, although each request needs one type. None of the guidance may be dropped. How should the architect restructure it?",
+  "options": [
+   {
+    "text": "Keep a short SKILL.md that points to one reference file per report type, read only when needed.",
+    "correct": true,
+    "why": "Skills load progressively, so only the overview and the relevant file enter the context."
+   },
+   {
+    "text": "Move the whole text into the system prompt and cache it, so that it is cheaper to load.",
+    "why": "All five types would then occupy the context on every request, including unrelated ones."
+   },
+   {
+    "text": "Compress the SKILL.md by removing explanations and examples until it is one third as long.",
+    "why": "This loses useful guidance and still loads four unneeded report types."
+   },
+   {
+    "text": "Make the Skill's description much longer and more detailed, so that Claude can decide better whether to load the Skill at all.",
+    "why": "The problem is what loads after the Skill is chosen, not the choice."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-31",
+  "text": "An assistant reviews tender documents over many turns. Each turn, the application appends about 35 separate text blocks, one per section of the next document. One cache breakpoint is at the end of the system prompt, and one is on the last block of the request. Earlier blocks are never changed, and turns are less than a minute apart. The usage shows:\n\nturn 2: cache_read 4,000 (system prompt), cache_creation 92,000\nturn 3: cache_read 4,000 (system prompt), cache_creation 138,000\n\nWhich change lets each turn read the earlier history from the cache?",
+  "options": [
+   {
+    "text": "Add a breakpoint on the block where the previous request's last breakpoint was.",
+    "correct": true,
+    "why": "The search for an earlier cache entry goes back only 20 blocks from a breakpoint. With 35 new blocks the last entry is out of reach, and a breakpoint placed on it finds it again."
+   },
+   {
+    "text": "Switch both breakpoints to the one-hour cache duration, so that entries survive between turns.",
+    "why": "The turns are less than a minute apart, so the entries have not expired. They are not found."
+   },
+   {
+    "text": "Remove the system prompt breakpoint, because it stops the search before it reaches the history.",
+    "why": "That breakpoint produces the only cache reads the team has now, and it does not limit the search from the last block."
+   },
+   {
+    "text": "Move the breakpoint from the last block to the first user message, which never changes.",
+    "why": "Only the system prompt and the first message would then be read from the cache. All later turns, which are most of the history, would be sent at the full input price."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-32",
+  "text": "A coding agent runs 30 or more turns per task. The only cache breakpoint is at the end of the system prompt. The history of tool calls and results is large and grows each turn. It is never edited. Which change reduces input cost the most?",
+  "options": [
+   {
+    "text": "Remove the breakpoint, since the growing history makes each request different.",
+    "why": "Earlier turns are identical between requests, so they are exactly what can be reused."
+   },
+   {
+    "text": "Also cache the conversation up to the latest block, so the breakpoint moves forward each turn.",
+    "correct": true,
+    "why": "Each request then reads the unchanged history from the cache and writes only the new part."
+   },
+   {
+    "text": "Add a second breakpoint directly after the tool definitions, in front of the point where the system prompt ends.",
+    "why": "That content is already covered by the existing breakpoint."
+   },
+   {
+    "text": "Summarise the history after every turn so that the request stays short.",
+    "why": "Rewriting history each turn costs extra calls, loses detail and breaks reuse."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-33",
+  "text": "A job reviews one 100,000-token report against 40 checklists. It starts all 40 requests at once; each has the report first, with a breakpoint, and then one checklist. The usage shows 40 cache writes and no reads. The whole job may take a few minutes. What should change?",
+  "options": [
+   {
+    "text": "Send one request first, wait until its response begins, then send the other 39 in parallel.",
+    "correct": true,
+    "why": "A cache entry becomes available only after the first response starts, so later requests can then read it."
+   },
+   {
+    "text": "Put each checklist before the report, so that every one of the 40 requests has its own separate cache entry to use.",
+    "why": "Then no two requests share a prefix at all."
+   },
+   {
+    "text": "Keep all 40 in parallel and use the one-hour cache duration.",
+    "why": "The requests still start before any entry exists."
+   },
+   {
+    "text": "Merge the 40 checklists into one request without caching, to avoid the writes.",
+    "why": "One very large combined task risks missed checks, and the reuse problem has a simpler fix."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-34",
+  "text": "A long coding agent uses compaction. After each summary it forgets which tests still fail and which files it has changed, and repeats work. It remembers general design decisions well. What is the most direct fix?",
+  "options": [
+   {
+    "text": "Set custom summarisation instructions that require failing tests and changed files to be kept.",
+    "correct": true,
+    "why": "The default summary does not know what matters for this agent; its instructions can say exactly what to retain."
+   },
+   {
+    "text": "Turn compaction off and let the context grow until the window is full.",
+    "why": "The session then fails or loses content without control."
+   },
+   {
+    "text": "Raise the effort level for the turns that follow a compaction.",
+    "why": "Effort cannot bring back information that the summary left out."
+   },
+   {
+    "text": "Lower the compaction threshold, so that summaries are made much more often and therefore stay fresher throughout the task.",
+    "why": "More frequent summaries with the same priorities lose the same details more often."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-35",
+  "text": "A team raises the effort level of an analysis call from medium to max. Many responses now stop with stop_reason \"max_tokens\", some before any answer text appears. The limit was set to 4,000. The quality gain at max effort is needed. What should the team change?",
+  "options": [
+   {
+    "text": "Raise max_tokens substantially and stream the response.",
+    "correct": true,
+    "why": "Thinking counts toward max_tokens, so high effort needs much more room for thinking plus answer."
+   },
+   {
+    "text": "Ask in the prompt for a shorter final answer, so that it fits into the 4,000 tokens.",
+    "why": "Thinking can use up the limit before the answer begins, whatever the answer's length."
+   },
+   {
+    "text": "Retry each truncated request until one finishes within the limit.",
+    "why": "Retries repeat the same budget problem at extra cost."
+   },
+   {
+    "text": "Move the analysis instructions from the system prompt into the user message.",
+    "why": "Position of the instructions does not change the output limit."
+   }
+  ]
+ },
+ {
+  "id": "ap-mod-36",
+  "text": "A research agent reads many web pages over several hours. Server-side context editing clears old tool results. The agent sometimes loses facts it needs for the final report, and also loses the results of its \"get_project_brief\" tool, which must stay. Which two changes fix this?",
+  "options": [
+   {
+    "text": "Give the agent a memory tool and have it record key findings with sources as it goes.",
+    "correct": true,
+    "why": "Facts written to memory survive when the raw results are cleared and can be read again later."
+   },
+   {
+    "text": "Exclude get_project_brief from clearing in the context editing configuration.",
+    "correct": true,
+    "why": "Listed tools are never cleared, so the brief stays in context."
+   },
+   {
+    "text": "Turn context editing off so that no tool result is ever removed.",
+    "why": "The context would overflow during a session of several hours."
+   },
+   {
+    "text": "Ask the agent in the prompt to keep all facts in mind after results are cleared.",
+    "why": "Content that was removed from the context cannot be kept in mind."
+   },
+   {
+    "text": "Clear old results after every single tool call so that the context always stays small.",
+    "why": "This removes information even sooner and disturbs prompt caching."
+   }
+  ]
+ }
+]

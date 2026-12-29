@@ -1,0 +1,288 @@
+[
+ {
+  "id": "dp-cst-13",
+  "text": "A team forecasts the monthly cost of a new advisory chat by multiplying the number of conversations by the cost of a one-turn test request. After launch, the bill is far higher. Conversations average 14 turns, and the history is sent with each request. How should the forecast be built?",
+  "options": [
+   {
+    "text": "From the measured cost of whole conversations, including how their length varies",
+    "correct": true,
+    "why": "Each turn resends a growing history, so cost rises faster than the number of turns and long conversations weigh heavily."
+   },
+   {
+    "text": "From the cost of one request multiplied by the average of 14 turns",
+    "why": "It assumes every turn costs as much as the first and ignores the growing history."
+   },
+   {
+    "text": "From the size of the context window multiplied by the number of conversations",
+    "why": "This is a worst case that real conversations rarely reach, not a forecast."
+   },
+   {
+    "text": "From the output tokens of the test request alone, because answers are priced higher than input",
+    "why": "Resent input is a large part of the cost in long conversations."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-14",
+  "text": "A service caches a large prefix on every route. On one route, requests arrive a few times a day, hours apart, and the usage data shows cache writes with almost no reads. A cache write costs more than normal input. No request on this route is latency-sensitive. What should the team do?",
+  "options": [
+   {
+    "text": "Stop marking the prefix for caching on this route",
+    "correct": true,
+    "why": "Each entry expires unused, so the route pays the write premium and never gets a cheaper read."
+   },
+   {
+    "text": "Keep caching, since the reads will come once traffic on the route has grown",
+    "why": "Today it pays extra for nothing, and caching can be turned on when traffic changes."
+   },
+   {
+    "text": "Send a keep-alive request every few minutes all day to keep the entry warm",
+    "why": "Hundreds of reads a day to serve a few requests would likely cost more than they save."
+   },
+   {
+    "text": "Add more cache breakpoints inside the prefix so that more of it can be reused later",
+    "why": "More breakpoints do not help entries that expire before the next request."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-15",
+  "text": "A chat product routes every turn separately to a small or a large model according to its difficulty. Conversations are long. Since routing started, cache writes have risen sharply and savings are far below the forecast. What should the team change?",
+  "options": [
+   {
+    "text": "Choose the model once per conversation and keep it unless escalation is needed",
+    "correct": true,
+    "why": "A cache belongs to one model, so switching back and forth keeps rewriting the long history."
+   },
+   {
+    "text": "Turn caching off, because routing and caching cannot be used in the same product",
+    "why": "They work together when a conversation stays on one model long enough to reuse the cache."
+   },
+   {
+    "text": "Send the router's decision inside the system prompt of each turn",
+    "why": "This changes the system prompt and breaks the cached prefix even more."
+   },
+   {
+    "text": "Route each turn to the small model first and resend it to the large model if the answer is weak",
+    "why": "It still switches models and also pays for many answers twice."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-16",
+  "text": "A platform must cut its total Claude spend by at least 22% this quarter. The team has time for two of four changes. Each one affects a different part of the traffic, takes about the same effort and has passed its quality tests. Nobody waits for the reports.\n\nchange                              | share of total spend | saving on that share\nsmaller model for tagging           | 6%                   | 80%\nbatch processing for reports        | 14%                  | 50%\ncaching the history in agent loops  | 55%                  | 30%\nshorter answers in chat             | 25%                  | 20%\n\nWhich two changes should the team make?",
+  "options": [
+   {
+    "text": "The smaller model for tagging and batch processing for reports",
+    "why": "These have the highest savings on their own share, but the shares are small. Together they cut the total by only about 12%."
+   },
+   {
+    "text": "Caching in agent loops and batch processing for reports",
+    "correct": true,
+    "why": "The effect on the total is the share multiplied by the saving. That gives 16.5% for caching and 7% for batch processing, so this pair reaches 23.5% and meets the target."
+   },
+   {
+    "text": "Caching in agent loops and shorter answers in chat",
+    "why": "These cover the two largest shares, 80% of the spend. The saving on chat is low, however, so the pair reaches 21.5% and misses the target."
+   },
+   {
+    "text": "Caching in agent loops and the smaller model for tagging",
+    "why": "This joins the largest share with the highest saving rate. Tagging is only 6% of the spend, so it adds 4.8% and the pair stops at 21.3%."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-17",
+  "text": "A platform bills tenants monthly. One runaway agent run can use a tenant's whole budget in a night, and tenants complain that they are blocked without warning. Which two measures should be added?",
+  "options": [
+   {
+    "text": "A spending cap on each run that stops it when reached",
+    "correct": true,
+    "why": "A single loop can then spend only a limited amount of the monthly budget."
+   },
+   {
+    "text": "A notice to the tenant when spend crosses set shares of its budget",
+    "correct": true,
+    "why": "The tenant can act or raise the budget before anything is blocked."
+   },
+   {
+    "text": "A higher monthly budget for all tenants so that blocks happen less often",
+    "why": "A loop would simply spend more before it is noticed."
+   },
+   {
+    "text": "A monthly report that lists the most expensive runs of each tenant",
+    "why": "It arrives after the budget is gone."
+   },
+   {
+    "text": "A platform-wide rate limit on requests per minute that is shared by all tenants",
+    "why": "It does not bound one tenant's spend and lets one tenant slow down the others."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-18",
+  "text": "An agent checks a shipment with several lookups that do not depend on each other. After a rewrite of the harness, the time per task doubled. The prompt, model and tools are unchanged, and the harness still runs calls at the same time when it gets several. A typical trace shows:\n\nassistant: tool_use stock, tool_use price, tool_use customs\nuser: tool_result stock\nuser: tool_result price\nuser: tool_result customs\nassistant: tool_use carrier\nuser: tool_result carrier\nassistant: tool_use weather\nuser: tool_result weather\n\nBefore the rewrite, carrier and weather were requested together. What should the team do first?",
+  "options": [
+   {
+    "text": "Return the results of all calls from one turn together in a single user message.",
+    "correct": true,
+    "why": "Separate messages for each result teach Claude, through the history, to ask for one tool at a time. This is what the new harness changed, and one message with all results keeps parallel requests going."
+   },
+   {
+    "text": "Add worker threads to the harness, so that more tool calls can run at the same time.",
+    "why": "The harness already runs several calls at once when it receives them. In the later turns it receives only one call, so extra threads have nothing to do."
+   },
+   {
+    "text": "Add a strong instruction to the system prompt to call independent tools in parallel.",
+    "why": "Such an instruction can help when prompting is weak. Here the same prompt led to parallel calls before the rewrite, and the new history would keep working against the instruction."
+   },
+   {
+    "text": "Merge the carrier and weather lookups into one tool that returns both results.",
+    "why": "This removes one turn for one pair of lookups and leaves the cause in place. All other independent lookups would still be requested one after another."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-19",
+  "text": "A help widget must show its first words within two seconds. It answers simple how-to questions from a short, cached prompt. The traces show 7 seconds of thinking before the first visible text, at high effort. An evaluation shows equal quality at low effort. What should the team do?",
+  "options": [
+   {
+    "text": "Lower the effort level for this route",
+    "correct": true,
+    "why": "Thinking happens before the visible answer, so less of it shortens the wait without loss shown by the evaluation."
+   },
+   {
+    "text": "Shorten the system prompt by half",
+    "why": "The prompt is short and cached, so it is not where the seconds go."
+   },
+   {
+    "text": "Cap the answer at 100 output tokens",
+    "why": "A tight cap limits thinking and answer together and may cut the answer off."
+   },
+   {
+    "text": "Keep high effort and stream the response, so that users see the first words immediately",
+    "why": "The visible words only start after the thinking has finished."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-20",
+  "text": "For each delivery question an agent calls get_customer, then get_orders with the customer ID, then get_shipment with the order ID. Each step needs the previous result, and each adds a model turn of two seconds. These questions are most of the traffic. How can latency be reduced most?",
+  "options": [
+   {
+    "text": "Offer one tool that performs the three lookups on the server",
+    "correct": true,
+    "why": "The chain runs in code, so two model turns disappear."
+   },
+   {
+    "text": "Run the three existing tools at the same time",
+    "why": "Each call needs a value from the one before it."
+   },
+   {
+    "text": "Ask the model to write shorter text between the tool calls",
+    "why": "The turns themselves remain, with their processing time."
+   },
+   {
+    "text": "Cache the results of get_shipment for a day so that repeated questions are answered faster",
+    "why": "Shipment status changes, and the three model turns would remain."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-21",
+  "text": "An agent works through a long task in about 30 turns. Its system prompt is cached, but each later turn still takes longer to start than the one before, and the usage data shows a growing uncached input. All earlier turns are needed. What should the team do?",
+  "options": [
+   {
+    "text": "Cache the conversation so far, moving the breakpoint forward each turn",
+    "correct": true,
+    "why": "The growing history is then read from the cache instead of being processed again."
+   },
+   {
+    "text": "Cache the system prompt for one hour instead of five minutes",
+    "why": "The system prompt is already read from the cache; the history is what grows."
+   },
+   {
+    "text": "Delete the older turns from the history on every call",
+    "why": "The task needs them, and removing them changes its behaviour."
+   },
+   {
+    "text": "Lower the maximum output tokens for the later turns",
+    "why": "The delay comes before output starts, from processing the input."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-22",
+  "text": "An agent's median response time is 3 seconds, but the 99th percentile is 34 seconds. Traces of the slow runs show one optional recommendation tool that sometimes hangs until a 30-second client timeout. The answer is useful without it. What should the team do?",
+  "options": [
+   {
+    "text": "Give that tool a short timeout and answer without its result",
+    "correct": true,
+    "why": "The slow runs are bounded, and the user loses only an optional part."
+   },
+   {
+    "text": "Switch the agent to a faster model",
+    "why": "The model is not where the 30 seconds are spent."
+   },
+   {
+    "text": "Lower the effort level on all requests",
+    "why": "This may reduce typical time slightly but leaves the hanging tool."
+   },
+   {
+    "text": "Retry the recommendation tool twice after each timeout to get a complete answer",
+    "why": "The slowest runs would become even slower."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-23",
+  "text": "An assistant is used by a trading desk. Its large tool set and system prompt are cached, and answers are fast during the day. The first question each morning takes much longer, and the target applies to it as well. The opening time is known. What should the team do?",
+  "options": [
+   {
+    "text": "Send a warm-up request with the same prefix shortly before opening",
+    "correct": true,
+    "why": "The cache is written before anyone waits, so the first real question reads it."
+   },
+   {
+    "text": "Lower the effort level for the first request of each day only",
+    "why": "It does not remove the delay of processing the whole prefix and can change quality."
+   },
+   {
+    "text": "Ask users to send a short greeting before their first real question",
+    "why": "This shifts the delay onto users and fails when they forget."
+   },
+   {
+    "text": "Stream responses, so that the first request of the day is no longer affected by the cold cache",
+    "why": "The prefix must still be processed before the first token can be streamed."
+   }
+  ]
+ },
+ {
+  "id": "dp-cst-24",
+  "text": "An agent misses its latency target of 8 seconds. One engineer wants a smaller model, another wants caching, a third wants parallel tools. Today only the total time per request is recorded. Which two measurements should be added to choose between these?",
+  "options": [
+   {
+    "text": "Time to first token of each model call",
+    "correct": true,
+    "why": "It separates the wait before output starts, which caching can shorten, from the time spent writing the output."
+   },
+   {
+    "text": "Start and end of each tool call and model call in the loop",
+    "correct": true,
+    "why": "It shows where the time goes and which steps run one after another and could overlap."
+   },
+   {
+    "text": "The average number of requests per minute",
+    "why": "Traffic volume does not break down the time of one request."
+   },
+   {
+    "text": "The total response time of each request, recorded with millisecond precision",
+    "why": "A more precise total still does not say which part is slow."
+   },
+   {
+    "text": "A weekly user survey on whether the assistant feels fast",
+    "why": "It tells whether users are unhappy, not which change would help."
+   }
+  ]
+ }
+]
