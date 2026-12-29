@@ -18,6 +18,8 @@ The browser opens by itself. You need Node.js 22.12 or newer.
 ## Use
 
 - **Mock exam:** full length with a 120-minute timer. It submits itself when the time runs out.
+- **Pause:** stops the mock timer and hides the questions until you press **Resume**. You can close the browser or turn off
+  the computer meanwhile.
 - **Practice 10:** ten random questions without a timer.
 - **Submit answer:** shows at once why the right answer is right and why the others are wrong, with links to the official
   pages where you can study the topic. If no page explains it, the link opens the official exam guide.
@@ -37,7 +39,8 @@ you saw least come first. Practice takes from the same bank, so it uses question
 Seen questions and results are kept only in this browser. Clearing its site data deletes both. They belong to the address
 `http://localhost:5173`, so the app always uses that port and stops with an error if it is taken.
 
-You can reload or close the page during an exam and continue later. The mock exam clock keeps running meanwhile.
+You can reload or close the page during an exam and continue later. The mock exam clock keeps running
+meanwhile, unless you press **Pause** first.
 
 ## Questions
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSession, groupBySection, isCorrect, pointsFor, remainingSeconds, requiredCount, scoreSession } from '../src/lib/exam.js'
+import { buildSession, groupBySection, isCorrect, pointsFor, remainingSeconds, requiredCount, resumedDeadline, scoreSession } from '../src/lib/exam.js'
 import { loadSeen, markSeen } from '../src/lib/seen.js'
 
 const question = (id, extra = {}) => ({
@@ -163,4 +163,13 @@ describe('remainingSeconds', () => {
     expect(remainingSeconds(10_000, 4_500)).toBe(6)
     expect(remainingSeconds(10_000, 99_000)).toBe(0)
   })
+})
+
+describe('resumedDeadline', () => {
+  it('leaves the same time as before the pause', () => {
+    const deadline = resumedDeadline(100_000, 40_000, 90_000_000)
+    expect(remainingSeconds(deadline, 90_000_000)).toBe(remainingSeconds(100_000, 40_000))
+  })
+  it('never takes time away when the computer clock was set back', () =>
+    expect(resumedDeadline(100_000, 40_000, 10_000)).toBe(100_000))
 })

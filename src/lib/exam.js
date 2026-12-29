@@ -74,3 +74,6 @@ export function scoreSession(questions, answers) {
 export function remainingSeconds(deadline, now) {
   return Math.max(0, Math.ceil((deadline - now) / 1000))
 }
+
+// A pause moves the deadline by its own length. The computer clock may have been set back meanwhile.
+export const resumedDeadline = (deadline, pausedAt, now) => deadline + Math.max(0, now - pausedAt)

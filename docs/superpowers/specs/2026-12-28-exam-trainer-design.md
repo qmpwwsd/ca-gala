@@ -24,7 +24,9 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
   exam.
 - Study links: one or two official pages for every question, after each submitted answer and on the results page. A question
   without a fitting page links the official exam guide.
-- Reloading or closing the page keeps the exam: it reopens at the same question. The mock exam clock keeps running.
+- Reloading or closing the page keeps the exam: it reopens at the same question. The mock exam clock keeps running
+  unless the exam is paused.
+- **Pause** (mock only) stops the timer and hides the questions until **Resume**. A pause survives closing the browser.
 - Statistics for finished mock exams, saved in the browser: in general and for each certification, with previous results
   and sections, weakest first. Passed means 720 or more. Practice and mocks without any answer are not saved.
 

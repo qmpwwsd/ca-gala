@@ -30,13 +30,13 @@
     window.scrollTo(0, 0)
   }
 
-  function finish(given) {
+  function finish(given, deadline) {
     answers = given
     saved = null
     if (session.mode === 'mock' && Object.values(given).some((selected) => selected.length > 0)) {
       const score = scoreSession(session.questions, given)
       // The time can run out while the page is closed.
-      const finishedAt = new Date(Math.min(Date.now(), session.deadline)).toISOString()
+      const finishedAt = new Date(Math.min(Date.now(), deadline)).toISOString()
       saved = saveResult({ examId: session.exam.id, startedAt: session.startedAt, finishedAt, ...score })
     }
     saveProgress(session, { finished: true, answers: given, saved })

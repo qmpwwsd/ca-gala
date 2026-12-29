@@ -1,6 +1,6 @@
 <script>
   import { untrack } from 'svelte'
-  import { groupBySection, pointsFor, remainingSeconds, requiredCount } from '../lib/exam.js'
+  import { groupBySection, pointsFor, remainingSeconds, requiredCount, resumedDeadline } from '../lib/exam.js'
   import OptionReview from './OptionReview.svelte'
   import Verdict from './Verdict.svelte'
 
@@ -14,6 +14,8 @@
   let answers = $state(initial.answers ?? {})
   let flagged = $state(initial.flagged ?? {})
   let submitted = $state(initial.submitted ?? {})
+  let deadline = $state(initial.deadline ?? untrack(() => session.deadline)) // null in practice
+  let pausedAt = $state(initial.pausedAt ?? null)
   let now = $state(Date.now())
   let dialog
 
@@ -25,7 +27,7 @@
   const scenario = $derived(session.exam.scenarios?.[question.scenario])
   const isComplete = (q) => (answers[q.id]?.length ?? 0) === requiredCount(q)
   const incomplete = $derived(questions.filter((q) => !isComplete(q)).length)
-  const seconds = $derived(session.deadline ? remainingSeconds(session.deadline, now) : null)
+  const seconds = $derived(deadline ? remainingSeconds(deadline, pausedAt ?? now) : null)
   const clock = $derived(
     seconds === null ? '' : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
   )
@@ -37,7 +39,17 @@
 
   function finish() {
     onseen(questions.filter((q) => !submitted[q.id]).map((q) => q.id))
-    onfinish($state.snapshot(answers))
+    onfinish($state.snapshot(answers), deadline)
+  }
+
+  function togglePause() {
+    now = Date.now()
+    if (pausedAt === null) {
+      pausedAt = now
+      return
+    }
+    deadline = resumedDeadline(deadline, pausedAt, now)
+    pausedAt = null
   }
 
   function result(q) {
@@ -57,13 +69,13 @@
     return `Question ${i + 1}${state}${flagged[q.id] ? ', flagged' : ''}`
   }
 
-  $effect(() => onprogress($state.snapshot({ index, answers, flagged, submitted })))
+  $effect(() => onprogress($state.snapshot({ index, answers, flagged, submitted, deadline, pausedAt })))
 
   $effect(() => {
-    if (!session.deadline) return
+    if (!deadline || pausedAt !== null) return
     const timer = setInterval(() => {
       now = Date.now()
-      if (remainingSeconds(session.deadline, now) > 0) return
+      if (remainingSeconds(deadline, now) > 0) return
       clearInterval(timer)
       finish()
     }, 1000)
@@ -80,105 +92,120 @@
 <header class="flex flex-wrap items-center justify-between gap-2">
   <h1 class="text-xl font-bold">{session.exam.title}</h1>
   <div class="flex items-center gap-3">
-    {#if session.deadline}
+    {#if deadline}
       <span class={['badge badge-lg tabular-nums', seconds < 600 && 'badge-error']} role="timer" translate="no">{clock}</span>
+      <button class={['btn btn-sm', pausedAt !== null && 'btn-primary']} onclick={togglePause}>
+        {#key pausedAt}<span>{pausedAt === null ? 'Pause' : 'Resume'}</span>{/key}
+      </button>
     {/if}
-    <button class="btn btn-primary btn-sm" onclick={() => dialog.showModal()}>Finish exam</button>
+    {#if pausedAt === null}
+      <button class="btn btn-primary btn-sm" onclick={() => dialog.showModal()}>Finish exam</button>
+    {/if}
   </div>
 </header>
 
 <progress class="progress mt-4 w-full" value={questions.length - incomplete} max={questions.length} aria-label="Answered"
 ></progress>
 
-{#if scenario}
-  {#key question.scenario}
-    <details class="collapse-arrow bg-base-200 collapse mt-4" open>
-      <summary class="collapse-title font-semibold">Scenario: {scenario.title}</summary>
-      <div class="collapse-content">{scenario.text}</div>
-    </details>
-  {/key}
-{/if}
+{#if pausedAt !== null}
+  <section class="card card-border bg-base-100 mt-4" role="status">
+    <div class="card-body">
+      <h2 class="card-title">Exam paused</h2>
+      <p>The timer is stopped and your answers are saved. You can close the browser or turn off the computer.</p>
+      <p>Open this page again in the same browser and press Resume to continue.</p>
+    </div>
+  </section>
+{:else}
+  {#if scenario}
+    {#key question.scenario}
+      <details class="collapse-arrow bg-base-200 collapse mt-4" open>
+        <summary class="collapse-title font-semibold">Scenario: {scenario.title}</summary>
+        <div class="collapse-content">{scenario.text}</div>
+      </details>
+    {/key}
+  {/if}
 
-<section class="card card-border bg-base-100 mt-4">
-  <div class="card-body">
-    <p class="flex gap-1 text-sm">
-      <span>Question</span>
-      <span translate="no">{index + 1} / {questions.length}</span>
-    </p>
-    {#if submitted[question.id]}
-      {#key question.id}
-        <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
-        <OptionReview exam={session.exam} {question} {selected} />
-      {/key}
-    {:else}
-      {#key question.id}
-        <fieldset>
-          <legend class="text-lg whitespace-pre-line">{question.text}</legend>
-          <p class="mt-2 text-sm font-semibold">Select {required}.</p>
-          <div class="mt-3 grid gap-2">
-            {#each question.options as option, i (i)}
-              <label class="card card-border hover:bg-base-200 has-checked:border-primary cursor-pointer">
-                <span class="flex items-start gap-3 p-3">
-                  <input
-                    type={required === 1 ? 'radio' : 'checkbox'}
-                    class={required === 1 ? 'radio radio-primary' : 'checkbox checkbox-primary'}
-                    name={question.id}
-                    checked={selected.includes(i)}
-                    disabled={required > 1 && selected.length >= required && !selected.includes(i)}
-                    onchange={() => toggle(i)}
-                  />
-                  <span>{option.text}</span>
-                </span>
-              </label>
-            {/each}
-          </div>
-        </fieldset>
-      {/key}
-    {/if}
-    <div role="status">
+  <section class="card card-border bg-base-100 mt-4">
+    <div class="card-body">
+      <p class="flex gap-1 text-sm">
+        <span>Question</span>
+        <span translate="no">{index + 1} / {questions.length}</span>
+      </p>
       {#if submitted[question.id]}
-        {#key question.id}<Verdict {question} {selected} />{/key}
-      {/if}
-    </div>
-    <div class="card-actions mt-4 justify-between">
-      <button class="btn" disabled={index === 0} onclick={() => index--}>Previous</button>
-      <button
-        class={['btn btn-outline', flagged[question.id] && 'btn-warning']}
-        aria-pressed={!!flagged[question.id]}
-        onclick={() => (flagged[question.id] = !flagged[question.id])}
-      >
-        {#key !!flagged[question.id]}<span>{flagged[question.id] ? 'Flagged' : 'Flag for review'}</span>{/key}
-      </button>
-      {#if !submitted[question.id]}
-        <button class="btn btn-primary" disabled={!isComplete(question)} onclick={submitAnswer}>Submit answer</button>
-      {/if}
-      {#if index < questions.length - 1}
-        <button class={['btn', submitted[question.id] && 'btn-primary']} onclick={() => index++}>Next</button>
+        {#key question.id}
+          <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
+          <OptionReview exam={session.exam} {question} {selected} />
+        {/key}
       {:else}
-        <button class="btn btn-primary" onclick={() => dialog.showModal()}>Finish exam</button>
+        {#key question.id}
+          <fieldset>
+            <legend class="text-lg whitespace-pre-line">{question.text}</legend>
+            <p class="mt-2 text-sm font-semibold">Select {required}.</p>
+            <div class="mt-3 grid gap-2">
+              {#each question.options as option, i (i)}
+                <label class="card card-border hover:bg-base-200 has-checked:border-primary cursor-pointer">
+                  <span class="flex items-start gap-3 p-3">
+                    <input
+                      type={required === 1 ? 'radio' : 'checkbox'}
+                      class={required === 1 ? 'radio radio-primary' : 'checkbox checkbox-primary'}
+                      name={question.id}
+                      checked={selected.includes(i)}
+                      disabled={required > 1 && selected.length >= required && !selected.includes(i)}
+                      onchange={() => toggle(i)}
+                    />
+                    <span>{option.text}</span>
+                  </span>
+                </label>
+              {/each}
+            </div>
+          </fieldset>
+        {/key}
       {/if}
-    </div>
-  </div>
-</section>
-
-<nav class="mt-4 grid gap-4" aria-label="Questions">
-  {#each sections as section (section.id)}
-    <section>
-      <h2 class="text-sm font-semibold">{section.title}</h2>
-      <div class="mt-1 flex flex-wrap gap-1">
-        {#each section.items as { question: q, index: i } (q.id)}
-          <button
-            translate="no"
-            class={['btn btn-sm w-11', navClass(q), i === index && 'outline-2 outline-offset-1']}
-            aria-current={i === index ? 'step' : undefined}
-            aria-label={navLabel(q, i)}
-            onclick={() => (index = i)}>{i + 1}</button
-          >
-        {/each}
+      <div role="status">
+        {#if submitted[question.id]}
+          {#key question.id}<Verdict {question} {selected} />{/key}
+        {/if}
       </div>
-    </section>
-  {/each}
-</nav>
+      <div class="card-actions mt-4 justify-between">
+        <button class="btn" disabled={index === 0} onclick={() => index--}>Previous</button>
+        <button
+          class={['btn btn-outline', flagged[question.id] && 'btn-warning']}
+          aria-pressed={!!flagged[question.id]}
+          onclick={() => (flagged[question.id] = !flagged[question.id])}
+        >
+          {#key !!flagged[question.id]}<span>{flagged[question.id] ? 'Flagged' : 'Flag for review'}</span>{/key}
+        </button>
+        {#if !submitted[question.id]}
+          <button class="btn btn-primary" disabled={!isComplete(question)} onclick={submitAnswer}>Submit answer</button>
+        {/if}
+        {#if index < questions.length - 1}
+          <button class={['btn', submitted[question.id] && 'btn-primary']} onclick={() => index++}>Next</button>
+        {:else}
+          <button class="btn btn-primary" onclick={() => dialog.showModal()}>Finish exam</button>
+        {/if}
+      </div>
+    </div>
+  </section>
+
+  <nav class="mt-4 grid gap-4" aria-label="Questions">
+    {#each sections as section (section.id)}
+      <section>
+        <h2 class="text-sm font-semibold">{section.title}</h2>
+        <div class="mt-1 flex flex-wrap gap-1">
+          {#each section.items as { question: q, index: i } (q.id)}
+            <button
+              translate="no"
+              class={['btn btn-sm w-11', navClass(q), i === index && 'outline-2 outline-offset-1']}
+              aria-current={i === index ? 'step' : undefined}
+              aria-label={navLabel(q, i)}
+              onclick={() => (index = i)}>{i + 1}</button
+            >
+          {/each}
+        </div>
+      </section>
+    {/each}
+  </nav>
+{/if}
 
 <dialog class="modal" bind:this={dialog}>
   <div class="modal-box">
