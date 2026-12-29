@@ -1,10 +1,10 @@
 <script>
-  import { PASS_PERCENT, isPassed, summarize } from '../lib/history.js'
+  import { summarize } from '../lib/history.js'
+  import { PASS_SCORE, isPassed } from '../lib/scaled.js'
 
   let { exams, history, onhome } = $props()
 
   const stats = $derived(summarize(history, exams))
-  const percent = (value) => (value === null ? '–' : `${value}%`)
   const date = (iso) => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 </script>
 
@@ -12,15 +12,15 @@
   <h1 class="text-2xl font-bold">Statistics</h1>
   <button class="btn" onclick={onhome}>Main menu</button>
 </div>
-<p class="mt-1 text-sm">Mock exams only. Passed means {PASS_PERCENT}% or more, the practice target of this app.</p>
+<p class="mt-1 text-sm">Mock exams only. Scores run from 100 to 1000 and use the official domain weights. Passed means {PASS_SCORE} or more.</p>
 
 <h2 class="mt-6 text-xl font-bold">All certifications</h2>
 <dl class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
   {#each [
     ['Mock exams', stats.overall.count],
     ['Passed', stats.overall.passed],
-    ['Average', percent(stats.overall.average)],
-    ['Best', percent(stats.overall.best)],
+    ['Average', stats.overall.average ?? '–'],
+    ['Best', stats.overall.best ?? '–'],
     ['Certifications passed', `${stats.overall.examsPassed} of ${exams.length}`],
   ] as [label, value] (label)}
     <div class="card card-border p-3">
@@ -41,7 +41,7 @@
       {#if count === 0}
         <p>No mock exam finished yet.</p>
       {:else}
-        <p>Passed {passed} of {count}. Last {last}%, average {average}%, best {best}%.</p>
+        <p>Passed {passed} of {count}. Last {last}, average {average}, best {best}.</p>
         <details>
           <summary class="cursor-pointer font-semibold">Sections, weakest first</summary>
           <table class="table table-sm mt-2">
@@ -60,16 +60,17 @@
         <details>
           <summary class="cursor-pointer font-semibold">Previous results ({count})</summary>
           <table class="table table-sm mt-2">
-            <thead><tr><th>Date</th><th>Points</th><th>Score</th><th>Result</th></tr></thead>
+            <thead><tr><th>Date</th><th>Points</th><th>Correct</th><th>Score</th><th>Result</th></tr></thead>
             <tbody>
               {#each attempts as attempt (attempt.finishedAt)}
                 <tr>
                   <td>{date(attempt.finishedAt)}</td>
                   <td class="tabular-nums">{attempt.correct}/{attempt.total}</td>
                   <td class="tabular-nums">{attempt.percent}%</td>
+                  <td class="tabular-nums">{attempt.scaled}</td>
                   <td>
-                    <span class={['badge badge-sm whitespace-nowrap', isPassed(attempt) ? 'badge-success' : 'badge-error']}>
-                      {isPassed(attempt) ? 'Passed' : 'Not passed'}
+                    <span class={['badge badge-sm whitespace-nowrap', isPassed(attempt.scaled) ? 'badge-success' : 'badge-error']}>
+                      {isPassed(attempt.scaled) ? 'Passed' : 'Not passed'}
                     </span>
                   </td>
                 </tr>

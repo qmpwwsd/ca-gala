@@ -25,8 +25,11 @@ The browser opens by itself. You need Node.js 22.12 or newer.
 - **Finish exam:** opens the results with every answer explained. **Main menu** takes you back.
 - **Points:** a question is worth 1 point. When it asks for two answers, each right one earns 0.5. The official guides do
   not say how the real exam scores a half-right answer.
+- **Score:** a mock gets a score from 100 to 1,000 and passes at 720, as in the official guides. Each question is worth its
+  domain's official weight divided by the number of questions in that domain. Anthropic does not publish how it converts
+  answers to a score; here each weighted percent is 10 points, so the real score can differ.
 - **Statistics:** previous mock results, in general and for each certification, with your weakest sections first. Passed
-  means 80% or more. Practice is not counted, and neither is a mock finished without any answer.
+  means 720 or more. Practice is not counted, and neither is a mock finished without any answer.
 
 Each start draws new random questions. Four full mocks of an exam in a row never share a question; after that, the ones
 you saw least come first. Practice takes from the same bank, so it uses questions up too.

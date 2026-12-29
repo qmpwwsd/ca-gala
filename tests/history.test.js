@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { loadHistory, saveResult, summarize } from '../src/lib/history.js'
 
 const memory = (value = null) => ({ getItem: () => value, setItem: (_, next) => (value = next) })
-const result = (examId, correct, domains = {}, finishedAt = '2026-12-28T10:00:00.000Z') => ({
+const result = (examId, correct, domains = { a: { correct, total: 10 } }, finishedAt = '2026-12-28T10:00:00.000Z') => ({
   examId, finishedAt, correct, total: 10, percent: correct * 10, domains,
 })
 const exams = [
-  { id: 'x', title: 'X', domains: { a: { name: 'A' }, b: { name: 'B' } } },
-  { id: 'y', title: 'Y', domains: { a: { name: 'A' } } },
+  { id: 'x', title: 'X', domains: { a: { name: 'A', weight: 60 }, b: { name: 'B', weight: 40 } } },
+  { id: 'y', title: 'Y', domains: { a: { name: 'A', weight: 100 } } },
 ]
 
 describe('saved results', () => {
@@ -41,17 +41,19 @@ describe('summarize', () => {
     expect(perExam.map((e) => [e.exam.id, e.count, e.last])).toEqual([['x', 0, null], ['y', 0, null]])
   })
 
-  it('counts 80% as passed and 79% as not passed', () => {
-    const near = { ...result('x', 8), percent: 79 }
-    expect(summarize([near, result('x', 8)], exams).overall.passed).toBe(1)
+  it('weights saved results by domain and passes from 720', () => {
+    const mixed = (a, b) => result('x', 7, { a: { correct: a, total: 5 }, b: { correct: b, total: 5 } })
+    const { overall, perExam } = summarize([mixed(5, 2), mixed(2, 5)], exams)
+    expect(perExam[0].attempts.map((r) => r.scaled)).toEqual([640, 760])
+    expect(overall.passed).toBe(1)
   })
 
   it('reports totals in general and for each certification, newest first', () => {
     const { overall, perExam } = summarize([result('x', 5), result('x', 9), result('y', 7)], exams)
-    expect(overall).toEqual({ count: 3, passed: 1, average: 70, best: 90, examsPassed: 1 })
-    expect(perExam[0]).toMatchObject({ count: 2, passed: 1, average: 70, best: 90, last: 90 })
+    expect(overall).toEqual({ count: 3, passed: 1, average: 700, best: 900, examsPassed: 1 })
+    expect(perExam[0]).toMatchObject({ count: 2, passed: 1, average: 700, best: 900, last: 900 })
     expect(perExam[0].attempts.map((r) => r.percent)).toEqual([90, 50])
-    expect(perExam[1]).toMatchObject({ count: 1, passed: 0, last: 70 })
+    expect(perExam[1]).toMatchObject({ count: 1, passed: 0, last: 700 })
   })
 
   it('adds up the sections of all attempts, weakest first', () => {

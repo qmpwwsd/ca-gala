@@ -15,6 +15,9 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
 - **Submit answer** locks one question and shows the right answer with the reasons. Moving on without it is allowed.
 - Question numbers at the bottom are grouped by section: scenario for CCAR-F, domain for the other exams.
 - **Finish exam** opens the results page, which leads back to the main menu.
+- Mock score from 100 to 1,000 with the official passing score of 720, weighted by domain: a question is worth its domain's
+  weight divided by the domain's questions. Each weighted percent is 10 points, which is the app's own conversion
+  (`src/lib/scaled.js`). Practice shows only a percentage.
 - Results: percentage, percentage per domain, and for every question why the right answer is right and why each other
   option is wrong.
 - Question bank: four full mocks without a repeat for each exam. 540 questions for CCAR-F and 280 for each other
@@ -23,12 +26,12 @@ It covers all five certifications with a public guide: CCAO-F, CCDV-F, CCAR-F, C
   without a fitting page links the official exam guide.
 - Reloading or closing the page keeps the exam: it reopens at the same question. The mock exam clock keeps running.
 - Statistics for finished mock exams, saved in the browser: in general and for each certification, with previous results
-  and sections, weakest first. Passed means 80% or more. Practice and mocks without any answer are not saved.
+  and sections, weakest first. Passed means 720 or more. Practice and mocks without any answer are not saved.
 
 ## Non-goals
 
 - A custom visual design (standard UI-kit components only), accounts, a backend.
-- A scaled 100-1,000 score: the formula is not public. The app shows a plain percentage, with 80% as a suggested target.
+- The exact official score conversion: it is not public.
 
 ## Constraints
 

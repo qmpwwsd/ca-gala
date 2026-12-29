@@ -1,6 +1,6 @@
 <script>
   import { isCorrect, scoreSession } from '../lib/exam.js'
-  import { PASS_PERCENT, isPassed } from '../lib/history.js'
+  import { PASS_SCORE, isPassed, questionWeight, scaledScore } from '../lib/scaled.js'
   import OptionReview from './OptionReview.svelte'
   import Verdict from './Verdict.svelte'
 
@@ -8,6 +8,7 @@
   let onlyWrong = $state(false)
 
   const score = $derived(scoreSession(session.questions, answers))
+  const scaled = $derived(session.mode === 'mock' ? scaledScore(session.exam, score.domains) : null)
   const reviewed = $derived(
     session.questions.map((question, i) => ({
       question,
@@ -19,12 +20,19 @@
   const shown = $derived(onlyWrong ? reviewed.filter((item) => !item.right) : reviewed)
 </script>
 
-<h1 class="text-2xl font-bold">{session.exam.title}: {score.percent}%</h1>
-<p class="mt-1">
-  {score.correct} of {score.total} points.
-  {isPassed(score) ? `You reached the ${PASS_PERCENT}% practice target.` : `The practice target is ${PASS_PERCENT}%.`}
-</p>
-<p class="mt-1 text-sm">The real exam reports a scaled score, so this percentage does not predict a pass.</p>
+<h1 class="text-2xl font-bold">{session.exam.title}: {scaled === null ? `${score.percent}%` : `${scaled} of 1000`}</h1>
+{#if scaled !== null}
+  <p class="mt-1">
+    <span class={['badge', isPassed(scaled) ? 'badge-success' : 'badge-error']}>{isPassed(scaled) ? 'Passed' : 'Not passed'}</span>
+    The passing score is {PASS_SCORE}.
+  </p>
+{/if}
+<p class="mt-1">{score.correct} of {score.total} points ({score.percent}%).</p>
+{#if scaled !== null}
+  <p class="mt-1 text-sm">
+    This score uses the official domain weights. Anthropic does not publish its exact conversion, so the real score can differ.
+  </p>
+{/if}
 {#if saved !== null}
   <p class="mt-1 text-sm">{saved ? 'Saved to your statistics.' : 'This result could not be saved in the browser.'}</p>
 {/if}
@@ -37,7 +45,7 @@
 
 <div class="mt-6 overflow-x-auto">
   <table class="table">
-    <thead><tr><th>Domain</th><th>Points</th><th>Score</th></tr></thead>
+    <thead><tr><th>Domain</th><th>Points</th><th>Score</th>{#if scaled !== null}<th>Weight</th><th>Per question</th>{/if}</tr></thead>
     <tbody>
       {#each Object.entries(session.exam.domains) as [id, domain] (id)}
         {#if score.domains[id]}
@@ -45,6 +53,10 @@
             <td>{domain.name}</td>
             <td class="tabular-nums">{score.domains[id].correct}/{score.domains[id].total}</td>
             <td class="tabular-nums">{score.domains[id].percent}%</td>
+            {#if scaled !== null}
+              <td class="tabular-nums">{domain.weight}%</td>
+              <td class="tabular-nums">{questionWeight(session.exam, id, score.domains[id].total).toFixed(2)}%</td>
+            {/if}
           </tr>
         {/if}
       {/each}

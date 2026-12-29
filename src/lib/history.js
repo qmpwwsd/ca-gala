@@ -1,11 +1,8 @@
 import { withPercent } from './exam.js'
+import { isPassed, scaledScore } from './scaled.js'
 import { readJson, writeJson } from './storage.js'
 
 const KEY = 'mock-results'
-
-// The real exam uses a scaled score with an unpublished formula, so this is a practice target.
-export const PASS_PERCENT = 80
-export const isPassed = (result) => result.percent >= PASS_PERCENT
 
 export function loadHistory(storage = globalThis.localStorage) {
   const history = readJson(KEY, [], storage)
@@ -20,13 +17,13 @@ export function saveResult(result, storage = globalThis.localStorage) {
 }
 
 function totals(results) {
-  const percents = results.map((r) => r.percent)
+  const scores = results.map((r) => r.scaled)
   const count = results.length
   return {
     count,
-    passed: results.filter(isPassed).length,
-    average: count ? Math.round(percents.reduce((sum, p) => sum + p, 0) / count) : null,
-    best: count ? Math.max(...percents) : null,
+    passed: scores.filter(isPassed).length,
+    average: count ? Math.round(scores.reduce((sum, s) => sum + s, 0) / count) : null,
+    best: count ? Math.max(...scores) : null,
   }
 }
 
@@ -44,11 +41,15 @@ function sectionTotals(exam, results) {
 
 export function summarize(history, exams) {
   const perExam = exams.map((exam) => {
-    const attempts = history.filter((r) => r.examId === exam.id).reverse()
+    // Calculated here, not saved, so results from before the scaled score have one too.
+    const attempts = history
+      .filter((r) => r.examId === exam.id)
+      .map((r) => ({ ...r, scaled: scaledScore(exam, r.domains) }))
+      .reverse()
     return {
       exam,
       ...totals(attempts),
-      last: attempts[0]?.percent ?? null,
+      last: attempts[0]?.scaled ?? null,
       sections: sectionTotals(exam, attempts),
       attempts,
     }
