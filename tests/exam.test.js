@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSession, groupBySection, isCorrect, remainingSeconds, requiredCount, scoreSession } from '../src/lib/exam.js'
+import { buildSession, groupBySection, isCorrect, pointsFor, remainingSeconds, requiredCount, scoreSession } from '../src/lib/exam.js'
 import { loadSeen, markSeen } from '../src/lib/seen.js'
 
 const question = (id, extra = {}) => ({
@@ -118,7 +118,34 @@ describe('isCorrect', () => {
   })
 })
 
+describe('pointsFor', () => {
+  const multi = question('m', { options: [{ correct: true }, {}, { correct: true }, {}] })
+
+  it.each([
+    ['both right', [2, 0], 1],
+    ['one right, one wrong', [0, 1], 0.5],
+    ['one right, one missing', [2], 0.5],
+    ['both wrong', [1, 3], 0],
+    ['nothing selected', undefined, 0],
+    ['more than allowed', [0, 1, 2], 0],
+  ])('two answers, %s', (_, selected, points) => expect(pointsFor(multi, selected)).toBe(points))
+
+  it('gives all or nothing for a single answer', () => {
+    expect(pointsFor(question('s'), [0])).toBe(1)
+    expect(pointsFor(question('s'), [1])).toBe(0)
+  })
+})
+
 describe('scoreSession', () => {
+  it('adds half points to the total, the domain and the percentage', () => {
+    const multi = question('m', { options: [{ correct: true }, {}, { correct: true }, {}] })
+    expect(scoreSession([question('1'), multi], { 1: [0], m: [0, 1] })).toEqual({
+      correct: 1.5,
+      total: 2,
+      percent: 75,
+      domains: { a: { correct: 1.5, total: 2, percent: 75 } },
+    })
+  })
   it('counts unanswered questions as wrong and reports each domain', () => {
     const questions = [question('1'), question('2'), question('3', { domain: 'b' })]
     expect(scoreSession(questions, { 1: [0], 3: [0] })).toEqual({

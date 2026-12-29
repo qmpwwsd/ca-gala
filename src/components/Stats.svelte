@@ -45,7 +45,7 @@
         <details>
           <summary class="cursor-pointer font-semibold">Sections, weakest first</summary>
           <table class="table table-sm mt-2">
-            <thead><tr><th>Section</th><th>Correct</th><th>Score</th></tr></thead>
+            <thead><tr><th>Section</th><th>Points</th><th>Score</th></tr></thead>
             <tbody>
               {#each sections as section (section.name)}
                 <tr>
@@ -60,7 +60,7 @@
         <details>
           <summary class="cursor-pointer font-semibold">Previous results ({count})</summary>
           <table class="table table-sm mt-2">
-            <thead><tr><th>Date</th><th>Correct</th><th>Score</th><th>Result</th></tr></thead>
+            <thead><tr><th>Date</th><th>Points</th><th>Score</th><th>Result</th></tr></thead>
             <tbody>
               {#each attempts as attempt (attempt.finishedAt)}
                 <tr>

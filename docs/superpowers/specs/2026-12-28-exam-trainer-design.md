@@ -65,7 +65,10 @@ Svelte-specific component library. MIT licensed, maintained, build-time only, 0 
 
 ## Builder's calls
 
-- Unanswered questions count as wrong. A multiple-response question is right only when the selection matches exactly.
+- Unanswered questions earn no points.
+- The owner decided on partial points: each right selection earns an equal share of the question's point (1 of 2 = 0.5).
+  The guides do not say how the real exam scores this.
+- The page must keep working under a browser translator: changing numbers use `translate="no"`, other changing text is rebuilt.
 - The mock submits itself when the time runs out.
 - Option order is shuffled, so explanations refer to option content, never to letters.
 - A test checks the bank: counts, domain spread, valid answers, and an explanation for every option.

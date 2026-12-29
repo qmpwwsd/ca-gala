@@ -51,9 +51,14 @@ export function requiredCount(question) {
   return question.options.filter((option) => option.correct).length
 }
 
-export function isCorrect(question, selected = []) {
-  return selected.length === requiredCount(question) && selected.every((index) => question.options[index]?.correct)
+// Each right selection earns an equal share of one point, so one right of two is 0.5.
+export function pointsFor(question, selected = []) {
+  const required = requiredCount(question)
+  if (selected.length > required) return 0
+  return selected.filter((index) => question.options[index]?.correct).length / required
 }
+
+export const isCorrect = (question, selected) => pointsFor(question, selected) === 1
 
 export const withPercent = ({ correct, total }) => ({ correct, total, percent: Math.round((correct / total) * 100) })
 
@@ -62,9 +67,9 @@ export function scoreSession(questions, answers) {
   const domains = {}
   for (const question of questions) {
     const domain = (domains[question.domain] ??= { correct: 0, total: 0 })
-    const point = isCorrect(question, answers[question.id]) ? 1 : 0
+    const points = pointsFor(question, answers[question.id])
     for (const tally of [overall, domain]) {
-      tally.correct += point
+      tally.correct += points
       tally.total += 1
     }
   }

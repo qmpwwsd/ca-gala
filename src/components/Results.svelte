@@ -2,6 +2,7 @@
   import { isCorrect, scoreSession } from '../lib/exam.js'
   import { PASS_PERCENT, isPassed } from '../lib/history.js'
   import OptionReview from './OptionReview.svelte'
+  import Verdict from './Verdict.svelte'
 
   let { session, answers, saved, onrestart, onstats, onhome } = $props()
   let onlyWrong = $state(false)
@@ -20,7 +21,7 @@
 
 <h1 class="text-2xl font-bold">{session.exam.title}: {score.percent}%</h1>
 <p class="mt-1">
-  {score.correct} of {score.total} correct.
+  {score.correct} of {score.total} points.
   {isPassed(score) ? `You reached the ${PASS_PERCENT}% practice target.` : `The practice target is ${PASS_PERCENT}%.`}
 </p>
 <p class="mt-1 text-sm">The real exam reports a scaled score, so this percentage does not predict a pass.</p>
@@ -36,7 +37,7 @@
 
 <div class="mt-6 overflow-x-auto">
   <table class="table">
-    <thead><tr><th>Domain</th><th>Correct</th><th>Score</th></tr></thead>
+    <thead><tr><th>Domain</th><th>Points</th><th>Score</th></tr></thead>
     <tbody>
       {#each Object.entries(session.exam.domains) as [id, domain] (id)}
         {#if score.domains[id]}
@@ -53,17 +54,15 @@
 
 <label class="mt-6 flex items-center gap-2">
   <input type="checkbox" class="checkbox" bind:checked={onlyWrong} />
-  Show only wrong answers
+  Show only wrong and partly correct answers
 </label>
 
-{#each shown as { question, number, selected, right } (question.id)}
+{#each shown as { question, number, selected } (question.id)}
   <article class="card card-border bg-base-100 mt-4">
     <div class="card-body">
       <div class="flex flex-wrap items-center gap-2 text-sm">
-        <span class="font-semibold">Question {number}</span>
-        <span class={['badge', right ? 'badge-success' : 'badge-error']}>
-          {right ? 'Correct' : selected.length ? 'Wrong' : 'Not answered'}
-        </span>
+        <span class="font-semibold">Question <span translate="no">{number}</span></span>
+        <Verdict {question} {selected} />
         <span>{session.exam.domains[question.domain].name}</span>
       </div>
       {#if question.scenario}

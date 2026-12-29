@@ -1,7 +1,11 @@
 <script>
   import { untrack } from 'svelte'
-  import { groupBySection, isCorrect, remainingSeconds, requiredCount } from '../lib/exam.js'
+  import { groupBySection, pointsFor, remainingSeconds, requiredCount } from '../lib/exam.js'
   import OptionReview from './OptionReview.svelte'
+  import Verdict from './Verdict.svelte'
+
+  // Browser translators replace text nodes, and Svelte then updates text that is no longer on the page.
+  // So changing numbers have translate="no", and other changing text is rebuilt with {#key}.
 
   let { session, progress, onprogress, onseen, onfinish } = $props()
   const initial = untrack(() => progress) ?? {}
@@ -19,7 +23,6 @@
   const required = $derived(requiredCount(question))
   const selected = $derived(answers[question.id] ?? [])
   const scenario = $derived(session.exam.scenarios?.[question.scenario])
-  const right = $derived(isCorrect(question, selected))
   const isComplete = (q) => (answers[q.id]?.length ?? 0) === requiredCount(q)
   const incomplete = $derived(questions.filter((q) => !isComplete(q)).length)
   const seconds = $derived(session.deadline ? remainingSeconds(session.deadline, now) : null)
@@ -37,16 +40,20 @@
     onfinish($state.snapshot(answers))
   }
 
+  function result(q) {
+    const points = pointsFor(q, answers[q.id])
+    if (points === 1) return { color: 'btn-success', label: ', correct' }
+    return points > 0 ? { color: 'btn-info', label: ', partly correct' } : { color: 'btn-error', label: ', wrong' }
+  }
+
   function navClass(q) {
     if (flagged[q.id]) return 'btn-warning'
-    if (submitted[q.id]) return isCorrect(q, answers[q.id]) ? 'btn-success' : 'btn-error'
+    if (submitted[q.id]) return result(q).color
     return isComplete(q) && 'btn-primary btn-soft'
   }
 
   function navLabel(q, i) {
-    const state = submitted[q.id]
-      ? isCorrect(q, answers[q.id]) ? ', correct' : ', wrong'
-      : isComplete(q) ? ', answered' : ''
+    const state = submitted[q.id] ? result(q).label : isComplete(q) ? ', answered' : ''
     return `Question ${i + 1}${state}${flagged[q.id] ? ', flagged' : ''}`
   }
 
@@ -74,7 +81,7 @@
   <h1 class="text-xl font-bold">{session.exam.title}</h1>
   <div class="flex items-center gap-3">
     {#if session.deadline}
-      <span class={['badge badge-lg tabular-nums', seconds < 600 && 'badge-error']} role="timer">{clock}</span>
+      <span class={['badge badge-lg tabular-nums', seconds < 600 && 'badge-error']} role="timer" translate="no">{clock}</span>
     {/if}
     <button class="btn btn-primary btn-sm" onclick={() => dialog.showModal()}>Finish exam</button>
   </div>
@@ -84,18 +91,25 @@
 ></progress>
 
 {#if scenario}
-  <details class="collapse-arrow bg-base-200 collapse mt-4" open>
-    <summary class="collapse-title font-semibold">Scenario: {scenario.title}</summary>
-    <div class="collapse-content">{scenario.text}</div>
-  </details>
+  {#key question.scenario}
+    <details class="collapse-arrow bg-base-200 collapse mt-4" open>
+      <summary class="collapse-title font-semibold">Scenario: {scenario.title}</summary>
+      <div class="collapse-content">{scenario.text}</div>
+    </details>
+  {/key}
 {/if}
 
 <section class="card card-border bg-base-100 mt-4">
   <div class="card-body">
-    <p class="text-sm">Question {index + 1} of {questions.length}</p>
+    <p class="flex gap-1 text-sm">
+      <span>Question</span>
+      <span translate="no">{index + 1} / {questions.length}</span>
+    </p>
     {#if submitted[question.id]}
-      <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
-      <OptionReview {question} {selected} />
+      {#key question.id}
+        <h2 class="text-lg whitespace-pre-line">{question.text}</h2>
+        <OptionReview {question} {selected} />
+      {/key}
     {:else}
       {#key question.id}
         <fieldset>
@@ -123,7 +137,7 @@
     {/if}
     <div role="status">
       {#if submitted[question.id]}
-        <span class={['badge badge-lg mt-2', right ? 'badge-success' : 'badge-error']}>{right ? 'Correct' : 'Wrong'}</span>
+        {#key question.id}<Verdict {question} {selected} />{/key}
       {/if}
     </div>
     <div class="card-actions mt-4 justify-between">
@@ -133,7 +147,7 @@
         aria-pressed={!!flagged[question.id]}
         onclick={() => (flagged[question.id] = !flagged[question.id])}
       >
-        {flagged[question.id] ? 'Flagged' : 'Flag for review'}
+        {#key !!flagged[question.id]}<span>{flagged[question.id] ? 'Flagged' : 'Flag for review'}</span>{/key}
       </button>
       {#if !submitted[question.id]}
         <button class="btn btn-primary" disabled={!isComplete(question)} onclick={submitAnswer}>Submit answer</button>
@@ -154,6 +168,7 @@
       <div class="mt-1 flex flex-wrap gap-1">
         {#each section.items as { question: q, index: i } (q.id)}
           <button
+            translate="no"
             class={['btn btn-sm w-11', navClass(q), i === index && 'outline-2 outline-offset-1']}
             aria-current={i === index ? 'step' : undefined}
             aria-label={navLabel(q, i)}
@@ -168,11 +183,13 @@
 <dialog class="modal" bind:this={dialog}>
   <div class="modal-box">
     <h2 class="text-lg font-bold">Finish the exam?</h2>
-    <p class="py-4">
-      {incomplete === 0
-        ? 'Every question is answered.'
-        : `Not fully answered: ${incomplete} of ${questions.length}. Unanswered questions count as wrong.`}
-    </p>
+    {#key incomplete}
+      <p class="py-4">
+        {incomplete === 0
+          ? 'Every question is answered.'
+          : `Not fully answered: ${incomplete} of ${questions.length}. Missing answers earn no points.`}
+      </p>
+    {/key}
     <div class="modal-action">
       <form method="dialog"><button class="btn">Keep working</button></form>
       <button class="btn btn-primary" onclick={finish}>Finish exam</button>
